@@ -102,7 +102,7 @@ whether to paste it into a chat.
 | **Self-citation** | Your self-citation rate compared with published papers |
 
 It checks procedure, not science: it never judges your ideas, figures or experiments. Everything runs locally;
-online reference checks send only reference titles.
+the optional online reference check sends only your reference list ([details](#your-paper-stays-private)).
 
 ## Install
 
