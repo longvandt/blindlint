@@ -22,10 +22,13 @@ def check_document(path: str | Path, ctx: Context, ignore: set[str] | None = Non
 
 
 def skipped_modules(ctx: Context) -> set[str]:
-    """Rule modules that do not apply to the chosen venue: anonymity checks at a single-blind venue."""
+    """Rule modules that do not run: anonymity checks at a single-blind venue, and citations unless online."""
+    skip = set()
     if ctx.venue is not None and ctx.venue.review == "single-blind":
-        return {"anonymity"}
-    return set()
+        skip.add("anonymity")
+    if not getattr(ctx, "online", False):
+        skip.add("citations")
+    return skip
 
 
 def _dedupe(findings: list[Finding]) -> list[Finding]:

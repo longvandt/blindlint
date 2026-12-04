@@ -168,7 +168,11 @@ def coverage(
     for module, rules in by_module.items():
         ran = [r for r in rules if kind in r.kinds and r.id not in ignore and module not in skipped]
         status, note = ("checked" if ran else "not-checked"), ""
-        if module in skipped:
+        if module == "citations" and module in skipped:
+            note = (
+                "References were not looked up. Run with --online (or tick the box in the web UI) to check that each one exists."
+            )
+        elif module in skipped:
             note = f"{venue.name} uses single-blind review, so author names are allowed." if venue else "Skipped for this venue."
         elif not any(kind in r.kinds for r in rules):
             note = "Needs the LaTeX source (.tex or .zip)." if kind == "pdf" else "Needs the PDF."

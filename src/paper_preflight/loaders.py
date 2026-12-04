@@ -24,7 +24,9 @@ def load(path: str | Path) -> Document:
         return load_pdf(p)
     if suffix == ".tex":
         return load_tex(p)
-    raise LoadError(f"{p}: expected a .pdf file, a .tex file or a LaTeX project directory")
+    if suffix == ".bib":
+        return Document(path=p, kind="bib", tex_files={p.name: _read(p)})
+    raise LoadError(f"{p}: expected a .pdf, .tex or .bib file, or a LaTeX project directory")
 
 
 # --------------------------------------------------------------------------- PDF

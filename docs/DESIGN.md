@@ -105,8 +105,43 @@ Planned modules use the same interface:
 
 - **numbers (NUM…)**: implemented in v0.2, see below.
 - **notation (NOT…)**: implemented, see below.
-- **citations (CITE…)**: resolve `.bib` entries against Crossref/OpenAlex/arXiv to flag references that do not
-  exist. Opt-in because it needs the network.
+- **citations (CITE…)**: implemented; see "Citations module" below.
+
+## Citations module (CITE001–005)
+
+The only module that uses the network, and only with `--online` (or `online = true`, or the checkbox in the
+web UIs). `Context.online` is false by default and the rules return nothing without it.
+
+Layout, in `paper_preflight/citations/`:
+
+- `bibtex.py`: a dependency-free BibTeX reader (nested braces, `@string`, `#`, LaTeX accents).
+- `refs.py`: turns a document into `Reference`s. LaTeX: the `.bib` files named by `\bibliography`/
+  `\addbibresource`, restricted to cited keys, plus `\bibitem` lists. PDF: the text after a "References" heading,
+  split into entries by `[n]`, `n.` or, for author–year styles, by "previous line ends a sentence and contains a
+  year, this line starts with a name and not with In/Proceedings/arXiv…". Title, year, DOI and arXiv ID are
+  pulled out with regexes; the title is a best guess and matching also searches the raw text for it.
+- `sources.py`: Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv and the doi.org handle API. Each source only
+  builds request URLs and parses bodies; none does I/O.
+- `verify.py`: `lookup(ref)` is a generator that yields `Request`s and receives `Response`s. The command line
+  drives it with urllib (`http.py`: per-source spacing, Retry-After on 429/5xx, 30-day disk cache keyed by URL,
+  bot-wall HTML treated as a failure). The browser demo drives the same generator from JavaScript through
+  `api.CitationSession`, because Pyodide cannot open sockets and must use `fetch`, and only for sources that send
+  CORS headers.
+- `match.py`: normalised titles compared with `difflib` (also against every window of the raw reference text of
+  about the title's length), author overlap on family names (either order, so swapped Chinese names still match),
+  year within ±1.
+
+Decisions per reference: `verified` (some record matches title, an author and the year), `bad_id`/`wrong_id`
+(CITE001), `not_found` (CITE002, downgraded to a note for books, theses, reports), `authors` (CITE003: the title
+exists, the authors do not), `year` (CITE004), `unchecked` when no source answered (counted in the CITE005
+summary, which becomes a warning). A failed source never produces a "not found" on its own: at least one source
+must have answered.
+
+Sources and limits as observed on 2026-12-04: Crossref's public pool advertised 1 request/s in its headers (the
+docs say 5; a `contact` email moves you to the polite pool), OpenAlex works without a key but meters searches
+against a small daily budget, Semantic Scholar's keyless pool often answers 429, DBLP served a bot check to a
+cloud IP, and arXiv asks for one request every 3 s. Hence the order Crossref → DBLP → Semantic Scholar →
+OpenAlex → arXiv, stopping at the first agreeing record.
 
 ## Numbers with provenance (v0.2)
 

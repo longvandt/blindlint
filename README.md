@@ -9,7 +9,10 @@ the abstract, the text and the tables agree with each other. On LaTeX sources it
 symbols used before they are defined, one symbol with two meanings, `\mathbf{x}` here and `\bm{x}` there, and it
 writes the notation table for you.
 
-Everything runs locally. Your paper never leaves your machine.
+With `--online` it also looks every reference up in Crossref, DBLP, Semantic Scholar, OpenAlex and arXiv, and
+flags references that do not exist, DOIs that lead nowhere, and real titles cited with the wrong authors.
+
+Everything else runs locally. Your paper never leaves your machine; online checks send only reference titles.
 
 **Try it without installing anything:** [longvandt.github.io/paper-preflight](https://longvandt.github.io/paper-preflight/).
 The checker runs inside your browser with [Pyodide](https://pyodide.org), so the PDF is never uploaded.
@@ -31,6 +34,8 @@ preflight check paper.pdf paper/main.tex   # both at once
 preflight check paper.zip                  # a zipped project, e.g. Overleaf's Menu > Download > Source
 preflight check https://github.com/me/paper/tree/main/tex   # a Git repository (or one folder of it)
 preflight check paper.pdf --venue iclr --format markdown --for-ai   # the full report, ready to paste into an AI chat
+preflight check paper/ --online            # also look every cited reference up (ghost citations)
+preflight check refs.bib --online          # or just a .bib file
 preflight notation paper/                  # the notation table: every symbol, its meaning, where it is defined
 preflight venues robotics                  # search the built-in venues (name, alias, full name or field)
 preflight rules                            # every check, with its ID
@@ -160,6 +165,11 @@ On the command line, `--format markdown` prints the same report (`--for-ai` adds
 | NOT006 | warning | Transpose written two ways (`^\top` and `^T`); `\epsilon` and `\varepsilon` both used (note) |
 | NOT007 | warning | A notation macro redefined in the middle of the document, e.g. chapters of a thesis with their own `\renewcommand{\vx}` |
 | NOT008 | warning | `\mathbf{\theta}`, which prints a normal θ: `\mathbf` does nothing to lowercase Greek letters |
+| CITE001 | error | A DOI or arXiv ID that does not exist, or that belongs to a different paper (`--online`) |
+| CITE002 | warning | A reference no database knows (`--online`; a note only for books, theses and reports) |
+| CITE003 | warning | A real title cited with none of its real authors (`--online`) |
+| CITE004 | note | Title and authors match, but the year is off by more than one (`--online`) |
+| CITE005 | note | Summary: how many references were checked and verified (`--online`) |
 
 NUM006 and NUM007 need no setup and also work on PDFs (NUM006) or LaTeX tables (NUM007). The others are opt-in:
 see [Numbers that match your results](#numbers-that-match-your-results).
@@ -318,6 +328,55 @@ On the 59 papers from the [accuracy test](#accuracy), NUM006 found 15 numbers wo
 matched all of them in the body, and raised no warnings. NUM007 raised 17 warnings in 10 of the 59 LaTeX sources;
 each one, read by hand, is a real mixed-precision value such as 48.8 in a column of 60.61, 54.51, 28.83.
 
+## Ghost citations
+
+Reviewers and program chairs now find references to papers that were never written, usually produced by a
+language model or copied from one. `--online` checks each reference:
+
+1. A DOI must be registered (asked at doi.org, so DataCite DOIs such as arXiv's count too) and Crossref's record
+   for it must have the same title.
+2. An arXiv ID must exist on arXiv and be the same paper.
+3. Otherwise the title is searched in Crossref (with the whole citation), DBLP, Semantic Scholar, OpenAlex and
+   arXiv, stopping at the first record whose title matches (fuzzy, 88% similarity) and that shares at least one
+   author and the year (±1, since preprints and proceedings differ).
+
+```text
+$ preflight check refs.bib --online
+refs.bib
+  error   CITE001  line 26, @article{baddoi}  DOI 10.9999/this.does.not.exist.2020 is not registered anywhere
+  warning CITE002  line 14, @inproceedings{fake2024}  Reference not found in Crossref, Semantic Scholar, OpenAlex, arXiv
+  warning CITE003  line 20, @article{wrongauthors}  “Deep Residual Learning for Image Recognition” (He et al., 2016, Crossref)
+                                      exists, but none of its authors (Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun) are in this reference
+```
+
+Inputs: a LaTeX project (only entries you actually `\cite`, from `\bibliography{}`/`\addbibresource{}` or
+`thebibliography`), a `.bib` file, or the References section of a PDF (numbered and author–year styles; reading
+references out of a PDF is a heuristic, so the LaTeX source gives the most precise results). Web pages, software and
+`@misc` entries without a DOI or arXiv ID are skipped.
+
+What is sent, and to whom: reference titles, authors and years, to the databases above, with a user agent that
+names this tool and nothing else. The paper is never sent. Answers are cached for 30 days in
+`~/.cache/paper-preflight/http` (`--no-cache` to skip). Requests are spaced per database (one per second for
+Crossref, one every three seconds for arXiv) and retried politely on HTTP 429, so a 50-reference paper takes about
+a minute the first time and seconds after that.
+
+Optional settings in `preflight.toml`:
+
+```toml
+online = true                    # same as --online
+contact = "you@example.org"      # joins Crossref's faster "polite" pool; only sent if you set it
+ignore_refs = ["smith2020book"]  # keys or title fragments that are genuine but not indexed
+citation_sources = ["crossref", "dblp", "semanticscholar", "openalex", "arxiv"]
+```
+
+`SEMANTIC_SCHOLAR_API_KEY` and `OPENALEX_API_KEY` in the environment are used when set; both services work
+without a key but share a small anonymous quota. "Not found" is a reason to look, not proof: very new preprints,
+books and workshop papers are sometimes missing from every database.
+
+In the browser demo, tick "Check that every reference exists". The page asks Crossref, Semantic Scholar,
+OpenAlex and doi.org directly from your browser; DBLP and arXiv do not allow requests from other websites, so
+the command line checks more sources.
+
 ## Venues
 
 68 venues across machine learning, NLP, vision, AI, robotics, speech, data mining, IR, databases, systems,
@@ -382,6 +441,7 @@ Check the PDF your LaTeX build produces on every push, with findings shown as an
     venue: neurips
     results: results/          # optional: check \pfnum numbers in a .tex against these files
     fail-on: error
+    online: true   # optional: also look every reference up
 ```
 
 Keep `identity` terms in `preflight.toml` in a private repo rather than in workflow inputs, since logs show them.
@@ -390,7 +450,8 @@ Keep `identity` terms in `preflight.toml` in a private repo rather than in workf
 
 - **numbers**: done in v0.2 (see above). Next: claims such as "improves by 2.3 points" checked against the two
   numbers they come from, and a mode that writes `\pfnum` around existing table numbers for you.
-- **citations**: references that do not exist (opt-in, needs the network).
+- **citations**: done in v0.2 (`--online`). Next: venue and page checks against DBLP, and a report of
+  retracted papers.
 - A larger test set (OpenReview submissions, ACL and CVPR templates).
 - **readiness score and report**: done (see above).
 

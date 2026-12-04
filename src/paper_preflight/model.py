@@ -81,12 +81,12 @@ class Chunk:
 @dataclass
 class Document:
     path: Path
-    kind: Literal["pdf", "tex"]
+    kind: Literal["pdf", "tex", "bib"]
     pages: list[str] = field(default_factory=list)  # raw page text (PDF only)
     metadata: dict[str, str] = field(default_factory=dict)  # PDF info dictionary
     xmp: str | None = None  # raw XMP packet (PDF only)
     links: list[tuple[int, str]] = field(default_factory=list)  # (page, URI) from link annotations
-    tex_files: dict[str, str] = field(default_factory=dict)  # relative name -> comment-stripped source
+    tex_files: dict[str, str] = field(default_factory=dict)  # relative name -> comment-stripped source (raw for .bib)
 
     @property
     def name(self) -> str:

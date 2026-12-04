@@ -15,6 +15,10 @@ inputs:
     description: Comma-separated names, affiliations or handles that must not appear. Prefer preflight.toml for anything private.
     required: false
     default: ""
+  online:
+    description: "true to look every reference up online and flag ones that do not exist (CITE rules). Sends reference titles to Crossref, DBLP, Semantic Scholar, OpenAlex and arXiv."
+    required: false
+    default: "false"
   results:
     description: Space-separated result files or folders (JSON, JSONL, CSV, TensorBoard events) to check \pfnum numbers against.
     required: false
@@ -44,11 +48,13 @@ runs:
         PF_IDENTITY: ${{ inputs.identity }}
         PF_RESULTS: ${{ inputs.results }}
         PF_FAIL_ON: ${{ inputs.fail-on }}
+        PF_ONLINE: ${{ inputs.online }}
         PF_ARGS: ${{ inputs.args }}
       run: |
         set -euo pipefail
         cmd=(preflight check --format github --fail-on "$PF_FAIL_ON")
         [ -n "$PF_VENUE" ] && cmd+=(--venue "$PF_VENUE")
+        [ "$PF_ONLINE" = "true" ] && cmd+=(--online)
         if [ -n "$PF_IDENTITY" ]; then
           IFS=',' read -ra terms <<< "$PF_IDENTITY"
           for t in "${terms[@]}"; do t="$(echo "$t" | xargs)"; [ -n "$t" ] && cmd+=(--identity "$t"); done

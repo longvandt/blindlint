@@ -33,7 +33,7 @@ def build_parser() -> argparse.ArgumentParser:
         "paths",
         nargs="*",
         default=["."],
-        help="paper.pdf, main.tex, a LaTeX project folder or .zip, a Git repository URL, or an Overleaf project link "
+        help="paper.pdf, main.tex, refs.bib, a LaTeX project folder or .zip, a Git repository URL, or an Overleaf project link "
         "(default: the current folder)",
     )
     c.add_argument("--venue", help=f"venue rules to apply, e.g. iclr, acl, cvpr ({len(VENUES)} built in; see `preflight venues`)")
@@ -70,6 +70,13 @@ def build_parser() -> argparse.ArgumentParser:
         help="exit with status 1 when findings at this level or above exist (default: error)",
     )
     c.add_argument("--show-info", action="store_true", help="also show notes such as the page count")
+    c.add_argument(
+        "--online",
+        action="store_true",
+        help="look every reference up in Crossref, DBLP, Semantic Scholar, OpenAlex and arXiv to catch ghost citations "
+        "(sends reference titles, never the paper)",
+    )
+    c.add_argument("--no-cache", action="store_true", help="with --online: do not read or write the lookup cache")
     c.add_argument(
         "--report",
         type=Path,
@@ -259,6 +266,8 @@ def run_check(args: argparse.Namespace) -> int:
             load_failed = True
             continue
         results[path] = findings
+        if run_ctx.progress:
+            print("\r\033[K", end="", file=sys.stderr, flush=True)
         entries[path] = report_entry(path, findings, run_ctx, kind, run_ignore, skipped_modules(run_ctx))
     scores = None if args.no_score else {p: e["readiness"] for p, e in entries.items()}
 
@@ -282,6 +291,8 @@ def run_check(args: argparse.Namespace) -> int:
             print("tip: pass --venue to check page limits and required sections; `preflight venues` lists them.")
         if not ctx.identity and args.format == "text" and not (venue and venue.review == "single-blind"):
             print("tip: add your names and affiliations with --identity or in preflight.toml to catch them anywhere.")
+        if not ctx.online and args.format == "text":
+            print("tip: add --online to check that every reference exists (catches invented citations).")
 
     if args.report and entries:
         from .text_report import render_markdown
@@ -310,7 +321,20 @@ def _check_context(args: argparse.Namespace, cfg) -> tuple[Context, set[str]]:
     numbers = cfg.numbers
     if args.results:
         numbers = replace(numbers, results=numbers.results + [ResultSpec(Path(p), origin="--results") for p in args.results])
-    ctx = Context(venue=venue, identity=cfg.identity + args.identity, allow_urls=cfg.allow_urls + args.allow_url, numbers=numbers)
+    from .citations.sources import settings_from
+
+    online = args.online or cfg.online
+    ctx = Context(
+        venue=venue,
+        identity=cfg.identity + args.identity,
+        allow_urls=cfg.allow_urls + args.allow_url,
+        numbers=numbers,
+        online=online,
+        citations=settings_from(cfg.contact, cfg.citation_sources) if online else None,
+        ignore_refs=cfg.ignore_refs,
+        no_cache=args.no_cache,
+        progress=_progress if online and sys.stderr.isatty() else None,
+    )
     return ctx, set(cfg.ignore) | set(args.ignore)
 
 
@@ -374,6 +398,11 @@ def run_numbers(args: argparse.Namespace, parser: argparse.ArgumentParser) -> in
     if not rows and not reg.problems:
         print("no numeric values found", file=sys.stderr)
     return 2 if reg.problems else 0
+
+
+def _progress(i: int, n: int, ref) -> None:
+    label = ref.label if len(ref.label) < 30 else ref.label[:29] + "…"
+    print(f"\rlooking up references {i}/{n}  {label}\033[K", end="", file=sys.stderr, flush=True)
 
 
 if __name__ == "__main__":  # pragma: no cover
