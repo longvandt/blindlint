@@ -51,6 +51,33 @@ unless you ask it to.
 | "It remembers my name." | Names you type in the web page are kept only in your own browser's local storage, so you don't retype them. They are used to search your paper on your device and are never sent, not even with `--online`. |
 | "I can't verify any of this." | It's MIT-licensed open source, about 10,000 lines of plain Python whose only dependency is `pypdf`. Read [`ui.py`](src/paper_preflight/ui.py), the [network code](src/paper_preflight/citations/http.py), or [host the web page yourself](#in-browser-demo) on your lab's server, including your own copy of Pyodide (`--pyodide-url`). |
 
+## How it works
+
+**No AI model is involved anywhere.** paper-preflight is a linter, like the spell checker in your editor: plain
+rules written by hand, run on your own computer. Your paper is never sent to ChatGPT, Claude, Gemini or any other
+LLM, and the same paper always gets the same findings (the optional online reference lookup aside).
+
+1. **Read the paper.** A PDF is read with [`pypdf`](https://pypdf.readthedocs.io): the text of each page, the
+   links, and the metadata fields such as Author. A LaTeX project is read as source, following `\input` and
+   `\include` and expanding your own macros.
+2. **Find the parts.** Simple layout rules find the author block above the abstract, the start of the references
+   and appendix, and the acknowledgements, so the page count covers only the main text.
+3. **Run the rules.** Each check is a small, readable function with patterns and thresholds: an email pattern,
+   a list of file-sharing hosts, "our previous work [12]", two macros for one bold letter, a number in a table
+   compared with the value in your result file. Every rule has an ID ([list](#checks)) and its source is in
+   [`src/paper_preflight/rules/`](src/paper_preflight/rules/).
+4. **Apply the venue's rules.** Page limits, page caps, required sections and review type come from one small
+   data file per venue ([`venues/data/`](src/paper_preflight/venues/data/)), each with a link to the official call.
+5. **Score and report.** The readiness score is plain arithmetic on the findings (see
+   [the table](#readiness-score-and-report)). Every finding comes with the page, the quoted text and a fix.
+
+The only optional network step is the reference lookup (`--online`), which asks public bibliographic databases
+whether each cited paper exists, was retracted, or is often cited alongside yours (see the
+[privacy table](#your-paper-stays-private) for exactly what is sent).
+
+"Copy for AI" in the web page does not send anything either: it puts the report on your clipboard, and you decide
+whether to paste it into a chat.
+
 ## Why paper-preflight
 
 - **Nothing to set up.** Open the [web page](https://longvandt.github.io/paper-preflight/), drop your PDF, pick
