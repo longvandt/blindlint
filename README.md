@@ -8,6 +8,9 @@ Limitations section.
 
 Everything runs locally. Your paper never leaves your machine.
 
+**Try it without installing anything:** [longvandt.github.io/paper-preflight](https://longvandt.github.io/paper-preflight/).
+The checker runs inside your browser with [Pyodide](https://pyodide.org), so the PDF is never uploaded.
+
 ## Install
 
 ```bash
@@ -126,6 +129,17 @@ identity = ["Jane Doe", "Example University", "janedoe"]
 allow_urls = ["github.com/huggingface/transformers"]  # links that are not yours
 ignore = []                                            # rule IDs to skip
 ```
+
+## In-browser demo
+
+The demo site is the same Python package running in [Pyodide](https://pyodide.org). Build it yourself with
+
+```bash
+python -m paper_preflight.web site/   # writes site/index.html and site/py.zip
+```
+
+and serve `site/` from any static host. `.github/workflows/pages.yml` publishes it to GitHub Pages on every push
+to `main`.
 
 ## GitHub Action
 

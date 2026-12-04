@@ -7,48 +7,17 @@ file for the duration of one check and deleted right after; nothing is sent anyw
 from __future__ import annotations
 
 import json
-import tempfile
 import threading
 import webbrowser
-from dataclasses import asdict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote
 
 from . import __version__
-from .engine import check_document
+from .api import run_check, venues
 from .loaders import LoadError
-from .registry import Context
-from .venues import VENUES, custom_venue, get_venue
 
 MAX_UPLOAD = 200 * 1024 * 1024  # 200 MB
-
-
-def run_check(data: bytes, filename: str, options: dict) -> dict:
-    suffix = Path(filename).suffix.lower()
-    if suffix not in (".pdf", ".tex"):
-        raise ValueError("Drop a .pdf (or a single .tex) file.")
-    venue = None
-    if options.get("max_pages"):
-        venue = custom_venue(int(options["max_pages"]))
-    elif options.get("venue"):
-        venue = get_venue(options["venue"])
-    ctx = Context(
-        venue=venue,
-        identity=[s.strip() for s in options.get("identity", []) if s.strip()],
-        allow_urls=[s.strip() for s in options.get("allow_urls", []) if s.strip()],
-    )
-    with tempfile.TemporaryDirectory(prefix="preflight-") as tmp:
-        path = Path(tmp) / f"upload{suffix}"
-        path.write_bytes(data)
-        findings = check_document(path, ctx, set(options.get("ignore", [])))
-    out = []
-    for f in findings:
-        d = f.to_dict()
-        d["file"] = filename
-        d["location"] = str(f.location)
-        out.append(d)
-    return {"file": filename, "venue": venue.label if venue else None, "findings": out}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -70,9 +39,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path in ("/", "/index.html"):
-            self._send(200, PAGE.replace("{{VERSION}}", __version__).encode(), "text/html; charset=utf-8")
+            self._send(200, render_page("server").encode(), "text/html; charset=utf-8")
         elif self.path == "/api/venues":
-            self._json(200, [asdict(v) | {"label": v.label} for v in VENUES.values()])
+            self._json(200, venues())
         else:
             self._send(404, b"not found", "text/plain")
 
@@ -155,13 +124,14 @@ button:disabled{opacity:.5;cursor:default}
 .snip{margin:6px 0 0;padding:6px 10px;border-left:3px solid var(--line);color:var(--muted);font-size:13px;word-break:break-word}
 .hint{margin-top:6px;font-size:13px}
 .err-box{color:var(--err)}
+a{color:var(--accent)}
 footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}
 </style>
 </head>
 <body>
 <main>
   <h1>paper-preflight</h1>
-  <p class="sub">Check a paper for anonymity leaks and page limits before you submit. Your file is checked on this computer and never uploaded anywhere.</p>
+  <p class="sub">{{SUBTITLE}}</p>
 
   <div class="card">
     <div id="drop" tabindex="0" role="button" aria-label="Choose a PDF">
@@ -190,15 +160,17 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}
     <button id="run" disabled>Check paper</button>
   </div>
 
+  <div id="status" class="loc" role="status"></div>
   <div id="results"></div>
-  <footer>paper-preflight {{VERSION}} · running locally</footer>
+  <footer>{{FOOTER}}</footer>
 </main>
+{{BACKEND}}
 <script>
 const $ = s => document.querySelector(s);
 const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let file = null;
 
-fetch('/api/venues').then(r => r.json()).then(vs => {
+backend.venues().catch(e => { $('#status').textContent = e.message; return []; }).then(vs => {
   for (const v of vs) { const o = document.createElement('option'); o.value = v.key; o.textContent = v.label; $('#venue').appendChild(o); }
   $('#venue').value = store.get('pf.venue') || '';
 });
@@ -232,11 +204,7 @@ async function check() {
                    identity: split($('#identity').value), allow_urls: split($('#allow').value)};
   $('#run').disabled = true; $('#run').textContent = 'Checking…';
   try {
-    const r = await fetch('/api/check', {method: 'POST', body: file,
-      headers: {'X-Filename': encodeURIComponent(file.name), 'X-Options': encodeURIComponent(JSON.stringify(options))}});
-    const data = await r.json();
-    if (!r.ok) throw new Error(data.error || 'check failed');
-    render(data);
+    render(await backend.check(file, options));
   } catch (e) {
     $('#results').innerHTML = `<div class="card err-box">${esc(e.message)}</div>`;
   } finally {
@@ -267,3 +235,89 @@ function render(data) {
 </body>
 </html>
 """
+
+
+SERVER_BACKEND = """<script>
+const backend = {
+  venues: () => fetch('/api/venues').then(r => r.json()),
+  async check(file, options) {
+    const r = await fetch('/api/check', {method: 'POST', body: file,
+      headers: {'X-Filename': encodeURIComponent(file.name), 'X-Options': encodeURIComponent(JSON.stringify(options))}});
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || 'check failed');
+    return data;
+  },
+};
+</script>"""
+
+# Runs the same Python package inside the browser with Pyodide. py.zip holds paper_preflight and pypdf.
+PYODIDE_BACKEND = """<script>
+const PYODIDE_URL = "{{PYODIDE_URL}}";
+let booting = null;
+function boot() {
+  if (!booting) booting = (async () => {
+    const status = document.getElementById('status');
+    status.textContent = 'Loading the checker into your browser. The first visit downloads about 10 MB; your PDF is never uploaded.';
+    await new Promise((ok, fail) => {
+      const s = document.createElement('script'); s.src = PYODIDE_URL + 'pyodide.js'; s.onload = ok;
+      s.onerror = () => fail(new Error('Could not load Pyodide from ' + PYODIDE_URL)); document.head.appendChild(s);
+    });
+    const py = await loadPyodide({indexURL: PYODIDE_URL});
+    const zip = await fetch('py.zip');
+    if (!zip.ok) throw new Error('Could not load py.zip');
+    py.unpackArchive(await zip.arrayBuffer(), 'zip', {extractDir: '/home/pyodide/pylib'});
+    py.runPython("import sys; sys.path.insert(0, '/home/pyodide/pylib'); from paper_preflight import api");
+    status.textContent = '';
+    return py;
+  })();
+  return booting;
+}
+function pyError(e) {
+  const lines = String(e.message || e).trim().split('\\n');
+  return new Error(lines[lines.length - 1].replace(/^\\w+(Error|Exception): /, ''));
+}
+document.addEventListener('click', async e => {
+  if (e.target.id !== 'sample') return;
+  e.preventDefault();
+  const r = await fetch('leaky-paper.pdf');
+  if (r.ok) pick(new File([await r.blob()], 'leaky-paper.pdf', {type: 'application/pdf'}));
+});
+const backend = {
+  async venues() {
+    const py = await boot();
+    return JSON.parse(py.runPython('import json; json.dumps(api.venues())'));
+  },
+  async check(file, options) {
+    const py = await boot();
+    const path = '/tmp/upload-' + Date.now();
+    py.FS.writeFile(path, new Uint8Array(await file.arrayBuffer()));
+    const fn = py.globals.get('api').check_file_json;
+    try { return JSON.parse(fn(path, file.name, JSON.stringify(options))); }
+    catch (e) { throw pyError(e); }
+    finally { fn.destroy(); }
+  },
+};
+</script>"""
+
+
+def render_page(mode: str, pyodide_url: str = "") -> str:
+    if mode == "server":
+        return (
+            PAGE.replace("{{BACKEND}}", SERVER_BACKEND)
+            .replace(
+                "{{SUBTITLE}}",
+                "Check a paper for anonymity leaks and page limits before you submit. "
+                "Your file is checked on this computer and never uploaded anywhere.",
+            )
+            .replace("{{FOOTER}}", f"paper-preflight {__version__} · running locally")
+        )
+    return (
+        PAGE.replace("{{BACKEND}}", PYODIDE_BACKEND.replace("{{PYODIDE_URL}}", pyodide_url))
+        .replace(
+            "{{SUBTITLE}}",
+            "Check a paper for anonymity leaks and page limits before you submit. The check runs inside your browser: "
+            'your PDF is never uploaded. No paper at hand? <a href="#" id="sample">Try a made-up leaky paper</a>. '
+            '<a href="https://github.com/longvandt/paper-preflight">Source and CLI on GitHub</a>.',
+        )
+        .replace("{{FOOTER}}", f"paper-preflight {__version__} · running in your browser with Pyodide")
+    )
