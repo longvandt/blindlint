@@ -18,7 +18,7 @@ FILLER = "We evaluate sparse attention on long-context benchmarks and report acc
 
 def main() -> None:
     c = canvas.Canvas(str(OUT), pagesize=letter)
-    c.setAuthor("Mira Castellanos")  # what hyperref's pdfusetitle does with \author
+    c.setAuthor("Jane Doe")  # what hyperref's pdfusetitle does with \author
     c.setTitle("Sparse Attention at Scale")
 
     def page(lines, links=()):
@@ -34,15 +34,15 @@ def main() -> None:
         [
             "Under review as a conference paper at ICLR 2027",
             "Sparse Attention at Scale",
-            "Mira Castellanos, Tomas Okafor",
-            "Riverbend University",
+            "Jane Doe, John Roe",
+            "Example State University",
             "Abstract",
             "We extend our previous work [7] on block-sparse attention to million-token contexts.",
-            "Code is available at https://github.com/mcastellanos/sparse-scale.",
-            "Correspondence: mira.castellanos@riverbend.edu",
+            "Code is available at https://github.com/janedoe-lab/sparse-scale.",
+            "Correspondence: jane.doe@cs.example-state.edu",
         ]
         + [FILLER] * 34,
-        links=["https://github.com/mcastellanos/sparse-scale"],
+        links=["https://github.com/janedoe-lab/sparse-scale"],
     )
     for _ in range(8):
         page(["Under review as a conference paper at ICLR 2027"] + [FILLER] * 42)
@@ -50,11 +50,11 @@ def main() -> None:
         ["Under review as a conference paper at ICLR 2027"]
         + [FILLER] * 20
         + [
-            "Full logs: https://www.dropbox.com/s/x81k/logs.zip. Experiments ran on the Riverbend University cluster.",
+            "Full logs: https://www.dropbox.com/s/x81k/logs.zip. Experiments ran on the Example State University cluster.",
             "Acknowledgments",
             "This work was supported by the National Science Foundation under grant No. IIS-2291034.",
             "References",
-            "[7] M. Castellanos and T. Okafor. Block-sparse attention. 2025.",
+            "[7] J. Doe and J. Roe. Block-sparse attention. 2025.",
         ]
     )
     page(["Under review as a conference paper at ICLR 2027", "[8] More references."])

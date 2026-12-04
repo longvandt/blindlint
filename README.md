@@ -1,23 +1,108 @@
-# paper-preflight
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/brand/logo-dark.svg">
+    <img src="docs/img/brand/logo.svg" alt="paper-preflight logo" width="96">
+  </picture>
+</p>
 
-Lint your paper before you submit it. `paper-preflight` reads the PDF reviewers will see (and, optionally, your
-LaTeX source) and reports what gets papers desk rejected for procedure rather than content: author names left in
-the PDF metadata, emails, acknowledgements and grant numbers, "our previous work [12]", links to your GitHub
-account or a Dropbox folder, a template left in camera-ready mode, a main text one page too long, a missing
-Limitations section. It also checks that the numbers in your paper still match your experiment results, and that
-the abstract, the text and the tables agree with each other. On LaTeX sources it checks the math notation too:
-symbols used before they are defined, one symbol with two meanings, `\mathbf{x}` here and `\bm{x}` there, and it
-writes the notation table for you.
+<h1 align="center">paper-preflight</h1>
 
-With `--online` it also looks every reference up in Crossref, DBLP, Semantic Scholar, OpenAlex and arXiv, and
-flags references that do not exist, DOIs that lead nowhere, real titles cited with the wrong authors, and papers
-that were retracted. It then suggests related work you may have missed, from the citation graph of the papers you
-already cite. Given your names, it also compares your self-citation rate with published papers (offline).
+<p align="center">
+  <b>Lint your paper before the reviewers do.</b><br>
+  Catch the mistakes that get papers desk-rejected: leaked names, pages over the limit,<br>
+  numbers that no longer match your results, messy notation and references that don't exist.
+</p>
 
-Everything else runs locally. Your paper never leaves your machine; online checks send only reference titles.
+<p align="center">
+  <a href="https://longvandt.github.io/paper-preflight/"><b>▶ Try it in your browser</b></a> ·
+  <a href="#install">Install</a> ·
+  <a href="#checks">All checks</a> ·
+  <a href="#accuracy">Accuracy</a>
+</p>
 
-**Try it without installing anything:** [longvandt.github.io/paper-preflight](https://longvandt.github.io/paper-preflight/).
-The checker runs inside your browser with [Pyodide](https://pyodide.org), so the PDF is never uploaded.
+<p align="center">
+  <a href="https://github.com/longvandt/paper-preflight/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/longvandt/paper-preflight/actions/workflows/ci.yml/badge.svg"></a>
+  <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-111111">
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-111111"></a>
+  <img alt="68 venues" src="https://img.shields.io/badge/venues-68-E63312">
+  <img alt="Runs offline" src="https://img.shields.io/badge/your%20PDF-never%20uploaded-E63312">
+</p>
+
+<p align="center">
+  <img src="docs/img/demo.gif" alt="Demo: drop a paper, pick a venue, get a readiness score and a fix for every problem" width="820">
+</p>
+
+> **52 of 59 papers accepted at ICLR, NeurIPS and ICML still leaked who their authors were** after the LaTeX
+> template was switched to review mode: an acknowledgements section, a link to the authors' GitHub, an email.
+> paper-preflight finds those in seconds. ([how we measured](#accuracy))
+
+## Your paper stays private
+
+An unpublished paper is the last thing you want to leak, so paper-preflight is built to never see the network
+unless you ask it to.
+
+| Your worry | What actually happens |
+|---|---|
+| "The web page uploads my PDF." | It doesn't. The [web page](https://longvandt.github.io/paper-preflight/) is static files on GitHub Pages. The checker is the same Python package, running inside your browser tab with [Pyodide](https://pyodide.org). Your file is read in the tab's memory and never sent anywhere. Open your browser's Network tab and watch: no request carries your paper. |
+| "The tool phones home." | There is no server, no account, no analytics, no telemetry and no cookies. The only things the page downloads are itself and the Pyodide runtime from the jsDelivr CDN. |
+| "The local app sends my file somewhere." | `preflight ui` listens only on `127.0.0.1` (your own computer), writes the file to a temporary file for the length of one check and deletes it right after. The command line reads your files in place. |
+| "It needs the internet." | Without `--online`, nothing goes over the network: every check works offline (after `pip install`, or once the web page has loaded). The only exception is a link you give it on purpose, such as a Git repository or a PDF URL, which it downloads from there. |
+| "What about the reference checks?" | They are **off by default**. With `--online` (or the "Check references online" box), only your **reference list** is looked up: each entry's text (authors, title, year, venue), DOIs and arXiv IDs, sent to Crossref, DBLP, Semantic Scholar, OpenAlex and arXiv. Never the abstract, the body, the figures or your names. Answers are cached on your disk for a month so the same reference is not asked twice. An e-mail is added to these requests only if you set `contact` in `preflight.toml`. |
+| "It remembers my name." | Names you type in the web page are kept only in your own browser's local storage, so you don't retype them. They are used to search your paper on your device and are never sent, not even with `--online`. |
+| "I can't verify any of this." | It's MIT-licensed open source, about 10,000 lines of plain Python whose only dependency is `pypdf`. Read [`ui.py`](src/paper_preflight/ui.py), the [network code](src/paper_preflight/citations/http.py), or [host the web page yourself](#in-browser-demo) on your lab's server, including your own copy of Pyodide (`--pyodide-url`). |
+
+## How it works
+
+**No AI model is involved anywhere.** paper-preflight is a linter, like the spell checker in your editor: plain
+rules written by hand, run on your own computer. Your paper is never sent to ChatGPT, Claude, Gemini or any other
+LLM, and the same paper always gets the same findings (the optional online reference lookup aside).
+
+1. **Read the paper.** A PDF is read with [`pypdf`](https://pypdf.readthedocs.io): the text of each page, the
+   links, and the metadata fields such as Author. A LaTeX project is read as source, following `\input` and
+   `\include` and expanding your own macros.
+2. **Find the parts.** Simple layout rules find the author block above the abstract, the start of the references
+   and appendix, and the acknowledgements, so the page count covers only the main text.
+3. **Run the rules.** Each check is a small, readable function with patterns and thresholds: an email pattern,
+   a list of file-sharing hosts, "our previous work [12]", two macros for one bold letter, a number in a table
+   compared with the value in your result file. Every rule has an ID ([list](#checks)) and its source is in
+   [`src/paper_preflight/rules/`](src/paper_preflight/rules/).
+4. **Apply the venue's rules.** Page limits, page caps, required sections and review type come from one small
+   data file per venue ([`venues/data/`](src/paper_preflight/venues/data/)), each with a link to the official call.
+5. **Score and report.** The readiness score is plain arithmetic on the findings (see
+   [the table](#readiness-score-and-report)). Every finding comes with the page, the quoted text and a fix.
+
+The only optional network step is the reference lookup (`--online`), which asks public bibliographic databases
+whether each cited paper exists, was retracted, or is often cited alongside yours (see the
+[privacy table](#your-paper-stays-private) for exactly what is sent).
+
+"Copy for AI" in the web page does not send anything either: it puts the report on your clipboard, and you decide
+whether to paste it into a chat.
+
+## Why paper-preflight
+
+- **Nothing to set up.** Open the [web page](https://longvandt.github.io/paper-preflight/), drop your PDF, pick
+  the venue. The checker runs inside your browser, so the paper is never uploaded anywhere.
+- **Knows your venue.** 68 conferences and journals (NeurIPS, ICLR, ICML, ACL, CVPR, AAAI, ICRA, …) with their
+  page limits, page caps, required sections and review rules, most of them checked against the official call.
+- **Tells you what to do.** Every finding shows the page, the quoted text and the fix. A readiness score from 0 to
+  100 puts the problems that can get you desk-rejected first.
+- **Works where you write.** Browser, command line, [Overleaf, VS Code and pre-commit](docs/INTEGRATIONS.md), and a
+  [GitHub Action](#github-action) for every push.
+- **Hand it to your AI.** One click copies the whole report for ChatGPT, Claude or Gemini to help you fix it.
+
+## What it checks
+
+| | What it catches |
+|---|---|
+| **Anonymity** | Author names in the PDF metadata or above the abstract, emails, acknowledgements and grant numbers, "our previous work [12]", links to your GitHub or a Dropbox folder, a template left in camera-ready mode |
+| **Page limits** | Main text one page too long, total page caps, a missing Limitations section, for 68 venues |
+| **Numbers** | Numbers in the paper that no longer match your result files, and an abstract, text and tables that disagree |
+| **Math notation** | Symbols used before they are defined, one symbol with two meanings, `\mathbf{x}` here and `\bm{x}` there; writes the notation table for you |
+| **References** (`--online`) | References that do not exist, DOIs that lead nowhere, wrong authors on a real title, retracted papers, related work you may have missed |
+| **Self-citation** | Your self-citation rate compared with published papers |
+
+It checks procedure, not science: it never judges your ideas, figures or experiments. Everything runs locally;
+the optional online reference check sends only your reference list ([details](#your-paper-stays-private)).
 
 ## Install
 
@@ -60,10 +145,21 @@ Prefer clicking to typing? Run
 preflight ui
 ```
 
-Your browser opens a page on `http://127.0.0.1:8765` where you drop a PDF, pick the venue, and see the findings.
+Your browser opens a page on `http://127.0.0.1:8765`, the same page as the [online demo](https://longvandt.github.io/paper-preflight/).
 The server only listens on your own computer, and the file is deleted as soon as it has been checked.
 
-<img src="docs/img/ui.png" alt="paper-preflight web UI showing findings for the demo paper" width="600">
+The form has five numbered steps; only the paper is required. The panel on the right lists the nine checks and
+shows which ones will run with what you have filled in. Point at any step and the panel explains what it is for,
+what to type, and which checks it turns on.
+
+<p align="center">
+  <img src="docs/img/ui.png" alt="The web page: five numbered steps on the left, and on the right the list of checks that will run" width="820">
+</p>
+<p align="center">
+  <img src="docs/img/ui-guide.png" alt="Pointing at step 3 'About you': the right panel explains what to type, gives an example, and lists the checks it unlocks" width="820">
+</p>
+
+Prefer a video? [Watch the 30-second walkthrough (MP4)](docs/img/demo.mp4).
 
 ### Example
 
@@ -73,35 +169,36 @@ Here is the output on [`examples/leaky-paper.pdf`](examples/leaky-paper.pdf), a 
 ```text
 $ preflight check examples/leaky-paper.pdf --venue iclr
 examples/leaky-paper.pdf
-  error   ANON001  PDF metadata       PDF metadata Author is "Mira Castellanos"
+  error   ANON001  PDF metadata       PDF metadata Author is "Jane Doe"
                                       hint: In LaTeX, add \hypersetup{pdfauthor={}} and drop the pdfusetitle option, or strip metadata after building, e.g. `exiftool -all:all= paper.pdf`.
-  error   ANON005  page 1             Email address: mira.castellanos@riverbend.edu
-                                      “…stellanos/sparse-scale. Correspondence: mira.castellanos@riverbend.edu We evaluate sparse attention on long-co…”
+  error   ANON005  page 1             Email address: jane.doe@cs.example-state.edu
+                                      “…nedoe-lab/sparse-scale. Correspondence: jane.doe@cs.example-state.edu We evaluate sparse attention on long-co…”
                                       hint: Remove author emails from the submission version.
   error   ANON008  page 1             Page 1 seems to list author names and affiliations instead of an anonymous author block
-                                      “Mira Castellanos, Tomas Okafor | Riverbend University”
+                                      “Jane Doe, John Roe | Example State University”
                                       hint: Compile with the venue's review/anonymous option so the author block reads "Anonymous Authors". If these lines are not names, add ANON008 to ignore.
   error   PAGE001  page 10            Main text runs to page 10 before "Acknowledgments"; ICLR allows 9
                                       hint: 9 pages at submission, 10 at rebuttal and camera-ready. Over-length papers are desk rejected.
-  warning ANON003  page 1             Link to the "mcastellanos" account may reveal who you are: https://github.com/mcastellanos/sparse-scale
-                                      “…on-token contexts. Code is available at https://github.com/mcastellanos/sparse-scale. Correspondence: mira.castellanos@riverb…”
+  warning ANON003  page 1             Link to the "janedoe-lab" account may reveal who you are: https://github.com/janedoe-lab/sparse-scale
+                                      “…on-token contexts. Code is available at https://github.com/janedoe-lab/sparse-scale. Correspondence: jane.doe@cs.example-sta…”
                                       hint: Share code through https://anonymous.4open.science or the supplementary zip. If this is someone else's project, add it to allow_urls in preflight.toml.
   warning ANON004  page 1             Self-citation in the first person
-                                      “…Okafor Riverbend University Abstract We extend our previous work [7] on block-sparse attention to m…”
+                                      “…oe Example State University Abstract We extend our previous work [7] on block-sparse attention to millio…”
                                       hint: Refer to your own work in the third person: "Smith et al. [12] showed", not "our previous work [12]".
   warning ANON002  page 10            "Acknowledgments" section in the submission
-                                      “…an on the Riverbend University cluster. Acknowledgments This work was supported by the National…”
+                                      “…n the Example State University cluster. Acknowledgments This work was supported by the National…”
                                       hint: Remove acknowledgements and grant numbers from the submission version; add them back at camera-ready.
   warning ANON002  page 10            Funding or thanks that may identify the authors
-                                      “…end University cluster. Acknowledgments This work was supported by the National Science Foundation under g…”
+                                      “…ate University cluster. Acknowledgments This work was supported by the National Science Foundation under g…”
                                       hint: Remove acknowledgements and grant numbers from the submission version; add them back at camera-ready.
   warning ANON003  page 10            File-sharing or short link can track reviewers: https://www.dropbox.com/s/x81k/logs.zip
-                                      “…ort accuracy and memory use. Full logs: https://www.dropbox.com/s/x81k/logs.zip. Experiments ran on the Riverbend Univer…”
+                                      “…ort accuracy and memory use. Full logs: https://www.dropbox.com/s/x81k/logs.zip. Experiments ran on the Example State Un…”
                                       hint: Venues such as ACL and ICLR forbid links that log visitors. Put the files in the supplementary material or use https://anonymous.4open.science.
   readiness 41/100, Not ready. Biggest: ANON001 (-12), ANON005 (-12), ANON008 (-12)
 
 4 error(s), 5 warning(s) in 1 file(s)
 tip: add your names and affiliations with --identity or in preflight.toml to catch them anywhere.
+tip: add --online to check that every reference exists (catches invented citations).
 ```
 
 Exit status is 1 when errors are found (`--fail-on warning` to be stricter, `--fail-on never` to only report),

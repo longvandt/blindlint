@@ -1,0 +1,80 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:D;src:local("Inter Display Black"),local("InterDisplay-Black");font-weight:900}
+*{box-sizing:border-box;margin:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:#F3F2EE;font-family:Inter,sans-serif;color:#111}
+#stage{position:absolute;inset:0;overflow:hidden}
+.grid{position:absolute;inset:0;background-image:linear-gradient(to right,rgba(17,17,17,.06) 1px,transparent 1px);background-size:106.66px 100%}
+.layer{position:absolute;inset:0;opacity:0}
+.num{position:absolute;left:64px;top:96px;font:900 220px/0.8 "Inter Display",Inter;letter-spacing:-.06em}
+.bar{position:absolute;left:64px;top:300px;height:14px;background:#E63312}
+.ttl{position:absolute;left:64px;top:340px;width:420px;font:800 54px/1.02 "Inter Display",Inter;letter-spacing:-.03em}
+.sub{position:absolute;left:64px;top:520px;width:400px;font:500 21px/1.35 Inter;color:#444}
+.shot{position:absolute;left:520px;top:64px;width:696px;height:592px;overflow:hidden;background:#fff;box-shadow:0 0 0 2px #111}
+.shot img{position:absolute;left:0;top:0;transform-origin:0 0}
+.tag{position:absolute;right:64px;bottom:28px;font:600 14px Inter;letter-spacing:.12em;text-transform:uppercase;color:#111}
+.wipe{position:absolute;top:0;bottom:0;left:0;background:#E63312}
+.big{font:900 112px/0.9 "Inter Display",Inter;letter-spacing:-.05em}
+.hl{position:absolute;border:4px solid #E63312}
+</style></head><body><div id="stage"><div class="grid"></div>
+<div id="intro" class="layer"><div class="wipe" id="iw"></div>
+ <img id="ilogo" src="logo.svg" style="position:absolute;left:64px;top:110px;width:132px">
+ <div id="ititle" class="big" style="position:absolute;left:64px;top:300px">paper-<br>preflight</div>
+ <div id="itag" style="position:absolute;left:64px;top:540px;font:500 28px Inter;color:#111">Lint your paper before the reviewers do.</div>
+ <div style="position:absolute;right:64px;top:110px;width:330px;font:600 16px/1.6 Inter;text-align:right" id="ilist">ANONYMITY LEAKS<br>PAGE LIMITS · 68 VENUES<br>NUMBERS VS RESULT FILES<br>MATH NOTATION<br>INVENTED &amp; RETRACTED REFERENCES</div>
+</div>
+<div id="steps"></div>
+<div id="outro" class="layer" style="background:#111;color:#F3F2EE">
+ <img src="logo-dark.svg" style="position:absolute;left:64px;top:96px;width:110px">
+ <div class="big" id="otxt" style="position:absolute;left:64px;top:260px;color:#F3F2EE">Your PDF never<br>leaves your computer.</div>
+ <div id="ourl" style="position:absolute;left:64px;top:520px;font:600 30px Inter;color:#FF4A2A">longvandt.github.io/paper-preflight</div>
+ <div id="opip" style="position:absolute;left:64px;top:576px;font:500 22px 'DejaVu Sans Mono',monospace;color:#bbb">or run it locally:  preflight ui</div>
+</div>
+<div class="tag" id="tag">paper-preflight</div>
+</div>
+<script src="scenes.js"></script><script>
+const S = window.SCENES; // [{n,title,sub,img,crop:[x,y,w],pan:[dy], hl:[x,y,w,h] }]
+const DUR = window.DUR;
+const st = document.getElementById('steps');
+S.forEach((s,i)=>{st.insertAdjacentHTML('beforeend',`<div class="layer" id="sc${i}">
+<div class="num">${s.n}</div><div class="bar"></div><div class="ttl">${s.title}</div><div class="sub">${s.sub}</div>
+<div class="shot"><img src="${s.img}">${s.hl?'<div class="hl"></div>':''}</div></div>`)});
+const ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,4), io=t=>t<0?0:t>1?1:(t<.5?8*t*t*t*t:1-Math.pow(-2*t+2,4)/2);
+const cl=(t,a,b)=>(t-a)/(b-a);
+window.render=function(t){
+ // intro 0..3.2
+ const I=document.getElementById('intro');
+ const it=t; I.style.opacity = t<3.2?1:0;
+ const iw=document.getElementById('iw'); 
+ const w1=io(cl(it,0,.7)), w2=io(cl(it,.6,1.2));
+ iw.style.left=(w2*1280)+'px'; iw.style.width=Math.max(0,(w1-w2)*1280)+'px';
+ const lg=document.getElementById('ilogo'); lg.style.transform=`scale(${ease(cl(it,.7,1.2))})`;
+ const tt=document.getElementById('ititle'); tt.style.clipPath=`inset(0 ${100-100*ease(cl(it,.9,1.6))}% 0 0)`;
+ const tg=document.getElementById('itag'); tg.style.opacity=ease(cl(it,1.4,1.9)); tg.style.transform=`translateY(${20*(1-ease(cl(it,1.4,1.9)))}px)`;
+ const il=document.getElementById('ilist'); il.style.clipPath=`inset(0 0 ${100-100*ease(cl(it,1.5,2.4))}% 0)`;
+ // steps
+ let t0=3.2;
+ S.forEach((s,i)=>{const L=document.getElementById('sc'+i); const d=s.d||4; const lt=t-t0;
+  const on=lt>=0&&lt<d; L.style.opacity=on?1:0;
+  if(on){
+   const a=ease(cl(lt,0,.5)), out=io(cl(lt,d-.35,d));
+   L.querySelector('.num').style.transform=`translateY(${-60*(1-a)+ -40*out}px)`; L.querySelector('.num').style.opacity=a*(1-out);
+   L.querySelector('.bar').style.width=(380*ease(cl(lt,.15,.7))*(1-out))+'px';
+   const T=L.querySelector('.ttl'); T.style.clipPath=`inset(0 ${100-100*ease(cl(lt,.25,.8))}% 0 0)`; T.style.opacity=1-out;
+   const B=L.querySelector('.sub'); B.style.opacity=ease(cl(lt,.6,1.0))*(1-out);
+   const sh=L.querySelector('.shot'); sh.style.clipPath=`inset(${100-100*io(cl(lt,.2,.8))}% 0 0 0)`; sh.style.transform=`translateX(${60*out}px)`; sh.style.opacity=1-out;
+   const img=sh.querySelector('img'); const [cx,cy,cw]=s.crop; const sc=696/cw;
+   const pan=(s.pan||0)*io(cl(lt,1.0,d-.6));
+   img.style.transform=`scale(${sc}) translate(${-cx}px,${-(cy+pan)}px)`;
+   const h=L.querySelector('.hl'); if(h){const [hx,hy,hw,hh]=s.hl; const k=ease(cl(lt,1.1,1.5))*(1-out);
+     h.style.left=((hx-cx)*sc)+'px'; h.style.top=((hy-cy-pan)*sc)+'px'; h.style.width=hw*sc+'px'; h.style.height=hh*sc+'px'; h.style.opacity=k; h.style.transform=`scale(${1.08-.08*k})`;}
+  }
+  t0+=d;});
+ const O=document.getElementById('outro'); const ot=t-t0; O.style.opacity=ot>=0?1:0;
+ if(ot>=0){O.style.clipPath=`inset(0 ${100-100*io(cl(ot,0,.5))}% 0 0)`;
+  document.getElementById('otxt').style.clipPath=`inset(0 ${100-100*ease(cl(ot,.4,1.1))}% 0 0)`;
+  document.getElementById('ourl').style.opacity=ease(cl(ot,1.0,1.4));
+  document.getElementById('opip').style.opacity=ease(cl(ot,1.3,1.7));}
+ const tag=document.getElementById('tag'); tag.style.opacity=(t>3.2&&ot<0)?1:0;
+};
+window.TOTAL = 3.2 + S.reduce((a,s)=>a+(s.d||4),0) + DUR.outro;
+</script></body></html>

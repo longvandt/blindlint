@@ -148,8 +148,8 @@ def test_author_block_detected_without_identity(pdf):
             [
                 "Published as a conference paper at ICLR 2027",
                 "Sparse Attention at Scale",
-                "Van An Nguyen1, Mira Castellanos2",
-                "1Riverbend University 2Acme Research Lab",
+                "Van An Nguyen1, Jane Roe2",
+                "1Example State University 2Acme Research Lab",
                 "Abstract",
                 "We study attention.",
             ]
@@ -158,11 +158,11 @@ def test_author_block_detected_without_identity(pdf):
     f = anon008(p)
     assert len(f) == 1 and f[0].location.page == 1
     assert "author names and affiliations" in f[0].message
-    assert "Mira Castellanos" in f[0].snippet
+    assert "Jane Roe" in f[0].snippet
 
 
 def test_affiliation_only_detected(pdf):
-    p = pdf([["A Study of Sparse Attention", "Department of Computer Science, Riverbend University", "Abstract"]])
+    p = pdf([["A Study of Sparse Attention", "Department of Computer Science, Example State University", "Abstract"]])
     assert "affiliations" in anon008(p)[0].message
 
 
