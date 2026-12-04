@@ -6,6 +6,7 @@ file for the duration of one check and deleted right after; nothing is sent anyw
 
 from __future__ import annotations
 
+import html
 import json
 import threading
 import webbrowser
@@ -15,6 +16,7 @@ from urllib.parse import unquote
 
 from . import __version__
 from .api import run_check, venues
+from .bookmarklet import DEMO_URL, RECEIVER, bookmarklet
 from .loaders import LoadError
 
 MAX_UPLOAD = 200 * 1024 * 1024  # 200 MB
@@ -151,6 +153,9 @@ details.nt summary{cursor:pointer;font-weight:600}
 .nt button{margin-top:10px;padding:6px 12px;font-size:13px}
 a{color:var(--accent)}
 footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}
+.bm{display:inline-block;margin:4px 0;padding:6px 12px;border-radius:8px;background:var(--infobg);border:1px dashed var(--accent);
+text-decoration:none;font-weight:600;cursor:grab}
+.overleaf p{margin:0 0 6px}
 </style>
 </head>
 <body>
@@ -193,6 +198,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}
     <button id="run" disabled>Check paper</button>
   </div>
 
+{{EXTRA}}
   <div id="status" class="loc" role="status"></div>
   <div id="results"></div>
   <footer>{{FOOTER}}</footer>
@@ -480,10 +486,21 @@ const backend = {
 </script>"""
 
 
-def render_page(mode: str, pyodide_url: str = "") -> str:
+OVERLEAF_CARD = """<div class="card overleaf">
+    <p><strong>Writing in Overleaf?</strong> Drag this button to your bookmarks bar:
+      <a class="bm" href="{{BOOKMARKLET}}" title="Drag me to your bookmarks bar"
+        onclick="event.preventDefault(); alert('Drag this button to your bookmarks bar, then click the bookmark while a project is open in Overleaf.')">Check with paper-preflight</a></p>
+    <p class="loc">Then open your project in Overleaf and click the bookmark. It downloads the project source with your
+      Overleaf login, the same as Menu &gt; Download &gt; Source, and passes it to this page, which checks it in your browser.
+      Nothing goes to any other server. Works on free plans. <a href="https://github.com/longvandt/paper-preflight/blob/main/docs/INTEGRATIONS.md#overleaf">More ways to use it with Overleaf</a></p>
+  </div>"""
+
+
+def render_page(mode: str, pyodide_url: str = "", site_url: str = DEMO_URL) -> str:
     if mode == "server":
         return (
             PAGE.replace("{{BACKEND}}", SERVER_BACKEND)
+            .replace("{{EXTRA}}", "")
             .replace(
                 "{{SUBTITLE}}",
                 "Check a paper for anonymity leaks, page limits, numbers that disagree and math notation before you submit. "
@@ -491,8 +508,11 @@ def render_page(mode: str, pyodide_url: str = "") -> str:
             )
             .replace("{{FOOTER}}", f"paper-preflight {__version__} · running locally")
         )
+    receiver = f"<script>{RECEIVER}</script>"
+    card = OVERLEAF_CARD.replace("{{BOOKMARKLET}}", html.escape(bookmarklet(site_url), quote=True))
     return (
-        PAGE.replace("{{BACKEND}}", PYODIDE_BACKEND.replace("{{PYODIDE_URL}}", pyodide_url))
+        PAGE.replace("{{BACKEND}}", PYODIDE_BACKEND.replace("{{PYODIDE_URL}}", pyodide_url) + receiver)
+        .replace("{{EXTRA}}", card)
         .replace(
             "{{SUBTITLE}}",
             "Check a paper for anonymity leaks, page limits, numbers that disagree and math notation before you submit. The check runs inside your browser: "

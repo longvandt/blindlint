@@ -1,0 +1,39 @@
+# Paper Preflight for VS Code
+
+Checks your LaTeX paper with [paper-preflight](https://github.com/longvandt/paper-preflight) each time you save, and
+shows what it finds in the editor and the Problems panel: author names and emails left in a double-blind submission,
+links that reveal who you are, a template in camera-ready mode, numbers that no longer match your result files, a
+symbol used before it is defined, and more. Everything runs on your computer; nothing is uploaded.
+
+## Setup
+
+1. Install the checker (Python 3.10 or newer):
+
+   ```bash
+   pip install git+https://github.com/longvandt/paper-preflight
+   ```
+
+2. Install this extension and open the folder that holds your paper. Save a `.tex` file, or run
+   **Paper Preflight: Check paper** from the Command Palette. The status bar shows the number of errors and warnings;
+   click it to check again.
+
+3. Optional: put a `preflight.toml` next to your paper with the venue and the names that must not appear:
+
+   ```toml
+   venue = "iclr"
+   identity = ["Your Name", "Your University", "your-github-handle"]
+   ```
+
+## Settings
+
+| Setting | Default | What it does |
+|---|---|---|
+| `paperPreflight.executable` | `preflight` | The command to run. Set a full path if `preflight` is in a virtual environment. |
+| `paperPreflight.paper` | empty | The main `.tex` file, the paper folder or the PDF, relative to the workspace. Empty: the workspace folder. |
+| `paperPreflight.venue` | empty | Venue rules, such as `iclr`, `neurips`, `acl`. Empty: `venue` from `preflight.toml`. |
+| `paperPreflight.args` | `[]` | More arguments for `preflight check`, such as `["--ignore", "NUM005"]`. |
+| `paperPreflight.runOnSave` | `true` | Check on every save of a `.tex`, `.bib`, `.sty` or `preflight.toml` file. |
+| `paperPreflight.showNotes` | `false` | Also show notes, such as the page count. |
+
+Problems found in a PDF (its metadata, a page over the limit) have no line in your source, so they are listed in the
+**Paper Preflight** output panel instead.
