@@ -390,3 +390,109 @@ def identity_terms(doc: Document, ctx: Context) -> Iterator[Finding]:
                     m,
                     "Remove or anonymize it in the submission version.",
                 )
+
+
+# --------------------------------------------------------------------- ANON008
+
+_RUNNING_HEADER_RE = re.compile(
+    r"under\s+review|published\s+as|preprint|proceedings|conference\s+on|workshop|camera[- ]ready|"
+    r"submitted\s+to|arxiv:|^\s*\d+\s*$|copyright|©",
+    re.IGNORECASE,
+)
+_ABSTRACT_RE = re.compile(r"^\s*(?:\d+\s+)?abstract\b", re.IGNORECASE | re.MULTILINE)
+_AFFILIATION_RE = re.compile(
+    r"\b(?:universit(?:y|ät|é|à|ad|eit|y\s+of)|institut(?:e|o)?|college|school\s+of|department|dept\.|"
+    r"faculty|laborator(?:y|ies)|\blab\b|research\s+(?:center|centre|institute)|academy|polytechnic|"
+    r"inc\.|ltd\.?|corp(?:oration)?\.?|gmbh|google|deepmind|microsoft|meta\s+ai|openai|anthropic|nvidia|"
+    r"amazon|apple|ibm\s+research|alibaba|tencent|baidu|bytedance|huawei|samsung|vinai|"
+    r"\bMIT\b|\bCMU\b|\bETH\b|\bEPFL\b|\bKAIST\b|\bUCL\b|\bNUS\b|\bNTU\b)",
+    re.IGNORECASE,
+)
+_PARTICLES = {"van", "von", "de", "der", "den", "da", "di", "du", "le", "la", "del", "dos", "bin", "binti", "al"}
+
+
+def _is_name(part: str) -> bool:
+    """2-4 words, each capitalized (Unicode-aware, allows LeCun, O'Neil, Jean-Luc), an initial, or a particle."""
+    words = part.split()
+    if not 2 <= len(words) <= 4:
+        return False
+    for w in words:
+        if w in _PARTICLES or re.fullmatch(r"(?:[^\W\d_]\.){1,3}", w):
+            continue
+        if not (w[0].isupper() and re.fullmatch(r"[^\W\d_]+(?:['’\-][^\W\d_]+)*", w)):
+            return False
+        if w.isupper() and len(w) > 1:  # acronyms such as BERT, GPT
+            return False
+    return True
+
+
+_FUNCTION_WORDS = re.compile(
+    r"\b(?:a|an|the|of|for|in|on|with|to|via|from|by|is|are|at|towards?|beyond|using|without|we|our|this)\b"
+)
+_SEPARATORS = re.compile(r"\s*(?:,|;|\band\b|&|\d+|[*†‡§¶♠♣♦♥⋆∗])\s*")
+
+
+# Capitalized words common in titles that are rarely names; keeps a wrapped title line from looking like authors.
+_TITLE_WORDS = set(
+    """large language languages model models neural network networks learning deep fields field data dataset
+    attention transformer transformers vision visual image images video graph graphs generative diffusion
+    reinforcement agent agents policy reasoning retrieval augmented scaling efficient robust fast sparse
+    representation representations training inference benchmark benchmarks analysis optimization adaptive
+    multimodal contrastive self supervised unsupervised semi zero shot few federated causal probabilistic
+    bayesian stochastic gradient descent kernel kernels speech text machine translation detection segmentation
+    generation recognition understanding embedding embeddings memory search planning control systems system
+    estimation approach method methods framework study survey towards beyond via""".split()
+)
+
+
+def _looks_like_author_line(line: str) -> bool:
+    """A line made only of person names, separated by commas/"and"/superscript marks."""
+    if len(line) > 160 or _FUNCTION_WORDS.search(line):
+        return False
+    if any(w.lower().strip(".-") in _TITLE_WORDS for w in re.findall(r"[A-Za-z][\w.-]*", line)):
+        return False
+    parts = [p for p in _SEPARATORS.split(line) if p and p.strip()]
+    if not parts:
+        return False
+    return all(_is_name(p.strip()) for p in parts)
+
+
+def front_matter_lines(first_page: str) -> list[str]:
+    """Lines on page 1 above the abstract, minus running headers. The first one is assumed to be the title."""
+    m = _ABSTRACT_RE.search(first_page)
+    head = first_page[: m.start()] if m else "\n".join(first_page.splitlines()[:15])
+    lines = [ln.strip() for ln in head.splitlines() if ln.strip()]
+    return [ln for ln in lines if not _RUNNING_HEADER_RE.search(ln)]
+
+
+@rule(
+    "ANON008",
+    "author-block",
+    MODULE,
+    "error",
+    "Page 1 shows author names or affiliations above the abstract instead of an anonymous placeholder. "
+    "Works without any --identity terms.",
+    kinds=("pdf",),
+)
+def author_block(doc: Document, ctx: Context) -> Iterator[Finding]:
+    if not doc.pages:
+        return
+    lines = front_matter_lines(doc.pages[0])
+    if any(re.search(r"\banonymous\b|\banon\.?\s+(?:authors?|submission)", ln, re.I) for ln in lines):
+        return
+    body = lines[1:]  # skip the title line
+    affiliations = [ln for ln in body if _AFFILIATION_RE.search(ln)]
+    names = [ln for ln in body if ln not in affiliations and _looks_like_author_line(ln)]
+    if not names and not affiliations:
+        return
+    shown = list(dict.fromkeys(names + affiliations))[:4]
+    what = " and ".join(w for w, found in (("author names", names), ("affiliations", affiliations)) if found)
+    yield Finding(
+        "ANON008",
+        Severity.ERROR,
+        f"Page 1 seems to list {what} instead of an anonymous author block",
+        Location(doc.name, page=1),
+        snippet=" | ".join(shown),
+        hint='Compile with the venue\'s review/anonymous option so the author block reads "Anonymous Authors". '
+        "If these lines are not names, add ANON008 to ignore.",
+    )

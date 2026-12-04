@@ -48,7 +48,7 @@ def run_check(data: bytes, filename: str, options: dict) -> dict:
         d["file"] = filename
         d["location"] = str(f.location)
         out.append(d)
-    return {"file": filename, "venue": venue.name if venue else None, "findings": out}
+    return {"file": filename, "venue": venue.label if venue else None, "findings": out}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -72,7 +72,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path in ("/", "/index.html"):
             self._send(200, PAGE.replace("{{VERSION}}", __version__).encode(), "text/html; charset=utf-8")
         elif self.path == "/api/venues":
-            self._json(200, [asdict(v) | {"label": f"{v.name} ({v.max_pages} pages)"} for v in VENUES.values()])
+            self._json(200, [asdict(v) | {"label": v.label} for v in VENUES.values()])
         else:
             self._send(404, b"not found", "text/plain")
 
@@ -121,10 +121,10 @@ PAGE = r"""<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>paper-preflight</title>
 <style>
-:root{--bg:#f7f7f5;--card:#fff;--fg:#1d1d1f;--muted:#6b6b70;--line:#e3e3e0;--accent:#2b59c3;
+:root{--bg:#f7f7f5;--card:#fff;--fg:#1d1d1f;--muted:#6b6b70;--line:#e3e3e0;--accent:#2b59c3;--onaccent:#fff;
 --err:#c4314b;--errbg:#fdecef;--warn:#a35f00;--warnbg:#fff4e0;--info:#2b59c3;--infobg:#eaf0fd;--ok:#1d7a46;--okbg:#e6f5ec}
 @media (prefers-color-scheme:dark){:root{--bg:#141416;--card:#1d1d20;--fg:#ececee;--muted:#9a9aa2;--line:#2e2e33;
---accent:#7fa2ff;--err:#ff7b8d;--errbg:#3a1d23;--warn:#ffb54d;--warnbg:#382a14;--info:#7fa2ff;--infobg:#1c2440;--ok:#5fd18f;--okbg:#16301f}}
+--accent:#7fa2ff;--onaccent:#0d1430;--err:#ff7b8d;--errbg:#3a1d23;--warn:#ffb54d;--warnbg:#382a14;--info:#7fa2ff;--infobg:#1c2440;--ok:#5fd18f;--okbg:#16301f}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 main{max-width:860px;margin:0 auto;padding:32px 16px 64px}
@@ -140,7 +140,7 @@ h1{font-size:22px;margin:0 0 4px}
 label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
 select,input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit}
 .full{grid-column:1/-1}
-button{margin-top:16px;padding:10px 18px;border:0;border-radius:8px;background:var(--accent);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+button{margin-top:16px;padding:10px 18px;border:0;border-radius:8px;background:var(--accent);color:var(--onaccent);font:inherit;font-weight:600;cursor:pointer}
 button:disabled{opacity:.5;cursor:default}
 .summary{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .pill{padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600}
@@ -179,7 +179,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}
         <input id="maxPages" type="number" min="1" placeholder="e.g. 9">
       </div>
       <div class="full">
-        <label for="identity">Your names, affiliations, handles (comma-separated, optional)</label>
+        <label for="identity">Extra names, affiliations, handles to search the whole paper for (optional; the author block on page 1 is checked automatically)</label>
         <input id="identity" placeholder="Jane Doe, Example University, janedoe">
       </div>
       <div class="full">
