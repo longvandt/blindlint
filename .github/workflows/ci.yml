@@ -26,5 +26,5 @@ jobs:
       - uses: ./
         with:
           paths: examples/leaky-paper.pdf
-          venue: iclr2027
+          venue: iclr
           fail-on: never

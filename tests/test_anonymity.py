@@ -119,3 +119,67 @@ def test_tex_final_copy_macro(tex):
     assert ids(check_document(root, Context())) == ["ANON006"]
     root2 = tex({"main.tex": "\\documentclass{article}\n\\usepackage{iclr2027_conference}\n%\\iclrfinalcopy\n"})
     assert check_document(root2, Context()) == []
+
+
+def anon008(path):
+    return by_rule(check_document(path, Context()), "ANON008")
+
+
+def test_author_block_detected_without_identity(pdf):
+    p = pdf(
+        [
+            [
+                "Published as a conference paper at ICLR 2027",
+                "Sparse Attention at Scale",
+                "Van An Nguyen1, Mira Castellanos2",
+                "1Riverbend University 2Acme Research Lab",
+                "Abstract",
+                "We study attention.",
+            ]
+        ]
+    )
+    f = anon008(p)
+    assert len(f) == 1 and f[0].location.page == 1
+    assert "author names and affiliations" in f[0].message
+    assert "Mira Castellanos" in f[0].snippet
+
+
+def test_affiliation_only_detected(pdf):
+    p = pdf([["A Study of Sparse Attention", "Department of Computer Science, Riverbend University", "Abstract"]])
+    assert "affiliations" in anon008(p)[0].message
+
+
+def test_anonymous_block_not_flagged(pdf):
+    p = pdf(
+        [
+            [
+                "Under review as a conference paper at ICLR 2027",
+                "Sparse Attention at Scale",
+                "Anonymous authors",
+                "Paper under double-blind review",
+                "Abstract",
+            ]
+        ]
+    )
+    assert anon008(p) == []
+
+
+def test_two_line_title_not_flagged(pdf):
+    p = pdf([["Scaling Sparse Attention for", "Large Language Models", "Abstract", "We study attention."]])
+    assert anon008(p) == []
+    p2 = pdf([["Neural Radiance", "Fields Revisited", "Abstract"]])
+    assert anon008(p2) == []
+
+
+def test_author_line_heuristic():
+    from paper_preflight.rules.anonymity import _looks_like_author_line as names
+
+    for line in [
+        "Jane Doe1, John Smith2",
+        "Nguyễn Văn An, Trần Thị Bình",
+        "Yann LeCun",
+        "Jean-Luc O’Neil and Geoffrey E. Hinton",
+    ]:
+        assert names(line), line
+    for line in ["Large Language Models", "Attention Is All You Need", "BERT Rediscovers", "Paper under double-blind review"]:
+        assert not names(line), line

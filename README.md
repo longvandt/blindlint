@@ -19,7 +19,7 @@ Python 3.10 or newer.
 ## Use
 
 ```bash
-preflight check paper.pdf --venue iclr2027 --identity "Your Name" --identity "Your University"
+preflight check paper.pdf --venue iclr --identity "Your Name" --identity "Your University"
 preflight check paper/                     # a LaTeX project folder (finds main.tex)
 preflight check paper.pdf paper/main.tex   # both at once
 preflight venues                           # built-in venues and their sources
@@ -45,23 +45,23 @@ Here is the output on [`examples/leaky-paper.pdf`](examples/leaky-paper.pdf), a 
 (build it with `python examples/make_demo.py`):
 
 ```text
-$ preflight check examples/leaky-paper.pdf --venue iclr2027 --identity "Riverbend University"
+$ preflight check examples/leaky-paper.pdf --venue iclr
 examples/leaky-paper.pdf
   error   ANON001  PDF metadata       PDF metadata Author is "Mira Castellanos"
                                       hint: In LaTeX, add \hypersetup{pdfauthor={}} and drop the pdfusetitle option, or strip metadata after building, e.g. `exiftool -all:all= paper.pdf`.
   error   ANON005  page 1             Email address: mira.castellanos@riverbend.edu
                                       “…stellanos/sparse-scale. Correspondence: mira.castellanos@riverbend.edu We evaluate sparse attention on long-co…”
                                       hint: Remove author emails from the submission version.
-  error   ANON007  page 10            Identifying term "Riverbend University"
-                                      “…s/x81k/logs.zip. Experiments ran on the Riverbend University cluster. Acknowledgments This work was…”
-                                      hint: Remove or anonymize it in the submission version.
-  error   PAGE001  page 10            Main text runs to page 10 before "Acknowledgments"; ICLR 2027 allows 9
+  error   ANON008  page 1             Page 1 seems to list author names and affiliations instead of an anonymous author block
+                                      “Mira Castellanos, Tomas Okafor | Riverbend University”
+                                      hint: Compile with the venue's review/anonymous option so the author block reads "Anonymous Authors". If these lines are not names, add ANON008 to ignore.
+  error   PAGE001  page 10            Main text runs to page 10 before "Acknowledgments"; ICLR allows 9
                                       hint: 9 pages at submission, 10 at rebuttal and camera-ready. Over-length papers are desk rejected.
   warning ANON003  page 1             Link to the "mcastellanos" account may reveal who you are: https://github.com/mcastellanos/sparse-scale
                                       “…on-token contexts. Code is available at https://github.com/mcastellanos/sparse-scale. Correspondence: mira.castellanos@riverb…”
                                       hint: Share code through https://anonymous.4open.science or the supplementary zip. If this is someone else's project, add it to allow_urls in preflight.toml.
   warning ANON004  page 1             Self-citation in the first person
-                                      “…at Scale Anonymous authors Abstract We extend our previous work [7] on block-sparse attention to m…”
+                                      “…Okafor Riverbend University Abstract We extend our previous work [7] on block-sparse attention to m…”
                                       hint: Refer to your own work in the third person: "Smith et al. [12] showed", not "our previous work [12]".
   warning ANON002  page 10            "Acknowledgments" section in the submission
                                       “…an on the Riverbend University cluster. Acknowledgments This work was supported by the National…”
@@ -74,6 +74,7 @@ examples/leaky-paper.pdf
                                       hint: Venues such as ACL and ICLR forbid links that log visitors. Put the files in the supplementary material or use https://anonymous.4open.science.
 
 4 error(s), 5 warning(s) in 1 file(s)
+tip: add your names and affiliations with --identity or in preflight.toml to catch them anywhere.
 ```
 
 Exit status is 1 when errors are found (`--fail-on warning` to be stricter, `--fail-on never` to only report),
@@ -90,6 +91,7 @@ so it fits in a Makefile or a pre-submit script. `--format json` gives machine-r
 | ANON005 | error | Email addresses, including `{alice,bob}@lab.org` |
 | ANON006 | error | LaTeX template in final/preprint mode: `[final]{neurips_2026}`, `\iclrfinalcopy`, `[accepted]{icml2027}` |
 | ANON007 | error | Your own names, affiliations or handles anywhere: text, links, metadata |
+| ANON008 | error | Author names or affiliations printed above the abstract on page 1, found without any `--identity` terms |
 | PAGE001 | error | Main text over the venue's page limit |
 | PAGE002 | per venue | Required sections missing, such as "Limitations" for ACL Rolling Review |
 
@@ -97,12 +99,14 @@ so it fits in a Makefile or a pre-submit script. `--format json` gives machine-r
 
 | Key | Limit | Not counted |
 |---|---|---|
-| `iclr2027` | 9 pages | references, appendix, ethics/reproducibility/AI-use statements, acknowledgements |
-| `icml2027` | 8 pages | references, impact statement, AI disclosure, appendix |
-| `neurips2026` | 9 pages | acknowledgments, references, checklist, appendix |
-| `acl-long` / `acl-short` | 8 / 4 pages | Limitations (required), ethics, references, appendix |
-| `cvpr2027` | 8 pages | references, LLM usage statement |
+| `iclr` | 9 pages (2027 call) | references, appendix, ethics/reproducibility/AI-use statements, acknowledgements |
+| `icml` | 8 pages (2027 call) | references, impact statement, AI disclosure, appendix |
+| `neurips` | 9 pages (2026 call; 2027 not out yet) | acknowledgments, references, checklist, appendix |
+| `acl` / `acl-short` (aliases `arr`, `emnlp`, `naacl`) | 8 / 4 pages | Limitations (required), ethics, references, appendix |
+| `cvpr` | 8 pages (2027 call) | references, LLM usage statement |
 
+Venues are named without a year. Each one holds the rules from the latest call for papers we have checked, and
+`preflight venues` shows which year that is. Typing a year (`iclr2027`, `"ICLR 2027"`) also works.
 Each venue in [`venues.py`](src/paper_preflight/venues.py) links the official call for papers and the date it was
 checked (2026-12-04 for all of the above). NeurIPS 2027 rules were not out yet. Calls change every year, so check
 the official page before you rely on a number, and open a PR if one is out of date. For any other venue, use
@@ -131,7 +135,7 @@ Check the PDF your LaTeX build produces on every push, with findings shown as an
 - uses: longvandt/paper-preflight@main
   with:
     paths: build/paper.pdf
-    venue: neurips2026
+    venue: neurips
     fail-on: error
 ```
 

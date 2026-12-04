@@ -134,7 +134,7 @@ endobj
 endobj
 16 0 obj
 <<
-/Author (Mira Castellanos) /CreationDate (D:20261204043523+00'00') /Creator (anonymous) /Keywords () /ModDate (D:20261204043523+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+/Author (Mira Castellanos) /CreationDate (D:20261204084915+00'00') /Creator (anonymous) /Keywords () /ModDate (D:20261204084915+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
   /Subject (unspecified) /Title (Sparse Attention at Scale) /Trapped /False
 >>
 endobj
@@ -146,10 +146,10 @@ endobj
 endobj
 18 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 611
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 639
 >>
 stream
-Gaua9c#28i&;9LtMESBOCl&l!j.)PB/PmRf7R[hV%MZU5<E#\Y;GR2a?.h\DTN."T8.Z&a4#=MH"Q]32e(5!.T3B=M#S7X&7hBF;TY6!(m1o#HbL'K[X`A([Gk^$20gNNAO3aIDBJA:+@R+Q;7Qo0qS`&i$h)CG+XPZDB$ec-kd?E*Pms`b0,2AuI0(n)Geb;O;>csT\;WWo0mPsuu1/)EF6X6^k2U/e,M^`>'Q4Gn=FRTM:rh_qbn5FjWmWS;Lp0eIrlNa)MSb6U0MWaX.-%5><o[_H2Q2D]Z4InlDEP60lT-o!O[g5->F3qVNSXj>#QdQ_SZg=Ye];]!R5@fDo0ql#/q3[]TXPu@I="MMZ@M&[]dF0,aF^7qqT\"\8I16&T6V!->EB>bq.JY`rK=6t=#ldSM?L-Frl7r>^<O3WdfMdP^fRT_-$+)E#?-2WD2rNW3&Z5>,/$e.*(5gF"ce5tSVW.3Mq,f.?51W?Fa')V"Z6gDkbP>7=%3KAck$q+cI&nd9a-nIp=VHaqja=-E)a;i1RZFkNia])eI&n%d,AWI)[@E:8\`%$mepOR@MN9Vto!'ML7b/h0CH3JP@`-6TB\nn0\G?;;EY<?~>endstream
+Gaua9:N+`:&B4,:'QXDq-F)V/fq'TBOH>?]g/L47*$"E`2oLOtgY&mi*[eQO8<=l1-&O7on'0)JO$OC"2Le^3n?IT?1BYXjg&VkLJEe%:<>T)9SW=O+$B[U(_4/&cM\[ib)LMVN5_:ci%P@A]@?<kO.6W(3>i,NWGjuQL+&KZJLEFiT^Y;%XLN)?<p:`9[UqTi,j0E^j1ap*s<l.<eO'9``\G&gf/p-`fPriIljnZKXjYtEbD2nK0meUY^)Ll!-Q!tM7e]qBur:7\`'[o2Hrq)Dd)(c7q?=n<KA8DVa`HMT?f%R'Gj\GEjQhe=GY0f9]=5L=::\jkFjeCk2fdY+(fci93:(FSWZIY3km(FLrAK3omIQuDG10r\7hl4Sm#$,War07nHT1`:EDD6WnE8d.W<@ah/los(b=<lU]bBCOGM<Q/U-p>FS8VC07rc*&j!.q9*GLEp._@Wff_,q4GWA.Z"ESg#c1\M*LHYjHDk\;IO=m`<7l"V$)Y'*:T=siH8b>L[X(a3Z$*G_CF@ndYZXGNI-2'M0c'.G)?N0(H#NjWt'a')ZnZ'ONoXJLN/[591?N>&U`d':UBFKG"aN]!EWZ,SR\ep'g.)CK&ITjs(aku_FA*G[5+T<,lJ0/290-i~>endstream
 endobj
 19 0 obj
 <<
@@ -242,20 +242,20 @@ xref
 0000002611 00000 n 
 0000002897 00000 n 
 0000003026 00000 n 
-0000003728 00000 n 
-0000004228 00000 n 
-0000004728 00000 n 
-0000005228 00000 n 
-0000005728 00000 n 
-0000006228 00000 n 
-0000006728 00000 n 
-0000007228 00000 n 
-0000007728 00000 n 
-0000008408 00000 n 
+0000003756 00000 n 
+0000004256 00000 n 
+0000004756 00000 n 
+0000005256 00000 n 
+0000005756 00000 n 
+0000006256 00000 n 
+0000006756 00000 n 
+0000007256 00000 n 
+0000007756 00000 n 
+0000008436 00000 n 
 trailer
 <<
 /ID 
-[<8f8ad40c9d7a80dd6711d75ce49e5797><8f8ad40c9d7a80dd6711d75ce49e5797>]
+[<f45ad85dda2a70a1217f7c0eb7320b2f><f45ad85dda2a70a1217f7c0eb7320b2f>]
 % ReportLab generated PDF document -- digest (opensource)
 
 /Info 16 0 R
@@ -263,5 +263,5 @@ trailer
 /Size 29
 >>
 startxref
-8666
+8694
 %%EOF

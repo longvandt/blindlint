@@ -1,6 +1,6 @@
 """Optional preflight.toml configuration.
 
-venue = "iclr2027"            # or max_pages = 9
+venue = "iclr"                # or max_pages = 9
 identity = ["Jane Doe", "Example University", "janedoe"]
 allow_urls = ["github.com/pytorch/"]
 ignore = ["ANON002"]

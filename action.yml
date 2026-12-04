@@ -8,7 +8,7 @@ inputs:
     description: Space-separated PDFs, .tex files or LaTeX project folders to check.
     required: true
   venue:
-    description: Venue rules to apply, e.g. iclr2027, icml2027, neurips2026, acl-long, acl-short, cvpr2027.
+    description: Venue rules to apply, e.g. iclr, icml, neurips, acl, acl-short, cvpr.
     required: false
     default: ""
   identity:
