@@ -36,6 +36,21 @@
 > template was switched to review mode: an acknowledgements section, a link to the authors' GitHub, an email.
 > paper-preflight finds those in seconds. ([how we measured](#accuracy))
 
+## Your paper stays private
+
+An unpublished paper is the last thing you want to leak, so paper-preflight is built to never see the network
+unless you ask it to.
+
+| Your worry | What actually happens |
+|---|---|
+| "The web page uploads my PDF." | It doesn't. The [web page](https://longvandt.github.io/paper-preflight/) is static files on GitHub Pages. The checker is the same Python package, running inside your browser tab with [Pyodide](https://pyodide.org). Your file is read in the tab's memory and never sent anywhere. Open your browser's Network tab and watch: no request carries your paper. |
+| "The tool phones home." | There is no server, no account, no analytics, no telemetry and no cookies. The only things the page downloads are itself and the Pyodide runtime from the jsDelivr CDN. |
+| "The local app sends my file somewhere." | `preflight ui` listens only on `127.0.0.1` (your own computer), writes the file to a temporary file for the length of one check and deletes it right after. The command line reads your files in place. |
+| "It needs the internet." | Without `--online`, nothing goes over the network: every check works offline (after `pip install`, or once the web page has loaded). The only exception is a link you give it on purpose, such as a Git repository or a PDF URL, which it downloads from there. |
+| "What about the reference checks?" | They are **off by default**. With `--online` (or the "Check references online" box), only your **reference list** is looked up: each entry's text (authors, title, year, venue), DOIs and arXiv IDs, sent to Crossref, DBLP, Semantic Scholar, OpenAlex and arXiv. Never the abstract, the body, the figures or your names. Answers are cached on your disk for a month so the same reference is not asked twice. An e-mail is added to these requests only if you set `contact` in `preflight.toml`. |
+| "It remembers my name." | Names you type in the web page are kept only in your own browser's local storage, so you don't retype them. They are used to search your paper on your device and are never sent, not even with `--online`. |
+| "I can't verify any of this." | It's MIT-licensed open source, about 10,000 lines of plain Python whose only dependency is `pypdf`. Read [`ui.py`](src/paper_preflight/ui.py), the [network code](src/paper_preflight/citations/http.py), or [host the web page yourself](#in-browser-demo) on your lab's server, including your own copy of Pyodide (`--pyodide-url`). |
+
 ## Why paper-preflight
 
 - **Nothing to set up.** Open the [web page](https://longvandt.github.io/paper-preflight/), drop your PDF, pick
