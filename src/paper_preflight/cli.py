@@ -9,12 +9,13 @@ from pathlib import Path
 
 from . import __version__
 from .config import ConfigError, find_config, load_config
-from .engine import check_document
+from .engine import check_document, skipped_modules
 from .loaders import LoadError
 from .model import Severity
 from .numbers.results import ResultSpec, describe, load_registry
 from .registry import Context, all_rules
 from .report import format_github, format_json, format_text
+from .score import report_entry
 from .venues import FIELDS, VENUES, Venue, VenueFileError, custom_venue, get_venue, load_venue_file, search_venues
 
 
@@ -57,6 +58,13 @@ def build_parser() -> argparse.ArgumentParser:
         help="exit with status 1 when findings at this level or above exist (default: error)",
     )
     c.add_argument("--show-info", action="store_true", help="also show notes such as the page count")
+    c.add_argument(
+        "--html",
+        type=Path,
+        metavar="PATH",
+        help="also write a standalone HTML report with the readiness score, what lowered it and every finding",
+    )
+    c.add_argument("--no-score", action="store_true", help="do not print the readiness score")
 
     u = sub.add_parser("ui", help="open a local web page: drop a PDF, pick a venue, see the findings")
     u.add_argument("--port", type=int, default=8765)
@@ -227,6 +235,7 @@ def run_check(args: argparse.Namespace) -> int:
     ignore = set(cfg.ignore) | set(args.ignore)
 
     results = {}
+    entries = {}
     load_failed = False
     for path in args.paths:
         try:
@@ -236,14 +245,17 @@ def run_check(args: argparse.Namespace) -> int:
             load_failed = True
             continue
         results[path] = findings
+        kind = "pdf" if Path(path).suffix.lower() == ".pdf" else "tex"
+        entries[path] = report_entry(path, findings, ctx, kind, ignore, skipped_modules(ctx))
+    scores = None if args.no_score else {p: e["readiness"] for p, e in entries.items()}
 
     shown = {k: [f for f in v if args.show_info or f.severity is not Severity.INFO] for k, v in results.items()}
     if args.format == "json":
-        print(format_json(shown))
+        print(format_json(shown, scores))
     elif args.format == "github":
-        print(format_github(shown))
+        print(format_github(shown, scores))
     else:
-        print(format_text(shown))
+        print(format_text(shown, readiness=scores))
         if venue is not None and args.format == "text":
             if not venue.verified:
                 print(f"note: the {venue.name} rules here are unverified; check them against {venue.source}")
@@ -253,6 +265,12 @@ def run_check(args: argparse.Namespace) -> int:
             print("tip: pass --venue to check page limits and required sections; `preflight venues` lists them.")
         if not ctx.identity and args.format == "text" and not (venue and venue.review == "single-blind"):
             print("tip: add your names and affiliations with --identity or in preflight.toml to catch them anywhere.")
+
+    if args.html and entries:
+        from .html_report import render_html
+
+        args.html.write_text(render_html(list(entries.values())), encoding="utf-8")
+        print(f"preflight: wrote the HTML report to {args.html}", file=sys.stderr)
 
     if load_failed:
         return 2

@@ -28,6 +28,7 @@ Python 3.10 or newer.
 preflight check paper.pdf --venue iclr --identity "Your Name" --identity "Your University"
 preflight check paper/                     # a LaTeX project folder (finds main.tex)
 preflight check paper.pdf paper/main.tex   # both at once
+preflight check paper.pdf --venue iclr --html report.html   # also write a shareable HTML report with the score
 preflight notation paper/                  # the notation table: every symbol, its meaning, where it is defined
 preflight venues robotics                  # search the built-in venues (name, alias, full name or field)
 preflight rules                            # every check, with its ID
@@ -79,6 +80,7 @@ examples/leaky-paper.pdf
   warning ANON003  page 10            File-sharing or short link can track reviewers: https://www.dropbox.com/s/x81k/logs.zip
                                       “…ort accuracy and memory use. Full logs: https://www.dropbox.com/s/x81k/logs.zip. Experiments ran on the Riverbend Univer…”
                                       hint: Venues such as ACL and ICLR forbid links that log visitors. Put the files in the supplementary material or use https://anonymous.4open.science.
+  readiness 41/100, Not ready. Biggest: ANON001 (-12), ANON005 (-12), ANON008 (-12)
 
 4 error(s), 5 warning(s) in 1 file(s)
 tip: add your names and affiliations with --identity or in preflight.toml to catch them anywhere.
@@ -86,6 +88,31 @@ tip: add your names and affiliations with --identity or in preflight.toml to cat
 
 Exit status is 1 when errors are found (`--fail-on warning` to be stricter, `--fail-on never` to only report),
 so it fits in a Makefile or a pre-submit script. `--format json` gives machine-readable output.
+
+### Readiness score and HTML report
+
+Every check ends with a readiness score from 0 to 100, so you can see at a glance how close the paper is
+to submittable and which fixes matter most. It is plain arithmetic, not a model, and every lost point is listed:
+
+| Each rule that finds problems | Points off |
+|---|---|
+| error | 12, plus 4 for each repeat of the same rule, at most 24 |
+| warning | 3, plus 1 for each repeat, at most 6 |
+| note | 0 |
+
+Any error means **Not ready**, because errors are the problems that can get a paper desk-rejected (names on
+page 1, too many pages). With no errors, 90 or more is **Ready to submit** and 75 or more is **Almost ready**.
+Repeats cost less than the first finding, since ten leaked e-mails are one thing to fix.
+
+The score only covers what was checked. The report says what was not: page limits when no venue was given,
+notation when you checked a PDF instead of the LaTeX source, the whole-paper name search when you gave no `--identity`.
+
+`--html report.html` writes one self-contained file (no scripts, nothing loaded from the web, prints well)
+with the score, the rules that cost the most points, what was and was not checked, and every finding with
+its fix. Send it to co-authors before the deadline. The web demo has the same report behind a
+**Download HTML report** button. `--format json` adds the score under `"readiness"`; `--no-score` hides it.
+
+<img src="docs/img/report.png" alt="HTML report for the demo paper: score 41 of 100, Not ready, with the rules that lowered it" width="600">
 
 ## Checks
 
@@ -350,6 +377,7 @@ Keep `identity` terms in `preflight.toml` in a private repo rather than in workf
   numbers they come from, and a mode that writes `\pfnum` around existing table numbers for you.
 - **citations**: references that do not exist (opt-in, needs the network).
 - A larger test set (OpenReview submissions, ACL and CVPR templates).
+- **readiness score and HTML report**: done (see above).
 
 Design notes and prior art: [docs/DESIGN.md](docs/DESIGN.md). New rules plug in through an entry point, so modules
 can live in separate packages.

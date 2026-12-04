@@ -149,6 +149,17 @@ details.nt summary{cursor:pointer;font-weight:600}
 .nt code{font-family:ui-monospace,Menlo,monospace;font-size:12px}
 .nt .none{color:var(--muted)}
 .nt button{margin-top:10px;padding:6px 12px;font-size:13px}
+.score .scorehead{display:flex;gap:18px;align-items:center}
+.score .big{font-size:44px;font-weight:800;line-height:1;padding:10px 14px;border-radius:12px;font-variant-numeric:tabular-nums}
+.score .big small{font-size:14px;font-weight:600;opacity:.8}
+.score .verdict{display:inline-block;font-size:18px;font-weight:700;background:none}
+.score ul{margin:6px 0 0;padding-left:18px}
+.score .ded{list-style:none;padding-left:0}
+.score .ded li{padding:3px 0 3px 40px;text-indent:-40px}
+.score .minus{display:inline-block;min-width:40px;text-indent:0;font-weight:700;color:var(--err);font-variant-numeric:tabular-nums}
+.score .gaps{margin-top:10px;font-size:13px}
+.score .gaps summary{cursor:pointer;color:var(--muted)}
+.score button{margin-right:10px}
 a{color:var(--accent)}
 footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}
 </style>
@@ -372,7 +383,7 @@ $('#resultFiles').addEventListener('change', () => { if (file) check(); });
 function render(data) {
   const n = s => data.findings.filter(f => f.severity === s).length;
   const [e, w] = [n('error'), n('warning')];
-  let html = `<div class="card"><div class="summary">`;
+  let html = renderScore(data) + `<div class="card"><div class="summary">`;
   if (!e && !w) html += `<span class="pill ok">No problems found</span>`;
   if (e) html += `<span class="pill error">${e} error${e > 1 ? 's' : ''}</span>`;
   if (w) html += `<span class="pill warning">${w} warning${w > 1 ? 's' : ''}</span>`;
@@ -390,10 +401,40 @@ function render(data) {
   html += `</div>`;
   html += renderNotation(data.notation);
   $('#results').innerHTML = html;
+  const dl = $('#downloadReport');
+  if (dl) dl.addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([data.report_html], {type: 'text/html'}));
+    a.download = data.file.replace(/\.[^.]+$/, '') + '-preflight-report.html';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
   const copy = $('#copyNotation');
   if (copy) copy.addEventListener('click', () => {
     navigator.clipboard.writeText(data.notation.latex).then(() => { copy.textContent = 'Copied'; });
   });
+}
+
+// The readiness score: one number, the verdict, and the rules that cost the most points.
+const VERDICT_CLASS = {ready: 'ok', almost: 'info', 'needs-work': 'warning', 'not-ready': 'error'};
+function renderScore(data) {
+  const rd = data.readiness;
+  if (!rd) return '';
+  const cls = VERDICT_CLASS[rd.verdict];
+  let top = '';
+  for (const d of rd.deductions.slice(0, 5)) {
+    top += `<li><span class="minus">−${d.points}</span> ${esc(d.title)} <span class="rule">${esc(d.rule)}</span>${d.count > 1 ? ` <span class="loc">×${d.count}</span>` : ''}</li>`;
+  }
+  const more = rd.deductions.length > 5 ? `<li class="loc">and ${rd.deductions.length - 5} more in the report</li>` : '';
+  const gaps = (data.coverage || []).filter(c => c.status !== 'checked')
+    .map(c => `<li><strong>${esc(c.label)}</strong>: ${esc(c.note)}</li>`).join('');
+  return `<div class="card score"><div class="scorehead">
+      <div class="big ${cls}" aria-label="Readiness score ${rd.score} out of 100">${rd.score}<small>/100</small></div>
+      <div><div class="verdict ${cls}">${esc(rd.label)}</div><div>${esc(rd.summary)}</div></div></div>
+    ${top ? `<div class="loc" style="margin-top:12px">What lowers the score (fixing a row gives its points back):</div><ul class="ded">${top}${more}</ul>` : ''}
+    ${gaps ? `<details class="gaps"><summary>Not fully checked, so not in the score</summary><ul>${gaps}</ul></details>` : ''}
+    <button id="downloadReport" type="button">Download HTML report</button>
+    <span class="loc">One file to keep or send to co-authors. It quotes your paper, so share it with care.</span></div>`;
 }
 
 function renderNotation(nt) {
