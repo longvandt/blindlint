@@ -1,0 +1,8 @@
+name = "COLM"
+full_name = "Conference on Language Modeling"
+fields = ["nlp", "ml"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 9
+source = "https://colmweb.org/cfp.html"
+notes = "Unverified: the official call could not be read when this was added. COLM has used 9 pages of main text with unlimited references and appendices."

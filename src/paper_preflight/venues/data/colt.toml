@@ -1,0 +1,9 @@
+name = "COLT"
+full_name = "Conference on Learning Theory"
+fields = ["ml", "theory"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 12
+source = "https://learningtheory.org/colt2026/cfp.html"
+checked = "2026-12-04"
+notes = "The main body is limited to 12 PMLR-formatted pages, excluding references. Authors are hidden from reviewers but known to the area chair."

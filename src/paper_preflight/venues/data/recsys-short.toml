@@ -1,0 +1,10 @@
+name = "RecSys (short)"
+full_name = "ACM Conference on Recommender Systems (short papers)"
+fields = ["ir", "ml"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 4
+appendix_counts = true
+source = "https://recsys.acm.org/recsys26/call/"
+checked = "2026-12-04"
+notes = "4 pages of technical content; references do not count."

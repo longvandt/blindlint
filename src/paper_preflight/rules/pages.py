@@ -16,10 +16,15 @@ _MIN_LETTERS_FOR_PARTIAL_PAGE = 300
 
 
 def heading_pattern(names: tuple[str, ...]) -> re.Pattern:
-    """A heading alone on its line, optionally numbered ("6", "6.", "A", "A.1") and/or behind a review line number."""
-    alts = "|".join(r"\s*".join(re.escape(w) for w in n.split()) for n in names)
+    """A heading alone on its line, optionally numbered ("6", "6.", "A", "A.1"), with or without a review line number.
+
+    ICLR's review mode puts line numbers before the text ("412 References"); NeurIPS's puts them right after it
+    with no space ("References325").
+    """
+    # Small-caps headings often come out of the PDF with the first letter split off: "A CKNOWLEDGMENTS".
+    alts = "|".join(r"\s*".join(re.escape(w[0]) + r" ?" + re.escape(w[1:]) for w in n.split()) for n in names)
     return re.compile(
-        r"^[ \t]*(?:\d{1,4}[ \t]+)?(?:(?:\d+|[A-Z])(?:\.\d+)*\.?[ \t]+)?(" + alts + r")[ \t]*:?[ \t]*$",
+        r"^[ \t]*(?:\d{1,4}[ \t]+)?(?:(?:\d+|[A-Z])(?:\.\d+)*\.?[ \t]+)?(" + alts + r")[ \t]*:?[ \t]*(?:\d{1,4})?[ \t]*$",
         re.IGNORECASE | re.MULTILINE,
     )
 
@@ -29,13 +34,26 @@ def tex_heading_pattern(names: tuple[str, ...]) -> re.Pattern:
     return re.compile(r"\\(?:section|chapter|subsection)\*?\s*\{\s*(" + alts + r")\s*\}", re.IGNORECASE)
 
 
+_REFERENCE_WORDS = re.compile(r"r\s?eferences|b\s?ibliography", re.IGNORECASE)
+_YEAR = re.compile(r"\b(?:19|20)\d\d\b")
+
+
+def _is_stray_reference_label(doc: Document, page: int, m: re.Match) -> bool:
+    """A "References" line that is not followed by a bibliography, e.g. a label inside a figure."""
+    if not _REFERENCE_WORDS.fullmatch(m.group(1)):
+        return False
+    after = doc.pages[page - 1][m.end() :] + "\n".join(doc.pages[page : page + 1])
+    return len(_YEAR.findall(after[:3000])) < 5
+
+
 def main_text_pages(doc: Document, venue: Venue) -> tuple[int | None, str | None]:
     """Return (pages of main text, heading that ends it), or (None, None) if no end heading is found."""
     pat = heading_pattern(venue.all_exempt)
-    for i, raw in enumerate(doc.pages, start=1):
-        m = pat.search(raw)
-        if not m:
-            continue
+    matches = [(i, m) for i, raw in enumerate(doc.pages, start=1) for m in pat.finditer(raw)]
+    # Skip "References" lines that no bibliography follows (a label inside a figure), unless nothing else is found.
+    real = [(i, m) for i, m in matches if not _is_stray_reference_label(doc, i, m)]
+    for i, m in (real or matches)[:1]:
+        raw = doc.pages[i - 1]
         letters = len(re.findall(r"[A-Za-z]", raw[: m.start()]))
         pages = i if letters >= _MIN_LETTERS_FOR_PARTIAL_PAGE else i - 1
         return pages, m.group(1).strip()
@@ -52,7 +70,7 @@ def main_text_pages(doc: Document, venue: Venue) -> tuple[int | None, str | None
 )
 def page_limit(doc: Document, ctx: Context) -> Iterator[Finding]:
     venue = ctx.venue
-    if venue is None:
+    if venue is None or venue.max_pages is None:
         return
     total = len(doc.pages)
     pages, heading = main_text_pages(doc, venue)
@@ -111,3 +129,26 @@ def required_sections(doc: Document, ctx: Context) -> Iterator[Finding]:
                 Location(doc.name),
                 hint=why,
             )
+
+
+@rule(
+    "PAGE003",
+    "total-page-limit",
+    MODULE,
+    "error",
+    "The whole PDF, references included, is longer than the venue allows (e.g. AAAI: 9 pages in total).",
+    kinds=("pdf",),
+)
+def total_page_limit(doc: Document, ctx: Context) -> Iterator[Finding]:
+    venue = ctx.venue
+    if venue is None or venue.max_total_pages is None:
+        return
+    total = len(doc.pages)
+    if total > venue.max_total_pages:
+        yield Finding(
+            "PAGE003",
+            Severity.ERROR,
+            f"The PDF has {total} pages; {venue.name} allows {venue.max_total_pages} in total, references included",
+            Location(doc.name, page=venue.max_total_pages + 1),
+            hint=venue.notes or None,
+        )

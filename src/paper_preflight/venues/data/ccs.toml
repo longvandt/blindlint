@@ -1,0 +1,20 @@
+name = "ACM CCS"
+full_name = "ACM Conference on Computer and Communications Security"
+fields = ["security"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 12
+exempt_headings = ["Ethical Considerations", "Open Science"]
+source = "https://www.sigsac.org/ccs/CCS2026/call-for/call-for-papers.html"
+checked = "2026-12-04"
+notes = "12 pages in ACM sigconf format, excluding the bibliography and well-marked appendices."
+
+[[required_sections]]
+heading = "Open Science"
+severity = "warning"
+why = "CCS asks for an \"Open Science\" appendix listing where the artifacts are."
+
+[[required_sections]]
+heading = "Ethical Considerations"
+severity = "warning"
+why = "CCS asks for an \"Ethical Considerations\" appendix after the bibliography."

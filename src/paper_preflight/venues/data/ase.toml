@@ -1,0 +1,9 @@
+name = "ASE"
+full_name = "IEEE/ACM International Conference on Automated Software Engineering"
+fields = ["se"]
+review = "double-blind"
+max_pages = 10
+max_total_pages = 12
+appendix_counts = true
+source = "https://conf.researchr.org/series/ase"
+notes = "Unverified: taken from earlier calls (10 pages plus 2 pages of references, double-blind). Check the current call."

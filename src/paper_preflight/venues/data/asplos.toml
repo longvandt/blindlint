@@ -1,0 +1,7 @@
+name = "ASPLOS"
+full_name = "ACM International Conference on Architectural Support for Programming Languages and Operating Systems"
+fields = ["systems"]
+review = "double-blind"
+max_pages = 11
+source = "https://www.asplos-conference.org/"
+notes = "Unverified: taken from earlier calls (11 pages excluding references, double-blind). Check the current call."

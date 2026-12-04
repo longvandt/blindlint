@@ -1,0 +1,7 @@
+name = "AAMAS"
+full_name = "International Conference on Autonomous Agents and Multiagent Systems"
+fields = ["ai"]
+review = "double-blind"
+max_pages = 8
+source = "https://www.ifaamas.org/"
+notes = "Unverified: taken from earlier calls (8 pages plus references, double-blind). Check the current call."

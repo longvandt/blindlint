@@ -1,0 +1,10 @@
+name = "AISTATS"
+full_name = "International Conference on Artificial Intelligence and Statistics"
+fields = ["ml"]
+rules_year = "2027"
+review = "double-blind"
+max_pages = 8
+exempt_headings = ["AI Use Statement", "Reproducibility Checklist", "Checklist"]
+source = "https://virtual.aistats.org/Conferences/2027/CallForPapers"
+checked = "2026-12-04"
+notes = "8 pages excluding references, the AI Use Statement, the reproducibility checklist and appendices; 9 at camera-ready. Acknowledgements must be removed for review."

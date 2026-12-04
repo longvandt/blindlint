@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from pathlib import Path
 
 from .model import Document
@@ -46,7 +47,7 @@ def load_pdf(path: Path) -> Document:
     links: list[tuple[int, str]] = []
     for i, page in enumerate(reader.pages, start=1):
         try:
-            pages.append(page.extract_text() or "")
+            pages.append(fix_accents(page.extract_text() or ""))
         except Exception:
             pages.append("")
         links.extend((i, uri) for uri in _page_uris(page))
@@ -67,6 +68,34 @@ def load_pdf(path: Path) -> Document:
         pass
 
     return Document(path=path, kind="pdf", pages=pages, metadata=metadata, xmp=xmp, links=links)
+
+
+# pdfTeX with OT1 fonts draws accents as separate glyphs, so text extraction gives "Sch¨olkopf" and "Franc ¸ois".
+_SPACING_TO_COMBINING = {
+    "\u00a8": "\u0308",  # diaeresis
+    "\u00b4": "\u0301",  # acute
+    "\u02c6": "\u0302",  # circumflex
+    "\u02dc": "\u0303",  # tilde
+    "\u02c7": "\u030c",  # caron
+    "\u02da": "\u030a",  # ring
+    "\u02dd": "\u030b",  # double acute
+    "\u00b8": "\u0327",  # cedilla (follows its letter)
+}
+_ACCENT_BEFORE_RE = re.compile("([\u00a8\u00b4\u02c6\u02dc\u02c7\u02da\u02dd])\\s?([A-Za-z\u0131])")
+_CEDILLA_AFTER_RE = re.compile("([cCsStT])\\s?\u00b8")
+
+
+def fix_accents(text: str) -> str:
+    """Join stray accent glyphs to their letter: "Sch¨olkopf" -> "Schölkopf", "Franc ¸ois" -> "François"."""
+    if not any(ch in text for ch in "\u00a8\u00b4\u02c6\u02dc\u02c7\u02da\u02dd\u00b8"):
+        return text
+
+    def join(acc: str, letter: str) -> str:
+        return unicodedata.normalize("NFC", letter.replace("\u0131", "i") + _SPACING_TO_COMBINING[acc])
+
+    text = _CEDILLA_AFTER_RE.sub(lambda m: join("\u00b8", m.group(1)), text)
+    text = _ACCENT_BEFORE_RE.sub(lambda m: join(m.group(1), m.group(2)), text)
+    return text
 
 
 def _page_uris(page) -> list[str]:
@@ -104,13 +133,20 @@ def find_main_tex(directory: Path) -> Path:
     candidates = sorted(directory.rglob("*.tex"))
     if not candidates:
         raise LoadError(f"{directory}: no .tex files found")
-    with_docclass = [c for c in candidates if r"\documentclass" in strip_tex_comments(_read(c))]
+    sources = {c: strip_tex_comments(_read(c)) for c in candidates}
+    with_docclass = [c for c in candidates if r"\documentclass" in sources[c]]
     for preferred in ("main.tex", "paper.tex"):
         for c in with_docclass:
             if c.name == preferred:
                 return c
     if with_docclass:
-        return with_docclass[0]
+        # A thesis may keep stand-alone test files in chapter folders; the real main file has \begin{document},
+        # sits highest in the tree and pulls in the most other files.
+        def score(c: Path) -> tuple:
+            src = sources[c]
+            return (r"\begin{document}" not in src, len(c.relative_to(directory).parts), -len(_INPUT_RE.findall(src)))
+
+        return min(with_docclass, key=score)
     return candidates[0]
 
 

@@ -1,0 +1,11 @@
+name = "CIKM"
+full_name = "ACM International Conference on Information and Knowledge Management (full papers)"
+fields = ["ir", "data-mining", "databases"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 10
+max_total_pages = 12
+appendix_counts = true
+source = "https://cikm2026.diag.uniroma1.it/full-research-papers/"
+checked = "2026-12-04"
+notes = "10 pages including figures, tables and appendices, plus up to 2 pages for references only."

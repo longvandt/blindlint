@@ -1,0 +1,9 @@
+name = "UIST"
+full_name = "ACM Symposium on User Interface Software and Technology"
+fields = ["hci"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 10
+source = "https://uist.acm.org/2026/cfp/"
+checked = "2026-12-04"
+notes = "Standard papers 10 pages, short papers 5 (use --max-pages 5). Cite your own earlier work in the third person, with full names."

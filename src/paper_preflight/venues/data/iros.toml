@@ -1,0 +1,9 @@
+name = "IROS"
+full_name = "IEEE/RSJ International Conference on Intelligent Robots and Systems"
+fields = ["robotics"]
+review = "double-blind"
+max_pages = 6
+max_total_pages = 8
+appendix_counts = true
+source = "https://www.ieee-ras.org/conferences-workshops/fully-sponsored/iros"
+notes = "Unverified: taken from earlier calls (6 pages, up to 2 extra pages for a fee, references included). Check the current call, including whether review is double-anonymous."
