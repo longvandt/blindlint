@@ -1,7 +1,7 @@
 """Optional preflight.toml configuration.
 
 venue = "iclr"                # or max_pages = 9
-identity = ["Jane Doe", "Example University", "janedoe"]
+identity = ["Jane Doe", "Example University", "janedoe"]   # names also count self-citations (CITE009)
 allow_urls = ["github.com/pytorch/"]
 ignore = ["ANON002"]
 

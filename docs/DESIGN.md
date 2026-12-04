@@ -107,7 +107,7 @@ Planned modules use the same interface:
 - **notation (NOT…)**: implemented, see below.
 - **citations (CITE…)**: implemented; see "Citations module" below.
 
-## Citations module (CITE001–005)
+## Citations module (CITE001–009)
 
 The only module that uses the network, and only with `--online` (or `online = true`, or the checkbox in the
 web UIs). `Context.online` is false by default and the rules return nothing without it.
@@ -142,6 +142,27 @@ docs say 5; a `contact` email moves you to the polite pool), OpenAlex works with
 against a small daily budget, Semantic Scholar's keyless pool often answers 429, DBLP served a bot check to a
 cloud IP, and arXiv asks for one request every 3 s. Hence the order Crossref → DBLP → Semantic Scholar →
 OpenAlex → arXiv, stopping at the first agreeing record.
+
+After the lookups (`pipeline.py`, one generator for the whole online run, driven the same way):
+
+- `retractions.py` (CITE006/007): the DOIs of found references go to Crossref in batches of 40
+  (`filter=doi:a,doi:b`, `select=DOI,title,updated-by`). `updated-by` lists notices with a type (retraction,
+  withdrawal, removal, expression_of_concern, correction) and a source (publisher or retraction-watch).
+  Corrections are ignored. A batch Crossref does not answer becomes a CITE006 warning, not silence.
+- `related.py` (CITE008): found references are resolved in OpenAlex (by DOI, arXiv DOI, or the OpenAlex ID from
+  the lookup), 50 per request. Co-citation counts come from their `referenced_works`; coupling counts from one
+  `filter=cites:` request seeded with up to 100 references that are cited fewer than 5,000 times (Adam and ResNet
+  say little about a topic). A candidate needs max(3, 8% of found references) of either; score is
+  (co-citations + 0.6 × couplings) / found. Works coupled with 60% or more of the references are dropped (the
+  paper itself), as are titles matching a cited reference (arXiv vs published versions are separate works) and
+  errata. Leave-one-out on the eval corpus picked the 0.6 weight over 0 and 1 (eval/related.md).
+  About 4 OpenAlex requests per paper, all list queries (metered at $0.0001 each in December 2026).
+- `selfcite.py` (CITE009, offline): names from `identity` that look like people (2-5 capitalised tokens, no
+  institution words), matched against the BibTeX author field or the author part of a printed reference, with
+  accents folded. Norm and thresholds from eval/selfcite.py.
+
+Switches: ignoring CITE008 (or both CITE006 and CITE007) with `--ignore` or `ignore = [...]` also skips their
+requests.
 
 ## Numbers with provenance (v0.2)
 

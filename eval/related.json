@@ -1,0 +1,1241 @@
+[
+ {
+  "arxiv_id": "2402.04676",
+  "venue": "iclr2025",
+  "refs": 57,
+  "both": [
+   10,
+   12
+  ],
+  "cocitation": [
+   10,
+   12
+  ],
+  "coupling": [
+   1,
+   1
+  ],
+  "both_equal": [
+   10,
+   12
+  ]
+ },
+ {
+  "arxiv_id": "2402.15449",
+  "venue": "iclr2025",
+  "refs": 51,
+  "both": [
+   5,
+   7
+  ],
+  "cocitation": [
+   3,
+   3
+  ],
+  "coupling": [
+   6,
+   6
+  ],
+  "both_equal": [
+   7,
+   8
+  ]
+ },
+ {
+  "arxiv_id": "2407.01492",
+  "venue": "iclr2025",
+  "refs": 67,
+  "both": [
+   3,
+   6
+  ],
+  "cocitation": [
+   5,
+   8
+  ],
+  "coupling": [
+   1,
+   1
+  ],
+  "both_equal": [
+   3,
+   5
+  ]
+ },
+ {
+  "arxiv_id": "2407.07356",
+  "venue": "iclr2025",
+  "refs": 45,
+  "both": [
+   2,
+   4
+  ],
+  "cocitation": [
+   2,
+   4
+  ],
+  "coupling": [
+   1,
+   1
+  ],
+  "both_equal": [
+   1,
+   3
+  ]
+ },
+ {
+  "arxiv_id": "2407.07829",
+  "venue": "iclr2025",
+  "refs": 49,
+  "both": [
+   5,
+   8
+  ],
+  "cocitation": [
+   5,
+   6
+  ],
+  "coupling": [
+   2,
+   3
+  ],
+  "both_equal": [
+   6,
+   8
+  ]
+ },
+ {
+  "arxiv_id": "2409.01156",
+  "venue": "iclr2025",
+  "refs": 66,
+  "both": [
+   10,
+   11
+  ],
+  "cocitation": [
+   10,
+   10
+  ],
+  "coupling": [
+   4,
+   6
+  ],
+  "both_equal": [
+   10,
+   12
+  ]
+ },
+ {
+  "arxiv_id": "2410.02847",
+  "venue": "iclr2025",
+  "refs": 44,
+  "both": [
+   0,
+   0
+  ],
+  "cocitation": [
+   0,
+   0
+  ],
+  "coupling": [
+   0,
+   0
+  ],
+  "both_equal": [
+   0,
+   0
+  ]
+ },
+ {
+  "arxiv_id": "2410.03016",
+  "venue": "iclr2025",
+  "refs": 17,
+  "both": [
+   5,
+   5
+  ],
+  "cocitation": [
+   5,
+   5
+  ],
+  "coupling": [
+   1,
+   1
+  ],
+  "both_equal": [
+   4,
+   5
+  ]
+ },
+ {
+  "arxiv_id": "2410.04070",
+  "venue": "iclr2025",
+  "refs": 50,
+  "both": [
+   8,
+   8
+  ],
+  "cocitation": [
+   8,
+   11
+  ],
+  "coupling": [
+   1,
+   3
+  ],
+  "both_equal": [
+   8,
+   8
+  ]
+ },
+ {
+  "arxiv_id": "2410.06264",
+  "venue": "iclr2025",
+  "refs": 25,
+  "both": [
+   1,
+   1
+  ],
+  "cocitation": [
+   1,
+   1
+  ],
+  "coupling": [
+   1,
+   1
+  ],
+  "both_equal": [
+   2,
+   3
+  ]
+ },
+ {
+  "arxiv_id": "2410.13502",
+  "venue": "iclr2025",
+  "refs": 57,
+  "both": [
+   2,
+   2
+  ],
+  "cocitation": [
+   2,
+   2
+  ],
+  "coupling": [
+   1,
+   1
+  ],
+  "both_equal": [
+   2,
+   2
+  ]
+ },
+ {
+  "arxiv_id": "2410.13643",
+  "venue": "iclr2025",
+  "refs": 55,
+  "both": [
+   2,
+   7
+  ],
+  "cocitation": [
+   2,
+   5
+  ],
+  "coupling": [
+   2,
+   3
+  ],
+  "both_equal": [
+   3,
+   9
+  ]
+ },
+ {
+  "arxiv_id": "2501.13545",
+  "venue": "iclr2025",
+  "refs": 76,
+  "both": [
+   11,
+   12
+  ],
+  "cocitation": [
+   12,
+   12
+  ],
+  "coupling": [
+   1,
+   2
+  ],
+  "both_equal": [
+   6,
+   9
+  ]
+ },
+ {
+  "arxiv_id": "2501.14002",
+  "venue": "iclr2025",
+  "refs": 33,
+  "both": [
+   3,
+   4
+  ],
+  "cocitation": [
+   2,
+   4
+  ],
+  "coupling": [
+   3,
+   4
+  ],
+  "both_equal": [
+   4,
+   4
+  ]
+ },
+ {
+  "arxiv_id": "2501.16718",
+  "venue": "iclr2025",
+  "refs": 94,
+  "both": [
+   19,
+   23
+  ],
+  "cocitation": [
+   19,
+   24
+  ],
+  "coupling": [
+   2,
+   2
+  ],
+  "both_equal": [
+   17,
+   23
+  ]
+ },
+ {
+  "arxiv_id": "2501.17403",
+  "venue": "iclr2025",
+  "refs": 61,
+  "both": [
+   12,
+   14
+  ],
+  "cocitation": [
+   12,
+   16
+  ],
+  "coupling": [
+   2,
+   6
+  ],
+  "both_equal": [
+   10,
+   13
+  ]
+ },
+ {
+  "arxiv_id": "2502.01084",
+  "venue": "iclr2025",
+  "refs": 60,
+  "both": [
+   6,
+   10
+  ],
+  "cocitation": [
+   7,
+   8
+  ],
+  "coupling": [
+   2,
+   3
+  ],
+  "both_equal": [
+   8,
+   12
+  ]
+ },
+ {
+  "arxiv_id": "2502.14087",
+  "venue": "iclr2025",
+  "refs": 56,
+  "both": [
+   13,
+   15
+  ],
+  "cocitation": [
+   10,
+   12
+  ],
+  "coupling": [
+   5,
+   7
+  ],
+  "both_equal": [
+   13,
+   15
+  ]
+ },
+ {
+  "arxiv_id": "2502.19665",
+  "venue": "iclr2025",
+  "refs": 25,
+  "both": [
+   3,
+   4
+  ],
+  "cocitation": [
+   4,
+   4
+  ],
+  "coupling": [
+   0,
+   1
+  ],
+  "both_equal": [
+   2,
+   4
+  ]
+ },
+ {
+  "arxiv_id": "2305.09993",
+  "venue": "icml2024",
+  "refs": 37,
+  "both": [
+   5,
+   9
+  ],
+  "cocitation": [
+   4,
+   7
+  ],
+  "coupling": [
+   1,
+   1
+  ],
+  "both_equal": [
+   6,
+   8
+  ]
+ },
+ {
+  "arxiv_id": "2307.16704",
+  "venue": "icml2024",
+  "refs": 35,
+  "both": [
+   10,
+   11
+  ],
+  "cocitation": [
+   11,
+   11
+  ],
+  "coupling": [
+   1,
+   1
+  ],
+  "both_equal": [
+   10,
+   11
+  ]
+ },
+ {
+  "arxiv_id": "2308.10379",
+  "venue": "icml2024",
+  "refs": 48,
+  "both": [
+   5,
+   8
+  ],
+  "cocitation": [
+   4,
+   6
+  ],
+  "coupling": [
+   0,
+   1
+  ],
+  "both_equal": [
+   6,
+   8
+  ]
+ },
+ {
+  "arxiv_id": "2311.01455",
+  "venue": "icml2024",
+  "refs": 66,
+  "both": [
+   3,
+   8
+  ],
+  "cocitation": [
+   4,
+   5
+  ],
+  "coupling": [
+   1,
+   2
+  ],
+  "both_equal": [
+   4,
+   9
+  ]
+ },
+ {
+  "arxiv_id": "2312.17173",
+  "venue": "icml2024",
+  "refs": 40,
+  "both": [
+   0,
+   1
+  ],
+  "cocitation": [
+   1,
+   1
+  ],
+  "coupling": [
+   0,
+   1
+  ],
+  "both_equal": [
+   0,
+   2
+  ]
+ },
+ {
+  "arxiv_id": "2401.18018",
+  "venue": "icml2024",
+  "refs": 33,
+  "both": [
+   4,
+   5
+  ],
+  "cocitation": [
+   2,
+   4
+  ],
+  "coupling": [
+   1,
+   1
+  ],
+  "both_equal": [
+   3,
+   4
+  ]
+ },
+ {
+  "arxiv_id": "2402.05173",
+  "venue": "icml2024",
+  "refs": 73,
+  "both": [
+   2,
+   2
+  ],
+  "cocitation": [
+   2,
+   2
+  ],
+  "coupling": [
+   0,
+   0
+  ],
+  "both_equal": [
+   2,
+   2
+  ]
+ },
+ {
+  "arxiv_id": "2402.15567",
+  "venue": "icml2024",
+  "refs": 67,
+  "both": [
+   6,
+   10
+  ],
+  "cocitation": [
+   4,
+   10
+  ],
+  "coupling": [
+   2,
+   3
+  ],
+  "both_equal": [
+   7,
+   10
+  ]
+ },
+ {
+  "arxiv_id": "2402.17879",
+  "venue": "icml2024",
+  "refs": 37,
+  "both": [
+   1,
+   3
+  ],
+  "cocitation": [
+   1,
+   2
+  ],
+  "coupling": [
+   0,
+   0
+  ],
+  "both_equal": [
+   1,
+   1
+  ]
+ },
+ {
+  "arxiv_id": "2403.00514",
+  "venue": "icml2024",
+  "refs": 46,
+  "both": [
+   1,
+   4
+  ],
+  "cocitation": [
+   1,
+   2
+  ],
+  "coupling": [
+   0,
+   2
+  ],
+  "both_equal": [
+   1,
+   4
+  ]
+ },
+ {
+  "arxiv_id": "2405.09783",
+  "venue": "icml2024",
+  "refs": 69,
+  "both": [
+   2,
+   4
+  ],
+  "cocitation": [
+   2,
+   4
+  ],
+  "coupling": [
+   0,
+   1
+  ],
+  "both_equal": [
+   1,
+   2
+  ]
+ },
+ {
+  "arxiv_id": "2405.11718",
+  "venue": "icml2024",
+  "refs": 68,
+  "both": [
+   4,
+   8
+  ],
+  "cocitation": [
+   4,
+   6
+  ],
+  "coupling": [
+   1,
+   1
+  ],
+  "both_equal": [
+   5,
+   7
+  ]
+ },
+ {
+  "arxiv_id": "2405.19919",
+  "venue": "icml2024",
+  "refs": 57,
+  "both": [
+   6,
+   12
+  ],
+  "cocitation": [
+   3,
+   8
+  ],
+  "coupling": [
+   3,
+   5
+  ],
+  "both_equal": [
+   6,
+   12
+  ]
+ },
+ {
+  "arxiv_id": "2406.00806",
+  "venue": "icml2024",
+  "refs": 58,
+  "both": [
+   12,
+   15
+  ],
+  "cocitation": [
+   9,
+   10
+  ],
+  "coupling": [
+   3,
+   4
+  ],
+  "both_equal": [
+   13,
+   15
+  ]
+ },
+ {
+  "arxiv_id": "2406.01977",
+  "venue": "icml2024",
+  "refs": 39,
+  "both": [
+   2,
+   4
+  ],
+  "cocitation": [
+   0,
+   4
+  ],
+  "coupling": [
+   1,
+   1
+  ],
+  "both_equal": [
+   3,
+   4
+  ]
+ },
+ {
+  "arxiv_id": "2406.19320",
+  "venue": "icml2024",
+  "refs": 46,
+  "both": [
+   11,
+   15
+  ],
+  "cocitation": [
+   10,
+   12
+  ],
+  "coupling": [
+   3,
+   3
+  ],
+  "both_equal": [
+   13,
+   14
+  ]
+ },
+ {
+  "arxiv_id": "2407.00529",
+  "venue": "icml2024",
+  "refs": 16,
+  "both": [
+   3,
+   4
+  ],
+  "cocitation": [
+   3,
+   4
+  ],
+  "coupling": [
+   0,
+   0
+  ],
+  "both_equal": [
+   3,
+   4
+  ]
+ },
+ {
+  "arxiv_id": "2407.04949",
+  "venue": "icml2024",
+  "refs": 71,
+  "both": [
+   5,
+   7
+  ],
+  "cocitation": [
+   3,
+   7
+  ],
+  "coupling": [
+   1,
+   2
+  ],
+  "both_equal": [
+   5,
+   6
+  ]
+ },
+ {
+  "arxiv_id": "2407.12505",
+  "venue": "icml2024",
+  "refs": 60,
+  "both": [
+   11,
+   12
+  ],
+  "cocitation": [
+   7,
+   12
+  ],
+  "coupling": [
+   0,
+   2
+  ],
+  "both_equal": [
+   6,
+   12
+  ]
+ },
+ {
+  "arxiv_id": "2407.13364",
+  "venue": "icml2024",
+  "refs": 40,
+  "both": [
+   1,
+   3
+  ],
+  "cocitation": [
+   1,
+   3
+  ],
+  "coupling": [
+   0,
+   0
+  ],
+  "both_equal": [
+   1,
+   3
+  ]
+ },
+ {
+  "arxiv_id": "2311.08803",
+  "venue": "neurips2024",
+  "refs": 47,
+  "both": [
+   4,
+   8
+  ],
+  "cocitation": [
+   4,
+   6
+  ],
+  "coupling": [
+   2,
+   4
+  ],
+  "both_equal": [
+   7,
+   10
+  ]
+ },
+ {
+  "arxiv_id": "2401.02561",
+  "venue": "neurips2024",
+  "refs": 50,
+  "both": [
+   4,
+   8
+  ],
+  "cocitation": [
+   3,
+   6
+  ],
+  "coupling": [
+   2,
+   2
+  ],
+  "both_equal": [
+   3,
+   8
+  ]
+ },
+ {
+  "arxiv_id": "2402.06861",
+  "venue": "neurips2024",
+  "refs": 61,
+  "both": [
+   2,
+   2
+  ],
+  "cocitation": [
+   2,
+   2
+  ],
+  "coupling": [
+   0,
+   0
+  ],
+  "both_equal": [
+   2,
+   2
+  ]
+ },
+ {
+  "arxiv_id": "2402.15978",
+  "venue": "neurips2024",
+  "refs": 57,
+  "both": [
+   3,
+   4
+  ],
+  "cocitation": [
+   3,
+   10
+  ],
+  "coupling": [
+   2,
+   2
+  ],
+  "both_equal": [
+   4,
+   5
+  ]
+ },
+ {
+  "arxiv_id": "2402.17946",
+  "venue": "neurips2024",
+  "refs": 38,
+  "both": [
+   3,
+   6
+  ],
+  "cocitation": [
+   2,
+   3
+  ],
+  "coupling": [
+   2,
+   2
+  ],
+  "both_equal": [
+   4,
+   5
+  ]
+ },
+ {
+  "arxiv_id": "2405.06525",
+  "venue": "neurips2024",
+  "refs": 59,
+  "both": [
+   11,
+   15
+  ],
+  "cocitation": [
+   7,
+   13
+  ],
+  "coupling": [
+   4,
+   6
+  ],
+  "both_equal": [
+   12,
+   14
+  ]
+ },
+ {
+  "arxiv_id": "2405.18199",
+  "venue": "neurips2024",
+  "refs": 55,
+  "both": [
+   4,
+   5
+  ],
+  "cocitation": [
+   3,
+   4
+  ],
+  "coupling": [
+   0,
+   0
+  ],
+  "both_equal": [
+   4,
+   5
+  ]
+ },
+ {
+  "arxiv_id": "2406.02383",
+  "venue": "neurips2024",
+  "refs": 40,
+  "both": [
+   7,
+   8
+  ],
+  "cocitation": [
+   6,
+   8
+  ],
+  "coupling": [
+   2,
+   4
+  ],
+  "both_equal": [
+   7,
+   8
+  ]
+ },
+ {
+  "arxiv_id": "2406.04312",
+  "venue": "neurips2024",
+  "refs": 92,
+  "both": [
+   4,
+   9
+  ],
+  "cocitation": [
+   3,
+   6
+  ],
+  "coupling": [
+   2,
+   8
+  ],
+  "both_equal": [
+   5,
+   12
+  ]
+ },
+ {
+  "arxiv_id": "2407.13623",
+  "venue": "neurips2024",
+  "refs": 78,
+  "both": [
+   4,
+   11
+  ],
+  "cocitation": [
+   4,
+   10
+  ],
+  "coupling": [
+   1,
+   2
+  ],
+  "both_equal": [
+   5,
+   8
+  ]
+ },
+ {
+  "arxiv_id": "2409.07146",
+  "venue": "neurips2024",
+  "refs": 85,
+  "both": [
+   9,
+   10
+  ],
+  "cocitation": [
+   5,
+   6
+  ],
+  "coupling": [
+   3,
+   3
+  ],
+  "both_equal": [
+   9,
+   10
+  ]
+ },
+ {
+  "arxiv_id": "2410.15430",
+  "venue": "neurips2024",
+  "refs": 54,
+  "both": [
+   17,
+   19
+  ],
+  "cocitation": [
+   14,
+   20
+  ],
+  "coupling": [
+   4,
+   4
+  ],
+  "both_equal": [
+   12,
+   17
+  ]
+ },
+ {
+  "arxiv_id": "2410.18712",
+  "venue": "neurips2024",
+  "refs": 44,
+  "both": [
+   4,
+   10
+  ],
+  "cocitation": [
+   3,
+   7
+  ],
+  "coupling": [
+   2,
+   3
+  ],
+  "both_equal": [
+   5,
+   10
+  ]
+ },
+ {
+  "arxiv_id": "2410.20290",
+  "venue": "neurips2024",
+  "refs": 66,
+  "both": [
+   7,
+   11
+  ],
+  "cocitation": [
+   5,
+   12
+  ],
+  "coupling": [
+   0,
+   1
+  ],
+  "both_equal": [
+   6,
+   10
+  ]
+ },
+ {
+  "arxiv_id": "2410.21042",
+  "venue": "neurips2024",
+  "refs": 69,
+  "both": [
+   8,
+   14
+  ],
+  "cocitation": [
+   10,
+   12
+  ],
+  "coupling": [
+   5,
+   5
+  ],
+  "both_equal": [
+   7,
+   14
+  ]
+ },
+ {
+  "arxiv_id": "2411.00394",
+  "venue": "neurips2024",
+  "refs": 48,
+  "both": [
+   3,
+   4
+  ],
+  "cocitation": [
+   3,
+   4
+  ],
+  "coupling": [
+   1,
+   1
+  ],
+  "both_equal": [
+   2,
+   4
+  ]
+ },
+ {
+  "arxiv_id": "2411.00409",
+  "venue": "neurips2024",
+  "refs": 42,
+  "both": [
+   5,
+   9
+  ],
+  "cocitation": [
+   5,
+   7
+  ],
+  "coupling": [
+   1,
+   1
+  ],
+  "both_equal": [
+   5,
+   8
+  ]
+ },
+ {
+  "arxiv_id": "2411.01846",
+  "venue": "neurips2024",
+  "refs": 79,
+  "both": [
+   7,
+   10
+  ],
+  "cocitation": [
+   7,
+   8
+  ],
+  "coupling": [
+   0,
+   2
+  ],
+  "both_equal": [
+   5,
+   10
+  ]
+ },
+ {
+  "arxiv_id": "2411.03313",
+  "venue": "neurips2024",
+  "refs": 73,
+  "both": [
+   3,
+   8
+  ],
+  "cocitation": [
+   2,
+   7
+  ],
+  "coupling": [
+   3,
+   6
+  ],
+  "both_equal": [
+   5,
+   7
+  ]
+ },
+ {
+  "arxiv_id": "2411.05832",
+  "venue": "neurips2024",
+  "refs": 18,
+  "both": [
+   5,
+   6
+  ],
+  "cocitation": [
+   4,
+   5
+  ],
+  "coupling": [
+   0,
+   0
+  ],
+  "both_equal": [
+   6,
+   6
+  ]
+ }
+]

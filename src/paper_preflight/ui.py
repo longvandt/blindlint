@@ -182,7 +182,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}
         <input id="maxPages" type="number" min="1" placeholder="e.g. 9">
       </div>
       <div class="full">
-        <label for="identity">Extra names, affiliations, handles to search the whole paper for (optional; the author block on page 1 is checked automatically)</label>
+        <label for="identity">Your names, affiliations, handles (optional). The whole paper is searched for them, and the names are used to count self-citations. The author block on page 1 is checked without them.</label>
         <input id="identity" placeholder="Jane Doe, Example University, janedoe">
       </div>
       <div class="full">
@@ -195,7 +195,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}
       </div>
       <div class="full">
         <label class="check"><input id="online" type="checkbox">
-          <span>Check that every reference exists (catches invented citations)
+          <span>Check references online: that each one exists, that none was retracted, and which related papers you may have missed
           <small>{{ONLINE_NOTE}}</small></span></label>
       </div>
     </div>
@@ -365,8 +365,10 @@ async function check() {
     const data = await backend.check(file, options);
     render(data);
     if (options.online && backend.citations) {
-      const extra = await backend.citations(file, (i, n, label) => {
-        $('#status').textContent = `Looking up references online: ${i} of ${n} (${label})`;
+      const extra = await backend.citations(file, step => {
+        $('#status').textContent = step.step === 'lookup'
+          ? `Looking up references online: ${step.progress[0]} of ${step.progress[1]} (${step.label})`
+          : step.step === 'retractions' ? 'Checking the references for retractions…' : 'Looking for related work you may have missed…';
       });
       const rank = {error: 0, warning: 1, info: 2};
       data.findings = data.findings.concat(extra).sort((a, b) => rank[a.severity] - rank[b.severity]);
@@ -404,7 +406,9 @@ function render(data) {
     html += `<div class="f"><div class="head"><span class="pill ${f.severity}">${f.severity}</span>
       <span class="msg">${esc(f.message)}</span></div>
       <div class="head"><span class="rule">${esc(f.rule)}</span><span class="loc">${esc(f.location)}</span></div>
-      ${f.snippet ? `<div class="snip">${esc(f.snippet)}</div>` : ''}
+      ${f.snippet ? (/^https:\/\/[^\s"]+$/.test(f.snippet)
+        ? `<div class="snip"><a href="${esc(f.snippet)}" target="_blank" rel="noopener">${esc(f.snippet)}</a></div>`
+        : `<div class="snip">${esc(f.snippet)}</div>`) : ''}
       ${f.hint ? `<div class="hint">💡 ${esc(f.hint)}</div>` : ''}</div>`;
   }
   if (!data.venue) html += `<p class="loc">Pick a venue to also check the page limit.</p>`;
@@ -515,15 +519,16 @@ const backend = {
       for (;;) {
         const step = JSON.parse(sess.next());
         if (step.done) return step.findings;
-        progress(step.progress[0], step.progress[1], step.label);
+        progress(step);
         let status = 0, body = '';
         for (let attempt = 0; attempt < 2; attempt++) {
           const wait = (last[step.source] || 0) + step.interval * 1000 - Date.now();
           if (wait > 0) await sleep(wait);
           last[step.source] = Date.now();
           try { const r = await fetch(step.url, {headers: step.headers}); status = r.status; body = await r.text(); }
-          catch (e) { status = 0; body = ''; }  // offline, or the source does not allow cross-origin requests
-          if (status !== 429) break;
+          catch (e) { status = 0; body = ''; }  // offline, blocked, or a 429 sent without CORS headers
+          // Semantic Scholar's keyless pool often refuses; the other sources are worth a second try
+          if (status !== 429 && (status !== 0 || step.source === 'Semantic Scholar')) break;
           await sleep(3000);
         }
         sess.feed(status, body);
@@ -535,12 +540,14 @@ const backend = {
 
 
 ONLINE_NOTE_SERVER = (
-    "Sends each reference's title and authors to Crossref, DBLP, Semantic Scholar, OpenAlex and arXiv. "
+    "Sends each reference's title and authors to Crossref, DBLP, Semantic Scholar, OpenAlex and arXiv, then the "
+    "identifiers of the references found to Crossref (retractions) and OpenAlex (related work). "
     "The paper itself stays on this computer. Answers are cached for a month."
 )
 ONLINE_NOTE_BROWSER = (
-    "Your browser sends each reference's title and authors to Crossref, Semantic Scholar, OpenAlex and doi.org. "
-    "The PDF itself is never uploaded. The command line also searches DBLP and arXiv."
+    "Your browser sends each reference's title and authors to Crossref, Semantic Scholar, OpenAlex and doi.org, then "
+    "the identifiers of the references found to Crossref (retractions) and OpenAlex (related work). "
+    "The paper itself is never uploaded. The command line also searches DBLP and arXiv."
 )
 
 

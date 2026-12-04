@@ -233,18 +233,23 @@ def run_check(args: argparse.Namespace) -> int:
     if args.results:
         numbers = replace(numbers, results=numbers.results + [ResultSpec(Path(p), origin="--results") for p in args.results])
     online = args.online or cfg.online
+    ignore = set(cfg.ignore) | set(args.ignore)
+    citations = None
+    if online:
+        citations = settings_from(cfg.contact, cfg.citation_sources)
+        citations.retractions = not {"CITE006", "CITE007"} <= ignore
+        citations.related = "CITE008" not in ignore
     ctx = Context(
         venue=venue,
         identity=cfg.identity + args.identity,
         allow_urls=cfg.allow_urls + args.allow_url,
         numbers=numbers,
         online=online,
-        citations=settings_from(cfg.contact, cfg.citation_sources) if online else None,
+        citations=citations,
         ignore_refs=cfg.ignore_refs,
         no_cache=args.no_cache,
         progress=_progress if online and sys.stderr.isatty() else None,
     )
-    ignore = set(cfg.ignore) | set(args.ignore)
 
     results = {}
     load_failed = False
@@ -259,7 +264,11 @@ def run_check(args: argparse.Namespace) -> int:
         if ctx.progress:
             print("\r\033[K", end="", file=sys.stderr, flush=True)
 
-    shown = {k: [f for f in v if args.show_info or f.severity is not Severity.INFO] for k, v in results.items()}
+    # related-work suggestions are notes, but the user asked for them by going online
+    shown = {
+        k: [f for f in v if args.show_info or f.severity is not Severity.INFO or f.rule_id in ALWAYS_SHOWN]
+        for k, v in results.items()
+    }
     if args.format == "json":
         print(format_json(shown))
     elif args.format == "github":
@@ -329,9 +338,16 @@ def run_numbers(args: argparse.Namespace, parser: argparse.ArgumentParser) -> in
     return 2 if reg.problems else 0
 
 
-def _progress(i: int, n: int, ref) -> None:
-    label = ref.label if len(ref.label) < 30 else ref.label[:29] + "…"
-    print(f"\rlooking up references {i}/{n}  {label}\033[K", end="", file=sys.stderr, flush=True)
+ALWAYS_SHOWN = {"CITE008"}
+
+
+def _progress(p) -> None:
+    if p.step == "lookup":
+        label = p.label if len(p.label) < 30 else p.label[:29] + "…"
+        msg = f"looking up references {p.i}/{p.n}  {label}"
+    else:
+        msg = p.label
+    print(f"\r{msg}\033[K", end="", file=sys.stderr, flush=True)
 
 
 if __name__ == "__main__":  # pragma: no cover
