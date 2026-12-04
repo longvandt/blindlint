@@ -9,6 +9,7 @@ def test_build_site(tmp_path):
     assert DEFAULT_PYODIDE_URL in html and "loadPyodide" in html and "{{" not in html
     names = zipfile.ZipFile(tmp_path / "py.zip").namelist()
     assert "paper_preflight/api.py" in names and "paper_preflight/rules/anonymity.py" in names
+    assert "paper_preflight/numbers/tfevents.py" in names and "paper_preflight/rules/numbers.py" in names
     assert "pypdf/__init__.py" in names
     assert "paper_preflight/venues/data/iclr.toml" in names
     assert not any("__pycache__" in n for n in names)
@@ -19,3 +20,14 @@ def test_server_page_has_no_placeholders():
     from paper_preflight.ui import render_page
 
     assert "{{" not in render_page("server")
+
+
+def test_page_ids_are_unique():
+    import re
+    from collections import Counter
+
+    from paper_preflight.ui import render_page
+
+    for mode in ("server", "pyodide"):
+        ids = Counter(re.findall(r'\bid="([^"]+)"', render_page(mode)))
+        assert [i for i, n in ids.items() if n > 1] == []

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 from . import __version__
@@ -11,6 +12,7 @@ from .config import ConfigError, find_config, load_config
 from .engine import check_document
 from .loaders import LoadError
 from .model import Severity
+from .numbers.results import ResultSpec, describe, load_registry
 from .registry import Context, all_rules
 from .report import format_github, format_json, format_text
 from .venues import FIELDS, VENUES, Venue, VenueFileError, custom_venue, get_venue, load_venue_file, search_venues
@@ -38,6 +40,13 @@ def build_parser() -> argparse.ArgumentParser:
     c.add_argument(
         "--allow-url", action="append", default=[], metavar="SUBSTRING", help="URLs containing this text are fine (repeatable)"
     )
+    c.add_argument(
+        "--results",
+        action="append",
+        default=[],
+        metavar="PATH",
+        help="result file or folder (JSON, JSONL, CSV, TensorBoard events) to check \\pfnum values against (repeatable)",
+    )
     c.add_argument("--ignore", action="append", default=[], metavar="RULE", help="skip a rule, e.g. ANON002 (repeatable)")
     c.add_argument("--config", type=Path, help="path to preflight.toml (default: search from the current directory up)")
     c.add_argument("--format", choices=["text", "json", "github"], default="text")
@@ -53,14 +62,21 @@ def build_parser() -> argparse.ArgumentParser:
     u.add_argument("--port", type=int, default=8765)
     u.add_argument("--no-browser", action="store_true", help="do not open a browser window")
 
-    n = sub.add_parser("notation", help="print the paper's notation table: every symbol, its meaning, where it is defined")
-    n.add_argument("path", help="main.tex or a LaTeX project directory (a PDF works too, with less detail)")
-    n.add_argument("--format", choices=["markdown", "latex", "csv", "json"], default="markdown")
-    n.add_argument("--all", action="store_true", help="also list symbols that are used but never defined")
-    n.add_argument(
+    nt = sub.add_parser("notation", help="print the paper's notation table: every symbol, its meaning, where it is defined")
+    nt.add_argument("path", help="main.tex or a LaTeX project directory (a PDF works too, with less detail)")
+    nt.add_argument("--format", choices=["markdown", "latex", "csv", "json"], default="markdown")
+    nt.add_argument("--all", action="store_true", help="also list symbols that are used but never defined")
+    nt.add_argument(
         "--sort", choices=["alpha", "appearance"], default="alpha", help="group by alphabet (default) or keep reading order"
     )
-    n.add_argument("-o", "--output", type=Path, help="write to this file instead of the terminal")
+    nt.add_argument("-o", "--output", type=Path, help="write to this file instead of the terminal")
+
+    n = sub.add_parser("numbers", help="helpers for numbers with provenance (\\pfnum)")
+    nsub = n.add_subparsers(dest="numbers_command")
+    k = nsub.add_parser("keys", help="list the keys and values preflight reads from result files")
+    k.add_argument("paths", nargs="+", help="result files or folders")
+    k.add_argument("--grep", help="only keys containing this text")
+    nsub.add_parser("latex", help="print the two LaTeX lines that define \\pfnum and \\pfresults")
 
     sub.add_parser("rules", help="list all rules")
     v = sub.add_parser("venues", help="list or search built-in venues and where their numbers come from")
@@ -92,6 +108,8 @@ def main(argv: list[str] | None = None) -> int:
         for r in all_rules():
             print(f"{r.id}  {r.severity.value:<7} {r.module:<10} {r.name}\n        {r.description}")
         return 0
+    if args.command == "numbers":
+        return run_numbers(args, parser)
     if args.command == "venues":
         return run_venues(args)
     if args.command != "check":
@@ -202,7 +220,10 @@ def run_check(args: argparse.Namespace) -> int:
         print(f"preflight: {e.args[0]}", file=sys.stderr)
         return 2
 
-    ctx = Context(venue=venue, identity=cfg.identity + args.identity, allow_urls=cfg.allow_urls + args.allow_url)
+    numbers = cfg.numbers
+    if args.results:
+        numbers = replace(numbers, results=numbers.results + [ResultSpec(Path(p), origin="--results") for p in args.results])
+    ctx = Context(venue=venue, identity=cfg.identity + args.identity, allow_urls=cfg.allow_urls + args.allow_url, numbers=numbers)
     ignore = set(cfg.ignore) | set(args.ignore)
 
     results = {}
@@ -261,6 +282,27 @@ def run_notation(args: argparse.Namespace) -> int:
     if not rows:
         print("preflight: no symbol definitions found", file=sys.stderr)
     return 0
+
+
+def run_numbers(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
+    if args.numbers_command == "latex":
+        from .numbers.latex import LATEX_SNIPPET
+
+        print(LATEX_SNIPPET)
+        return 0
+    if args.numbers_command != "keys":
+        parser.parse_args(["numbers", "--help"])
+        return 2
+    reg = load_registry([ResultSpec(Path(p)) for p in args.paths])
+    for p in reg.problems:
+        print(f"preflight: {p.message}", file=sys.stderr)
+    rows = [r for r in describe(reg) if not args.grep or args.grep.lower() in r[0].lower()]
+    width = max((len(k) for k, _, _ in rows), default=0)
+    for key, value, _file in rows:
+        print(f"{key:<{width}}  {value}")
+    if not rows and not reg.problems:
+        print("no numeric values found", file=sys.stderr)
+    return 2 if reg.problems else 0
 
 
 if __name__ == "__main__":  # pragma: no cover

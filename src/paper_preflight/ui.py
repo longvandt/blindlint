@@ -61,8 +61,13 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(400, {"error": "empty or too large upload"})
         data = self.rfile.read(length)
         try:
+            # Optional result files travel in front of the paper: X-Results-Length bytes of JSON, then the file.
+            n = int(self.headers.get("X-Results-Length", "0") or 0)
+            results = json.loads(data[:n]) if n else []
+            data = data[n:]
             filename = unquote(self.headers.get("X-Filename", "paper.pdf"))
             options = json.loads(unquote(self.headers.get("X-Options", "{}")))
+            options["results"] = results
             self._json(200, run_check(data, Path(filename).name, options))
         except (ValueError, KeyError, LoadError) as e:
             msg = e.args[0] if e.args else str(e)
@@ -107,6 +112,7 @@ h1{font-size:22px;margin:0 0 4px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 @media (max-width:600px){.grid{grid-template-columns:1fr}}
 label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+input[type=file]{padding:6px}
 select,input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit}
 .full{grid-column:1/-1}
 .combo{position:relative}
@@ -178,6 +184,10 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}
       <div class="full">
         <label for="allow">Links that are not yours (comma-separated, optional)</label>
         <input id="allow" placeholder="github.com/pytorch/">
+      </div>
+      <div class="full">
+        <label for="resultFiles">Result files for <code>\pfnum</code> numbers in a .tex (optional: JSON, JSONL, CSV, TensorBoard event files)</label>
+        <input id="resultFiles" type="file" multiple>
       </div>
     </div>
     <button id="run" disabled>Check paper</button>
@@ -336,7 +346,8 @@ async function check() {
   if (!file) return;
   store.set('pf.identity', $('#identity').value); store.set('pf.allow', $('#allow').value);
   const options = {venue: venueKey, max_pages: $('#maxPages').value || null,
-                   identity: split($('#identity').value), allow_urls: split($('#allow').value)};
+                   identity: split($('#identity').value), allow_urls: split($('#allow').value),
+                   results: await readResults()};
   $('#run').disabled = true; $('#run').textContent = 'Checking…';
   try {
     render(await backend.check(file, options));
@@ -346,6 +357,17 @@ async function check() {
     $('#run').disabled = false; $('#run').textContent = 'Check again';
   }
 }
+
+async function readResults() {
+  const out = [];
+  for (const f of $('#resultFiles').files) {
+    const bytes = new Uint8Array(await f.arrayBuffer());
+    let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    out.push({name: f.name, b64: btoa(bin)});
+  }
+  return out;
+}
+$('#resultFiles').addEventListener('change', () => { if (file) check(); });
 
 function render(data) {
   const n = s => data.findings.filter(f => f.severity === s).length;
@@ -396,8 +418,11 @@ SERVER_BACKEND = """<script>
 const backend = {
   venues: () => fetch('/api/venues').then(r => r.json()),
   async check(file, options) {
-    const r = await fetch('/api/check', {method: 'POST', body: file,
-      headers: {'X-Filename': encodeURIComponent(file.name), 'X-Options': encodeURIComponent(JSON.stringify(options))}});
+    const {results, ...rest} = options;
+    const head = new TextEncoder().encode(results && results.length ? JSON.stringify(results) : '');
+    const r = await fetch('/api/check', {method: 'POST', body: new Blob([head, file]),
+      headers: {'X-Filename': encodeURIComponent(file.name), 'X-Options': encodeURIComponent(JSON.stringify(rest)),
+                'X-Results-Length': String(head.length)}});
     const data = await r.json();
     if (!r.ok) throw new Error(data.error || 'check failed');
     return data;
@@ -461,7 +486,7 @@ def render_page(mode: str, pyodide_url: str = "") -> str:
             PAGE.replace("{{BACKEND}}", SERVER_BACKEND)
             .replace(
                 "{{SUBTITLE}}",
-                "Check a paper for anonymity leaks, page limits and math notation before you submit. "
+                "Check a paper for anonymity leaks, page limits, numbers that disagree and math notation before you submit. "
                 "Your file is checked on this computer and never uploaded anywhere.",
             )
             .replace("{{FOOTER}}", f"paper-preflight {__version__} · running locally")
@@ -470,7 +495,7 @@ def render_page(mode: str, pyodide_url: str = "") -> str:
         PAGE.replace("{{BACKEND}}", PYODIDE_BACKEND.replace("{{PYODIDE_URL}}", pyodide_url))
         .replace(
             "{{SUBTITLE}}",
-            "Check a paper for anonymity leaks, page limits and math notation before you submit. The check runs inside your browser: "
+            "Check a paper for anonymity leaks, page limits, numbers that disagree and math notation before you submit. The check runs inside your browser: "
             'your file is never uploaded. No paper at hand? <a href="#" id="sample">Try a made-up leaky paper</a>. '
             '<a href="https://github.com/longvandt/paper-preflight">Source and CLI on GitHub</a>.',
         )
