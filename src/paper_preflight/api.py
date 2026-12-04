@@ -11,6 +11,7 @@ import tempfile
 from pathlib import Path
 
 from .engine import check_document, skipped_modules
+from .loaders import unpack_zip as _unpack_zip
 from .numbers.results import NumbersSettings, ResultSpec
 from .registry import Context
 from .venues import VENUES, custom_venue, get_venue
@@ -18,37 +19,6 @@ from .venues import VENUES, custom_venue, get_venue
 
 def venues() -> list[dict]:
     return [v.to_dict() for v in VENUES.values()]
-
-
-MAX_ZIP_BYTES = 300 * 1024 * 1024
-MAX_ZIP_FILES = 5000
-
-
-def _unpack_zip(data: bytes, dest: Path) -> Path:
-    """Unpack a zipped LaTeX project safely (no absolute paths, no '..', bounded size) and return its root."""
-    import io
-    import zipfile
-
-    try:
-        zf = zipfile.ZipFile(io.BytesIO(data))
-    except zipfile.BadZipFile as e:
-        raise ValueError("That .zip file could not be opened.") from e
-    infos = [i for i in zf.infolist() if not i.is_dir()]
-    if len(infos) > MAX_ZIP_FILES or sum(i.file_size for i in infos) > MAX_ZIP_BYTES:
-        raise ValueError("That .zip file is too large to check here; use the command line instead.")
-    root = dest / "project"
-    for info in infos:
-        name = Path(info.filename)
-        if name.is_absolute() or ".." in name.parts or name.parts[:1] == ("__MACOSX",):
-            continue
-        target = root / name
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(zf.read(info))
-    if not any(root.rglob("*.tex")):
-        raise ValueError("No .tex files in that .zip file.")
-    # A zip of a folder has one top-level directory; check the folder itself.
-    entries = list(root.iterdir())
-    return entries[0] if len(entries) == 1 and entries[0].is_dir() else root
 
 
 def run_check(data: bytes, filename: str, options: dict) -> dict:
