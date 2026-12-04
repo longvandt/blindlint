@@ -1,0 +1,269 @@
+"""A small local web UI: `preflight ui` opens a page where you drop a PDF and see the findings.
+
+The server only listens on 127.0.0.1 and uses the Python standard library. Files are written to a temporary
+file for the duration of one check and deleted right after; nothing is sent anywhere else.
+"""
+
+from __future__ import annotations
+
+import json
+import tempfile
+import threading
+import webbrowser
+from dataclasses import asdict
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import unquote
+
+from . import __version__
+from .engine import check_document
+from .loaders import LoadError
+from .registry import Context
+from .venues import VENUES, custom_venue, get_venue
+
+MAX_UPLOAD = 200 * 1024 * 1024  # 200 MB
+
+
+def run_check(data: bytes, filename: str, options: dict) -> dict:
+    suffix = Path(filename).suffix.lower()
+    if suffix not in (".pdf", ".tex"):
+        raise ValueError("Drop a .pdf (or a single .tex) file.")
+    venue = None
+    if options.get("max_pages"):
+        venue = custom_venue(int(options["max_pages"]))
+    elif options.get("venue"):
+        venue = get_venue(options["venue"])
+    ctx = Context(
+        venue=venue,
+        identity=[s.strip() for s in options.get("identity", []) if s.strip()],
+        allow_urls=[s.strip() for s in options.get("allow_urls", []) if s.strip()],
+    )
+    with tempfile.TemporaryDirectory(prefix="preflight-") as tmp:
+        path = Path(tmp) / f"upload{suffix}"
+        path.write_bytes(data)
+        findings = check_document(path, ctx, set(options.get("ignore", [])))
+    out = []
+    for f in findings:
+        d = f.to_dict()
+        d["file"] = filename
+        d["location"] = str(f.location)
+        out.append(d)
+    return {"file": filename, "venue": venue.name if venue else None, "findings": out}
+
+
+class Handler(BaseHTTPRequestHandler):
+    server_version = f"paper-preflight/{__version__}"
+
+    def log_message(self, fmt, *args):  # keep the terminal quiet
+        pass
+
+    def _send(self, code: int, body: bytes, ctype: str) -> None:
+        self.send_response(code)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _json(self, code: int, obj) -> None:
+        self._send(code, json.dumps(obj, ensure_ascii=False).encode(), "application/json; charset=utf-8")
+
+    def do_GET(self):
+        if self.path in ("/", "/index.html"):
+            self._send(200, PAGE.replace("{{VERSION}}", __version__).encode(), "text/html; charset=utf-8")
+        elif self.path == "/api/venues":
+            self._json(200, [asdict(v) | {"label": f"{v.name} ({v.max_pages} pages)"} for v in VENUES.values()])
+        else:
+            self._send(404, b"not found", "text/plain")
+
+    def do_POST(self):
+        if self.path != "/api/check":
+            return self._send(404, b"not found", "text/plain")
+        # Only accept requests from our own page, so other websites cannot post to this server.
+        host = self.headers.get("Host", "")
+        origin = self.headers.get("Origin")
+        if origin and origin not in (f"http://{host}",):
+            return self._json(403, {"error": "cross-origin request refused"})
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+        except ValueError:
+            length = 0
+        if length <= 0 or length > MAX_UPLOAD:
+            return self._json(400, {"error": "empty or too large upload"})
+        data = self.rfile.read(length)
+        try:
+            filename = unquote(self.headers.get("X-Filename", "paper.pdf"))
+            options = json.loads(unquote(self.headers.get("X-Options", "{}")))
+            self._json(200, run_check(data, Path(filename).name, options))
+        except (ValueError, KeyError, LoadError) as e:
+            msg = e.args[0] if e.args else str(e)
+            self._json(400, {"error": str(msg)})
+
+
+def serve(port: int = 8765, open_browser: bool = True) -> None:
+    server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    url = f"http://127.0.0.1:{server.server_address[1]}/"
+    print(f"paper-preflight UI running at {url}  (files stay on this computer; Ctrl+C to stop)")
+    if open_browser:
+        threading.Timer(0.5, lambda: webbrowser.open(url)).start()
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nstopped")
+    finally:
+        server.server_close()
+
+
+PAGE = r"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>paper-preflight</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--fg:#1d1d1f;--muted:#6b6b70;--line:#e3e3e0;--accent:#2b59c3;
+--err:#c4314b;--errbg:#fdecef;--warn:#a35f00;--warnbg:#fff4e0;--info:#2b59c3;--infobg:#eaf0fd;--ok:#1d7a46;--okbg:#e6f5ec}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--card:#1d1d20;--fg:#ececee;--muted:#9a9aa2;--line:#2e2e33;
+--accent:#7fa2ff;--err:#ff7b8d;--errbg:#3a1d23;--warn:#ffb54d;--warnbg:#382a14;--info:#7fa2ff;--infobg:#1c2440;--ok:#5fd18f;--okbg:#16301f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
+#drop{border:2px dashed var(--line);border-radius:12px;padding:36px 16px;text-align:center;cursor:pointer;transition:.15s}
+#drop.hover{border-color:var(--accent);background:var(--infobg)}
+#drop strong{display:block;font-size:16px;margin-bottom:4px}
+#drop span{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+@media (max-width:600px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+select,input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit}
+.full{grid-column:1/-1}
+button{margin-top:16px;padding:10px 18px;border:0;border-radius:8px;background:var(--accent);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+.summary{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.pill{padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.error{color:var(--err);background:var(--errbg)}.warning{color:var(--warn);background:var(--warnbg)}
+.info{color:var(--info);background:var(--infobg)}.ok{color:var(--ok);background:var(--okbg)}
+.f{border-top:1px solid var(--line);padding:12px 0}
+.f:first-of-type{border-top:0}
+.head{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.rule{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted)}
+.loc{font-size:12px;color:var(--muted)}
+.msg{font-weight:600;word-break:break-word}
+.snip{margin:6px 0 0;padding:6px 10px;border-left:3px solid var(--line);color:var(--muted);font-size:13px;word-break:break-word}
+.hint{margin-top:6px;font-size:13px}
+.err-box{color:var(--err)}
+footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+  <h1>paper-preflight</h1>
+  <p class="sub">Check a paper for anonymity leaks and page limits before you submit. Your file is checked on this computer and never uploaded anywhere.</p>
+
+  <div class="card">
+    <div id="drop" tabindex="0" role="button" aria-label="Choose a PDF">
+      <strong id="dropTitle">Drop your PDF here</strong>
+      <span id="dropSub">or click to choose a file (.pdf, or a single .tex)</span>
+      <input id="file" type="file" accept=".pdf,.tex" hidden>
+    </div>
+    <div class="grid">
+      <div>
+        <label for="venue">Venue</label>
+        <select id="venue"><option value="">No page check</option></select>
+      </div>
+      <div>
+        <label for="maxPages">Or a custom page limit</label>
+        <input id="maxPages" type="number" min="1" placeholder="e.g. 9">
+      </div>
+      <div class="full">
+        <label for="identity">Your names, affiliations, handles (comma-separated, optional)</label>
+        <input id="identity" placeholder="Jane Doe, Example University, janedoe">
+      </div>
+      <div class="full">
+        <label for="allow">Links that are not yours (comma-separated, optional)</label>
+        <input id="allow" placeholder="github.com/pytorch/">
+      </div>
+    </div>
+    <button id="run" disabled>Check paper</button>
+  </div>
+
+  <div id="results"></div>
+  <footer>paper-preflight {{VERSION}} · running locally</footer>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let file = null;
+
+fetch('/api/venues').then(r => r.json()).then(vs => {
+  for (const v of vs) { const o = document.createElement('option'); o.value = v.key; o.textContent = v.label; $('#venue').appendChild(o); }
+  $('#venue').value = store.get('pf.venue') || '';
+});
+$('#identity').value = store.get('pf.identity') || '';
+$('#allow').value = store.get('pf.allow') || '';
+
+function pick(f) {
+  if (!f) return;
+  file = f;
+  $('#dropTitle').textContent = f.name;
+  $('#dropSub').textContent = (f.size / 1024 / 1024).toFixed(2) + ' MB · click to choose another file';
+  $('#run').disabled = false;
+  check();
+}
+const drop = $('#drop');
+drop.addEventListener('click', () => $('#file').click());
+drop.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') $('#file').click(); });
+$('#file').addEventListener('change', e => pick(e.target.files[0]));
+['dragenter','dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('hover'); }));
+['dragleave','drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('hover'); }));
+drop.addEventListener('drop', e => pick(e.dataTransfer.files[0]));
+$('#run').addEventListener('click', check);
+
+const split = s => s.split(',').map(x => x.trim()).filter(Boolean);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+async function check() {
+  if (!file) return;
+  store.set('pf.venue', $('#venue').value); store.set('pf.identity', $('#identity').value); store.set('pf.allow', $('#allow').value);
+  const options = {venue: $('#venue').value, max_pages: $('#maxPages').value || null,
+                   identity: split($('#identity').value), allow_urls: split($('#allow').value)};
+  $('#run').disabled = true; $('#run').textContent = 'Checking…';
+  try {
+    const r = await fetch('/api/check', {method: 'POST', body: file,
+      headers: {'X-Filename': encodeURIComponent(file.name), 'X-Options': encodeURIComponent(JSON.stringify(options))}});
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || 'check failed');
+    render(data);
+  } catch (e) {
+    $('#results').innerHTML = `<div class="card err-box">${esc(e.message)}</div>`;
+  } finally {
+    $('#run').disabled = false; $('#run').textContent = 'Check again';
+  }
+}
+
+function render(data) {
+  const n = s => data.findings.filter(f => f.severity === s).length;
+  const [e, w] = [n('error'), n('warning')];
+  let html = `<div class="card"><div class="summary">`;
+  if (!e && !w) html += `<span class="pill ok">No problems found</span>`;
+  if (e) html += `<span class="pill error">${e} error${e > 1 ? 's' : ''}</span>`;
+  if (w) html += `<span class="pill warning">${w} warning${w > 1 ? 's' : ''}</span>`;
+  html += `<span class="loc">${esc(data.file)}${data.venue ? ' · ' + esc(data.venue) : ''}</span></div>`;
+  for (const f of data.findings) {
+    html += `<div class="f"><div class="head"><span class="pill ${f.severity}">${f.severity}</span>
+      <span class="msg">${esc(f.message)}</span></div>
+      <div class="head"><span class="rule">${esc(f.rule)}</span><span class="loc">${esc(f.location)}</span></div>
+      ${f.snippet ? `<div class="snip">${esc(f.snippet)}</div>` : ''}
+      ${f.hint ? `<div class="hint">💡 ${esc(f.hint)}</div>` : ''}</div>`;
+  }
+  if (!data.venue) html += `<p class="loc">Pick a venue to also check the page limit.</p>`;
+  html += `</div>`;
+  $('#results').innerHTML = html;
+}
+</script>
+</body>
+</html>
+"""

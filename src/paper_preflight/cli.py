@@ -49,6 +49,10 @@ def build_parser() -> argparse.ArgumentParser:
     )
     c.add_argument("--show-info", action="store_true", help="also show notes such as the page count")
 
+    u = sub.add_parser("ui", help="open a local web page: drop a PDF, pick a venue, see the findings")
+    u.add_argument("--port", type=int, default=8765)
+    u.add_argument("--no-browser", action="store_true", help="do not open a browser window")
+
     sub.add_parser("rules", help="list all rules")
     sub.add_parser("venues", help="list built-in venues and where their numbers come from")
     return p
@@ -57,6 +61,11 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    if args.command == "ui":
+        from .ui import serve
+
+        serve(port=args.port, open_browser=not args.no_browser)
+        return 0
     if args.command == "rules":
         for r in all_rules():
             print(f"{r.id}  {r.severity.value:<7} {r.module:<10} {r.name}\n        {r.description}")
