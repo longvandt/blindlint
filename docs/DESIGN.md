@@ -54,6 +54,7 @@ match maps straight back to a location.
 | ANON008 | error | PDF | Names or affiliations above the abstract on page 1 (no identity terms needed) |
 | PAGE001 | error | PDF | Main text longer than the venue allows |
 | PAGE002 | per venue | both | Required sections missing (ACL "Limitations", NeurIPS checklist) |
+| PAGE003 | error | PDF | Whole PDF longer than the venue's total cap, references included |
 | NUM001 | error | LaTeX | `\pfnum` value differs from its result at the printed precision |
 | NUM002 | error | LaTeX | `\pfnum` key missing from the result files, or ambiguous |
 | NUM003 | warning | LaTeX | Truncated or double-rounded value |
@@ -68,8 +69,15 @@ Appendix, plus per-venue ones like Limitations or Ethics Statement). If the text
 is short (under 300 letters), that page is not counted. This is a heuristic; it is reported with the heading it
 used so the author can check it.
 
-Venues live in `venues.py` under plain names (`iclr`, `neurips`, `acl`), each with `rules_year`, `source` (official URL) and `checked` (date). Numbers in v0.1 were read from
-the official ICLR 2027, ICML 2027, CVPR 2027 and ARR pages and the NeurIPS 2026 template on 2026-12-04.
+Venues are data, one TOML file per venue in `src/paper_preflight/venues/data/`, so people can add one without
+writing Python. The loader checks each file against a strict schema (unknown keys, bad types, missing `source`,
+duplicate aliases all fail), and CI runs `preflight venues --validate` and checks that `docs/VENUES.md` matches
+`preflight venues --markdown`. Each file has `rules_year`, `review` (double-blind, single-blind or open), `source`
+(official URL) and `checked` (date); a file without `checked` is shown as unverified everywhere. Optional
+`max_total_pages` caps the whole PDF (PAGE003), and `appendix_counts` stops appendices from ending the main text.
+A single-blind venue switches off the anonymity module. Search (`preflight venues QUERY`, the web picker, and
+"did you mean" on a wrong `--venue`) ranks exact key or alias, then prefix, then phrase or all-words match over
+names, full names and fields, then close spellings.
 
 ## Output
 

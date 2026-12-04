@@ -1,0 +1,9 @@
+name = "KDD"
+full_name = "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (research track)"
+fields = ["data-mining", "ml"]
+rules_year = "2027"
+review = "double-blind"
+max_pages = 8
+source = "https://kdd2027.kdd.org/research-track-call-for-papers/"
+checked = "2026-12-04"
+notes = "8 content pages, then references and an optional appendix with no page limit. Reviewers are not required to read past page 8."

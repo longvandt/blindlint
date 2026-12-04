@@ -8,17 +8,16 @@ from __future__ import annotations
 import base64
 import json
 import tempfile
-from dataclasses import asdict
 from pathlib import Path
 
-from .engine import check_document
+from .engine import check_document, skipped_modules
 from .numbers.results import NumbersSettings, ResultSpec
 from .registry import Context
 from .venues import VENUES, custom_venue, get_venue
 
 
 def venues() -> list[dict]:
-    return [asdict(v) | {"label": v.label} for v in VENUES.values()]
+    return [v.to_dict() for v in VENUES.values()]
 
 
 def run_check(data: bytes, filename: str, options: dict) -> dict:
@@ -46,7 +45,13 @@ def run_check(data: bytes, filename: str, options: dict) -> dict:
         d["file"] = filename
         d["location"] = str(f.location)
         out.append(d)
-    return {"file": filename, "venue": venue.label if venue else None, "findings": out}
+    return {
+        "file": filename,
+        "venue": venue.label if venue else None,
+        "venue_info": venue.to_dict() if venue else None,
+        "skipped": sorted(skipped_modules(ctx)),
+        "findings": out,
+    }
 
 
 def _write_results(folder: Path, results: list) -> list[ResultSpec]:

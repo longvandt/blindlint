@@ -115,6 +115,18 @@ label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
 input[type=file]{padding:6px}
 select,input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit}
 .full{grid-column:1/-1}
+.combo{position:relative}
+.combo input{padding-right:34px}
+.combo .clear{position:absolute;right:6px;top:27px;margin:0;padding:2px 8px;background:none;color:var(--muted);font-size:18px;line-height:1}
+.combo ul{position:absolute;z-index:10;left:0;right:0;top:100%;margin:4px 0 0;padding:4px;list-style:none;max-height:340px;overflow:auto;
+background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.combo li{padding:6px 8px;border-radius:6px;cursor:pointer}
+.combo li[aria-selected="true"]{background:var(--infobg)}
+.combo li.group{cursor:default;font-size:12px;font-weight:600;color:var(--muted);padding:8px 8px 2px}
+.combo li .meta{display:block;font-size:12px;color:var(--muted)}
+.combo li mark{background:none;color:var(--accent);font-weight:700}
+.tag{font-size:11px;padding:1px 6px;border-radius:999px;margin-left:6px;vertical-align:1px}
+#venueInfo{margin-top:6px}
 button{margin-top:16px;padding:10px 18px;border:0;border-radius:8px;background:var(--accent);color:var(--onaccent);font:inherit;font-weight:600;cursor:pointer}
 button:disabled{opacity:.5;cursor:default}
 .summary{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
@@ -146,9 +158,13 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}
       <input id="file" type="file" accept=".pdf,.tex" hidden>
     </div>
     <div class="grid">
-      <div>
+      <div class="combo">
         <label for="venue">Venue</label>
-        <select id="venue"><option value="">No page check</option></select>
+        <input id="venue" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="venueList"
+          autocomplete="off" spellcheck="false" placeholder="Type to search: iclr, acl, robotics…">
+        <button type="button" class="clear" id="venueClear" aria-label="Clear venue" hidden>×</button>
+        <ul id="venueList" role="listbox" aria-label="Venues" hidden></ul>
+        <div id="venueInfo" class="loc"></div>
       </div>
       <div>
         <label for="maxPages">Or a custom page limit</label>
@@ -163,8 +179,8 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}
         <input id="allow" placeholder="github.com/pytorch/">
       </div>
       <div class="full">
-        <label for="results">Result files for <code>\pfnum</code> numbers in a .tex (optional: JSON, JSONL, CSV, TensorBoard event files)</label>
-        <input id="results" type="file" multiple>
+        <label for="resultFiles">Result files for <code>\pfnum</code> numbers in a .tex (optional: JSON, JSONL, CSV, TensorBoard event files)</label>
+        <input id="resultFiles" type="file" multiple>
       </div>
     </div>
     <button id="run" disabled>Check paper</button>
@@ -180,9 +196,121 @@ const $ = s => document.querySelector(s);
 const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let file = null;
 
+// Venue picker: a search box with a list underneath. Type part of a name, alias, full name or field.
+let venues = [], venueKey = '', active = -1, shown = [];
+const FIELD_NAMES = {ml: 'Machine learning', nlp: 'Natural language processing', cv: 'Computer vision', ai: 'Artificial intelligence',
+  robotics: 'Robotics', speech: 'Speech and signal processing', 'data-mining': 'Data mining', ir: 'Information retrieval and the web',
+  databases: 'Databases', systems: 'Systems', networking: 'Networking', security: 'Security and privacy', se: 'Software engineering',
+  hci: 'Human-computer interaction', graphics: 'Graphics', theory: 'Theory', medical: 'Medical imaging'};
+const norm = s => s.toLowerCase().trim().replace(/[\s_]+/g, '-').replace(/-?(19|20)\d\d(?=$|-)/g, '').replace(/^-+|-+$/g, '');
+
+function similar(a, b) {  // share of characters in common order, like difflib's ratio
+  const m = Array(b.length + 1).fill(0);
+  for (const ca of a) { let prev = 0; for (let j = 1; j <= b.length; j++) { const t = m[j]; m[j] = ca === b[j - 1] ? prev + 1 : Math.max(m[j], m[j - 1]); prev = t; } }
+  return 2 * m[b.length] / (a.length + b.length || 1);
+}
+function searchVenues(query) {
+  const q = norm(query);
+  if (!q) return venues.slice();
+  const terms = q.split('-').filter(Boolean), phrase = terms.join(' ');
+  const out = [];
+  for (const v of venues) {
+    const names = [v.key, ...v.aliases], words = [...names, v.name.toLowerCase(), v.full_name.toLowerCase()].join(' ');
+    const hay = words + ' ' + v.fields.join(' ') + ' ' + v.fields.map(f => (FIELD_NAMES[f] || '').toLowerCase()).join(' ');
+    let score = 0;
+    if (names.includes(q)) score = 100;
+    else if (names.some(n => n.startsWith(q)) || v.name.toLowerCase().startsWith(phrase)) score = 80;
+    else if (words.includes(phrase)) score = 70;
+    else if (terms.every(t => hay.includes(t))) score = terms.some(t => words.includes(t)) ? 60 : 40;
+    else { const c = Math.max(...[...names, v.name.toLowerCase()].map(n => similar(q, n))); if (c >= 0.75) score = c * 30; }
+    if (score) out.push([score, v]);
+  }
+  return out.sort((a, b) => b[0] - a[0] || a[1].name.localeCompare(b[1].name)).map(x => x[1]);
+}
+function highlight(text, query) {
+  const t = esc(text), terms = norm(query).split('-').filter(x => x.length > 1);
+  if (!terms.length) return t;
+  return t.replace(new RegExp('(' + terms.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi'), '<mark>$1</mark>');
+}
+function venueRow(v, i, q) {
+  const tags = (v.verified ? '' : '<span class="tag warning">unverified</span>') + (v.review === 'double-blind' ? '' : `<span class="tag info">${esc(v.review)}</span>`);
+  return `<li role="option" id="vopt${i}" data-i="${i}" aria-selected="${i === active}">${highlight(v.label, q)}${tags}
+    <span class="meta">${highlight(v.full_name, q)}${v.aliases.length ? ' · also ' + highlight(v.aliases.join(', '), q) : ''}</span></li>`;
+}
+function renderList() {
+  const q = $('#venue').value, list = $('#venueList');
+  shown = searchVenues(q);
+  let html = '', i = 0, lastGroup = null;
+  if (!q.trim()) html += `<li class="group">${venues.length} venues · type to filter</li>`;
+  for (const v of shown) {
+    const group = q.trim() ? null : (FIELD_NAMES[v.fields[0]] || v.fields[0]);
+    if (group !== lastGroup && group) html += `<li class="group">${esc(group)}</li>`;
+    lastGroup = group; html += venueRow(v, i++, q);
+  }
+  if (!shown.length) html = `<li class="group">No venue matches “${esc(q)}”. Use a custom page limit instead.</li>`;
+  list.innerHTML = html;
+}
+function sortForBrowsing() {
+  const order = Object.keys(FIELD_NAMES);
+  venues.sort((a, b) => order.indexOf(a.fields[0]) - order.indexOf(b.fields[0]) || a.name.localeCompare(b.name));
+}
+function openList() { active = -1; renderList(); $('#venueList').hidden = false; $('#venue').setAttribute('aria-expanded', 'true'); }
+function closeList() { $('#venueList').hidden = true; $('#venue').setAttribute('aria-expanded', 'false'); $('#venue').removeAttribute('aria-activedescendant'); }
+function setActive(i) {
+  active = Math.max(-1, Math.min(i, shown.length - 1));
+  for (const li of $('#venueList').querySelectorAll('li[role=option]')) li.setAttribute('aria-selected', String(+li.dataset.i === active));
+  const el = document.getElementById('vopt' + active);
+  if (el) { el.scrollIntoView({block: 'nearest'}); $('#venue').setAttribute('aria-activedescendant', el.id); }
+}
+function chooseVenue(v) {
+  const changed = (v ? v.key : '') !== venueKey;
+  venueKey = v ? v.key : '';
+  $('#venue').value = v ? v.label : '';
+  $('#venueClear').hidden = !v;
+  closeList();
+  showVenueInfo(v);
+  store.set('pf.venue', venueKey);
+  if (changed && file) check();
+}
+function showVenueInfo(v) {
+  const box = $('#venueInfo');
+  if (!v) { box.innerHTML = 'No venue picked: page limits are not checked.'; return; }
+  const status = v.verified ? `checked against the <a href="${esc(v.source)}" target="_blank" rel="noopener">official call</a> on ${esc(v.checked)}`
+    : `<strong>unverified</strong>; please check the <a href="${esc(v.source)}" target="_blank" rel="noopener">official call</a>`;
+  const review = v.review === 'single-blind' ? 'Single-blind review: anonymity checks are skipped.' : `Review: ${esc(v.review)}.`;
+  box.innerHTML = `${review} Rules ${status}.${v.notes ? '<br>' + esc(v.notes) : ''}`;
+}
+const venueInput = $('#venue');
+venueInput.addEventListener('focus', () => { venueInput.select(); openList(); });
+venueInput.addEventListener('input', () => { venueKey = ''; $('#venueClear').hidden = !venueInput.value; openList(); if (shown.length) setActive(0); });
+venueInput.addEventListener('keydown', e => {
+  const open = !$('#venueList').hidden;
+  if (e.key === 'ArrowDown') { e.preventDefault(); if (!open) openList(); setActive(active + 1); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+  else if (e.key === 'Enter' && open) { e.preventDefault(); if (shown[active]) chooseVenue(shown[active]); else if (shown.length === 1) chooseVenue(shown[0]); }
+  else if (e.key === 'Escape') { closeList(); }
+});
+venueInput.addEventListener('blur', () => setTimeout(() => {
+  closeList();
+  const v = venues.find(x => x.key === venueKey);
+  if (v) venueInput.value = v.label;
+  else if (venueInput.value.trim()) {
+    const hits = searchVenues(venueInput.value), q = norm(venueInput.value);
+    chooseVenue(hits[0] && (hits.length === 1 || [hits[0].key, ...hits[0].aliases].includes(q)) ? hits[0] : null);
+  }
+  else chooseVenue(null);
+}, 150));
+$('#venueList').addEventListener('mousedown', e => {
+  const li = e.target.closest('li[role=option]');
+  if (li) { e.preventDefault(); chooseVenue(shown[+li.dataset.i]); }
+});
+$('#venueClear').addEventListener('click', () => { chooseVenue(null); venueInput.focus(); });
+
 backend.venues().catch(e => { $('#status').textContent = e.message; return []; }).then(vs => {
-  for (const v of vs) { const o = document.createElement('option'); o.value = v.key; o.textContent = v.label; $('#venue').appendChild(o); }
-  $('#venue').value = store.get('pf.venue') || '';
+  venues = vs; sortForBrowsing();
+  venueInput.placeholder = `Type to search ${venues.length} venues: iclr, acl, robotics…`;
+  const saved = venues.find(v => v.key === store.get('pf.venue'));
+  chooseVenue(saved || null);
 });
 $('#identity').value = store.get('pf.identity') || '';
 $('#allow').value = store.get('pf.allow') || '';
@@ -209,8 +337,8 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;
 
 async function check() {
   if (!file) return;
-  store.set('pf.venue', $('#venue').value); store.set('pf.identity', $('#identity').value); store.set('pf.allow', $('#allow').value);
-  const options = {venue: $('#venue').value, max_pages: $('#maxPages').value || null,
+  store.set('pf.identity', $('#identity').value); store.set('pf.allow', $('#allow').value);
+  const options = {venue: venueKey, max_pages: $('#maxPages').value || null,
                    identity: split($('#identity').value), allow_urls: split($('#allow').value),
                    results: await readResults()};
   $('#run').disabled = true; $('#run').textContent = 'Checking…';
@@ -225,14 +353,14 @@ async function check() {
 
 async function readResults() {
   const out = [];
-  for (const f of $('#results').files) {
+  for (const f of $('#resultFiles').files) {
     const bytes = new Uint8Array(await f.arrayBuffer());
     let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
     out.push({name: f.name, b64: btoa(bin)});
   }
   return out;
 }
-$('#results').addEventListener('change', () => { if (file) check(); });
+$('#resultFiles').addEventListener('change', () => { if (file) check(); });
 
 function render(data) {
   const n = s => data.findings.filter(f => f.severity === s).length;
@@ -250,6 +378,8 @@ function render(data) {
       ${f.hint ? `<div class="hint">💡 ${esc(f.hint)}</div>` : ''}</div>`;
   }
   if (!data.venue) html += `<p class="loc">Pick a venue to also check the page limit.</p>`;
+  if ((data.skipped || []).includes('anonymity')) html += `<p class="loc">${esc(data.venue_info.name)} is single-blind, so anonymity checks were skipped.</p>`;
+  if (data.venue_info && !data.venue_info.verified) html += `<p class="loc">The ${esc(data.venue_info.name)} rules here are unverified. Check them against <a href="${esc(data.venue_info.source)}" target="_blank" rel="noopener">the official call</a>.</p>`;
   html += `</div>`;
   $('#results').innerHTML = html;
 }

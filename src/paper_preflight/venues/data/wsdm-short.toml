@@ -1,0 +1,11 @@
+name = "WSDM (short)"
+full_name = "ACM International Conference on Web Search and Data Mining (short papers)"
+fields = ["ir", "data-mining"]
+rules_year = "2027"
+review = "double-blind"
+max_pages = 4
+appendix_counts = true
+exempt_headings = ["Ethical Considerations", "Ethics Statement"]
+source = "https://wsdm-conference.org/2027/cfsp.html"
+checked = "2026-12-04"
+notes = "4 pages including appendices; references and the ethical considerations section are excluded."

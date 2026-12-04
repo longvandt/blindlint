@@ -1,0 +1,8 @@
+name = "IUI"
+full_name = "ACM Conference on Intelligent User Interfaces"
+fields = ["hci", "ai"]
+rules_year = "2027"
+review = "double-blind"
+source = "https://iui.acm.org/2027/call-for-papers/"
+checked = "2026-12-04"
+notes = "No page limit; stay within about 8,000 words, and explain the length in a note if the paper is over 10,000. Acknowledgements must be removed or anonymized for review."

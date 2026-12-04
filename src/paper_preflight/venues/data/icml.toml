@@ -1,0 +1,10 @@
+name = "ICML"
+full_name = "International Conference on Machine Learning"
+fields = ["ml"]
+rules_year = "2027"
+review = "double-blind"
+max_pages = 8
+exempt_headings = ["Impact Statement", "AI Disclosure Statement"]
+source = "https://icml.cc/Conferences/2027/CallForPapers"
+checked = "2026-12-04"
+notes = "8 pages; references, impact statement and appendices are unlimited. One extra page at camera-ready."

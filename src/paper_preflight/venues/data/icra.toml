@@ -1,0 +1,11 @@
+name = "ICRA"
+full_name = "IEEE International Conference on Robotics and Automation"
+fields = ["robotics"]
+rules_year = "2027"
+review = "double-blind"
+max_pages = 8
+max_total_pages = 8
+appendix_counts = true
+source = "https://2027.ieee-icra.org/?p=1964"
+checked = "2026-12-04"
+notes = "8 pages for the complete paper: text, figures, acknowledgement and references. Review is double-anonymous under the RAS rules."

@@ -1,0 +1,7 @@
+name = "MICRO"
+full_name = "IEEE/ACM International Symposium on Microarchitecture"
+fields = ["systems"]
+review = "double-blind"
+max_pages = 11
+source = "https://www.microarch.org/"
+notes = "Unverified: taken from earlier calls (11 pages excluding references, double-blind). Check the current call."

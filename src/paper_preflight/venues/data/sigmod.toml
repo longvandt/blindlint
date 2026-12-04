@@ -1,0 +1,10 @@
+name = "SIGMOD"
+full_name = "ACM SIGMOD International Conference on Management of Data (research track)"
+fields = ["databases"]
+rules_year = "2027"
+review = "double-blind"
+max_pages = 12
+appendix_counts = true
+source = "https://2027.sigmod.org/calls_papers_sigmod_research.shtml"
+checked = "2026-12-04"
+notes = "12 pages plus unlimited pages of references. An appendix goes in a separate PDF, so anything else after page 12 counts."
