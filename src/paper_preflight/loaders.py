@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from pathlib import Path
 
 from .model import Document
@@ -44,7 +45,7 @@ def load_pdf(path: Path) -> Document:
     links: list[tuple[int, str]] = []
     for i, page in enumerate(reader.pages, start=1):
         try:
-            pages.append(page.extract_text() or "")
+            pages.append(fix_accents(page.extract_text() or ""))
         except Exception:
             pages.append("")
         links.extend((i, uri) for uri in _page_uris(page))
@@ -65,6 +66,34 @@ def load_pdf(path: Path) -> Document:
         pass
 
     return Document(path=path, kind="pdf", pages=pages, metadata=metadata, xmp=xmp, links=links)
+
+
+# pdfTeX with OT1 fonts draws accents as separate glyphs, so text extraction gives "Sch¨olkopf" and "Franc ¸ois".
+_SPACING_TO_COMBINING = {
+    "\u00a8": "\u0308",  # diaeresis
+    "\u00b4": "\u0301",  # acute
+    "\u02c6": "\u0302",  # circumflex
+    "\u02dc": "\u0303",  # tilde
+    "\u02c7": "\u030c",  # caron
+    "\u02da": "\u030a",  # ring
+    "\u02dd": "\u030b",  # double acute
+    "\u00b8": "\u0327",  # cedilla (follows its letter)
+}
+_ACCENT_BEFORE_RE = re.compile("([\u00a8\u00b4\u02c6\u02dc\u02c7\u02da\u02dd])\\s?([A-Za-z\u0131])")
+_CEDILLA_AFTER_RE = re.compile("([cCsStT])\\s?\u00b8")
+
+
+def fix_accents(text: str) -> str:
+    """Join stray accent glyphs to their letter: "Sch¨olkopf" -> "Schölkopf", "Franc ¸ois" -> "François"."""
+    if not any(ch in text for ch in "\u00a8\u00b4\u02c6\u02dc\u02c7\u02da\u02dd\u00b8"):
+        return text
+
+    def join(acc: str, letter: str) -> str:
+        return unicodedata.normalize("NFC", letter.replace("\u0131", "i") + _SPACING_TO_COMBINING[acc])
+
+    text = _CEDILLA_AFTER_RE.sub(lambda m: join("\u00b8", m.group(1)), text)
+    text = _ACCENT_BEFORE_RE.sub(lambda m: join(m.group(1), m.group(2)), text)
+    return text
 
 
 def _page_uris(page) -> list[str]:

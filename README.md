@@ -90,13 +90,35 @@ so it fits in a Makefile or a pre-submit script. `--format json` gives machine-r
 | ANON001 | error | Author name in the PDF metadata or XMP (hyperref's `pdfusetitle` does this) |
 | ANON002 | warning | Acknowledgements or funding sections, "supported by…", grant numbers, "we thank…" |
 | ANON003 | warning | Links to your GitHub/GitLab/Hugging Face account, personal pages, or file hosts that log visitors (Dropbox, Google Drive), including links hidden behind `\href` text |
-| ANON004 | warning | First-person self-citation: "our previous work [12]", "we previously proposed", "this extends our…" |
+| ANON004 | warning | First-person self-citation: "our previous work [12]", "we previously proposed X [3]", "this builds on our prior work" |
 | ANON005 | error | Email addresses, including `{alice,bob}@lab.org` |
 | ANON006 | error | LaTeX template in final/preprint mode: `[final]{neurips_2026}`, `\iclrfinalcopy`, `[accepted]{icml2027}` |
 | ANON007 | error | Your own names, affiliations or handles anywhere: text, links, metadata |
 | ANON008 | error | Author names or affiliations printed above the abstract on page 1, found without any `--identity` terms |
 | PAGE001 | error | Main text over the venue's page limit |
 | PAGE002 | per venue | Required sections missing, such as "Limitations" for ACL Rolling Review |
+
+## Accuracy
+
+Tested on 59 papers accepted at ICLR 2025, NeurIPS 2024 and ICML 2024. Each was checked twice: the camera-ready
+PDF from arXiv, which shows the authors, and the same LaTeX source rebuilt in the template's review mode, which is
+what the authors would have submitted. Every finding on the review-mode builds was read and labelled by hand.
+
+| Check | Result |
+|---|---|
+| Author block on page 1 (ANON008) | caught on 59 of 59 camera-ready PDFs, 0 false alarms on the 59 anonymous builds |
+| Author in PDF metadata (ANON001) | 0 false alarms on the anonymous builds |
+| Acknowledgements and funding (ANON002) | 113 findings, all real |
+| Identifying links (ANON003) | 42 findings, 34 real (81%); the rest are links to other people's code or published projects |
+| Emails (ANON005) | 1 finding, real |
+| Self-citation (ANON004) | 0 findings, so no false alarms but recall is untested |
+| End of main text (PAGE001) | found on 59 of 59 camera-ready PDFs and 58 of 59 anonymous builds |
+
+Switching the template to review mode was not enough for 52 of the 59 papers: the anonymous build still had an
+acknowledgements section, a link to the authors' GitHub, or an email.
+
+Method, per-paper results and the labels: [eval/](eval/results.md). To rerun it: `python eval/evaluate.py collect`,
+`build`, then `run` (needs TeX Live; downloads about 2 GB of PDFs and sources from arXiv, which is not committed).
 
 ## Venues
 
@@ -160,7 +182,7 @@ Keep `identity` terms in `preflight.toml` in a private repo rather than in workf
 - **numbers**: every number in a results table traced back to an experiment log, with CI failing when they drift.
 - **notation**: symbols used before they are defined, or one symbol with two meanings; an auto-generated notation table.
 - **citations**: references that do not exist (opt-in, needs the network).
-- More venues and a corpus of real submissions for testing.
+- More venues, and a larger test set (OpenReview submissions, ACL and CVPR templates).
 
 Design notes and prior art: [docs/DESIGN.md](docs/DESIGN.md). New rules plug in through an entry point, so modules
 can live in separate packages.
