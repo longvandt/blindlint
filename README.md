@@ -28,6 +28,7 @@ Python 3.10 or newer.
 preflight check paper.pdf --venue iclr --identity "Your Name" --identity "Your University"
 preflight check paper/                     # a LaTeX project folder (finds main.tex)
 preflight check paper.pdf paper/main.tex   # both at once
+preflight check paper/ --diff              # preview the automatic fixes; --fix applies them
 preflight notation paper/                  # the notation table: every symbol, its meaning, where it is defined
 preflight venues robotics                  # search the built-in venues (name, alias, full name or field)
 preflight rules                            # every check, with its ID
@@ -121,6 +122,33 @@ so it fits in a Makefile or a pre-submit script. `--format json` gives machine-r
 
 NUM006 and NUM007 need no setup and also work on PDFs (NUM006) or LaTeX tables (NUM007). The others are opt-in:
 see [Numbers that match your results](#numbers-that-match-your-results).
+
+## Automatic fixes
+
+Some findings have exactly one right answer. `--diff` shows those fixes as a diff and changes nothing; `--fix`
+writes them and then checks again, so the report lists only what is left for you.
+
+```bash
+preflight check paper/ --diff          # preview
+preflight check paper/ --fix           # apply
+preflight check paper.pdf --fix        # PDFs: blank the Author field (the file is rewritten, pages and links kept)
+```
+
+| Rule | What `--fix` does |
+|---|---|
+| ANON001 | Blanks the PDF's Author field and drops the XMP packet that names the creators |
+| ANON002 | Comments out the Acknowledgements/Funding section, with a note to restore it at camera-ready |
+| ANON006 | Removes `[final]`, `[preprint]`, `[accepted]` from the template (and adds `[review]` for ACL and CVPR styles, which need it); comments out a lone `\iclrfinalcopy` line |
+| NOT008 | `\mathbf{\theta}` → `\bm{\theta}` (or `\boldsymbol{\theta}` when `bm` is not loaded) |
+| NUM003 | A truncated or double-rounded `\pfnum` value → the correctly rounded one |
+
+Two more fixes change wording or trust your result files over the paper, so they also need `--unsafe-fixes`:
+ANON004 rewrites "our previous work [12]" as "prior work [12]", and NUM001 copies the result file's value into a
+`\pfnum` that disagrees with it. `preflight rules` marks every rule that can be fixed.
+
+Fixes never touch commented-out text, keep your line endings, and skip files that are not UTF-8. Emails, names,
+links and funding sentences in running text are left for you: there is no safe automatic answer for them. Commit
+or back up your sources before `--fix`, as with any tool that rewrites files.
 
 ## Math notation
 

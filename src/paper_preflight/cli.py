@@ -57,6 +57,18 @@ def build_parser() -> argparse.ArgumentParser:
         help="exit with status 1 when findings at this level or above exist (default: error)",
     )
     c.add_argument("--show-info", action="store_true", help="also show notes such as the page count")
+    c.add_argument(
+        "--fix",
+        action="store_true",
+        help="fix what has one right answer (template mode, acknowledgements, PDF author metadata, rounding), then check again",
+    )
+    c.add_argument("--diff", action="store_true", help="show the fixes --fix would make as a diff, and change nothing")
+    c.add_argument(
+        "--unsafe-fixes",
+        action="store_true",
+        help='with --fix or --diff, also reword self-citations ("our previous work" -> "prior work") and copy result-file '
+        "values into mismatched \\pfnum",
+    )
 
     u = sub.add_parser("ui", help="open a local web page: drop a PDF, pick a venue, see the findings")
     u.add_argument("--port", type=int, default=8765)
@@ -105,8 +117,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "notation":
         return run_notation(args)
     if args.command == "rules":
+        from .fix import FIXERS
+
         for r in all_rules():
-            print(f"{r.id}  {r.severity.value:<7} {r.module:<10} {r.name}\n        {r.description}")
+            fx = FIXERS.get(r.id)
+            tag = "" if fx is None else ("  [--fix]" if fx.safe else "  [--unsafe-fixes]")
+            print(f"{r.id}  {r.severity.value:<7} {r.module:<10} {r.name}{tag}\n        {r.description}")
         return 0
     if args.command == "numbers":
         return run_numbers(args, parser)
@@ -226,6 +242,11 @@ def run_check(args: argparse.Namespace) -> int:
     ctx = Context(venue=venue, identity=cfg.identity + args.identity, allow_urls=cfg.allow_urls + args.allow_url, numbers=numbers)
     ignore = set(cfg.ignore) | set(args.ignore)
 
+    if args.fix or args.diff:
+        changed = run_fixes(args, ctx, ignore)
+        if args.diff:
+            return 1 if changed else 0
+
     results = {}
     load_failed = False
     for path in args.paths:
@@ -261,6 +282,45 @@ def run_check(args: argparse.Namespace) -> int:
     threshold = Severity.ERROR.rank if args.fail_on == "error" else Severity.WARNING.rank
     worst = max((f.severity.rank for fs in results.values() for f in fs), default=-1)
     return 1 if worst >= threshold else 0
+
+
+def run_fixes(args: argparse.Namespace, ctx: Context, ignore: set[str]) -> bool:
+    """Apply (--fix) or print (--diff) the automatic fixes. Returns whether anything would change."""
+    from .fix import plan_fixes
+
+    changed = False
+    for path in args.paths:
+        try:
+            plan = plan_fixes(path, ctx, ignore, unsafe=args.unsafe_fixes)
+        except LoadError:
+            continue  # the check below reports it
+        changed |= plan.changed
+        verb = "would fix" if args.diff else "fixed"
+        if args.diff:
+            sys.stdout.write(plan.diff())
+        elif plan.changed:
+            try:
+                plan.write()
+            except Exception as e:  # never leave a half-written paper without saying so
+                print(f"preflight: could not write fixes for {path}: {e}", file=sys.stderr)
+                continue
+        if plan.applied:
+            print(
+                f"preflight: {verb} {len(plan.applied)} issue{'s' if len(plan.applied) != 1 else ''} in {path}", file=sys.stderr
+            )
+            for a in plan.applied:
+                where = f"{a.file}:{a.line}" if a.line else a.file
+                print(f"  {a.rule_id}  {where}  {a.note}", file=sys.stderr)
+        if plan.unsafe_skipped and not args.unsafe_fixes:
+            n = plan.unsafe_skipped
+            print(
+                f"preflight: {n} more fix{'es' if n != 1 else ''} in {path} need --unsafe-fixes "
+                "(they reword sentences or trust result files over the paper)",
+                file=sys.stderr,
+            )
+    if not changed:
+        print("preflight: nothing to fix automatically", file=sys.stderr)
+    return changed
 
 
 def run_notation(args: argparse.Namespace) -> int:
