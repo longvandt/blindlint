@@ -1,6 +1,6 @@
 # paper-preflight design
 
-Status: v0.1, December 2026.
+Status: v0.2 (numbers module), December 2026.
 
 ## Goal
 
@@ -20,6 +20,8 @@ uploads the paper to a server. Everything runs locally.
 | [google-research/arxiv-latex-cleaner](https://github.com/google-research/arxiv-latex-cleaner) (≈7.2k stars) | Removes comments and unused files from LaTeX before arXiv upload | Cleans source; does not report identity leaks in the PDF |
 | Small 2026 projects: `papercheck` (two repos), `submission-check`, `paperkit-engines`, `Paper-Cleaner` (0–7 stars each) | LaTeX linters or Claude Code skills with some anonymity checks | No traction, mostly LaTeX-only or tied to one AI tool, no venue rules with sources |
 | Citation checkers: `RefExists`, `diogenes`, `citepilot` | Detect fabricated references | Single purpose; a possible later module or integration |
+| Results-into-LaTeX pipelines: [PaperOps](https://github.com/RAIL-group/paperops-demo), [Reproducible Science with LaTeX](https://arxiv.org/abs/2010.01482), the "never transcribe numbers again" macro pattern, [Re-Pro](https://github.com/FMatti/Re-Pro) | Generate `\newcommand` macros or whole tables from experiment code | Only help if the paper is written that way from the start; nothing checks a hand-edited paper, or the PDF, against the logs |
+| [statcheck](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7540394/) | Recomputes p-values from reported test statistics (psychology, APA style) | Internal statistics only; no link to result files, not for ML metrics |
 
 Research backs the problem: [De-anonymization of authors through arXiv submissions](https://arxiv.org/abs/2007.00177)
 and [Hidden Secrets in the arXiv (2026)](https://arxiv.org/abs/2604.20927) document how often submissions and
@@ -53,6 +55,14 @@ match maps straight back to a location.
 | PAGE001 | error | PDF | Main text longer than the venue allows |
 | PAGE002 | per venue | both | Required sections missing (ACL "Limitations", NeurIPS checklist) |
 | PAGE003 | error | PDF | Whole PDF longer than the venue's total cap, references included |
+| NUM001 | error | LaTeX | `\pfnum` value differs from its result at the printed precision |
+| NUM002 | error | LaTeX | `\pfnum` key missing from the result files, or ambiguous |
+| NUM003 | warning | LaTeX | Truncated or double-rounded value |
+| NUM004 | warning | LaTeX | One key printed with values that cannot both round from the same result |
+| NUM005 | warning | LaTeX | Untraced decimal numbers in tables (only once `\pfnum` is used, or `require_tables`) |
+| NUM006 | warning | both | Abstract number that the body only has in a near, inconsistent form |
+| NUM007 | warning | LaTeX | Table column where a few values have fewer decimals than the rest |
+| NUM008 | error | LaTeX | Missing or unreadable result file, malformed `\pfnum`; warning when `\pfnum` is used with no result files |
 
 Page counting: the main text ends at the first heading, alone on its line, that the venue exempts (References,
 Appendix, plus per-venue ones like Limitations or Ethics Statement). If the text before that heading on its page
@@ -93,14 +103,41 @@ numbers = "my_package.numbers_rules"
 
 Planned modules use the same interface:
 
-- **numbers (NUM…)**: the user marks values in LaTeX (`\pfnum{acc.test}{93.4}` or a table macro) and points at log
-  files (JSON/CSV/TensorBoard). The rule loads the logs, resolves each key, and fails if the printed value differs
-  beyond the stated rounding. Needs `Context` to carry a log path, added as a config section.
+- **numbers (NUM…)**: implemented in v0.2, see below.
 - **notation (NOT…)**: parse math spans from LaTeX, build a symbol table from definitions ("let $x$ denote…",
   `\newcommand`), flag symbols used before definition or defined twice with different meanings, and optionally
   emit a notation table.
 - **citations (CITE…)**: resolve `.bib` entries against Crossref/OpenAlex/arXiv to flag references that do not
   exist. Opt-in because it needs the network.
+
+## Numbers with provenance (v0.2)
+
+Convention: `\pfnum[scale=100,tol=…]{key}{printed}` typesets `printed` (`\providecommand{\pfnum}[3][]{#3}`), and
+`\pfresults[prefix]{path}` names result files relative to the main .tex folder. Result files may also come from
+`--results` or `[numbers] results` in preflight.toml (paths relative to that file). Writing the printed value in the
+source, instead of generating it, keeps the paper compilable without preflight and lets the check say exactly
+what is wrong.
+
+- `numbers/results.py` flattens JSON, JSONL, CSV/TSV and TensorBoard event files into `prefix.key → Decimal`.
+  Series (JSONL, CSV with a step column, event files) give `key` (last) plus `.last/.max/.min/.first`. Lookup
+  tries the full key, then the key without prefix, then case-insensitive, then a unique dotted suffix.
+- `numbers/tfevents.py` decodes TFRecord framing and the few protobuf fields that hold scalars (`simple_value`,
+  and TF2 tensors via `float_val`/`double_val`/`tensor_content`). No TensorFlow, TensorBoard or protobuf
+  dependency, so it also runs in Pyodide. float32 values are read back as the shortest decimal that round-trips.
+- `numbers/values.py` compares with `Decimal`: the printed string sets the precision (`93.40` means two decimals),
+  both half-up and half-even rounding are accepted, and truncation and double rounding get their own warning.
+  Two printed numbers are consistent when their rounding intervals overlap.
+- Consistency checks need no setup. NUM006 extracts the abstract (LaTeX `abstract` environment; in PDFs the text
+  between "Abstract" and "Introduction" on page 1 or 2), keeps numbers with a decimal point and at least three
+  digits that are not relative changes ("by 2.3", "4.7x"), and warns only if no equally precise body number is
+  consistent with it and one lies within three units of its last digit (fractions and percentages are compared
+  both ways). NUM007 only flags values with fewer decimals than the column majority (at least 4 values, 75%
+  agreement), skips header rows above the first `\midrule`/`\hline`, cells that are not a bare number, columns
+  spanning more than two orders of magnitude, and tables that mention hyperparameters.
+- Measured on the 59-paper corpus (camera-ready PDFs and arXiv sources): NUM006 0 warnings from 15 candidate
+  abstract numbers; NUM007 17 warnings in 10 papers, all real mixed-precision values on manual reading.
+- Web UI: result files are sent with the paper (Pyodide: in the options; local server: JSON in front of the file,
+  length in `X-Results-Length`) and `\pfresults` paths are matched to them by file name.
 
 ## Known limits in v0.1
 
