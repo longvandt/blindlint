@@ -36,13 +36,13 @@ def test_page_and_venues(server):
     with urllib.request.urlopen(server + "/") as r:
         assert b"Drop your PDF here" in r.read()
     with urllib.request.urlopen(server + "/api/venues") as r:
-        assert any(v["key"] == "iclr2027" for v in json.loads(r.read()))
+        assert any(v["key"] == "iclr" for v in json.loads(r.read()))
 
 
 def test_check_pdf(server, pdf):
     p = pdf([["Contact jane@uni.edu"], ["References"]], author="Jane Doe")
     status, data = post(server, p.read_bytes(), "my paper.pdf", {"venue": "iclr2027", "identity": ["Jane"]})
-    assert status == 200 and data["file"] == "my paper.pdf" and data["venue"] == "ICLR 2027"
+    assert status == 200 and data["file"] == "my paper.pdf" and data["venue"] == "ICLR (9 pages, 2027 rules)"
     rules = {f["rule"] for f in data["findings"]}
     assert {"ANON001", "ANON005", "ANON007", "PAGE001"} <= rules
 

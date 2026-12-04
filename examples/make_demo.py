@@ -2,7 +2,7 @@
 
     pip install reportlab
     python examples/make_demo.py
-    preflight check examples/leaky-paper.pdf --venue iclr2027 --identity "Riverbend University"
+    preflight check examples/leaky-paper.pdf --venue iclr
 
 All names, links and grant numbers are fictional.
 """
@@ -34,7 +34,8 @@ def main() -> None:
         [
             "Under review as a conference paper at ICLR 2027",
             "Sparse Attention at Scale",
-            "Anonymous authors",
+            "Mira Castellanos, Tomas Okafor",
+            "Riverbend University",
             "Abstract",
             "We extend our previous work [7] on block-sparse attention to million-token contexts.",
             "Code is available at https://github.com/mcastellanos/sparse-scale.",

@@ -72,9 +72,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.command == "venues":
         for v in VENUES.values():
-            print(
-                f"{v.key:<12} {v.name}: {v.max_pages} pages (checked {v.checked})\n             {v.notes}\n             {v.source}"
-            )
+            print(f"{v.key:<12} {v.label}, checked {v.checked}\n             {v.notes}\n             {v.source}")
         return 0
     if args.command != "check":
         parser.print_help()

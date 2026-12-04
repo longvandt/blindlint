@@ -49,6 +49,7 @@ match maps straight back to a location.
 | ANON005 | error | both | Email addresses, including `{a,b}@lab.org` |
 | ANON006 | error | LaTeX | Template in final/preprint mode (`[final]`, `\iclrfinalcopy`, …) |
 | ANON007 | error | both | User-supplied identity terms (names, affiliations, handles) anywhere, including metadata and links |
+| ANON008 | error | PDF | Names or affiliations above the abstract on page 1 (no identity terms needed) |
 | PAGE001 | error | PDF | Main text longer than the venue allows |
 | PAGE002 | per venue | both | Required sections missing (ACL "Limitations", NeurIPS checklist) |
 
@@ -57,7 +58,7 @@ Appendix, plus per-venue ones like Limitations or Ethics Statement). If the text
 is short (under 300 letters), that page is not counted. This is a heuristic; it is reported with the heading it
 used so the author can check it.
 
-Venues live in `venues.py`, each with `source` (official URL) and `checked` (date). Numbers in v0.1 were read from
+Venues live in `venues.py` under plain names (`iclr`, `neurips`, `acl`), each with `rules_year`, `source` (official URL) and `checked` (date). Numbers in v0.1 were read from
 the official ICLR 2027, ICML 2027, CVPR 2027 and ARR pages and the NeurIPS 2026 template on 2026-12-04.
 
 ## Output

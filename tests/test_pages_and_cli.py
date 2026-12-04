@@ -100,3 +100,13 @@ def test_cli_unknown_venue(pdf, capsys):
 
 def test_cli_missing_file(capsys):
     assert main(["check", "does-not-exist.pdf"]) == 2
+
+
+def test_venue_lookup_by_plain_name_alias_and_year():
+    assert get_venue("ICLR").key == "iclr"
+    assert get_venue("iclr2027").key == "iclr"
+    assert get_venue("ICLR 2027").key == "iclr"
+    assert get_venue("neurips2026").key == "neurips"
+    assert get_venue("arr").key == "acl" and get_venue("acl-long").key == "acl"
+    assert get_venue("emnlp-short").key == "acl-short"
+    assert get_venue("iclr").label == "ICLR (9 pages, 2027 rules)"
