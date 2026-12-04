@@ -157,7 +157,8 @@ After the lookups (`pipeline.py`, one generator for the whole online run, driven
   paper itself), as are titles matching a cited reference (arXiv vs published versions are separate works) and
   errata. Leave-one-out on the eval corpus picked the 0.6 weight over 0 and 1 (eval/related.md).
   About 4 OpenAlex requests per paper, all list queries (metered at $0.0001 each in December 2026).
-- `selfcite.py` (CITE009, offline): names from `identity` that look like people (2-5 capitalised tokens, no
+- `selfcite.py` (CITE009, offline; registered under its own module `self-citation` so it runs and is scored
+  without `--online`): names from `identity` that look like people (2-5 capitalised tokens, no
   institution words), matched against the BibTeX author field or the author part of a printed reference, with
   accents folded. Norm and thresholds from eval/selfcite.py.
 

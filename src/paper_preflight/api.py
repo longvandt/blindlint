@@ -18,44 +18,16 @@ from .citations.refs import references_for
 from .citations.sources import Request, Response, settings_from
 from .engine import check_document, skipped_modules
 from .loaders import load
+from .loaders import unpack_zip as _unpack_zip
 from .numbers.results import NumbersSettings, ResultSpec
 from .registry import Context
+from .score import coverage, readiness
+from .text_report import render_markdown
 from .venues import VENUES, custom_venue, get_venue
 
 
 def venues() -> list[dict]:
     return [v.to_dict() for v in VENUES.values()]
-
-
-MAX_ZIP_BYTES = 300 * 1024 * 1024
-MAX_ZIP_FILES = 5000
-
-
-def _unpack_zip(data: bytes, dest: Path) -> Path:
-    """Unpack a zipped LaTeX project safely (no absolute paths, no '..', bounded size) and return its root."""
-    import io
-    import zipfile
-
-    try:
-        zf = zipfile.ZipFile(io.BytesIO(data))
-    except zipfile.BadZipFile as e:
-        raise ValueError("That .zip file could not be opened.") from e
-    infos = [i for i in zf.infolist() if not i.is_dir()]
-    if len(infos) > MAX_ZIP_FILES or sum(i.file_size for i in infos) > MAX_ZIP_BYTES:
-        raise ValueError("That .zip file is too large to check here; use the command line instead.")
-    root = dest / "project"
-    for info in infos:
-        name = Path(info.filename)
-        if name.is_absolute() or ".." in name.parts or name.parts[:1] == ("__MACOSX",):
-            continue
-        target = root / name
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(zf.read(info))
-    if not any(root.rglob("*.tex")):
-        raise ValueError("No .tex files in that .zip file.")
-    # A zip of a folder has one top-level directory; check the folder itself.
-    entries = list(root.iterdir())
-    return entries[0] if len(entries) == 1 and entries[0].is_dir() else root
 
 
 def run_check(data: bytes, filename: str, options: dict) -> dict:
@@ -94,14 +66,20 @@ def run_check(data: bytes, filename: str, options: dict) -> dict:
     if notation:
         for r in notation["rows"]:
             r["defined_at"] = r["defined_at"].replace(f"upload{suffix}:", f"{filename}:")
-    return {
+    skipped = sorted(skipped_modules(ctx))
+    result = {
         "file": filename,
         "venue": venue.label if venue else None,
         "venue_info": venue.to_dict() if venue else None,
-        "skipped": sorted(skipped_modules(ctx)),
+        "skipped": skipped,
         "findings": out,
+        "readiness": readiness(findings).to_dict(),
+        "coverage": coverage("pdf" if suffix == ".pdf" else "tex", venue, bool(ctx.identity), options.get("ignore", []), skipped),
         "notation": notation,
     }
+    result["report_markdown"] = render_markdown([result])
+    result["report_ai"] = render_markdown([result], for_ai=True)
+    return result
 
 
 def _finding_dicts(findings, filename: str, temp_prefix: str = "") -> list[dict]:
@@ -206,3 +184,33 @@ class CitationSession:
 
 def citation_session(path: str, filename: str) -> CitationSession:
     return CitationSession(path, filename)
+
+
+def add_citation_findings(data: dict, extra: list[dict]) -> dict:
+    """Fold the browser's citation findings into a run_check result: findings, score, coverage and reports."""
+    from .model import Finding, Location, Severity
+
+    rank = {"error": 0, "warning": 1, "info": 2}
+    data = dict(data)
+    data["findings"] = sorted(data["findings"] + extra, key=lambda d: rank.get(d["severity"], 3))
+    objs = [
+        Finding(
+            d["rule"],
+            Severity(d["severity"]),
+            d["message"],
+            Location(d["file"], d.get("page"), d.get("line"), d.get("where")),
+            d.get("snippet"),
+            d.get("hint"),
+        )
+        for d in data["findings"]
+    ]
+    data["readiness"] = readiness(objs).to_dict()
+    data["skipped"] = [m for m in data.get("skipped", []) if m != "citations"]
+    data["coverage"] = [dict(c, status="checked", note="") if c["module"] == "citations" else c for c in data.get("coverage", [])]
+    data["report_markdown"] = render_markdown([data])
+    data["report_ai"] = render_markdown([data], for_ai=True)
+    return data
+
+
+def add_citation_findings_json(data_json: str, extra_json: str) -> str:
+    return json.dumps(add_citation_findings(json.loads(data_json), json.loads(extra_json)), ensure_ascii=False)

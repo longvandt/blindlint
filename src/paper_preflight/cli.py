@@ -9,12 +9,14 @@ from pathlib import Path
 
 from . import __version__
 from .config import ConfigError, find_config, load_config
-from .engine import check_document
+from .engine import check_document, skipped_modules
 from .loaders import LoadError
-from .model import Severity
+from .model import Finding, Severity
 from .numbers.results import ResultSpec, describe, load_registry
 from .registry import Context, all_rules
 from .report import format_github, format_json, format_text
+from .score import report_entry
+from .sources import materialize
 from .venues import FIELDS, VENUES, Venue, VenueFileError, custom_venue, get_venue, load_venue_file, search_venues
 
 
@@ -26,8 +28,14 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--version", action="version", version=f"paper-preflight {__version__}")
     sub = p.add_subparsers(dest="command")
 
-    c = sub.add_parser("check", help="check PDFs, .tex files or LaTeX project folders")
-    c.add_argument("paths", nargs="+", help="paper.pdf, main.tex, refs.bib, or a LaTeX project directory")
+    c = sub.add_parser("check", help="check PDFs, .tex files, LaTeX project folders, .zip files, Git or Overleaf links")
+    c.add_argument(
+        "paths",
+        nargs="*",
+        default=["."],
+        help="paper.pdf, main.tex, refs.bib, a LaTeX project folder or .zip, a Git repository URL, or an Overleaf project link "
+        "(default: the current folder)",
+    )
     c.add_argument("--venue", help=f"venue rules to apply, e.g. iclr, acl, cvpr ({len(VENUES)} built in; see `preflight venues`)")
     c.add_argument("--max-pages", type=int, help="page limit for a venue not in the list")
     c.add_argument(
@@ -49,7 +57,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     c.add_argument("--ignore", action="append", default=[], metavar="RULE", help="skip a rule, e.g. ANON002 (repeatable)")
     c.add_argument("--config", type=Path, help="path to preflight.toml (default: search from the current directory up)")
-    c.add_argument("--format", choices=["text", "json", "github"], default="text")
+    c.add_argument(
+        "--format",
+        choices=["text", "json", "github", "markdown"],
+        default="text",
+        help="markdown prints the full report with the readiness score",
+    )
     c.add_argument(
         "--fail-on",
         choices=["error", "warning", "never"],
@@ -64,13 +77,27 @@ def build_parser() -> argparse.ArgumentParser:
         "(sends reference titles, never the paper)",
     )
     c.add_argument("--no-cache", action="store_true", help="with --online: do not read or write the lookup cache")
+    c.add_argument(
+        "--report",
+        type=Path,
+        metavar="PATH",
+        help="also write the full report as Markdown (score, what lowered it, every finding) to this file",
+    )
+    c.add_argument(
+        "--for-ai",
+        action="store_true",
+        help="with --format markdown or --report: start the report with a request, ready to paste into an AI chat",
+    )
+    c.add_argument("--no-score", action="store_true", help="do not print the readiness score")
 
     u = sub.add_parser("ui", help="open a local web page: drop a PDF, pick a venue, see the findings")
     u.add_argument("--port", type=int, default=8765)
     u.add_argument("--no-browser", action="store_true", help="do not open a browser window")
 
     nt = sub.add_parser("notation", help="print the paper's notation table: every symbol, its meaning, where it is defined")
-    nt.add_argument("path", help="main.tex or a LaTeX project directory (a PDF works too, with less detail)")
+    nt.add_argument(
+        "path", help="main.tex, a LaTeX project folder or .zip, or a Git/Overleaf link (a PDF works too, with less detail)"
+    )
     nt.add_argument("--format", choices=["markdown", "latex", "csv", "json"], default="markdown")
     nt.add_argument("--all", action="store_true", help="also list symbols that are used but never defined")
     nt.add_argument(
@@ -210,28 +237,96 @@ def _venue_block(v: Venue) -> str:
 def run_check(args: argparse.Namespace) -> int:
     try:
         cfg_path = args.config or find_config(Path.cwd())
-        cfg = load_config(cfg_path)
-    except ConfigError as e:
-        print(f"preflight: {e}", file=sys.stderr)
+        ctx, ignore = _check_context(args, load_config(cfg_path))
+    except (ConfigError, KeyError) as e:
+        print(f"preflight: {e.args[0] if isinstance(e, KeyError) else e}", file=sys.stderr)
         return 2
+    venue = ctx.venue
 
+    results = {}
+    entries = {}
+    load_failed = False
+    for path in args.paths:
+        try:
+            with materialize(path) as local:
+                run_ctx, run_ignore = ctx, ignore
+                if cfg_path is None and local != Path(path):
+                    # A cloned repository or unpacked .zip may carry its own preflight.toml.
+                    own = _own_config(local)
+                    if own is not None:
+                        run_ctx, run_ignore = _check_context(args, load_config(own))
+                findings = [_relabel(f, local, path) for f in check_document(local, run_ctx, run_ignore)]
+                kind = "pdf" if local.suffix.lower() == ".pdf" else "tex"
+        except (LoadError, ConfigError) as e:
+            print(f"preflight: {e}", file=sys.stderr)
+            load_failed = True
+            continue
+        except KeyError as e:
+            print(f"preflight: {path}: {e.args[0]}", file=sys.stderr)
+            load_failed = True
+            continue
+        results[path] = findings
+        if run_ctx.progress:
+            print("\r\033[K", end="", file=sys.stderr, flush=True)
+        entries[path] = report_entry(path, findings, run_ctx, kind, run_ignore, skipped_modules(run_ctx))
+    scores = None if args.no_score else {p: e["readiness"] for p, e in entries.items()}
+
+    # related-work suggestions are notes, but the user asked for them by going online
+    shown = {
+        k: [f for f in v if args.show_info or f.severity is not Severity.INFO or f.rule_id in ALWAYS_SHOWN]
+        for k, v in results.items()
+    }
+    if args.format == "markdown":
+        from .text_report import render_markdown
+
+        print(render_markdown(list(entries.values()), for_ai=args.for_ai), end="")
+    elif args.format == "json":
+        print(format_json(shown, scores))
+    elif args.format == "github":
+        print(format_github(shown, scores))
+    else:
+        print(format_text(shown, readiness=scores))
+        if venue is not None and args.format == "text":
+            if not venue.verified:
+                print(f"note: the {venue.name} rules here are unverified; check them against {venue.source}")
+            if venue.review == "single-blind":
+                print(f"note: {venue.name} is single-blind, so anonymity checks were skipped.")
+        if venue is None and args.format == "text":
+            print("tip: pass --venue to check page limits and required sections; `preflight venues` lists them.")
+        if not ctx.identity and args.format == "text" and not (venue and venue.review == "single-blind"):
+            print("tip: add your names and affiliations with --identity or in preflight.toml to catch them anywhere.")
+        if not ctx.online and args.format == "text":
+            print("tip: add --online to check that every reference exists (catches invented citations).")
+
+    if args.report and entries:
+        from .text_report import render_markdown
+
+        args.report.write_text(render_markdown(list(entries.values()), for_ai=args.for_ai), encoding="utf-8")
+        print(f"preflight: wrote the report to {args.report}", file=sys.stderr)
+
+    if load_failed:
+        return 2
+    if args.fail_on == "never":
+        return 0
+    threshold = Severity.ERROR.rank if args.fail_on == "error" else Severity.WARNING.rank
+    worst = max((f.severity.rank for fs in results.values() for f in fs), default=-1)
+    return 1 if worst >= threshold else 0
+
+
+def _check_context(args: argparse.Namespace, cfg) -> tuple[Context, set[str]]:
+    """Command-line options win over preflight.toml. Raises KeyError for an unknown venue."""
     venue = None
-    try:
-        if args.max_pages:
-            venue = custom_venue(args.max_pages)
-        elif args.venue or cfg.venue:
-            venue = get_venue(args.venue or cfg.venue)
-        elif cfg.max_pages:
-            venue = custom_venue(cfg.max_pages)
-    except KeyError as e:
-        print(f"preflight: {e.args[0]}", file=sys.stderr)
-        return 2
-
-    from .citations.sources import settings_from
-
+    if args.max_pages:
+        venue = custom_venue(args.max_pages)
+    elif args.venue or cfg.venue:
+        venue = get_venue(args.venue or cfg.venue)
+    elif cfg.max_pages:
+        venue = custom_venue(cfg.max_pages)
     numbers = cfg.numbers
     if args.results:
         numbers = replace(numbers, results=numbers.results + [ResultSpec(Path(p), origin="--results") for p in args.results])
+    from .citations.sources import settings_from
+
     online = args.online or cfg.online
     ignore = set(cfg.ignore) | set(args.ignore)
     citations = None
@@ -250,50 +345,26 @@ def run_check(args: argparse.Namespace) -> int:
         no_cache=args.no_cache,
         progress=_progress if online and sys.stderr.isatty() else None,
     )
+    return ctx, ignore
 
-    results = {}
-    load_failed = False
-    for path in args.paths:
-        try:
-            findings = check_document(path, ctx, ignore)
-        except LoadError as e:
-            print(f"preflight: {e}", file=sys.stderr)
-            load_failed = True
-            continue
-        results[path] = findings
-        if ctx.progress:
-            print("\r\033[K", end="", file=sys.stderr, flush=True)
 
-    # related-work suggestions are notes, but the user asked for them by going online
-    shown = {
-        k: [f for f in v if args.show_info or f.severity is not Severity.INFO or f.rule_id in ALWAYS_SHOWN]
-        for k, v in results.items()
-    }
-    if args.format == "json":
-        print(format_json(shown))
-    elif args.format == "github":
-        print(format_github(shown))
-    else:
-        print(format_text(shown))
-        if venue is not None and args.format == "text":
-            if not venue.verified:
-                print(f"note: the {venue.name} rules here are unverified; check them against {venue.source}")
-            if venue.review == "single-blind":
-                print(f"note: {venue.name} is single-blind, so anonymity checks were skipped.")
-        if venue is None and args.format == "text":
-            print("tip: pass --venue to check page limits and required sections; `preflight venues` lists them.")
-        if not ctx.identity and args.format == "text" and not (venue and venue.review == "single-blind"):
-            print("tip: add your names and affiliations with --identity or in preflight.toml to catch them anywhere.")
-        if not online and args.format == "text":
-            print("tip: add --online to check that every reference exists (catches invented citations).")
+def _own_config(local: Path) -> Path | None:
+    """preflight.toml in a fetched folder, or in a parent folder up to the top of the temporary copy."""
+    start = local if local.is_dir() else local.parent
+    for d in [start, *start.parents]:
+        for name in ("preflight.toml", ".preflight.toml"):
+            if (d / name).is_file():
+                return d / name
+        if d.name in ("repo", "project") and d.parent.name.startswith("preflight-"):
+            break
+    return None
 
-    if load_failed:
-        return 2
-    if args.fail_on == "never":
-        return 0
-    threshold = Severity.ERROR.rank if args.fail_on == "error" else Severity.WARNING.rank
-    worst = max((f.severity.rank for fs in results.values() for f in fs), default=-1)
-    return 1 if worst >= threshold else 0
+
+def _relabel(f: Finding, local: Path, spec: str) -> Finding:
+    """Findings on a downloaded PDF name the temporary file; show what the user typed instead."""
+    if str(local) != spec and f.location.file == str(local):
+        return replace(f, location=replace(f.location, file=spec))
+    return f
 
 
 def run_notation(args: argparse.Namespace) -> int:
@@ -301,7 +372,8 @@ def run_notation(args: argparse.Namespace) -> int:
     from .notation.table import notation_rows, pdf_rows, render_table
 
     try:
-        doc = load(args.path)
+        with materialize(args.path) as local:
+            doc = load(local)
     except LoadError as e:
         print(f"preflight: {e}", file=sys.stderr)
         return 2

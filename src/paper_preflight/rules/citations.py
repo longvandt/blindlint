@@ -222,7 +222,7 @@ HINT_SELF = (
 @rule(
     "CITE009",
     "Self-citation",
-    MODULE,
+    "self-citation",  # its own module: it runs offline, while the rest of "citations" needs --online
     "warning",
     "Share of references that list one of your own authors (names from identity), compared with published papers",
     KINDS,
