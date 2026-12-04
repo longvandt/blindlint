@@ -202,7 +202,7 @@ pip install -e ".[dev]"
 pytest
 ```
 
-Adding a venue needs no Python: see [CONTRIBUTING.md](CONTRIBUTING.md#adding-or-fixing-a-venue). Bug reports with a false positive or a missed leak are the most useful thing you can send. A minimal LaTeX
+Bug reports with a false positive or a missed leak are the most useful thing you can send. A minimal LaTeX
 snippet or a one-page PDF that reproduces it is perfect.
 
 ## License
