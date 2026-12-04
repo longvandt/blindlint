@@ -13,10 +13,11 @@ from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 
 from .model import Document, Finding, Severity
+from .numbers.results import NumbersSettings
 from .venues import Venue
 
 ENTRY_POINT_GROUP = "paper_preflight.rules"
-BUILTIN_MODULES = ("paper_preflight.rules.anonymity", "paper_preflight.rules.pages")
+BUILTIN_MODULES = ("paper_preflight.rules.anonymity", "paper_preflight.rules.pages", "paper_preflight.rules.numbers")
 
 
 @dataclass
@@ -24,6 +25,7 @@ class Context:
     venue: Venue | None = None
     identity: list[str] = field(default_factory=list)  # names, affiliations, handles to search for
     allow_urls: list[str] = field(default_factory=list)  # substrings of URLs that are fine to keep
+    numbers: NumbersSettings = field(default_factory=NumbersSettings)  # result files for the NUM rules
 
 
 RuleFunc = Callable[[Document, Context], Iterable[Finding]]

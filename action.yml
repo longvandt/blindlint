@@ -1,5 +1,5 @@
 name: paper-preflight
-description: Lint a paper before submission (anonymity leaks, page limits, required sections) and annotate the findings.
+description: Lint a paper before submission (anonymity leaks, page limits, numbers that drift from your results) and annotate the findings.
 branding:
   icon: check-square
   color: blue
@@ -13,6 +13,10 @@ inputs:
     default: ""
   identity:
     description: Comma-separated names, affiliations or handles that must not appear. Prefer preflight.toml for anything private.
+    required: false
+    default: ""
+  results:
+    description: Space-separated result files or folders (JSON, JSONL, CSV, TensorBoard events) to check \pfnum numbers against.
     required: false
     default: ""
   fail-on:
@@ -38,6 +42,7 @@ runs:
         PF_PATHS: ${{ inputs.paths }}
         PF_VENUE: ${{ inputs.venue }}
         PF_IDENTITY: ${{ inputs.identity }}
+        PF_RESULTS: ${{ inputs.results }}
         PF_FAIL_ON: ${{ inputs.fail-on }}
         PF_ARGS: ${{ inputs.args }}
       run: |
@@ -48,6 +53,8 @@ runs:
           IFS=',' read -ra terms <<< "$PF_IDENTITY"
           for t in "${terms[@]}"; do t="$(echo "$t" | xargs)"; [ -n "$t" ] && cmd+=(--identity "$t"); done
         fi
+        read -ra results <<< "$PF_RESULTS"
+        for r in "${results[@]}"; do cmd+=(--results "$r"); done
         read -ra extra <<< "$PF_ARGS"
         read -ra paths <<< "$PF_PATHS"
         "${cmd[@]}" "${extra[@]}" "${paths[@]}"

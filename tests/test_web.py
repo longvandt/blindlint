@@ -9,6 +9,7 @@ def test_build_site(tmp_path):
     assert DEFAULT_PYODIDE_URL in html and "loadPyodide" in html and "{{" not in html
     names = zipfile.ZipFile(tmp_path / "py.zip").namelist()
     assert "paper_preflight/api.py" in names and "paper_preflight/rules/anonymity.py" in names
+    assert "paper_preflight/numbers/tfevents.py" in names and "paper_preflight/rules/numbers.py" in names
     assert "pypdf/__init__.py" in names
     assert not any("__pycache__" in n for n in names)
     assert (tmp_path / "leaky-paper.pdf").is_file()

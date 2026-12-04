@@ -1,0 +1,36 @@
+\documentclass{article}
+\usepackage{booktabs}
+% paper-preflight: numbers with provenance (`preflight numbers latex` prints these two lines)
+\providecommand{\pfnum}[3][]{#3}
+\providecommand{\pfresults}[2][]{}
+\pfresults{results/main.json}
+\pfresults{results/history.csv}
+
+\begin{document}
+\title{A made-up paper with a few stale numbers}
+\maketitle
+
+\begin{abstract}
+Our model reaches 93.5\% accuracy on the test set, 2.2 points above RoBERTa.
+\end{abstract}
+
+\section{Results}
+Our model reaches \pfnum[scale=100]{test.acc}{93.4}\% accuracy and an F1 of \pfnum{test.f1}{0.89}.
+Calibration error is \pfnum[scale=100]{test.ece}{3.2}\%.
+The best validation accuracy during training was \pfnum[scale=100]{history.val/acc.max}{93.0}\%.
+Later we write the test accuracy as \pfnum[scale=100]{test.acc}{93.6}\%.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcc}
+\toprule
+Model & Accuracy & F1 \\
+\midrule
+BERT    & \pfnum[scale=100]{bert.acc}{91.2}    & \pfnum[scale=100]{bert.f1}{85.33} \\
+RoBERTa & \pfnum[scale=100]{roberta.acc}{92.1} & \pfnum[scale=100]{roberta.f1}{86.1} \\
+Ours    & \textbf{93.42}                        & 88.12 \\
+\bottomrule
+\end{tabular}
+\caption{Test results.}
+\end{table}
+\end{document}

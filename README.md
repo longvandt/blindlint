@@ -4,7 +4,8 @@ Lint your paper before you submit it. `paper-preflight` reads the PDF reviewers 
 LaTeX source) and reports what gets papers desk rejected for procedure rather than content: author names left in
 the PDF metadata, emails, acknowledgements and grant numbers, "our previous work [12]", links to your GitHub
 account or a Dropbox folder, a template left in camera-ready mode, a main text one page too long, a missing
-Limitations section.
+Limitations section. It also checks that the numbers in your paper still match your experiment results, and that
+the abstract, the text and the tables agree with each other.
 
 Everything runs locally. Your paper never leaves your machine.
 
@@ -97,6 +98,17 @@ so it fits in a Makefile or a pre-submit script. `--format json` gives machine-r
 | ANON008 | error | Author names or affiliations printed above the abstract on page 1, found without any `--identity` terms |
 | PAGE001 | error | Main text over the venue's page limit |
 | PAGE002 | per venue | Required sections missing, such as "Limitations" for ACL Rolling Review |
+| NUM001 | error | A number marked with `\pfnum` that does not match its result file at the printed precision |
+| NUM002 | error | A `\pfnum` key that no result file has (with a "did you mean"), or that two files share |
+| NUM003 | warning | A number truncated (92.15 → 92.1) or rounded twice (93.449 → 93.45 → 93.5) |
+| NUM004 | warning | The same `\pfnum` key printed as two different numbers, so one of them is stale |
+| NUM005 | warning | Decimal numbers in a table that are not traced to a result file (once you use `\pfnum`) |
+| NUM006 | warning | A number in the abstract that the paper only reports in a slightly different form (93.5 vs 93.42) |
+| NUM007 | warning | A table column where one value has fewer decimals than the rest (48.8 among 60.61, 54.51) |
+| NUM008 | error | A result file that is missing or unreadable, or a malformed `\pfnum` |
+
+NUM006 and NUM007 need no setup and also work on PDFs (NUM006) or LaTeX tables (NUM007). The others are opt-in:
+see [Numbers that match your results](#numbers-that-match-your-results).
 
 ## Accuracy
 
@@ -119,6 +131,93 @@ acknowledgements section, a link to the authors' GitHub, or an email.
 
 Method, per-paper results and the labels: [eval/](eval/results.md). To rerun it: `python eval/evaluate.py collect`,
 `build`, then `run` (needs TeX Live; downloads about 2 GB of PDFs and sources from arXiv, which is not committed).
+
+## Numbers that match your results
+
+A paper goes through many drafts while experiments keep running. Somewhere along the way the table gets the new
+numbers and the abstract keeps the old ones, or 0.9215 is typed as 92.1. preflight can check every number against
+the result file it came from.
+
+**1. Define two commands** in your preamble (`preflight numbers latex` prints them). They print nothing extra, so
+the PDF looks exactly the same:
+
+```latex
+\providecommand{\pfnum}[3][]{#3}
+\providecommand{\pfresults}[2][]{}
+```
+
+**2. Point at your result files** and **mark the numbers** you print:
+
+```latex
+\pfresults{results/main.json}      % paths are relative to the main .tex file; folders work too
+\pfresults{results/history.csv}
+
+Our model reaches \pfnum[scale=100]{test.acc}{93.4}\% accuracy and an F1 of \pfnum{test.f1}{0.881}.
+```
+
+`\pfnum[options]{key}{value}` prints `value`. preflight looks `key` up, multiplies by `scale` (use `scale=100`
+when the file stores 0.934 and the paper prints 93.4), rounds to the number of decimals you printed, and compares.
+`93.4` must be what 93.449 rounds to; `93.40` would ask for two decimals. Options: `scale=100` (or `percent`) and
+`tol=0.05` for an extra absolute tolerance.
+
+**3. Run the check** as usual. Exit status is 1 on errors, so CI fails when the paper drifts from the results:
+
+```text
+$ preflight check examples/numbers/main.tex
+examples/numbers/main.tex
+  error   NUM001  line 18            test.f1: the paper says 0.89, but results/main.json has 0.8812, which rounds to 0.88
+  error   NUM001  line 21            test.acc: the paper says 93.6, but results/main.json has 0.93449 × 100 = 93.449, which rounds to 93.4
+  warning NUM006  line 14            The abstract says 93.5%, but the paper reports 93.42 (which rounds to 93.4) and never 93.5%
+  warning NUM004  line 21            test.acc is printed as 93.6 here but as 93.4 at main.tex line 18
+  warning NUM003  line 30            roberta.acc: 92.1 cuts off 92.15 instead of rounding it to 92.2
+  warning NUM005  line 31            Table has 2 number(s) not traced to a result file: 93.42, 88.12
+```
+
+(Snippets and hints trimmed. The project is in [`examples/numbers/`](examples/numbers/).)
+
+### Result files and keys
+
+| File | Keys |
+|---|---|
+| JSON, e.g. `results.json` or W&B `wandb-summary.json` | nested objects become dotted keys: `{"test": {"acc": 0.93}}` → `results.test.acc`. Lists of objects with a `name`, `id`, `model`, `method` or `run` field are keyed by it: `results.baselines.bert.acc` |
+| JSON Lines (`.jsonl`), one record per step | `loss` is the last value; `loss.max`, `loss.min`, `loss.first`, `loss.last` |
+| CSV/TSV with a `step` or `epoch` column (W&B history export) | same as JSON Lines, per column: `history.val/acc.max` |
+| TensorBoard "Download CSV" (`Wall time,Step,Value`) | the file name is the key: `run1`, `run1.max` |
+| other CSV tables (W&B runs export, your own tables) | `<first column or Name>.<column>`: `runs.ours.acc` |
+| two-column CSV `key,value` | the key as written |
+| TensorBoard event files (`events.out.tfevents.*`), read without TensorFlow | each scalar tag: `seed1.eval/acc`, `seed1.eval/acc.max`; the prefix is the run folder |
+
+Every file's keys start with its name (`results.json` → `results.`). You can leave the prefix out when the rest of
+the key is unique, so `\pfnum{test.acc}{…}` works as long as only one file has `test.acc`, and a unique ending
+such as `bert.acc` also works. To see what preflight reads:
+
+```bash
+preflight numbers keys results/ --grep acc
+```
+
+Result files can also come from the command line (`--results runs/`) or the config file, which is handy in CI:
+
+```toml
+[numbers]
+results = ["results/main.json", { path = "runs/", prefix = "runs" }]
+tolerance = 0.0          # extra absolute tolerance on top of rounding
+require_tables = false   # true: flag untraced table numbers even in a paper without \pfnum
+```
+
+In the web UI, drop the `.tex` file and add the result files in the "Result files" field; `\pfresults` paths are
+matched by file name.
+
+### Without any setup
+
+Two checks run on every paper. NUM006 compares numbers in the abstract with the rest of the paper (PDF or LaTeX)
+and warns when the abstract has, say, 93.5 and the body only has 93.42. It ignores relative claims such as "by 2.3
+points" or "4.7x faster", and numbers with fewer than three digits. NUM007 looks at LaTeX tables and warns when a
+column of two-decimal numbers has one with a single decimal, which is usually a dropped trailing zero or a number
+copied from another table. Header rows and hyperparameter tables are skipped.
+
+On the 59 papers from the [accuracy test](#accuracy), NUM006 found 15 numbers worth checking in the abstracts,
+matched all of them in the body, and raised no warnings. NUM007 raised 17 warnings in 10 of the 59 LaTeX sources;
+each one, read by hand, is a real mixed-precision value such as 48.8 in a column of 60.61, 54.51, 28.83.
 
 ## Venues
 
@@ -150,6 +249,9 @@ venue = "acl-long"
 identity = ["Jane Doe", "Example University", "janedoe"]
 allow_urls = ["github.com/huggingface/transformers"]  # links that are not yours
 ignore = []                                            # rule IDs to skip
+
+[numbers]
+results = ["results/"]                                 # result files for \pfnum, relative to this file
 ```
 
 ## In-browser demo
@@ -172,6 +274,7 @@ Check the PDF your LaTeX build produces on every push, with findings shown as an
   with:
     paths: build/paper.pdf
     venue: neurips
+    results: results/          # optional: check \pfnum numbers in a .tex against these files
     fail-on: error
 ```
 
@@ -179,7 +282,8 @@ Keep `identity` terms in `preflight.toml` in a private repo rather than in workf
 
 ## Roadmap
 
-- **numbers**: every number in a results table traced back to an experiment log, with CI failing when they drift.
+- **numbers**: done in v0.2 (see above). Next: claims such as "improves by 2.3 points" checked against the two
+  numbers they come from, and a mode that writes `\pfnum` around existing table numbers for you.
 - **notation**: symbols used before they are defined, or one symbol with two meanings; an auto-generated notation table.
 - **citations**: references that do not exist (opt-in, needs the network).
 - More venues, and a larger test set (OpenReview submissions, ACL and CVPR templates).
