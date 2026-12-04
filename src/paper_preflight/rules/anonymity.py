@@ -1,0 +1,392 @@
+"""Anonymity module: things that reveal who wrote a double-blind submission."""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Iterator
+
+from ..model import Document, Finding, Location, Severity
+from ..registry import Context, rule
+from . import finding_at, phrase_regex, snippet
+
+MODULE = "anonymity"
+
+
+def _non_overlapping(text: str, patterns: list[re.Pattern], gap: int = 0) -> list[re.Match]:
+    """Matches of several patterns, keeping only the first of any that overlap (or sit within `gap` chars)."""
+    matches = sorted((m for pat in patterns for m in pat.finditer(text)), key=lambda m: (m.start(), -m.end()))
+    kept: list[re.Match] = []
+    for m in matches:
+        if kept and m.start() <= kept[-1].end() + gap:
+            continue
+        kept.append(m)
+    return kept
+
+
+_ANON_VALUES = {"", "anonymous", "anonymous author", "anonymous authors", "anonymous author(s)", "anon", "none", "unknown"}
+
+# --------------------------------------------------------------------- ANON001
+
+
+@rule(
+    "ANON001",
+    "pdf-metadata-author",
+    MODULE,
+    "error",
+    "The PDF's Author field or XMP creator names someone. LaTeX often copies \\author into it.",
+    kinds=("pdf",),
+)
+def pdf_metadata_author(doc: Document, ctx: Context) -> Iterator[Finding]:
+    hint = (
+        "In LaTeX, add \\hypersetup{pdfauthor={}} and drop the pdfusetitle option, "
+        "or strip metadata after building, e.g. `exiftool -all:all= paper.pdf`."
+    )
+    author = doc.metadata.get("Author", "").strip()
+    if author.lower() not in _ANON_VALUES:
+        yield Finding(
+            "ANON001",
+            Severity.ERROR,
+            f'PDF metadata Author is "{author}"',
+            Location(doc.name, where="PDF metadata"),
+            hint=hint,
+        )
+    if doc.xmp:
+        m = re.search(r"<dc:creator>(.*?)</dc:creator>", doc.xmp, re.DOTALL)
+        if m:
+            names = [
+                re.sub(r"<[^>]+>", "", li).strip() for li in re.findall(r"<rdf:li[^>]*>(.*?)</rdf:li>", m.group(1), re.DOTALL)
+            ]
+            names = [n for n in names if n and n.lower() not in _ANON_VALUES]
+            if names:
+                yield Finding(
+                    "ANON001",
+                    Severity.ERROR,
+                    "XMP metadata lists creator: " + ", ".join(f'"{n}"' for n in names),
+                    Location(doc.name, where="XMP metadata"),
+                    hint=hint,
+                )
+
+
+# --------------------------------------------------------------------- ANON002
+
+_ACK_HEADING_PDF = re.compile(
+    r"^\s*(?:\d+\s+)?(?:[A-Z]?\d*\.?\s*)?(acknowledge?ments?|funding|funding\s+statement)\s*:?\s*$",
+    re.IGNORECASE | re.MULTILINE,
+)
+_ACK_HEADING_TEX = re.compile(r"\\(?:section|subsection|paragraph)\*?\s*\{\s*(acknowledge?ments?|funding)\s*\}", re.IGNORECASE)
+_FUNDING_PATTERNS = [
+    re.compile(
+        r"\b(?:this|the|our)\s+(?:work|research|project|study)\s+(?:was|is|has\s+been)\s+"
+        r"(?:\w+\s+){0,2}(?:supported|funded|sponsored)\s+(?:in\s+part\s+)?by\b",
+        re.IGNORECASE,
+    ),
+    re.compile(r"\b(?:grant|award|contract|project)\s+(?:no\.?|number|nr\.?|#)\s*:?\s*[A-Z0-9][A-Z0-9/\-.]{3,}", re.IGNORECASE),
+    re.compile(r"\bwe\s+(?:would\s+like\s+to\s+|also\s+|sincerely\s+|warmly\s+)?thank\b", re.IGNORECASE),
+    re.compile(
+        r"\bwe\s+(?:gratefully\s+)?acknowledge\s+(?:the\s+)?(?:\w+\s+)?(?:support|funding|financial|computing|compute)\b",
+        re.IGNORECASE,
+    ),
+]
+
+
+@rule(
+    "ANON002",
+    "acknowledgements",
+    MODULE,
+    "warning",
+    "An acknowledgements or funding section, a grant number, or thanks to named people. "
+    "Most double-blind venues want these removed until camera-ready.",
+)
+def acknowledgements(doc: Document, ctx: Context) -> Iterator[Finding]:
+    hint = "Remove acknowledgements and grant numbers from the submission version; add them back at camera-ready."
+    if doc.kind == "pdf":
+        for i, raw in enumerate(doc.pages, start=1):
+            m = _ACK_HEADING_PDF.search(raw)
+            if m:
+                yield Finding(
+                    "ANON002",
+                    Severity.WARNING,
+                    f'"{m.group(1).strip()}" section in the submission',
+                    Location(doc.name, page=i),
+                    snippet=snippet(raw, m.start(), m.end()),
+                    hint=hint,
+                )
+    else:
+        for chunk in doc.chunks():
+            # NeurIPS's `ack` environment is hidden automatically in review mode, so it is not flagged.
+            for m in _ACK_HEADING_TEX.finditer(chunk.text):
+                yield finding_at("ANON002", "warning", f'"{m.group(1)}" section in the submission', chunk, m, hint)
+    for chunk in doc.chunks(include_meta=False):
+        for m in _non_overlapping(chunk.text, _FUNDING_PATTERNS, gap=80):
+            yield finding_at("ANON002", "warning", "Funding or thanks that may identify the authors", chunk, m, hint)
+
+
+# --------------------------------------------------------------------- ANON003
+
+_URL_RE = re.compile(
+    r"(?:https?://|www\.)[^\s<>\"'{}\\]+|(?<![\w./])(?:github|gitlab|bitbucket)\.(?:com|org)/[^\s<>\"'{}\\]+",
+    re.IGNORECASE,
+)
+_SAFE_HOSTS = (
+    "anonymous.4open.science",
+    "openreview.net",
+    "arxiv.org",
+    "doi.org",
+    "dx.doi.org",
+    "aclanthology.org",
+    "creativecommons.org",
+    "w3.org",
+    "ns.adobe.com",
+    "purl.org",
+)
+_TRACKING_HOSTS = (
+    "dropbox.com",
+    "drive.google.com",
+    "docs.google.com",
+    "onedrive.live.com",
+    "1drv.ms",
+    "bit.ly",
+    "tinyurl.com",
+    "box.com",
+)
+_PERSONAL_RE = re.compile(
+    r"\.github\.io\b|sites\.google\.com|/~\w|\bpeople\.|\bhomes?\.|\bwww\.\w+\.(?:me|name)\b", re.IGNORECASE
+)
+_CODE_HOST_RE = re.compile(r"(?:github|gitlab|bitbucket)\.(?:com|org)/([\w.-]+)", re.IGNORECASE)
+_HF_RE = re.compile(r"huggingface\.co/(?:datasets/|spaces/)?([\w.-]+)/", re.IGNORECASE)
+_OWN_CONTEXT_RE = re.compile(
+    r"\b(?:our|code|implementation|project\s+page|available|released|release|repository|demo)\b", re.IGNORECASE
+)
+
+
+def _host(url: str) -> str:
+    u = re.sub(r"^(?:https?://)?(?:www\.)?", "", url.lower())
+    return u.split("/")[0]
+
+
+@rule(
+    "ANON003",
+    "identifying-links",
+    MODULE,
+    "warning",
+    "Links that can reveal or track the authors: personal pages, named GitHub/GitLab/Hugging Face "
+    "accounts, and file hosts that log downloads (Dropbox, Google Drive).",
+)
+def identifying_links(doc: Document, ctx: Context) -> Iterator[Finding]:
+    seen: set[str] = set()
+    for chunk in doc.chunks():
+        if chunk.where in ("PDF metadata", "XMP metadata"):
+            continue
+        for m in _URL_RE.finditer(chunk.text):
+            url = m.group(0).rstrip(".,;:)]}")
+            key = url.lower().rstrip("/")
+            if key in seen:
+                continue
+            host = _host(url)
+            if any(host == h or host.endswith("." + h) for h in _SAFE_HOSTS):
+                continue
+            if any(a.lower() in url.lower() for a in ctx.allow_urls):
+                continue
+            # Only look back to the start of the current sentence, at most 100 characters.
+            before = re.split(r"[.!?]\s", chunk.text[max(0, m.start() - 100) : m.start()])[-1]
+            if any(host == h or host.endswith("." + h) for h in _TRACKING_HOSTS):
+                seen.add(key)
+                yield finding_at(
+                    "ANON003",
+                    "warning",
+                    f"File-sharing or short link can track reviewers: {url}",
+                    chunk,
+                    m,
+                    "Venues such as ACL and ICLR forbid links that log visitors. Put the files in the supplementary "
+                    "material or use https://anonymous.4open.science.",
+                )
+            elif _PERSONAL_RE.search(url):
+                seen.add(key)
+                yield finding_at(
+                    "ANON003",
+                    "warning",
+                    f"Link to what looks like a personal page: {url}",
+                    chunk,
+                    m,
+                    "Remove it or replace it with an anonymized copy.",
+                )
+            elif (cm := _CODE_HOST_RE.search(url) or _HF_RE.search(url)) and (
+                _OWN_CONTEXT_RE.search(before) or chunk.where == "hyperlink"
+            ):
+                seen.add(key)
+                yield finding_at(
+                    "ANON003",
+                    "warning",
+                    f'Link to the "{cm.group(1)}" account may reveal who you are: {url}',
+                    chunk,
+                    m,
+                    "Share code through https://anonymous.4open.science or the supplementary zip. "
+                    "If this is someone else's project, add it to allow_urls in preflight.toml.",
+                )
+
+
+# --------------------------------------------------------------------- ANON004
+
+_W = r"\s+"
+_SELF_CITE = [
+    re.compile(
+        r"\b(?:our|my)"
+        + _W
+        + r"(?:own"
+        + _W
+        + r")?(?:previous|prior|earlier|past|recent|preliminary|former|initial)"
+        + _W
+        + r"(?:work|works|paper|papers|study|studies|publication|publications|research|approach|method|methods|"
+        r"model|models|system|framework|version|findings|results|analysis)\b",
+        re.IGNORECASE,
+    ),
+    re.compile(r"\b(?:in|of|from)" + _W + r"our" + _W + r"(?:work|paper|study|article)" + r"\s*[\[(]", re.IGNORECASE),
+    re.compile(
+        r"\bwe"
+        + _W
+        + r"(?:have"
+        + _W
+        + r")?(?:previously|recently|earlier|already)"
+        + _W
+        + r"(?:showed|shown|proposed|introduced|presented|demonstrated|developed|studied|reported|published|released)\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\b(?:as|which|that)"
+        + _W
+        + r"we"
+        + _W
+        + r"(?:showed|proposed|introduced|presented|demonstrated|reported|described)"
+        + _W
+        + r"in\s*[\[(]",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\b(?:extends?|extending|builds?"
+        + _W
+        + r"(?:up)?on|building"
+        + _W
+        + r"(?:up)?on)"
+        + _W
+        + r"our"
+        + _W
+        + r"(?:previous|prior|earlier|recent|own)?",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\b(?:conference|preliminary|short|workshop|earlier)"
+        + _W
+        + r"version"
+        + _W
+        + r"of"
+        + _W
+        + r"this"
+        + _W
+        + r"(?:paper|work|article)\b",
+        re.IGNORECASE,
+    ),
+]
+
+
+@rule(
+    "ANON004",
+    "first-person-self-citation",
+    MODULE,
+    "warning",
+    'First-person references to your own earlier work, e.g. "our previous work [12]".',
+)
+def first_person_self_citation(doc: Document, ctx: Context) -> Iterator[Finding]:
+    for chunk in doc.chunks(include_meta=False):
+        for m in _non_overlapping(chunk.text, _SELF_CITE):
+            yield finding_at(
+                "ANON004",
+                "warning",
+                "Self-citation in the first person",
+                chunk,
+                m,
+                'Refer to your own work in the third person: "Smith et al. [12] showed", not "our previous work [12]".',
+            )
+
+
+# --------------------------------------------------------------------- ANON005
+
+_EMAIL_RE = re.compile(r"(?<![\w.+-])[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}\b", re.IGNORECASE)
+_EMAIL_BRACES_RE = re.compile(r"\{[\w.,\s+-]+\}\s*@\s*[\w-]+(?:\.[\w-]+)+", re.IGNORECASE)
+_PLACEHOLDER_EMAIL = re.compile(r"@(?:example\.(?:com|org|edu)|anonymous|anon\.|domain\.com|email\.com)", re.IGNORECASE)
+
+
+@rule("ANON005", "email-address", MODULE, "error", "An email address in the paper or its metadata.")
+def email_address(doc: Document, ctx: Context) -> Iterator[Finding]:
+    for chunk in doc.chunks():
+        for pat in (_EMAIL_RE, _EMAIL_BRACES_RE):
+            for m in pat.finditer(chunk.text):
+                if _PLACEHOLDER_EMAIL.search(m.group(0)):
+                    continue
+                yield finding_at(
+                    "ANON005",
+                    "error",
+                    f"Email address: {m.group(0)}",
+                    chunk,
+                    m,
+                    "Remove author emails from the submission version.",
+                )
+
+
+# --------------------------------------------------------------------- ANON006
+
+_STYLE_NAMES = r"(?:neurips|nips|icml|iclr|cvpr|iccv|eccv|wacv|acl|naacl|emnlp|eacl|coling|colm|aaai|ijcai|corl|tmlr|aistats|uai|kdd|sigir|www|interspeech)"
+_FINAL_OPTION_RE = re.compile(
+    r"\\(?:usepackage|documentclass)\s*\[([^\]]*\b(?:final|preprint|accepted|camera-?ready|nonanonymous)\b[^\]]*)\]\s*\{\s*([^}]*)\}",
+    re.IGNORECASE,
+)
+_FINAL_MACRO_RE = re.compile(r"\\(" + _STYLE_NAMES + r"finalcopy)\b", re.IGNORECASE)
+
+
+@rule(
+    "ANON006",
+    "camera-ready-mode",
+    MODULE,
+    "error",
+    "The LaTeX template is in final/preprint/camera-ready mode, which prints author names.",
+    kinds=("tex",),
+)
+def camera_ready_mode(doc: Document, ctx: Context) -> Iterator[Finding]:
+    hint = "Switch the style back to review/anonymous mode for submission (e.g. drop [final]/[preprint], comment out \\iclrfinalcopy)."
+    for chunk in doc.chunks():
+        for m in _FINAL_OPTION_RE.finditer(chunk.text):
+            pkg = m.group(2)
+            if re.search(_STYLE_NAMES, pkg, re.IGNORECASE) or m.group(0).lower().startswith("\\documentclass"):
+                yield finding_at(
+                    "ANON006", "error", f"Template option [{m.group(1).strip()}] on {pkg.strip()} reveals authors", chunk, m, hint
+                )
+        for m in _FINAL_MACRO_RE.finditer(chunk.text):
+            yield finding_at("ANON006", "error", f"\\{m.group(1)} turns on the camera-ready author block", chunk, m, hint)
+
+
+# --------------------------------------------------------------------- ANON007
+
+
+@rule(
+    "ANON007",
+    "identity-terms",
+    MODULE,
+    "error",
+    "Your own names, affiliations, handles or project names, listed under `identity` in preflight.toml "
+    "or with --identity, found anywhere in the paper, its links or metadata.",
+)
+def identity_terms(doc: Document, ctx: Context) -> Iterator[Finding]:
+    terms = [t for t in ctx.identity if t.strip()]
+    if not terms:
+        return
+    patterns = [(t, phrase_regex(t)) for t in terms]
+    for chunk in doc.chunks():
+        for term, pat in patterns:
+            for m in pat.finditer(chunk.text):
+                yield finding_at(
+                    "ANON007",
+                    "error",
+                    f'Identifying term "{term}"',
+                    chunk,
+                    m,
+                    "Remove or anonymize it in the submission version.",
+                )
