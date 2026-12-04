@@ -40,7 +40,7 @@ def test_acknowledge_in_normal_prose_is_fine(pdf):
 
 
 def test_self_citation_across_line_break(pdf):
-    p = pdf([["As shown in our previous", "work [12], attention helps.", "We previously proposed a sparse variant."]])
+    p = pdf([["As shown in our previous", "work [12], attention helps.", "We previously proposed a sparse variant [3]."]])
     f = by_rule(check_document(p, Context()), "ANON004")
     assert len(f) == 2
     assert "our previous work [12]" in f[0].snippet
@@ -93,6 +93,23 @@ def test_identity_terms_in_text_and_metadata(pdf):
     f = by_rule(check_document(p, Context(identity=["Example University", "J. Doe"])), "ANON007")
     wheres = {(x.location.page, x.location.where) for x in f}
     assert (1, None) in wheres and (None, "PDF metadata") in wheres
+
+
+def test_self_citation_needs_a_citation_when_ambiguous(pdf):
+    # Real sentences from accepted papers that talk about the paper itself, not earlier work.
+    sentences = [
+        "We extend our method to video foundation models, such as VideoMAE.",
+        "In our initial analysis, we investigate the impact of the temperature.",
+        "This anchoring process builds upon our analytical approach in Section 2.",
+        "Motivated by that, we extend our theory and demonstrate identifiability.",
+        "It is inspired by our preliminary results that suggest good performance.",
+        "We further discuss the limitations of our work (Section A.1) as well.",
+        "As we have already shown, the bound is tight.",
+    ]
+    p = pdf([sentences])
+    assert by_rule(check_document(p, Context()), "ANON004") == []
+    p2 = pdf([["As discussed in our recent paper (Lee et al., 2023), sparsity helps.", "This builds on our prior work."]])
+    assert len(by_rule(check_document(p2, Context()), "ANON004")) == 2
 
 
 def test_tex_project(tex):
@@ -183,3 +200,20 @@ def test_author_line_heuristic():
         assert names(line), line
     for line in ["Large Language Models", "Attention Is All You Need", "BERT Rediscovers", "Paper under double-blind review"]:
         assert not names(line), line
+
+
+def test_split_accents_are_joined():
+    from paper_preflight.loaders import fix_accents
+
+    assert (
+        fix_accents("Bernhard Sch¨olkopf, Franc ¸ois Fleuret, Jos´e Garc´ıa")
+        == "Bernhard Schölkopf, François Fleuret, José García"
+    )
+    assert fix_accents("x^2 and a~b") == "x^2 and a~b"
+
+
+def test_icml_author_line_with_split_accents():
+    from paper_preflight.loaders import fix_accents
+    from paper_preflight.rules.anonymity import _looks_like_author_line
+
+    assert _looks_like_author_line(fix_accents("Gonc ¸alo Mordido1 2 Pranshu Malviya 1 2 Aristide Baratin 3"))

@@ -70,7 +70,7 @@ def pdf_metadata_author(doc: Document, ctx: Context) -> Iterator[Finding]:
 # --------------------------------------------------------------------- ANON002
 
 _ACK_HEADING_PDF = re.compile(
-    r"^\s*(?:\d+\s+)?(?:[A-Z]?\d*\.?\s*)?(acknowledge?ments?|funding|funding\s+statement)\s*:?\s*$",
+    r"^\s*(?:\d+\s+)?(?:[A-Z]?\d*\.?\s*)?(a ?cknowledge?ments?|f ?unding|f ?unding\s+statement)\s*:?\s*(?:\d{1,4})?\s*$",
     re.IGNORECASE | re.MULTILINE,
 )
 _ACK_HEADING_TEX = re.compile(r"\\(?:section|subsection|paragraph)\*?\s*\{\s*(acknowledge?ments?|funding)\s*\}", re.IGNORECASE)
@@ -159,9 +159,55 @@ _OWN_CONTEXT_RE = re.compile(
 )
 
 
+_OUR_RE = re.compile(r"\bour\b", re.IGNORECASE)
+
+
 def _host(url: str) -> str:
     u = re.sub(r"^(?:https?://)?(?:www\.)?", "", url.lower())
     return u.split("/")[0]
+
+
+# Organisations whose public repositories and models papers cite all the time. A link to them says nothing about
+# who wrote the paper (unless the text calls it "our code", which is still checked).
+_WELL_KNOWN_ACCOUNTS = {
+    a.lower()
+    for a in """
+    openai google google-research google-deepmind deepmind facebookresearch facebook meta-llama metaresearch microsoft
+    azure nvidia NVlabs apple amazon-science aws awslabs ibm intel huggingface pytorch tensorflow keras jax-ml
+    mistralai anthropics allenai salesforce laion BAAI THUDM Qwen deepseek-ai bigscience bigcode EleutherAI
+    stanford-crfm tatsu-lab lmsys open-mmlab openai-community stabilityai CompVis runwayml mosaicml databricks
+    tiiuae 01-ai baichuan-inc internlm OpenGVLab microsoft-research princeton-nlp lm-sys sentence-transformers
+    datasets mlfoundations openimages kaggle
+    """.split()
+}
+_REF_HEADING_RE = re.compile(
+    r"^[ \t]*(?:\d{1,4}[ \t]+)?(?:R ?EFERENCES|References|Bibliography|B ?IBLIOGRAPHY)[ \t]*\d{0,4}[ \t]*$", re.M
+)
+_FILE_PATH_RE = re.compile(r"/[^/]+\.(?:pdf|html?|php|txt|ps|zip|tar|gz)$", re.IGNORECASE)
+
+
+_YEAR_ENTRY_RE = re.compile(r"\b(?:19|20)\d\d[a-z]?[.,)]")
+
+
+def _reference_pages(doc: Document) -> tuple[int, int, set[int]] | None:
+    """Where the bibliography is: (first page, offset of its heading in that page's normalized text, all its pages).
+
+    The bibliography runs from its heading until the first page that no longer reads like a list of references
+    (few "2021." style years), which is where an appendix usually starts.
+    """
+    from ..model import normalize_pdf_text
+
+    for i, raw in enumerate(doc.pages, start=1):
+        m = _REF_HEADING_RE.search(raw)
+        if not m:
+            continue
+        pages = {i}
+        for j in range(i + 1, len(doc.pages) + 1):
+            if len(_YEAR_ENTRY_RE.findall(doc.pages[j - 1])) < 8:
+                break
+            pages.add(j)
+        return i, len(normalize_pdf_text(raw[: m.start()])), pages
+    return None
 
 
 @rule(
@@ -174,10 +220,14 @@ def _host(url: str) -> str:
 )
 def identifying_links(doc: Document, ctx: Context) -> Iterator[Finding]:
     seen: set[str] = set()
-    for chunk in doc.chunks():
-        if chunk.where in ("PDF metadata", "XMP metadata"):
+    flagged_spans: list[tuple[int | None, int, int]] = []  # printed URLs already reported: (page, start, end)
+    refs = _reference_pages(doc) if doc.kind == "pdf" else None
+    page_chunks = {c.page: c for c in doc.chunks(include_meta=False)} if doc.kind == "pdf" else {}
+    for link_chunk in doc.chunks():
+        if link_chunk.where in ("PDF metadata", "XMP metadata"):
             continue
-        for m in _URL_RE.finditer(chunk.text):
+        for m in _URL_RE.finditer(link_chunk.text):
+            chunk, hidden_link = link_chunk, link_chunk.where == "hyperlink"
             url = m.group(0).rstrip(".,;:)]}")
             key = url.lower().rstrip("/")
             if key in seen:
@@ -187,10 +237,30 @@ def identifying_links(doc: Document, ctx: Context) -> Iterator[Finding]:
                 continue
             if any(a.lower() in url.lower() for a in ctx.allow_urls):
                 continue
+            if hidden_link and chunk.page in page_chunks:
+                # If the address is also printed on the page, judge it by the words around the printed copy. The
+                # printed copy may be broken across lines ("https://github. com/x") or, in NeurIPS review mode,
+                # carry line numbers ("https:85 //github.com/x"), which the plain URL pattern above misses.
+                bare = re.sub(r"^(?:https?://)?(?:www\.)?", "", url.rstrip("/"))[:40]
+                printed = re.compile(r"(?:\s?\d{0,4}\s?)".join(re.escape(ch) for ch in bare), re.IGNORECASE)
+                pm = printed.search(page_chunks[chunk.page].text)
+                if pm:
+                    if any(p == chunk.page and a < pm.end() and pm.start() < b for p, a, b in flagged_spans):
+                        continue
+                    chunk, m, hidden_link = page_chunks[chunk.page], pm, False
+            if refs is None or (chunk.page or 0) not in refs[2]:
+                in_refs = False
+            elif hidden_link or chunk.page != refs[0]:  # link annotations carry no position on the page
+                in_refs = True
+            else:
+                in_refs = m.start() >= refs[1]
             # Only look back to the start of the current sentence, at most 100 characters.
             before = re.split(r"[.!?]\s", chunk.text[max(0, m.start() - 100) : m.start()])[-1]
+            # In the bibliography, "available at" describes other people's work; only "our" counts there.
+            own = bool((_OUR_RE if in_refs else _OWN_CONTEXT_RE).search(before))
             if any(host == h or host.endswith("." + h) for h in _TRACKING_HOSTS):
                 seen.add(key)
+                flagged_spans.append((chunk.page, m.start(), m.end()))
                 yield finding_at(
                     "ANON003",
                     "warning",
@@ -200,8 +270,10 @@ def identifying_links(doc: Document, ctx: Context) -> Iterator[Finding]:
                     "Venues such as ACL and ICLR forbid links that log visitors. Put the files in the supplementary "
                     "material or use https://anonymous.4open.science.",
                 )
-            elif _PERSONAL_RE.search(url):
+            elif _PERSONAL_RE.search(url) and (own or not (in_refs or _FILE_PATH_RE.search(url))):
+                # Course notes, datasets and papers hosted on someone's page are cited, not owned.
                 seen.add(key)
+                flagged_spans.append((chunk.page, m.start(), m.end()))
                 yield finding_at(
                     "ANON003",
                     "warning",
@@ -211,9 +283,10 @@ def identifying_links(doc: Document, ctx: Context) -> Iterator[Finding]:
                     "Remove it or replace it with an anonymized copy.",
                 )
             elif (cm := _CODE_HOST_RE.search(url) or _HF_RE.search(url)) and (
-                _OWN_CONTEXT_RE.search(before) or chunk.where == "hyperlink"
+                own or (hidden_link and not in_refs and cm.group(1).lower() not in _WELL_KNOWN_ACCOUNTS)
             ):
                 seen.add(key)
+                flagged_spans.append((chunk.page, m.start(), m.end()))
                 yield finding_at(
                     "ANON003",
                     "warning",
@@ -228,49 +301,15 @@ def identifying_links(doc: Document, ctx: Context) -> Iterator[Finding]:
 # --------------------------------------------------------------------- ANON004
 
 _W = r"\s+"
-_SELF_CITE = [
+_STRONG_NOUN = r"(?:work|works|paper|papers|publication|publications|study|studies|research|article|articles)"
+_WEAK_NOUN = (
+    r"(?:work|works|paper|papers|study|studies|publication|publications|research|approach|method|methods|"
+    r"model|models|system|framework|version|findings|results|analysis|article|articles)"
+)
+# Phrases that point at the authors' earlier publications whatever follows them.
+_SELF_CITE_STRONG = [
     re.compile(
-        r"\b(?:our|my)"
-        + _W
-        + r"(?:own"
-        + _W
-        + r")?(?:previous|prior|earlier|past|recent|preliminary|former|initial)"
-        + _W
-        + r"(?:work|works|paper|papers|study|studies|publication|publications|research|approach|method|methods|"
-        r"model|models|system|framework|version|findings|results|analysis)\b",
-        re.IGNORECASE,
-    ),
-    re.compile(r"\b(?:in|of|from)" + _W + r"our" + _W + r"(?:work|paper|study|article)" + r"\s*[\[(]", re.IGNORECASE),
-    re.compile(
-        r"\bwe"
-        + _W
-        + r"(?:have"
-        + _W
-        + r")?(?:previously|recently|earlier|already)"
-        + _W
-        + r"(?:showed|shown|proposed|introduced|presented|demonstrated|developed|studied|reported|published|released)\b",
-        re.IGNORECASE,
-    ),
-    re.compile(
-        r"\b(?:as|which|that)"
-        + _W
-        + r"we"
-        + _W
-        + r"(?:showed|proposed|introduced|presented|demonstrated|reported|described)"
-        + _W
-        + r"in\s*[\[(]",
-        re.IGNORECASE,
-    ),
-    re.compile(
-        r"\b(?:extends?|extending|builds?"
-        + _W
-        + r"(?:up)?on|building"
-        + _W
-        + r"(?:up)?on)"
-        + _W
-        + r"our"
-        + _W
-        + r"(?:previous|prior|earlier|recent|own)?",
+        r"\b(?:our|my)" + _W + r"(?:own" + _W + r")?(?:previous|prior|earlier|past|former)" + _W + _STRONG_NOUN + r"\b",
         re.IGNORECASE,
     ),
     re.compile(
@@ -286,6 +325,70 @@ _SELF_CITE = [
         re.IGNORECASE,
     ),
 ]
+# Phrases that also describe the paper itself ("our initial analysis", "we extend our method to video",
+# "we have already shown that"), so they only count when a citation follows.
+_SELF_CITE_NEEDS_CITATION = [
+    re.compile(r"\b(?:in|of|from)" + _W + r"our" + _W + r"(?:work|paper|study|article)\b", re.IGNORECASE),
+    re.compile(
+        r"\b(?:as|which|that)"
+        + _W
+        + r"we"
+        + _W
+        + r"(?:showed|proposed|introduced|presented|demonstrated|reported|described)"
+        + _W
+        + r"in\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\b(?:our|my)"
+        + _W
+        + r"(?:own"
+        + _W
+        + r")?(?:previous|prior|earlier|past|recent|preliminary|former|initial)"
+        + _W
+        + _WEAK_NOUN
+        + r"\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\bwe"
+        + _W
+        + r"(?:have"
+        + _W
+        + r")?(?:previously|recently|earlier|already)"
+        + _W
+        + r"(?:showed|shown|proposed|introduced|presented|demonstrated|developed|studied|reported|published|released)\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\b(?:extends?|extending|builds?" + _W + r"(?:up)?on|building" + _W + r"(?:up)?on)" + _W + r"our\b"
+        r"(?:" + _W + r"[\w-]+){1,2}",
+        re.IGNORECASE,
+    ),
+]
+# A citation right after the phrase (within a few words, same clause): [12], [3, 4], (Smith et al., 2023), Smith et al. (2023),
+# (Smith, 2023), or \cite{...} in LaTeX source.
+_CITATION_AFTER = re.compile(
+    r"^[^.!?,;:\n\u2014\u2013]{0,25}?(?:\[\s*\d|\\(?:cite|citep|citet|citealp|parencite|textcite)\w*\s*[\[{]|"
+    r"\(\s*[A-Z][^\s(),]+(?:\s+(?:et\s+al\.?|and\s+[A-Z][^\s(),]+))?,?\s+(?:19|20)\d\d|"
+    r"[A-Z][^\s(),]+\s+et\s+al\.?\s*\(\s*(?:19|20)\d\d)"
+)
+
+
+def _self_citations(text: str) -> list[re.Match]:
+    weak = [
+        m
+        for pat in _SELF_CITE_NEEDS_CITATION
+        for m in pat.finditer(text)
+        if _CITATION_AFTER.match(re.sub(r"\s+", " ", text[m.end() : m.end() + 120]))
+    ]
+    matches = sorted([m for pat in _SELF_CITE_STRONG for m in pat.finditer(text)] + weak, key=lambda m: (m.start(), -m.end()))
+    kept: list[re.Match] = []
+    for m in matches:
+        if kept and m.start() <= kept[-1].end():
+            continue
+        kept.append(m)
+    return kept
 
 
 @rule(
@@ -297,7 +400,7 @@ _SELF_CITE = [
 )
 def first_person_self_citation(doc: Document, ctx: Context) -> Iterator[Finding]:
     for chunk in doc.chunks(include_meta=False):
-        for m in _non_overlapping(chunk.text, _SELF_CITE):
+        for m in _self_citations(chunk.text):
             yield finding_at(
                 "ANON004",
                 "warning",
