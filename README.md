@@ -109,7 +109,7 @@ what the authors would have submitted. Every finding on the review-mode builds w
 | Author block on page 1 (ANON008) | caught on 59 of 59 camera-ready PDFs, 0 false alarms on the 59 anonymous builds |
 | Author in PDF metadata (ANON001) | 0 false alarms on the anonymous builds |
 | Acknowledgements and funding (ANON002) | 113 findings, all real |
-| Identifying links (ANON003) | 42 findings, 35 real (83%); the rest are links to other people's code |
+| Identifying links (ANON003) | 42 findings, 34 real (81%); the rest are links to other people's code or published projects |
 | Emails (ANON005) | 1 finding, real |
 | Self-citation (ANON004) | 0 findings, so no false alarms but recall is untested |
 | End of main text (PAGE001) | found on 59 of 59 camera-ready PDFs and 58 of 59 anonymous builds |

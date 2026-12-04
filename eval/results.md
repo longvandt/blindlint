@@ -20,7 +20,7 @@ Every finding on the anonymous builds was read and labelled in `labels.csv`: `tp
 | Rule | Findings | Papers | True | False | Precision |
 |---|---|---|---|---|---|
 | ANON002 | 113 | 49 | 113 | 0 | 100% |
-| ANON003 | 42 | 35 | 35 | 7 | 83% |
+| ANON003 | 42 | 35 | 34 | 8 | 81% |
 | ANON004 | 0 | 0 | 0 | 0 | n/a |
 | ANON005 | 1 | 1 | 1 | 0 | 100% |
 
