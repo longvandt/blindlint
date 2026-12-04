@@ -26,6 +26,21 @@ preflight venues                           # built-in venues and their sources
 preflight rules                            # every check, with its ID
 ```
 
+### Web UI
+
+Prefer clicking to typing? Run
+
+```bash
+preflight ui
+```
+
+Your browser opens a page on `http://127.0.0.1:8765` where you drop a PDF, pick the venue, and see the findings.
+The server only listens on your own computer, and the file is deleted as soon as it has been checked.
+
+<img src="docs/img/ui.png" alt="paper-preflight web UI showing findings for the demo paper" width="600">
+
+### Example
+
 Here is the output on [`examples/leaky-paper.pdf`](examples/leaky-paper.pdf), a made-up ICLR submission
 (build it with `python examples/make_demo.py`):
 
