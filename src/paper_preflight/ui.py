@@ -1,7 +1,8 @@
 """A small local web UI: `preflight ui` opens a page where you drop a PDF and see the findings.
 
 The server only listens on 127.0.0.1 and uses the Python standard library. Files are written to a temporary
-file for the duration of one check and deleted right after; nothing is sent anywhere else.
+file for the duration of one check and deleted right after. Nothing is sent anywhere else, except reference
+titles when the user ticks "check that every reference exists".
 """
 
 from __future__ import annotations
@@ -107,6 +108,9 @@ h1{font-size:22px;margin:0 0 4px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 @media (max-width:600px){.grid{grid-template-columns:1fr}}
 label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--fg)}
+.check input{width:auto;margin-top:4px}
+.check small{display:block;color:var(--muted);font-size:12px}
 select,input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit}
 .full{grid-column:1/-1}
 button{margin-top:16px;padding:10px 18px;border:0;border-radius:8px;background:var(--accent);color:var(--onaccent);font:inherit;font-weight:600;cursor:pointer}
@@ -136,8 +140,8 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}
   <div class="card">
     <div id="drop" tabindex="0" role="button" aria-label="Choose a PDF">
       <strong id="dropTitle">Drop your PDF here</strong>
-      <span id="dropSub">or click to choose a file (.pdf, or a single .tex)</span>
-      <input id="file" type="file" accept=".pdf,.tex" hidden>
+      <span id="dropSub">or click to choose a file (.pdf, or a single .tex or .bib)</span>
+      <input id="file" type="file" accept=".pdf,.tex,.bib" hidden>
     </div>
     <div class="grid">
       <div>
@@ -155,6 +159,11 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}
       <div class="full">
         <label for="allow">Links that are not yours (comma-separated, optional)</label>
         <input id="allow" placeholder="github.com/pytorch/">
+      </div>
+      <div class="full">
+        <label class="check"><input id="online" type="checkbox">
+          <span>Check that every reference exists (catches invented citations)
+          <small>{{ONLINE_NOTE}}</small></span></label>
       </div>
     </div>
     <button id="run" disabled>Check paper</button>
@@ -176,6 +185,7 @@ backend.venues().catch(e => { $('#status').textContent = e.message; return []; }
 });
 $('#identity').value = store.get('pf.identity') || '';
 $('#allow').value = store.get('pf.allow') || '';
+$('#online').checked = store.get('pf.online') === '1';
 
 function pick(f) {
   if (!f) return;
@@ -200,12 +210,25 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;
 async function check() {
   if (!file) return;
   store.set('pf.venue', $('#venue').value); store.set('pf.identity', $('#identity').value); store.set('pf.allow', $('#allow').value);
+  store.set('pf.online', $('#online').checked ? '1' : '0');
   const options = {venue: $('#venue').value, max_pages: $('#maxPages').value || null,
-                   identity: split($('#identity').value), allow_urls: split($('#allow').value)};
+                   identity: split($('#identity').value), allow_urls: split($('#allow').value), online: $('#online').checked};
   $('#run').disabled = true; $('#run').textContent = 'Checking…';
+  if (options.online) $('#status').textContent = 'Looking up references online. This takes about a second per reference.';
   try {
-    render(await backend.check(file, options));
+    const data = await backend.check(file, options);
+    render(data);
+    if (options.online && backend.citations) {
+      const extra = await backend.citations(file, (i, n, label) => {
+        $('#status').textContent = `Looking up references online: ${i} of ${n} (${label})`;
+      });
+      const rank = {error: 0, warning: 1, info: 2};
+      data.findings = data.findings.concat(extra).sort((a, b) => rank[a.severity] - rank[b.severity]);
+      render(data);
+    }
+    $('#status').textContent = '';
   } catch (e) {
+    $('#status').textContent = '';
     $('#results').innerHTML = `<div class="card err-box">${esc(e.message)}</div>`;
   } finally {
     $('#run').disabled = false; $('#run').textContent = 'Check again';
@@ -296,26 +319,69 @@ const backend = {
     catch (e) { throw pyError(e); }
     finally { fn.destroy(); }
   },
+  // Only reference titles leave the browser: Python decides what to ask, JavaScript fetches it.
+  async citations(file, progress) {
+    const py = await boot();
+    const path = '/tmp/cite-' + Date.now();
+    py.FS.writeFile(path, new Uint8Array(await file.arrayBuffer()));
+    const make = py.globals.get('api').citation_session;
+    let sess;
+    try { sess = make(path, file.name); }
+    catch (e) { throw pyError(e); }
+    finally { make.destroy(); py.FS.unlink(path); }
+    const last = {};
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    try {
+      for (;;) {
+        const step = JSON.parse(sess.next());
+        if (step.done) return step.findings;
+        progress(step.progress[0], step.progress[1], step.label);
+        let status = 0, body = '';
+        for (let attempt = 0; attempt < 2; attempt++) {
+          const wait = (last[step.source] || 0) + step.interval * 1000 - Date.now();
+          if (wait > 0) await sleep(wait);
+          last[step.source] = Date.now();
+          try { const r = await fetch(step.url, {headers: step.headers}); status = r.status; body = await r.text(); }
+          catch (e) { status = 0; body = ''; }  // offline, or the source does not allow cross-origin requests
+          if (status !== 429) break;
+          await sleep(3000);
+        }
+        sess.feed(status, body);
+      }
+    } finally { sess.destroy(); }
+  },
 };
 </script>"""
+
+
+ONLINE_NOTE_SERVER = (
+    "Sends each reference's title and authors to Crossref, DBLP, Semantic Scholar, OpenAlex and arXiv. "
+    "The paper itself stays on this computer. Answers are cached for a month."
+)
+ONLINE_NOTE_BROWSER = (
+    "Your browser sends each reference's title and authors to Crossref, Semantic Scholar, OpenAlex and doi.org. "
+    "The PDF itself is never uploaded. The command line also searches DBLP and arXiv."
+)
 
 
 def render_page(mode: str, pyodide_url: str = "") -> str:
     if mode == "server":
         return (
             PAGE.replace("{{BACKEND}}", SERVER_BACKEND)
+            .replace("{{ONLINE_NOTE}}", ONLINE_NOTE_SERVER)
             .replace(
                 "{{SUBTITLE}}",
-                "Check a paper for anonymity leaks and page limits before you submit. "
+                "Check a paper for anonymity leaks, page limits and invented references before you submit. "
                 "Your file is checked on this computer and never uploaded anywhere.",
             )
             .replace("{{FOOTER}}", f"paper-preflight {__version__} · running locally")
         )
     return (
         PAGE.replace("{{BACKEND}}", PYODIDE_BACKEND.replace("{{PYODIDE_URL}}", pyodide_url))
+        .replace("{{ONLINE_NOTE}}", ONLINE_NOTE_BROWSER)
         .replace(
             "{{SUBTITLE}}",
-            "Check a paper for anonymity leaks and page limits before you submit. The check runs inside your browser: "
+            "Check a paper for anonymity leaks, page limits and invented references before you submit. The check runs inside your browser: "
             'your PDF is never uploaded. No paper at hand? <a href="#" id="sample">Try a made-up leaky paper</a>. '
             '<a href="https://github.com/longvandt/paper-preflight">Source and CLI on GitHub</a>.',
         )

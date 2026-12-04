@@ -25,7 +25,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub = p.add_subparsers(dest="command")
 
     c = sub.add_parser("check", help="check PDFs, .tex files or LaTeX project folders")
-    c.add_argument("paths", nargs="+", help="paper.pdf, main.tex, or a LaTeX project directory")
+    c.add_argument("paths", nargs="+", help="paper.pdf, main.tex, refs.bib, or a LaTeX project directory")
     c.add_argument("--venue", help=f"venue rules to apply: {', '.join(sorted(VENUES))}")
     c.add_argument("--max-pages", type=int, help="page limit for a venue not in the list")
     c.add_argument(
@@ -48,6 +48,13 @@ def build_parser() -> argparse.ArgumentParser:
         help="exit with status 1 when findings at this level or above exist (default: error)",
     )
     c.add_argument("--show-info", action="store_true", help="also show notes such as the page count")
+    c.add_argument(
+        "--online",
+        action="store_true",
+        help="look every reference up in Crossref, DBLP, Semantic Scholar, OpenAlex and arXiv to catch ghost citations "
+        "(sends reference titles, never the paper)",
+    )
+    c.add_argument("--no-cache", action="store_true", help="with --online: do not read or write the lookup cache")
 
     u = sub.add_parser("ui", help="open a local web page: drop a PDF, pick a venue, see the findings")
     u.add_argument("--port", type=int, default=8765)
@@ -100,7 +107,19 @@ def run_check(args: argparse.Namespace) -> int:
         print(f"preflight: {e.args[0]}", file=sys.stderr)
         return 2
 
-    ctx = Context(venue=venue, identity=cfg.identity + args.identity, allow_urls=cfg.allow_urls + args.allow_url)
+    from .citations.sources import settings_from
+
+    online = args.online or cfg.online
+    ctx = Context(
+        venue=venue,
+        identity=cfg.identity + args.identity,
+        allow_urls=cfg.allow_urls + args.allow_url,
+        online=online,
+        citations=settings_from(cfg.contact, cfg.citation_sources) if online else None,
+        ignore_refs=cfg.ignore_refs,
+        no_cache=args.no_cache,
+        progress=_progress if online and sys.stderr.isatty() else None,
+    )
     ignore = set(cfg.ignore) | set(args.ignore)
 
     results = {}
@@ -113,6 +132,8 @@ def run_check(args: argparse.Namespace) -> int:
             load_failed = True
             continue
         results[path] = findings
+        if ctx.progress:
+            print("\r\033[K", end="", file=sys.stderr, flush=True)
 
     shown = {k: [f for f in v if args.show_info or f.severity is not Severity.INFO] for k, v in results.items()}
     if args.format == "json":
@@ -125,6 +146,8 @@ def run_check(args: argparse.Namespace) -> int:
             print("tip: pass --venue to check page limits and required sections; `preflight venues` lists them.")
         if not ctx.identity and args.format == "text":
             print("tip: add your names and affiliations with --identity or in preflight.toml to catch them anywhere.")
+        if not online and args.format == "text":
+            print("tip: add --online to check that every reference exists (catches invented citations).")
 
     if load_failed:
         return 2
@@ -133,6 +156,11 @@ def run_check(args: argparse.Namespace) -> int:
     threshold = Severity.ERROR.rank if args.fail_on == "error" else Severity.WARNING.rank
     worst = max((f.severity.rank for fs in results.values() for f in fs), default=-1)
     return 1 if worst >= threshold else 0
+
+
+def _progress(i: int, n: int, ref) -> None:
+    label = ref.label if len(ref.label) < 30 else ref.label[:29] + "…"
+    print(f"\rlooking up references {i}/{n}  {label}\033[K", end="", file=sys.stderr, flush=True)
 
 
 if __name__ == "__main__":  # pragma: no cover

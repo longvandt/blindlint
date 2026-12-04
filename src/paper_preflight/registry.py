@@ -11,12 +11,13 @@ from __future__ import annotations
 import importlib
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
+from typing import Any
 
 from .model import Document, Finding, Severity
 from .venues import Venue
 
 ENTRY_POINT_GROUP = "paper_preflight.rules"
-BUILTIN_MODULES = ("paper_preflight.rules.anonymity", "paper_preflight.rules.pages")
+BUILTIN_MODULES = ("paper_preflight.rules.anonymity", "paper_preflight.rules.pages", "paper_preflight.rules.citations")
 
 
 @dataclass
@@ -24,6 +25,13 @@ class Context:
     venue: Venue | None = None
     identity: list[str] = field(default_factory=list)  # names, affiliations, handles to search for
     allow_urls: list[str] = field(default_factory=list)  # substrings of URLs that are fine to keep
+    # Online checks (CITE rules). Off by default: without `online`, nothing touches the network.
+    online: bool = False
+    citations: Any = None  # citations.sources.Settings; None means defaults
+    ignore_refs: list[str] = field(default_factory=list)  # BibTeX keys or title fragments not to look up
+    no_cache: bool = False
+    fetch: Callable | None = None  # Request -> Response; tests and the web UI swap in their own
+    progress: Callable | None = None  # (i, n, reference) -> None
 
 
 RuleFunc = Callable[[Document, Context], Iterable[Finding]]

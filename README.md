@@ -6,7 +6,10 @@ the PDF metadata, emails, acknowledgements and grant numbers, "our previous work
 account or a Dropbox folder, a template left in camera-ready mode, a main text one page too long, a missing
 Limitations section.
 
-Everything runs locally. Your paper never leaves your machine.
+With `--online` it also looks every reference up in Crossref, DBLP, Semantic Scholar, OpenAlex and arXiv, and
+flags references that do not exist, DOIs that lead nowhere, and real titles cited with the wrong authors.
+
+Everything else runs locally. Your paper never leaves your machine; online checks send only reference titles.
 
 **Try it without installing anything:** [longvandt.github.io/paper-preflight](https://longvandt.github.io/paper-preflight/).
 The checker runs inside your browser with [Pyodide](https://pyodide.org), so the PDF is never uploaded.
@@ -25,6 +28,8 @@ Python 3.10 or newer.
 preflight check paper.pdf --venue iclr --identity "Your Name" --identity "Your University"
 preflight check paper/                     # a LaTeX project folder (finds main.tex)
 preflight check paper.pdf paper/main.tex   # both at once
+preflight check paper/ --online            # also look every cited reference up (ghost citations)
+preflight check refs.bib --online          # or just a .bib file
 preflight venues                           # built-in venues and their sources
 preflight rules                            # every check, with its ID
 ```
@@ -97,6 +102,60 @@ so it fits in a Makefile or a pre-submit script. `--format json` gives machine-r
 | ANON008 | error | Author names or affiliations printed above the abstract on page 1, found without any `--identity` terms |
 | PAGE001 | error | Main text over the venue's page limit |
 | PAGE002 | per venue | Required sections missing, such as "Limitations" for ACL Rolling Review |
+| CITE001 | error | A DOI or arXiv ID that does not exist, or that belongs to a different paper (`--online`) |
+| CITE002 | warning | A reference no database knows (`--online`; a note only for books, theses and reports) |
+| CITE003 | warning | A real title cited with none of its real authors (`--online`) |
+| CITE004 | note | Title and authors match, but the year is off by more than one (`--online`) |
+| CITE005 | note | Summary: how many references were checked and verified (`--online`) |
+
+## Ghost citations
+
+Reviewers and program chairs now find references to papers that were never written, usually produced by a
+language model or copied from one. `--online` checks each reference:
+
+1. A DOI must be registered (asked at doi.org, so DataCite DOIs such as arXiv's count too) and Crossref's record
+   for it must have the same title.
+2. An arXiv ID must exist on arXiv and be the same paper.
+3. Otherwise the title is searched in Crossref (with the whole citation), DBLP, Semantic Scholar, OpenAlex and
+   arXiv, stopping at the first record whose title matches (fuzzy, 88% similarity) and that shares at least one
+   author and the year (±1, since preprints and proceedings differ).
+
+```text
+$ preflight check refs.bib --online
+refs.bib
+  error   CITE001  line 26, @article{baddoi}  DOI 10.9999/this.does.not.exist.2020 is not registered anywhere
+  warning CITE002  line 14, @inproceedings{fake2024}  Reference not found in Crossref, Semantic Scholar, OpenAlex, arXiv
+  warning CITE003  line 20, @article{wrongauthors}  “Deep Residual Learning for Image Recognition” (He et al., 2016, Crossref)
+                                      exists, but none of its authors (Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun) are in this reference
+```
+
+Inputs: a LaTeX project (only entries you actually `\cite`, from `\bibliography{}`/`\addbibresource{}` or
+`thebibliography`), a `.bib` file, or the References section of a PDF (numbered and author–year styles; reading
+references out of a PDF is a heuristic, so the LaTeX source gives the most precise results). Web pages, software and
+`@misc` entries without a DOI or arXiv ID are skipped.
+
+What is sent, and to whom: reference titles, authors and years, to the databases above, with a user agent that
+names this tool and nothing else. The paper is never sent. Answers are cached for 30 days in
+`~/.cache/paper-preflight/http` (`--no-cache` to skip). Requests are spaced per database (one per second for
+Crossref, one every three seconds for arXiv) and retried politely on HTTP 429, so a 50-reference paper takes about
+a minute the first time and seconds after that.
+
+Optional settings in `preflight.toml`:
+
+```toml
+online = true                    # same as --online
+contact = "you@example.org"      # joins Crossref's faster "polite" pool; only sent if you set it
+ignore_refs = ["smith2020book"]  # keys or title fragments that are genuine but not indexed
+citation_sources = ["crossref", "dblp", "semanticscholar", "openalex", "arxiv"]
+```
+
+`SEMANTIC_SCHOLAR_API_KEY` and `OPENALEX_API_KEY` in the environment are used when set; both services work
+without a key but share a small anonymous quota. "Not found" is a reason to look, not proof: very new preprints,
+books and workshop papers are sometimes missing from every database.
+
+In the browser demo, tick "Check that every reference exists". The page asks Crossref, Semantic Scholar,
+OpenAlex and doi.org directly from your browser; DBLP and arXiv do not allow requests from other websites, so
+the command line checks more sources.
 
 ## Venues
 
@@ -151,6 +210,7 @@ Check the PDF your LaTeX build produces on every push, with findings shown as an
     paths: build/paper.pdf
     venue: neurips
     fail-on: error
+    online: true   # optional: also look every reference up
 ```
 
 Keep `identity` terms in `preflight.toml` in a private repo rather than in workflow inputs, since logs show them.
@@ -159,7 +219,8 @@ Keep `identity` terms in `preflight.toml` in a private repo rather than in workf
 
 - **numbers**: every number in a results table traced back to an experiment log, with CI failing when they drift.
 - **notation**: symbols used before they are defined, or one symbol with two meanings; an auto-generated notation table.
-- **citations**: references that do not exist (opt-in, needs the network).
+- **citations**: done in v0.2 (`--online`). Next: venue and page checks against DBLP, and a report of
+  retracted papers.
 - More venues and a corpus of real submissions for testing.
 
 Design notes and prior art: [docs/DESIGN.md](docs/DESIGN.md). New rules plug in through an entry point, so modules
