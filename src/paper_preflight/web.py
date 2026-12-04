@@ -13,6 +13,7 @@ import shutil
 import zipfile
 from pathlib import Path
 
+from .bookmarklet import DEMO_URL
 from .ui import render_page
 
 PYODIDE_VERSION = "314.0.7"
@@ -25,7 +26,7 @@ def _add_package(zf: zipfile.ZipFile, pkg_dir: Path) -> None:
             zf.write(f, f.relative_to(pkg_dir.parent).as_posix())
 
 
-def build_site(out: Path, pyodide_url: str = DEFAULT_PYODIDE_URL) -> None:
+def build_site(out: Path, pyodide_url: str = DEFAULT_PYODIDE_URL, site_url: str = DEMO_URL) -> None:
     import pypdf
 
     import paper_preflight
@@ -33,7 +34,7 @@ def build_site(out: Path, pyodide_url: str = DEFAULT_PYODIDE_URL) -> None:
     out.mkdir(parents=True, exist_ok=True)
     if not pyodide_url.endswith("/"):
         pyodide_url += "/"
-    (out / "index.html").write_text(render_page("pyodide", pyodide_url), encoding="utf-8")
+    (out / "index.html").write_text(render_page("pyodide", pyodide_url, site_url), encoding="utf-8")
     with zipfile.ZipFile(out / "py.zip", "w", zipfile.ZIP_DEFLATED) as zf:
         _add_package(zf, Path(paper_preflight.__file__).parent)
         _add_package(zf, Path(pypdf.__file__).parent)
@@ -47,8 +48,9 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("out", type=Path)
     ap.add_argument("--pyodide-url", default=DEFAULT_PYODIDE_URL)
+    ap.add_argument("--site-url", default=DEMO_URL, help="where the site is served; the Overleaf bookmarklet opens it")
     args = ap.parse_args(argv)
-    build_site(args.out, args.pyodide_url)
+    build_site(args.out, args.pyodide_url, args.site_url)
     print(f"built {args.out}/index.html and {args.out}/py.zip")
     return 0
 

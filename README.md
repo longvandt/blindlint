@@ -31,12 +31,24 @@ Python 3.10 or newer.
 preflight check paper.pdf --venue iclr --identity "Your Name" --identity "Your University"
 preflight check paper/                     # a LaTeX project folder (finds main.tex)
 preflight check paper.pdf paper/main.tex   # both at once
+preflight check paper.zip                  # a zipped project, e.g. Overleaf's Menu > Download > Source
+preflight check https://github.com/me/paper/tree/main/tex   # a Git repository (or one folder of it)
+preflight check paper.pdf --venue iclr --format markdown --for-ai   # the full report, ready to paste into an AI chat
 preflight check paper/ --online            # also look every cited reference up (ghost citations)
 preflight check refs.bib --online          # or just a .bib file
 preflight notation paper/                  # the notation table: every symbol, its meaning, where it is defined
 preflight venues robotics                  # search the built-in venues (name, alias, full name or field)
 preflight rules                            # every check, with its ID
 ```
+
+### In Overleaf, VS Code and Git hooks
+
+- **Overleaf**: a bookmarklet checks the open project in one click, on any plan; Git-enabled projects also work as
+  `preflight check https://www.overleaf.com/project/<id>`.
+- **VS Code**: an extension shows findings as you save, on the line they are about.
+- **pre-commit**: a hook stops commits that would leak your name or break the page limit.
+
+Setup for each: [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md).
 
 ### Web UI
 
@@ -84,6 +96,7 @@ examples/leaky-paper.pdf
   warning ANON003  page 10            File-sharing or short link can track reviewers: https://www.dropbox.com/s/x81k/logs.zip
                                       “…ort accuracy and memory use. Full logs: https://www.dropbox.com/s/x81k/logs.zip. Experiments ran on the Riverbend Univer…”
                                       hint: Venues such as ACL and ICLR forbid links that log visitors. Put the files in the supplementary material or use https://anonymous.4open.science.
+  readiness 41/100, Not ready. Biggest: ANON001 (-12), ANON005 (-12), ANON008 (-12)
 
 4 error(s), 5 warning(s) in 1 file(s)
 tip: add your names and affiliations with --identity or in preflight.toml to catch them anywhere.
@@ -91,6 +104,35 @@ tip: add your names and affiliations with --identity or in preflight.toml to cat
 
 Exit status is 1 when errors are found (`--fail-on warning` to be stricter, `--fail-on never` to only report),
 so it fits in a Makefile or a pre-submit script. `--format json` gives machine-readable output.
+
+### Readiness score and report
+
+Every check ends with a readiness score from 0 to 100, so you can see at a glance how close the paper is
+to submittable and which fixes matter most. It is plain arithmetic, not a model, and every lost point is listed:
+
+| Each rule that finds problems | Points off |
+|---|---|
+| error | 12, plus 4 for each repeat of the same rule, at most 24 |
+| warning | 3, plus 1 for each repeat, at most 6 |
+| note | 0 |
+
+Any error means **Not ready**, because errors are the problems that can get a paper desk-rejected (names on
+page 1, too many pages). With no errors, 90 or more is **Ready to submit** and 75 or more is **Almost ready**.
+Repeats cost less than the first finding, since ten leaked e-mails are one thing to fix.
+
+The score only covers what was checked. The report says what was not: page limits when no venue was given,
+notation when you checked a PDF instead of the LaTeX source, the whole-paper name search when you gave no `--identity`.
+
+The web UI shows the whole report on the page: the score, every rule that cost points, what was and was not
+checked, and every finding with its fix. Three buttons take it elsewhere: **Copy for AI** copies the report as
+Markdown with a short request in front ("help me fix these, biggest first, say if one is a false alarm"), so you
+can paste it into ChatGPT, Claude or Gemini; **Copy as Markdown** copies just the report; **Download .md** saves it.
+
+On the command line, `--format markdown` prints the same report (`--for-ai` adds the request) and
+`--report report.md` writes it to a file next to the normal output. `--format json` adds the score under
+`"readiness"`; `--no-score` hides the score line.
+
+<img src="docs/img/report.png" alt="Report on the web page for the demo paper: score 41 of 100, Not ready, the rules that lowered it, and copy buttons" width="600">
 
 ## Checks
 
@@ -411,6 +453,7 @@ Keep `identity` terms in `preflight.toml` in a private repo rather than in workf
 - **citations**: done in v0.2 (`--online`). Next: venue and page checks against DBLP, and a report of
   retracted papers.
 - A larger test set (OpenReview submissions, ACL and CVPR templates).
+- **readiness score and report**: done (see above).
 
 Design notes and prior art: [docs/DESIGN.md](docs/DESIGN.md). New rules plug in through an entry point, so modules
 can live in separate packages.
@@ -423,8 +466,9 @@ pytest
 ```
 
 Bug reports with a false positive or a missed leak are the most useful thing you can send. A minimal LaTeX
-snippet or a one-page PDF that reproduces it is perfect.
+snippet or a one-page PDF that reproduces it is perfect. See [CONTRIBUTING.md](CONTRIBUTING.md) for the pull request
+flow, adding a venue and writing a rule.
 
 ## License
 
-MIT
+[MIT](LICENSE)

@@ -1,0 +1,108 @@
+{
+  "name": "paper-preflight",
+  "displayName": "Paper Preflight",
+  "description": "Lint your LaTeX paper before submission: anonymity leaks, page limits, numbers that drift from your results, math notation. Problems show up in the editor as you save.",
+  "version": "0.1.0",
+  "publisher": "longvandt",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/longvandt/paper-preflight",
+    "directory": "editors/vscode"
+  },
+  "homepage": "https://github.com/longvandt/paper-preflight/blob/main/docs/INTEGRATIONS.md#vs-code",
+  "bugs": "https://github.com/longvandt/paper-preflight/issues",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters"
+  ],
+  "keywords": [
+    "latex",
+    "paper",
+    "double-blind",
+    "anonymity",
+    "peer review",
+    "linter"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:latex",
+    "onLanguage:tex",
+    "workspaceContains:**/preflight.toml"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "paperPreflight.check",
+        "title": "Check paper",
+        "category": "Paper Preflight"
+      },
+      {
+        "command": "paperPreflight.clear",
+        "title": "Clear problems",
+        "category": "Paper Preflight"
+      },
+      {
+        "command": "paperPreflight.showOutput",
+        "title": "Show output",
+        "category": "Paper Preflight"
+      }
+    ],
+    "configuration": {
+      "title": "Paper Preflight",
+      "properties": {
+        "paperPreflight.executable": {
+          "type": "string",
+          "default": "preflight",
+          "markdownDescription": "The `preflight` command. Use a full path, such as `~/.venv/bin/preflight`, if it is not on your `PATH`.",
+          "scope": "machine-overridable"
+        },
+        "paperPreflight.paper": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "What to check, relative to the workspace folder: the main `.tex` file, the paper's folder, or its PDF. Empty means the workspace folder, where `main.tex` is found for you.",
+          "scope": "resource"
+        },
+        "paperPreflight.venue": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Venue rules to apply, such as `iclr`, `neurips` or `acl`. Run `preflight venues` for the list. Empty uses `venue` from `preflight.toml`, if any.",
+          "scope": "resource"
+        },
+        "paperPreflight.args": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "More arguments for `preflight check`, such as `[\"--ignore\", \"NUM005\"]`. Names and affiliations to look for belong in `preflight.toml`, not here.",
+          "scope": "resource"
+        },
+        "paperPreflight.runOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Check the paper each time a .tex, .bib, .sty or preflight.toml file is saved.",
+          "scope": "resource"
+        },
+        "paperPreflight.showNotes": {
+          "type": "boolean",
+          "default": false,
+          "description": "Also show notes, such as the page count and symbols that are never defined.",
+          "scope": "resource"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:e2e": "node test/e2e/run.js",
+    "package": "vsce package --out paper-preflight.vsix"
+  },
+  "devDependencies": {
+    "@vscode/test-electron": "^2.5.2",
+    "@vscode/vsce": "^3.6.0"
+  }
+}

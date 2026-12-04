@@ -513,3 +513,23 @@ def test_web_page_has_the_online_option():
     from paper_preflight.ui import render_page
 
     assert 'id="online"' in render_page("server") and "never uploaded" in render_page("pyodide", "x/")
+
+
+def test_browser_findings_update_the_score_and_coverage(tmp_path):
+    data = api.run_check(BIB.encode(), "refs.bib", {})
+    cites = next(c for c in data["coverage"] if c["module"] == "citations")
+    assert "citations" in data["skipped"] and "--online" in cites["note"]
+    path = tmp_path / "upload"
+    path.write_text(BIB)
+    sess = api.citation_session(str(path), "refs.bib")
+    web = FakeWeb()
+    while True:
+        step = json.loads(sess.next())
+        if step.get("done"):
+            break
+        resp = web(Request(step["source"], step["url"], step["interval"]))
+        sess.feed(resp.status, resp.body)
+    merged = json.loads(api.add_citation_findings_json(json.dumps(data), json.dumps(step["findings"])))
+    assert merged["readiness"]["score"] < data["readiness"]["score"] and merged["readiness"]["errors"] == 1
+    assert next(c for c in merged["coverage"] if c["module"] == "citations")["status"] == "checked"
+    assert "CITE001" in merged["report_markdown"]

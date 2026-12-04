@@ -25,7 +25,7 @@ def summary_line(findings: list[Finding]) -> str:
     return ", ".join(parts)
 
 
-def format_text(results: dict[str, list[Finding]], stream=sys.stdout) -> str:
+def format_text(results: dict[str, list[Finding]], stream=sys.stdout, readiness: dict[str, dict] | None = None) -> str:
     color = _use_color(stream)
 
     def paint(s: str, code: str) -> str:
@@ -43,15 +43,28 @@ def format_text(results: dict[str, list[Finding]], stream=sys.stdout) -> str:
                 lines.append(paint(f"{'':38}“{f.snippet}”", _DIM))
             if f.hint:
                 lines.append(paint(f"{'':38}hint: {f.hint}", _DIM))
+        if readiness and file in readiness:
+            lines.append(paint("  " + readiness_line(readiness[file]), _BOLD))
         lines.append("")
     all_findings = [f for fs in results.values() for f in fs]
     lines.append(summary_line(all_findings) + f" in {len(results)} file(s)")
     return "\n".join(lines)
 
 
-def format_json(results: dict[str, list[Finding]]) -> str:
+def readiness_line(rd: dict) -> str:
+    """'readiness 73/100, Almost ready. Biggest: ANON002 (-6), NOT004 (-3)'."""
+    out = f"readiness {rd['score']}/100, {rd['label']}"
+    if rd["deductions"]:
+        out += ". Biggest: " + ", ".join(f"{d['rule']} (-{d['points']})" for d in rd["deductions"][:3])
+    return out
+
+
+def format_json(results: dict[str, list[Finding]], readiness: dict[str, dict] | None = None) -> str:
+    data: dict = {"files": {file: [f.to_dict() for f in fs] for file, fs in results.items()}}
+    if readiness is not None:
+        data["readiness"] = readiness
     return json.dumps(
-        {"files": {file: [f.to_dict() for f in fs] for file, fs in results.items()}},
+        data,
         indent=2,
         ensure_ascii=False,
     )
@@ -64,7 +77,7 @@ def _gh_escape(s: str, prop: bool = False) -> str:
     return s
 
 
-def format_github(results: dict[str, list[Finding]]) -> str:
+def format_github(results: dict[str, list[Finding]], readiness: dict[str, dict] | None = None) -> str:
     level = {Severity.ERROR: "error", Severity.WARNING: "warning", Severity.INFO: "notice"}
     out = []
     for findings in results.values():
@@ -78,6 +91,8 @@ def format_github(results: dict[str, list[Finding]]) -> str:
             if f.hint:
                 msg += f"\nhint: {f.hint}"
             out.append(f"::{level[f.severity]} {','.join(props)}::{_gh_escape(msg)}")
+    for file, rd in (readiness or {}).items():
+        out.append(f"paper-preflight: {file}: {readiness_line(rd)}")
     all_findings = [f for fs in results.values() for f in fs]
     out.append(f"paper-preflight: {summary_line(all_findings)} in {len(results)} file(s)")
     return "\n".join(out)

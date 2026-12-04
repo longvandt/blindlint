@@ -42,9 +42,13 @@ preflight check examples/leaky-paper.pdf --venue iclr
 ```
 
 Tests build small PDFs on the fly with `reportlab`, so you rarely need to commit a binary file. Look at
-`tests/test_anonymity.py`, `tests/test_pages_and_cli.py` and `tests/test_venues.py` for examples.
+`tests/test_anonymity.py`, `tests/test_pages_and_cli.py`, `tests/test_venues.py`, `tests/test_numbers.py` and
+`tests/test_notation.py` for examples.
 
 ## Adding or fixing a venue
+
+Not comfortable with a pull request? Open a [venue issue](../../issues/new?template=venue.yml) with the link to
+the official page, and someone will add it.
 
 Every venue is one small TOML file in [`src/paper_preflight/venues/data/`](src/paper_preflight/venues/data/).
 The file name is the key people type (`--venue iclr` reads `iclr.toml`). No Python is needed.
@@ -101,9 +105,11 @@ How a limit is checked: the main text ends at the first heading, alone on its li
 
 A rule is a function that takes a `Document` and a `Context` and yields `Finding`s, registered with the `@rule`
 decorator from `paper_preflight.registry`. Built-in rules live in `src/paper_preflight/rules/`; see `anonymity.py`
-and `pages.py` for the pattern.
+and `pages.py` for the pattern. Modules with more logic keep it in their own package (`src/paper_preflight/numbers/`,
+`src/paper_preflight/notation/`) and keep only the rule functions in `rules/`.
 
-- Rule ids are a module prefix and a number, such as `ANON009` or `PAGE004`. Do not reuse or renumber existing ids,
+- Rule ids are a module prefix and a number: `ANON`, `PAGE`, `NUM` and `NOT` so far, so a new anonymity rule
+  would be `ANON009`. Do not reuse or renumber existing ids,
   because people disable rules by id in their config.
 - Every finding should say what was found, where, and how to fix it, in plain words.
 - Prefer missing a rare case to warning on correct papers. False positives are what make people stop using a linter.
