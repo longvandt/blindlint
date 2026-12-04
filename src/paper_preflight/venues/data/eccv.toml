@@ -1,0 +1,9 @@
+name = "ECCV"
+full_name = "European Conference on Computer Vision"
+fields = ["cv"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 14
+source = "https://eccv.ecva.net/Conferences/2026/SubmissionPolicies"
+checked = "2026-12-04"
+notes = "14 pages in Springer LNCS format including figures and tables, excluding references."

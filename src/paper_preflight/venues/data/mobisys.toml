@@ -1,0 +1,9 @@
+name = "MobiSys"
+full_name = "ACM International Conference on Mobile Systems, Applications, and Services"
+fields = ["systems", "networking"]
+rules_year = "2027"
+review = "single-blind"
+max_pages = 12
+source = "https://www.sigmobile.org/mobisys/2027/call_for_papers/"
+checked = "2026-12-04"
+notes = "12 pages of main content; references and appendix do not count. MobiSys returned to single-blind review in 2026, so author names are expected."

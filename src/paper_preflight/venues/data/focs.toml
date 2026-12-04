@@ -1,0 +1,8 @@
+name = "FOCS"
+full_name = "IEEE Symposium on Foundations of Computer Science"
+fields = ["theory"]
+rules_year = "2026"
+review = "double-blind"
+source = "https://focs.computer.org/2026/call-for-papers/"
+checked = "2026-12-04"
+notes = "Lightweight double-blind review: hide author names, but do not omit or anonymize important references. Check the call for the submission format."

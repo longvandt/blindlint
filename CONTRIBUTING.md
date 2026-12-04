@@ -42,32 +42,74 @@ preflight check examples/leaky-paper.pdf --venue iclr
 ```
 
 Tests build small PDFs on the fly with `reportlab`, so you rarely need to commit a binary file. Look at
-`tests/test_anonymity.py` and `tests/test_pages_and_cli.py` for examples.
+`tests/test_anonymity.py`, `tests/test_pages_and_cli.py`, `tests/test_venues.py`, `tests/test_numbers.py` and
+`tests/test_notation.py` for examples.
 
-## Adding or updating a venue
+## Adding or fixing a venue
 
-Venues live in `src/paper_preflight/venues.py`. Calls for papers change every year, so each entry records where its
-numbers come from:
+Not comfortable with a pull request? Open a [venue issue](../../issues/new?template=venue.yml) with the link to
+the official page, and someone will add it.
 
-- `max_pages`: the main-text limit at submission time.
-- `exempt_headings`: sections that may sit between the main text and the references without counting
-  (for example "Ethics Statement").
-- `required_sections`: sections the venue requires, such as ACL's "Limitations".
-- `source`: the link to the official call for papers or author guidelines.
-- `checked`: the date you checked the numbers against `source` (YYYY-MM-DD).
-- `rules_year`: the edition the numbers come from.
+Every venue is one small TOML file in [`src/paper_preflight/venues/data/`](src/paper_preflight/venues/data/).
+The file name is the key people type (`--venue iclr` reads `iclr.toml`). No Python is needed.
 
-Please always link the official page, not a blog post or a template README, and say in the pull request what changed
-compared with the previous edition. Add a test in `tests/test_pages_and_cli.py` if the venue introduces something new,
-such as a new exempt heading.
+1. Open the official call for papers or author guide of the latest edition. Do not copy numbers from a deadline
+   tracker or an older call.
+2. Copy a similar venue's file, or start from this one:
+
+   ```toml
+   name = "AAAI"                       # short name shown in reports
+   full_name = "AAAI Conference on Artificial Intelligence"
+   fields = ["ai", "ml"]               # first one decides the group it is listed under
+   rules_year = "2027"                 # edition the numbers come from
+   review = "double-blind"             # double-blind, single-blind or open
+   max_pages = 7                       # main text, before references; leave out if there is no page limit
+   max_total_pages = 9                 # optional: cap on the whole PDF, references included
+   appendix_counts = true              # optional: appendices count toward max_pages (default false)
+   exempt_headings = ["Ethics Statement"]  # optional: sections after the main text that do not count
+   aliases = ["aaai-conf"]             # optional: other names people type, lowercase, no year
+   source = "https://aaai.org/conference/aaai/aaai-27/submission-instructions/"
+   checked = "2026-12-04"              # the day you read `source`; leave out if you did not
+   notes = "7 pages of content and 9 in total; pages 8 and 9 may hold only references."
+
+   [[required_sections]]               # optional, repeatable
+   heading = "Limitations"
+   severity = "error"                  # error, warning or info
+   why = "ARR desk rejects papers without a section titled \"Limitations\"."
+   ```
+
+   Fields: `ml`, `nlp`, `cv`, `ai`, `robotics`, `speech`, `data-mining`, `ir`, `databases`, `systems`,
+   `networking`, `security`, `se`, `hci`, `graphics`, `theory`, `medical`. Set `kind = "journal"` for a journal.
+
+3. If you could not read the official page, leave out `checked` and start `notes` with "Unverified:" and where the
+   numbers came from. Unverified venues are labelled as such in the CLI, the web page and the docs.
+4. A single-blind venue (`review = "single-blind"`) turns the anonymity checks off, so be sure about it.
+5. Check the file and regenerate the venue list:
+
+   ```bash
+   preflight venues --validate src/paper_preflight/venues/data/aaai.toml
+   preflight venues --markdown > docs/VENUES.md
+   pytest tests/test_venues.py
+   ```
+
+6. Open a pull request with the link you used. One venue per pull request is easiest to review.
+
+CI runs `preflight venues --validate` on every file and fails if `docs/VENUES.md` is out of date.
+
+How a limit is checked: the main text ends at the first heading, alone on its line, that the venue does not count
+(References and Bibliography always; Appendix and Supplementary Material unless `appendix_counts = true`; plus
+`exempt_headings`). PAGE001 compares that with `max_pages`, and PAGE003 compares the whole PDF with
+`max_total_pages`.
 
 ## Adding a rule
 
 A rule is a function that takes a `Document` and a `Context` and yields `Finding`s, registered with the `@rule`
 decorator from `paper_preflight.registry`. Built-in rules live in `src/paper_preflight/rules/`; see `anonymity.py`
-and `pages.py` for the pattern.
+and `pages.py` for the pattern. Modules with more logic keep it in their own package (`src/paper_preflight/numbers/`,
+`src/paper_preflight/notation/`) and keep only the rule functions in `rules/`.
 
-- Rule ids are a module prefix and a number, such as `ANON009` or `PAGE003`. Do not reuse or renumber existing ids,
+- Rule ids are a module prefix and a number: `ANON`, `PAGE`, `NUM` and `NOT` so far, so a new anonymity rule
+  would be `ANON009`. Do not reuse or renumber existing ids,
   because people disable rules by id in their config.
 - Every finding should say what was found, where, and how to fix it, in plain words.
 - Prefer missing a rare case to warning on correct papers. False positives are what make people stop using a linter.

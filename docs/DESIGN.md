@@ -1,6 +1,6 @@
 # paper-preflight design
 
-Status: v0.1, December 2026.
+Status: v0.2 (numbers module), December 2026.
 
 ## Goal
 
@@ -20,6 +20,8 @@ uploads the paper to a server. Everything runs locally.
 | [google-research/arxiv-latex-cleaner](https://github.com/google-research/arxiv-latex-cleaner) (≈7.2k stars) | Removes comments and unused files from LaTeX before arXiv upload | Cleans source; does not report identity leaks in the PDF |
 | Small 2026 projects: `papercheck` (two repos), `submission-check`, `paperkit-engines`, `Paper-Cleaner` (0–7 stars each) | LaTeX linters or Claude Code skills with some anonymity checks | No traction, mostly LaTeX-only or tied to one AI tool, no venue rules with sources |
 | Citation checkers: `RefExists`, `diogenes`, `citepilot` | Detect fabricated references | Single purpose; a possible later module or integration |
+| Results-into-LaTeX pipelines: [PaperOps](https://github.com/RAIL-group/paperops-demo), [Reproducible Science with LaTeX](https://arxiv.org/abs/2010.01482), the "never transcribe numbers again" macro pattern, [Re-Pro](https://github.com/FMatti/Re-Pro) | Generate `\newcommand` macros or whole tables from experiment code | Only help if the paper is written that way from the start; nothing checks a hand-edited paper, or the PDF, against the logs |
+| [statcheck](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7540394/) | Recomputes p-values from reported test statistics (psychology, APA style) | Internal statistics only; no link to result files, not for ML metrics |
 
 Research backs the problem: [De-anonymization of authors through arXiv submissions](https://arxiv.org/abs/2007.00177)
 and [Hidden Secrets in the arXiv (2026)](https://arxiv.org/abs/2604.20927) document how often submissions and
@@ -52,14 +54,30 @@ match maps straight back to a location.
 | ANON008 | error | PDF | Names or affiliations above the abstract on page 1 (no identity terms needed) |
 | PAGE001 | error | PDF | Main text longer than the venue allows |
 | PAGE002 | per venue | both | Required sections missing (ACL "Limitations", NeurIPS checklist) |
+| PAGE003 | error | PDF | Whole PDF longer than the venue's total cap, references included |
+| NUM001 | error | LaTeX | `\pfnum` value differs from its result at the printed precision |
+| NUM002 | error | LaTeX | `\pfnum` key missing from the result files, or ambiguous |
+| NUM003 | warning | LaTeX | Truncated or double-rounded value |
+| NUM004 | warning | LaTeX | One key printed with values that cannot both round from the same result |
+| NUM005 | warning | LaTeX | Untraced decimal numbers in tables (only once `\pfnum` is used, or `require_tables`) |
+| NUM006 | warning | both | Abstract number that the body only has in a near, inconsistent form |
+| NUM007 | warning | LaTeX | Table column where a few values have fewer decimals than the rest |
+| NUM008 | error | LaTeX | Missing or unreadable result file, malformed `\pfnum`; warning when `\pfnum` is used with no result files |
 
 Page counting: the main text ends at the first heading, alone on its line, that the venue exempts (References,
 Appendix, plus per-venue ones like Limitations or Ethics Statement). If the text before that heading on its page
 is short (under 300 letters), that page is not counted. This is a heuristic; it is reported with the heading it
 used so the author can check it.
 
-Venues live in `venues.py` under plain names (`iclr`, `neurips`, `acl`), each with `rules_year`, `source` (official URL) and `checked` (date). Numbers in v0.1 were read from
-the official ICLR 2027, ICML 2027, CVPR 2027 and ARR pages and the NeurIPS 2026 template on 2026-12-04.
+Venues are data, one TOML file per venue in `src/paper_preflight/venues/data/`, so people can add one without
+writing Python. The loader checks each file against a strict schema (unknown keys, bad types, missing `source`,
+duplicate aliases all fail), and CI runs `preflight venues --validate` and checks that `docs/VENUES.md` matches
+`preflight venues --markdown`. Each file has `rules_year`, `review` (double-blind, single-blind or open), `source`
+(official URL) and `checked` (date); a file without `checked` is shown as unverified everywhere. Optional
+`max_total_pages` caps the whole PDF (PAGE003), and `appendix_counts` stops appendices from ending the main text.
+A single-blind venue switches off the anonymity module. Search (`preflight venues QUERY`, the web picker, and
+"did you mean" on a wrong `--venue`) ranks exact key or alias, then prefix, then phrase or all-words match over
+names, full names and fields, then close spellings.
 
 ## Output
 
@@ -85,14 +103,66 @@ numbers = "my_package.numbers_rules"
 
 Planned modules use the same interface:
 
-- **numbers (NUM…)**: the user marks values in LaTeX (`\pfnum{acc.test}{93.4}` or a table macro) and points at log
-  files (JSON/CSV/TensorBoard). The rule loads the logs, resolves each key, and fails if the printed value differs
-  beyond the stated rounding. Needs `Context` to carry a log path, added as a config section.
-- **notation (NOT…)**: parse math spans from LaTeX, build a symbol table from definitions ("let $x$ denote…",
-  `\newcommand`), flag symbols used before definition or defined twice with different meanings, and optionally
-  emit a notation table.
+- **numbers (NUM…)**: implemented in v0.2, see below.
+- **notation (NOT…)**: implemented, see below.
 - **citations (CITE…)**: resolve `.bib` entries against Crossref/OpenAlex/arXiv to flag references that do not
   exist. Opt-in because it needs the network.
+
+## Numbers with provenance (v0.2)
+
+Convention: `\pfnum[scale=100,tol=…]{key}{printed}` typesets `printed` (`\providecommand{\pfnum}[3][]{#3}`), and
+`\pfresults[prefix]{path}` names result files relative to the main .tex folder. Result files may also come from
+`--results` or `[numbers] results` in preflight.toml (paths relative to that file). Writing the printed value in the
+source, instead of generating it, keeps the paper compilable without preflight and lets the check say exactly
+what is wrong.
+
+- `numbers/results.py` flattens JSON, JSONL, CSV/TSV and TensorBoard event files into `prefix.key → Decimal`.
+  Series (JSONL, CSV with a step column, event files) give `key` (last) plus `.last/.max/.min/.first`. Lookup
+  tries the full key, then the key without prefix, then case-insensitive, then a unique dotted suffix.
+- `numbers/tfevents.py` decodes TFRecord framing and the few protobuf fields that hold scalars (`simple_value`,
+  and TF2 tensors via `float_val`/`double_val`/`tensor_content`). No TensorFlow, TensorBoard or protobuf
+  dependency, so it also runs in Pyodide. float32 values are read back as the shortest decimal that round-trips.
+- `numbers/values.py` compares with `Decimal`: the printed string sets the precision (`93.40` means two decimals),
+  both half-up and half-even rounding are accepted, and truncation and double rounding get their own warning.
+  Two printed numbers are consistent when their rounding intervals overlap.
+- Consistency checks need no setup. NUM006 extracts the abstract (LaTeX `abstract` environment; in PDFs the text
+  between "Abstract" and "Introduction" on page 1 or 2), keeps numbers with a decimal point and at least three
+  digits that are not relative changes ("by 2.3", "4.7x"), and warns only if no equally precise body number is
+  consistent with it and one lies within three units of its last digit (fractions and percentages are compared
+  both ways). NUM007 only flags values with fewer decimals than the column majority (at least 4 values, 75%
+  agreement), skips header rows above the first `\midrule`/`\hline`, cells that are not a bare number, columns
+  spanning more than two orders of magnitude, and tables that mention hyperparameters.
+- Measured on the 59-paper corpus (camera-ready PDFs and arXiv sources): NUM006 0 warnings from 15 candidate
+  abstract numbers; NUM007 17 warnings in 10 papers, all real mixed-precision values on manual reading.
+- Web UI: result files are sent with the paper (Pyodide: in the options; local server: JSON in front of the file,
+  length in `X-Results-Length`) and `\pfresults` paths are matched to them by file name.
+
+## Notation module (NOT001-NOT008)
+
+Implemented in `src/paper_preflight/notation/` (analysis) and `rules/notation.py` (rules).
+
+1. **Flatten.** Starting from the main file, follow `\input`, `\include`, `\subfile` and `\import` in reading order
+   into one string, with a segment map from offsets back to `file:line`. Comments, verbatim, TikZ and `\iffalse`
+   blocks are blanked so offsets stay aligned.
+2. **Macros.** Collect `\newcommand`, `\def`, `\let`, `\DeclareMathOperator` and `\NewDocumentCommand` from the
+   sources and local `.sty` files, and expand them inside math (with depth and size limits).
+3. **Symbols.** A small math tokenizer turns each math span into atoms keyed by style, base letter, accent and
+   textual subscript (`\mathcal{L}_{\text{CE}}`). Bound variables (sums, integrals, `\forall`, set builders) and
+   compound terms (`$k$-means`, `top-$k$`) are not uses.
+4. **Definitions.** Prose around each span gives a definition and a meaning noun phrase: strong patterns ("let",
+   "denote … by", "where $x$ is the", `:=`, notation tables, `\nomenclature`) and weak ones (appositives,
+   "$n$ samples").
+5. **Rules.** NOT001 used before defined, NOT002 never defined (one info note), NOT003 one symbol with two meanings,
+   NOT004 one meaning with two symbols, NOT005 mixed bold or operator fonts, NOT006 mixed transpose or variant Greek
+   letters, NOT007 macro redefined mid-document, NOT008 `\mathbf` on lowercase Greek.
+6. **Table.** `preflight notation` prints the symbol table as Markdown, LaTeX (`longtable`), CSV or JSON.
+
+PDF input gets NOT003/NOT004 only, from "let x denote" sentences, because extracted PDF text loses the maths.
+
+Measured on 60 accepted papers and 3 PhD theses from arXiv (`eval/notation.py`, results in
+`eval/notation_results.md`). Known limits: meanings are compared by words, so synonyms the list does not know can
+cause NOT003 false positives; NOT001 cannot tell a symbol defined informally in a figure caption; macros defined by
+packages (not local files) are not expanded.
 
 ## Known limits in v0.1
 

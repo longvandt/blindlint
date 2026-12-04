@@ -63,7 +63,8 @@ def test_no_references_heading(pdf):
 
 def test_all_venues_have_sources():
     for v in VENUES.values():
-        assert v.source.startswith("https://") and v.checked and v.max_pages > 0
+        assert v.source.startswith("https://") and (v.max_pages is None or v.max_pages > 0)
+        assert v.verified or "nverified" in v.notes, f"{v.key}: say in the notes why it is unverified"
 
 
 def test_cli_exit_codes_and_json(pdf, capsys):

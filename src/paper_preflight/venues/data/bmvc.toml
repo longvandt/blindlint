@@ -1,0 +1,9 @@
+name = "BMVC"
+full_name = "British Machine Vision Conference"
+fields = ["cv"]
+rules_year = "2025"
+review = "double-blind"
+max_pages = 9
+source = "https://bmvc2025.bmva.org/authors/author-guidelines/"
+checked = "2026-12-04"
+notes = "9 pages excluding references (2025 rules)."

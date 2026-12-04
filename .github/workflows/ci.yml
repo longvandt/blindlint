@@ -18,6 +18,10 @@ jobs:
       - run: ruff check src tests examples
       - run: ruff format --check src tests examples
       - run: pytest -q
+      - name: Venue files match the schema and docs/VENUES.md is up to date
+        run: |
+          preflight venues --validate
+          preflight venues --markdown | diff -u docs/VENUES.md - || (echo "Run: preflight venues --markdown > docs/VENUES.md" && exit 1)
   action:
     # Run the GitHub Action on the demo paper; it is expected to find problems.
     runs-on: ubuntu-latest

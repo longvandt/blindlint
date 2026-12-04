@@ -1,0 +1,10 @@
+name = "SIGGRAPH"
+full_name = "ACM SIGGRAPH Technical Papers (conference track)"
+fields = ["graphics", "cv"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 7
+aliases = ["siggraph-conference"]
+source = "https://s2026.siggraph.org/program/technical-papers/"
+checked = "2026-12-04"
+notes = "Conference-track papers: 7 pages excluding references and figure-only pages (this tool cannot tell a figure-only page apart, so check by hand). Journal-track papers have no fixed limit."

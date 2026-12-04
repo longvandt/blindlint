@@ -1,0 +1,7 @@
+name = "3DV"
+full_name = "International Conference on 3D Vision"
+fields = ["cv"]
+review = "double-blind"
+max_pages = 8
+source = "https://3dvconf.github.io/"
+notes = "Unverified: taken from earlier calls (8 pages excluding references, double-blind). Check the current call."

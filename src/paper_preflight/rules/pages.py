@@ -70,7 +70,7 @@ def main_text_pages(doc: Document, venue: Venue) -> tuple[int | None, str | None
 )
 def page_limit(doc: Document, ctx: Context) -> Iterator[Finding]:
     venue = ctx.venue
-    if venue is None:
+    if venue is None or venue.max_pages is None:
         return
     total = len(doc.pages)
     pages, heading = main_text_pages(doc, venue)
@@ -129,3 +129,26 @@ def required_sections(doc: Document, ctx: Context) -> Iterator[Finding]:
                 Location(doc.name),
                 hint=why,
             )
+
+
+@rule(
+    "PAGE003",
+    "total-page-limit",
+    MODULE,
+    "error",
+    "The whole PDF, references included, is longer than the venue allows (e.g. AAAI: 9 pages in total).",
+    kinds=("pdf",),
+)
+def total_page_limit(doc: Document, ctx: Context) -> Iterator[Finding]:
+    venue = ctx.venue
+    if venue is None or venue.max_total_pages is None:
+        return
+    total = len(doc.pages)
+    if total > venue.max_total_pages:
+        yield Finding(
+            "PAGE003",
+            Severity.ERROR,
+            f"The PDF has {total} pages; {venue.name} allows {venue.max_total_pages} in total, references included",
+            Location(doc.name, page=venue.max_total_pages + 1),
+            hint=venue.notes or None,
+        )

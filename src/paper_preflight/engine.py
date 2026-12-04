@@ -13,11 +13,19 @@ def check_document(path: str | Path, ctx: Context, ignore: set[str] | None = Non
     doc = load(path)
     ignore = {i.upper() for i in (ignore or set())}
     findings: list[Finding] = []
+    skip = skipped_modules(ctx)
     for r in all_rules():
-        if r.id in ignore:
+        if r.id in ignore or r.module in skip:
             continue
         findings.extend(r.run(doc, ctx))
     return _dedupe(findings)
+
+
+def skipped_modules(ctx: Context) -> set[str]:
+    """Rule modules that do not apply to the chosen venue: anonymity checks at a single-blind venue."""
+    if ctx.venue is not None and ctx.venue.review == "single-blind":
+        return {"anonymity"}
+    return set()
 
 
 def _dedupe(findings: list[Finding]) -> list[Finding]:
