@@ -1,23 +1,66 @@
-# paper-preflight
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/brand/logo-dark.svg">
+    <img src="docs/img/brand/logo.svg" alt="paper-preflight logo" width="96">
+  </picture>
+</p>
 
-Lint your paper before you submit it. `paper-preflight` reads the PDF reviewers will see (and, optionally, your
-LaTeX source) and reports what gets papers desk rejected for procedure rather than content: author names left in
-the PDF metadata, emails, acknowledgements and grant numbers, "our previous work [12]", links to your GitHub
-account or a Dropbox folder, a template left in camera-ready mode, a main text one page too long, a missing
-Limitations section. It also checks that the numbers in your paper still match your experiment results, and that
-the abstract, the text and the tables agree with each other. On LaTeX sources it checks the math notation too:
-symbols used before they are defined, one symbol with two meanings, `\mathbf{x}` here and `\bm{x}` there, and it
-writes the notation table for you.
+<h1 align="center">paper-preflight</h1>
 
-With `--online` it also looks every reference up in Crossref, DBLP, Semantic Scholar, OpenAlex and arXiv, and
-flags references that do not exist, DOIs that lead nowhere, real titles cited with the wrong authors, and papers
-that were retracted. It then suggests related work you may have missed, from the citation graph of the papers you
-already cite. Given your names, it also compares your self-citation rate with published papers (offline).
+<p align="center">
+  <b>Lint your paper before the reviewers do.</b><br>
+  Catch the mistakes that get papers desk-rejected: leaked names, pages over the limit,<br>
+  numbers that no longer match your results, messy notation and references that don't exist.
+</p>
 
-Everything else runs locally. Your paper never leaves your machine; online checks send only reference titles.
+<p align="center">
+  <a href="https://longvandt.github.io/paper-preflight/"><b>▶ Try it in your browser</b></a> ·
+  <a href="#install">Install</a> ·
+  <a href="#checks">All checks</a> ·
+  <a href="#accuracy">Accuracy</a>
+</p>
 
-**Try it without installing anything:** [longvandt.github.io/paper-preflight](https://longvandt.github.io/paper-preflight/).
-The checker runs inside your browser with [Pyodide](https://pyodide.org), so the PDF is never uploaded.
+<p align="center">
+  <a href="https://github.com/longvandt/paper-preflight/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/longvandt/paper-preflight/actions/workflows/ci.yml/badge.svg"></a>
+  <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-111111">
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-111111"></a>
+  <img alt="68 venues" src="https://img.shields.io/badge/venues-68-E63312">
+  <img alt="Runs offline" src="https://img.shields.io/badge/your%20PDF-never%20uploaded-E63312">
+</p>
+
+<p align="center">
+  <img src="docs/img/demo.gif" alt="Demo: drop a paper, pick a venue, get a readiness score and a fix for every problem" width="820">
+</p>
+
+> **52 of 59 papers accepted at ICLR, NeurIPS and ICML still leaked who their authors were** after the LaTeX
+> template was switched to review mode: an acknowledgements section, a link to the authors' GitHub, an email.
+> paper-preflight finds those in seconds. ([how we measured](#accuracy))
+
+## Why paper-preflight
+
+- **Nothing to set up.** Open the [web page](https://longvandt.github.io/paper-preflight/), drop your PDF, pick
+  the venue. The checker runs inside your browser, so the paper is never uploaded anywhere.
+- **Knows your venue.** 68 conferences and journals (NeurIPS, ICLR, ICML, ACL, CVPR, AAAI, ICRA, …) with their
+  page limits, page caps, required sections and review rules, most of them checked against the official call.
+- **Tells you what to do.** Every finding shows the page, the quoted text and the fix. A readiness score from 0 to
+  100 puts the problems that can get you desk-rejected first.
+- **Works where you write.** Browser, command line, [Overleaf, VS Code and pre-commit](docs/INTEGRATIONS.md), and a
+  [GitHub Action](#github-action) for every push.
+- **Hand it to your AI.** One click copies the whole report for ChatGPT, Claude or Gemini to help you fix it.
+
+## What it checks
+
+| | What it catches |
+|---|---|
+| **Anonymity** | Author names in the PDF metadata or above the abstract, emails, acknowledgements and grant numbers, "our previous work [12]", links to your GitHub or a Dropbox folder, a template left in camera-ready mode |
+| **Page limits** | Main text one page too long, total page caps, a missing Limitations section, for 68 venues |
+| **Numbers** | Numbers in the paper that no longer match your result files, and an abstract, text and tables that disagree |
+| **Math notation** | Symbols used before they are defined, one symbol with two meanings, `\mathbf{x}` here and `\bm{x}` there; writes the notation table for you |
+| **References** (`--online`) | References that do not exist, DOIs that lead nowhere, wrong authors on a real title, retracted papers, related work you may have missed |
+| **Self-citation** | Your self-citation rate compared with published papers |
+
+It checks procedure, not science: it never judges your ideas, figures or experiments. Everything runs locally;
+online reference checks send only reference titles.
 
 ## Install
 
@@ -73,35 +116,36 @@ Here is the output on [`examples/leaky-paper.pdf`](examples/leaky-paper.pdf), a 
 ```text
 $ preflight check examples/leaky-paper.pdf --venue iclr
 examples/leaky-paper.pdf
-  error   ANON001  PDF metadata       PDF metadata Author is "Mira Castellanos"
+  error   ANON001  PDF metadata       PDF metadata Author is "Jane Doe"
                                       hint: In LaTeX, add \hypersetup{pdfauthor={}} and drop the pdfusetitle option, or strip metadata after building, e.g. `exiftool -all:all= paper.pdf`.
-  error   ANON005  page 1             Email address: mira.castellanos@riverbend.edu
-                                      “…stellanos/sparse-scale. Correspondence: mira.castellanos@riverbend.edu We evaluate sparse attention on long-co…”
+  error   ANON005  page 1             Email address: jane.doe@cs.example-state.edu
+                                      “…nedoe-lab/sparse-scale. Correspondence: jane.doe@cs.example-state.edu We evaluate sparse attention on long-co…”
                                       hint: Remove author emails from the submission version.
   error   ANON008  page 1             Page 1 seems to list author names and affiliations instead of an anonymous author block
-                                      “Mira Castellanos, Tomas Okafor | Riverbend University”
+                                      “Jane Doe, John Roe | Example State University”
                                       hint: Compile with the venue's review/anonymous option so the author block reads "Anonymous Authors". If these lines are not names, add ANON008 to ignore.
   error   PAGE001  page 10            Main text runs to page 10 before "Acknowledgments"; ICLR allows 9
                                       hint: 9 pages at submission, 10 at rebuttal and camera-ready. Over-length papers are desk rejected.
-  warning ANON003  page 1             Link to the "mcastellanos" account may reveal who you are: https://github.com/mcastellanos/sparse-scale
-                                      “…on-token contexts. Code is available at https://github.com/mcastellanos/sparse-scale. Correspondence: mira.castellanos@riverb…”
+  warning ANON003  page 1             Link to the "janedoe-lab" account may reveal who you are: https://github.com/janedoe-lab/sparse-scale
+                                      “…on-token contexts. Code is available at https://github.com/janedoe-lab/sparse-scale. Correspondence: jane.doe@cs.example-sta…”
                                       hint: Share code through https://anonymous.4open.science or the supplementary zip. If this is someone else's project, add it to allow_urls in preflight.toml.
   warning ANON004  page 1             Self-citation in the first person
-                                      “…Okafor Riverbend University Abstract We extend our previous work [7] on block-sparse attention to m…”
+                                      “…oe Example State University Abstract We extend our previous work [7] on block-sparse attention to millio…”
                                       hint: Refer to your own work in the third person: "Smith et al. [12] showed", not "our previous work [12]".
   warning ANON002  page 10            "Acknowledgments" section in the submission
-                                      “…an on the Riverbend University cluster. Acknowledgments This work was supported by the National…”
+                                      “…n the Example State University cluster. Acknowledgments This work was supported by the National…”
                                       hint: Remove acknowledgements and grant numbers from the submission version; add them back at camera-ready.
   warning ANON002  page 10            Funding or thanks that may identify the authors
-                                      “…end University cluster. Acknowledgments This work was supported by the National Science Foundation under g…”
+                                      “…ate University cluster. Acknowledgments This work was supported by the National Science Foundation under g…”
                                       hint: Remove acknowledgements and grant numbers from the submission version; add them back at camera-ready.
   warning ANON003  page 10            File-sharing or short link can track reviewers: https://www.dropbox.com/s/x81k/logs.zip
-                                      “…ort accuracy and memory use. Full logs: https://www.dropbox.com/s/x81k/logs.zip. Experiments ran on the Riverbend Univer…”
+                                      “…ort accuracy and memory use. Full logs: https://www.dropbox.com/s/x81k/logs.zip. Experiments ran on the Example State Un…”
                                       hint: Venues such as ACL and ICLR forbid links that log visitors. Put the files in the supplementary material or use https://anonymous.4open.science.
   readiness 41/100, Not ready. Biggest: ANON001 (-12), ANON005 (-12), ANON008 (-12)
 
 4 error(s), 5 warning(s) in 1 file(s)
 tip: add your names and affiliations with --identity or in preflight.toml to catch them anywhere.
+tip: add --online to check that every reference exists (catches invented citations).
 ```
 
 Exit status is 1 when errors are found (`--fail-on warning` to be stricter, `--fail-on never` to only report),
