@@ -151,6 +151,25 @@ details.nt summary{cursor:pointer;font-weight:600}
 .nt code{font-family:ui-monospace,Menlo,monospace;font-size:12px}
 .nt .none{color:var(--muted)}
 .nt button{margin-top:10px;padding:6px 12px;font-size:13px}
+.score .scorehead{display:flex;gap:18px;align-items:center}
+.score .big{font-size:44px;font-weight:800;line-height:1;padding:10px 14px;border-radius:12px;font-variant-numeric:tabular-nums}
+.score .big small{font-size:14px;font-weight:600;opacity:.8}
+.score .verdict{display:inline-block;font-size:18px;font-weight:700;background:none}
+.score ul{margin:6px 0 0;padding-left:18px}
+.score .ded{list-style:none;padding-left:0}
+.score .ded li{padding:3px 0 3px 45px;text-indent:-45px}
+.score .minus{display:inline-block;min-width:40px;text-indent:0;font-weight:700;color:var(--err);font-variant-numeric:tabular-nums}
+.score h3{font-size:15px;margin:18px 0 2px}
+.score .cov{list-style:none;padding-left:0}
+.score .cov li{padding:3px 0 3px 23px;text-indent:-23px}
+.score .st{display:inline-block;width:18px;text-indent:0;text-align:center;font-weight:700;background:none}
+.score .st.muted{color:var(--muted)}
+.score .actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+.score .actions button{margin-top:0}
+button.secondary{background:var(--infobg);color:var(--accent)}
+.score .preview summary{cursor:pointer;color:var(--muted);font-size:13px}
+.score pre{max-height:360px;overflow:auto;white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);
+border-radius:8px;padding:10px;font:12px/1.5 ui-monospace,Menlo,monospace}
 a{color:var(--accent)}
 footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}
 .bm{display:inline-block;margin:4px 0;padding:6px 12px;border-radius:8px;background:var(--infobg);border:1px dashed var(--accent);
@@ -378,7 +397,7 @@ $('#resultFiles').addEventListener('change', () => { if (file) check(); });
 function render(data) {
   const n = s => data.findings.filter(f => f.severity === s).length;
   const [e, w] = [n('error'), n('warning')];
-  let html = `<div class="card"><div class="summary">`;
+  let html = renderScore(data) + `<div class="card"><div class="summary">`;
   if (!e && !w) html += `<span class="pill ok">No problems found</span>`;
   if (e) html += `<span class="pill error">${e} error${e > 1 ? 's' : ''}</span>`;
   if (w) html += `<span class="pill warning">${w} warning${w > 1 ? 's' : ''}</span>`;
@@ -396,9 +415,60 @@ function render(data) {
   html += `</div>`;
   html += renderNotation(data.notation);
   $('#results').innerHTML = html;
+  wireReport(data);
   const copy = $('#copyNotation');
   if (copy) copy.addEventListener('click', () => {
     navigator.clipboard.writeText(data.notation.latex).then(() => { copy.textContent = 'Copied'; });
+  });
+}
+
+// The report on the page: score, verdict, every rule that cost points, what was not checked, and buttons that copy
+// the whole report (findings included) as Markdown, optionally with a request in front for pasting into an AI chat.
+const VERDICT_CLASS = {ready: 'ok', almost: 'info', 'needs-work': 'warning', 'not-ready': 'error'};
+const STATUS = {checked: ['✓', 'ok', 'Checked'], partial: ['!', 'warning', 'Partly checked'], 'not-checked': ['–', 'muted', 'Not checked']};
+function renderScore(data) {
+  const rd = data.readiness;
+  if (!rd) return '';
+  const cls = VERDICT_CLASS[rd.verdict];
+  let rows = '';
+  for (const d of rd.deductions) {
+    rows += `<li><span class="minus">−${d.points}</span> ${esc(d.title)} <span class="rule">${esc(d.rule)}</span>${d.count > 1 ? ` <span class="loc">×${d.count}</span>` : ''}</li>`;
+  }
+  const cov = (data.coverage || []).map(c => { const [icon, k, word] = STATUS[c.status];
+    return `<li><span class="st ${k}">${icon}</span> <strong>${esc(c.label)}</strong> <span class="loc">${word}${c.note ? ': ' + esc(c.note) : ''}</span></li>`; }).join('');
+  return `<div class="card score"><div class="scorehead">
+      <div class="big ${cls}" aria-label="Readiness score ${rd.score} out of 100">${rd.score}<small>/100</small></div>
+      <div><div class="verdict ${cls}">${esc(rd.label)}</div><div>${esc(rd.summary)}</div></div></div>
+    <h3>What lowers the score</h3>
+    ${rows ? `<div class="loc">Biggest first. Fixing a row gives its points back.</div><ul class="ded">${rows}</ul>` : '<div class="loc">Nothing. Every check that ran came back clean.</div>'}
+    ${cov ? `<h3>What was checked</h3><div class="loc">The score only covers what was checked.</div><ul class="cov">${cov}</ul>` : ''}
+    <h3>Use the report elsewhere</h3>
+    <div class="loc">The whole report as text: score, every finding with its location and fix. “Copy for AI” adds a short request in front, so you can paste it into ChatGPT, Claude or Gemini and ask for the fixes.</div>
+    <div class="actions">
+      <button id="copyAI" type="button">Copy for AI</button>
+      <button id="copyMd" type="button" class="secondary">Copy as Markdown</button>
+      <button id="downloadMd" type="button" class="secondary">Download .md</button>
+    </div>
+    <details class="preview"><summary>Show the text that gets copied</summary><pre id="reportText">${esc(data.report_markdown || '')}</pre></details>
+    <div class="loc">The report quotes your paper. Only paste it where you are fine sharing the paper's text.</div></div>`;
+}
+function wireReport(data) {
+  const flash = (btn, text) => { const old = btn.textContent; btn.textContent = text; setTimeout(() => { btn.textContent = old; }, 1600); };
+  const copy = (btn, text) => navigator.clipboard.writeText(text).then(() => flash(btn, 'Copied'), () => {
+    const pre = $('#reportText'); pre.parentElement.open = true;
+    const range = document.createRange(); range.selectNodeContents(pre);
+    const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
+    flash(btn, 'Press Ctrl+C / ⌘C');
+  });
+  const ai = $('#copyAI'), md = $('#copyMd'), dl = $('#downloadMd');
+  if (ai) ai.addEventListener('click', () => copy(ai, data.report_ai));
+  if (md) md.addEventListener('click', () => copy(md, data.report_markdown));
+  if (dl) dl.addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([data.report_markdown], {type: 'text/markdown'}));
+    a.download = data.file.replace(/\.[^.]+$/, '') + '-preflight-report.md';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
 }
 

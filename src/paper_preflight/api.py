@@ -14,6 +14,8 @@ from .engine import check_document, skipped_modules
 from .loaders import unpack_zip as _unpack_zip
 from .numbers.results import NumbersSettings, ResultSpec
 from .registry import Context
+from .score import coverage, readiness
+from .text_report import render_markdown
 from .venues import VENUES, custom_venue, get_venue
 
 
@@ -60,14 +62,20 @@ def run_check(data: bytes, filename: str, options: dict) -> dict:
     if notation:
         for r in notation["rows"]:
             r["defined_at"] = r["defined_at"].replace(f"upload{suffix}:", f"{filename}:")
-    return {
+    skipped = sorted(skipped_modules(ctx))
+    result = {
         "file": filename,
         "venue": venue.label if venue else None,
         "venue_info": venue.to_dict() if venue else None,
-        "skipped": sorted(skipped_modules(ctx)),
+        "skipped": skipped,
         "findings": out,
+        "readiness": readiness(findings).to_dict(),
+        "coverage": coverage("pdf" if suffix == ".pdf" else "tex", venue, bool(ctx.identity), options.get("ignore", []), skipped),
         "notation": notation,
     }
+    result["report_markdown"] = render_markdown([result])
+    result["report_ai"] = render_markdown([result], for_ai=True)
+    return result
 
 
 def _write_results(folder: Path, results: list) -> list[ResultSpec]:
