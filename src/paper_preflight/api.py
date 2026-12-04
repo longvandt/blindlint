@@ -11,10 +11,10 @@ import tempfile
 from pathlib import Path
 
 from .engine import check_document, skipped_modules
-from .html_report import render_html
 from .numbers.results import NumbersSettings, ResultSpec
 from .registry import Context
 from .score import coverage, readiness
+from .text_report import render_markdown
 from .venues import VENUES, custom_venue, get_venue
 
 
@@ -103,7 +103,8 @@ def run_check(data: bytes, filename: str, options: dict) -> dict:
         "coverage": coverage("pdf" if suffix == ".pdf" else "tex", venue, bool(ctx.identity), options.get("ignore", []), skipped),
         "notation": notation,
     }
-    result["report_html"] = render_html([result])
+    result["report_markdown"] = render_markdown([result])
+    result["report_ai"] = render_markdown([result], for_ai=True)
     return result
 
 

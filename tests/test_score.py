@@ -1,9 +1,9 @@
 import json
 
 from paper_preflight.cli import main
-from paper_preflight.html_report import render_html
 from paper_preflight.model import Finding, Location, Severity
 from paper_preflight.score import coverage, readiness, rule_points
+from paper_preflight.text_report import render_markdown
 from paper_preflight.venues import get_venue
 
 
@@ -59,9 +59,9 @@ def test_coverage_says_what_was_not_checked():
     assert cov["pages"]["status"] == "partial" and "PAGE001" in cov["pages"]["note"]
 
 
-def test_html_report_is_standalone_and_escaped():
+def test_markdown_report():
     findings = f("ANON005", "error") + [
-        Finding("ANON007", Severity.ERROR, "<script>alert(1)</script>", Location("p.pdf", page=1))
+        Finding("ANON007", Severity.ERROR, "a | b", Location("p.pdf", page=1), snippet="x\n y", hint="do it")
     ]
     entry = {
         "file": "p.pdf",
@@ -71,22 +71,26 @@ def test_html_report_is_standalone_and_escaped():
         "readiness": readiness(findings).to_dict(),
         "coverage": coverage("pdf"),
     }
-    html = render_html([entry])
-    assert html.startswith("<!doctype html>") and "<script" not in html and "&lt;script&gt;" in html
-    assert "Not ready" in html and "76" in html and "What was checked" in html and "How the score works" in html
-    assert "http://" not in html and "<link" not in html  # nothing loaded from the network
-    two = render_html([entry, dict(entry, file="q.pdf")])
-    assert 'href="#file1"' in two
+    md = render_markdown([entry])
+    assert md.startswith("# Submission readiness report")
+    assert "**76/100, Not ready**" in md and "| -12 | Error | ANON005 |" in md
+    assert "## What was checked" in md and "- Page limit and required sections: not checked. No venue picked" in md
+    assert "2. **Error ANON007** (page 1): a | b" in md and "   - Text: “x y”" in md and "   - Fix: do it" in md
+    ai = render_markdown([entry], for_ai=True)
+    assert ai.startswith("I am about to submit") and ai.endswith(md)
+    two = render_markdown([entry, dict(entry, file="q.pdf")])
+    assert "## p.pdf" in two and "## q.pdf" in two
 
 
-def test_cli_prints_score_and_writes_html(pdf, tmp_path, capsys):
+def test_cli_prints_score_and_writes_report(pdf, tmp_path, capsys):
     dirty = pdf([["Hello."]], author="Jane Doe")
-    out = tmp_path / "report.html"
-    assert main(["check", str(dirty), "--html", str(out)]) == 1
+    out = tmp_path / "report.md"
+    assert main(["check", str(dirty), "--report", str(out)]) == 1
     text = capsys.readouterr().out
     assert "readiness 88/100, Not ready. Biggest: ANON001 (-12)" in text
-    html = out.read_text()
-    assert "Submission readiness report" in html and "ANON001" in html
+    assert "ANON001" in out.read_text() and out.read_text().startswith("# Submission readiness report")
+    main(["check", str(dirty), "--format", "markdown", "--for-ai"])
+    assert capsys.readouterr().out.startswith("I am about to submit")
     main(["check", str(dirty), "--format", "json"])
     data = json.loads(capsys.readouterr().out)
     assert data["readiness"][str(dirty)]["score"] == 88
@@ -101,4 +105,5 @@ def test_web_api_returns_score_and_report(pdf):
     data = run_check(p.read_bytes(), "mine.pdf", {"venue": "iclr"})
     assert data["readiness"]["score"] < 100 and data["readiness"]["verdict"] == "not-ready"
     assert any(c["module"] == "pages" for c in data["coverage"])
-    assert "mine.pdf" in data["report_html"] and "upload.pdf" not in data["report_html"]
+    assert "## mine.pdf" in data["report_markdown"] and "upload.pdf" not in data["report_markdown"]
+    assert data["report_ai"].startswith("I am about to submit") and data["report_ai"].endswith(data["report_markdown"])

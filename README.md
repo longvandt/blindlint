@@ -28,7 +28,7 @@ Python 3.10 or newer.
 preflight check paper.pdf --venue iclr --identity "Your Name" --identity "Your University"
 preflight check paper/                     # a LaTeX project folder (finds main.tex)
 preflight check paper.pdf paper/main.tex   # both at once
-preflight check paper.pdf --venue iclr --html report.html   # also write a shareable HTML report with the score
+preflight check paper.pdf --venue iclr --format markdown --for-ai   # the full report, ready to paste into an AI chat
 preflight notation paper/                  # the notation table: every symbol, its meaning, where it is defined
 preflight venues robotics                  # search the built-in venues (name, alias, full name or field)
 preflight rules                            # every check, with its ID
@@ -89,7 +89,7 @@ tip: add your names and affiliations with --identity or in preflight.toml to cat
 Exit status is 1 when errors are found (`--fail-on warning` to be stricter, `--fail-on never` to only report),
 so it fits in a Makefile or a pre-submit script. `--format json` gives machine-readable output.
 
-### Readiness score and HTML report
+### Readiness score and report
 
 Every check ends with a readiness score from 0 to 100, so you can see at a glance how close the paper is
 to submittable and which fixes matter most. It is plain arithmetic, not a model, and every lost point is listed:
@@ -107,12 +107,16 @@ Repeats cost less than the first finding, since ten leaked e-mails are one thing
 The score only covers what was checked. The report says what was not: page limits when no venue was given,
 notation when you checked a PDF instead of the LaTeX source, the whole-paper name search when you gave no `--identity`.
 
-`--html report.html` writes one self-contained file (no scripts, nothing loaded from the web, prints well)
-with the score, the rules that cost the most points, what was and was not checked, and every finding with
-its fix. Send it to co-authors before the deadline. The web demo has the same report behind a
-**Download HTML report** button. `--format json` adds the score under `"readiness"`; `--no-score` hides it.
+The web UI shows the whole report on the page: the score, every rule that cost points, what was and was not
+checked, and every finding with its fix. Three buttons take it elsewhere: **Copy for AI** copies the report as
+Markdown with a short request in front ("help me fix these, biggest first, say if one is a false alarm"), so you
+can paste it into ChatGPT, Claude or Gemini; **Copy as Markdown** copies just the report; **Download .md** saves it.
 
-<img src="docs/img/report.png" alt="HTML report for the demo paper: score 41 of 100, Not ready, with the rules that lowered it" width="600">
+On the command line, `--format markdown` prints the same report (`--for-ai` adds the request) and
+`--report report.md` writes it to a file next to the normal output. `--format json` adds the score under
+`"readiness"`; `--no-score` hides the score line.
+
+<img src="docs/img/report.png" alt="Report on the web page for the demo paper: score 41 of 100, Not ready, the rules that lowered it, and copy buttons" width="600">
 
 ## Checks
 
@@ -377,7 +381,7 @@ Keep `identity` terms in `preflight.toml` in a private repo rather than in workf
   numbers they come from, and a mode that writes `\pfnum` around existing table numbers for you.
 - **citations**: references that do not exist (opt-in, needs the network).
 - A larger test set (OpenReview submissions, ACL and CVPR templates).
-- **readiness score and HTML report**: done (see above).
+- **readiness score and report**: done (see above).
 
 Design notes and prior art: [docs/DESIGN.md](docs/DESIGN.md). New rules plug in through an entry point, so modules
 can live in separate packages.

@@ -50,7 +50,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     c.add_argument("--ignore", action="append", default=[], metavar="RULE", help="skip a rule, e.g. ANON002 (repeatable)")
     c.add_argument("--config", type=Path, help="path to preflight.toml (default: search from the current directory up)")
-    c.add_argument("--format", choices=["text", "json", "github"], default="text")
+    c.add_argument(
+        "--format",
+        choices=["text", "json", "github", "markdown"],
+        default="text",
+        help="markdown prints the full report with the readiness score",
+    )
     c.add_argument(
         "--fail-on",
         choices=["error", "warning", "never"],
@@ -59,10 +64,15 @@ def build_parser() -> argparse.ArgumentParser:
     )
     c.add_argument("--show-info", action="store_true", help="also show notes such as the page count")
     c.add_argument(
-        "--html",
+        "--report",
         type=Path,
         metavar="PATH",
-        help="also write a standalone HTML report with the readiness score, what lowered it and every finding",
+        help="also write the full report as Markdown (score, what lowered it, every finding) to this file",
+    )
+    c.add_argument(
+        "--for-ai",
+        action="store_true",
+        help="with --format markdown or --report: start the report with a request, ready to paste into an AI chat",
     )
     c.add_argument("--no-score", action="store_true", help="do not print the readiness score")
 
@@ -250,7 +260,11 @@ def run_check(args: argparse.Namespace) -> int:
     scores = None if args.no_score else {p: e["readiness"] for p, e in entries.items()}
 
     shown = {k: [f for f in v if args.show_info or f.severity is not Severity.INFO] for k, v in results.items()}
-    if args.format == "json":
+    if args.format == "markdown":
+        from .text_report import render_markdown
+
+        print(render_markdown(list(entries.values()), for_ai=args.for_ai), end="")
+    elif args.format == "json":
         print(format_json(shown, scores))
     elif args.format == "github":
         print(format_github(shown, scores))
@@ -266,11 +280,11 @@ def run_check(args: argparse.Namespace) -> int:
         if not ctx.identity and args.format == "text" and not (venue and venue.review == "single-blind"):
             print("tip: add your names and affiliations with --identity or in preflight.toml to catch them anywhere.")
 
-    if args.html and entries:
-        from .html_report import render_html
+    if args.report and entries:
+        from .text_report import render_markdown
 
-        args.html.write_text(render_html(list(entries.values())), encoding="utf-8")
-        print(f"preflight: wrote the HTML report to {args.html}", file=sys.stderr)
+        args.report.write_text(render_markdown(list(entries.values()), for_ai=args.for_ai), encoding="utf-8")
+        print(f"preflight: wrote the report to {args.report}", file=sys.stderr)
 
     if load_failed:
         return 2

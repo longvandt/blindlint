@@ -196,7 +196,7 @@ def coverage(
 def report_entry(
     file: str, findings: list[Finding], ctx, kind: str, ignore: Iterable[str] = (), skipped: Iterable[str] = ()
 ) -> dict:
-    """Everything the HTML report and the JSON output need about one checked file."""
+    """Everything the Markdown report, the web UI and the JSON output need about one checked file."""
     venue = ctx.venue
     out = []
     for f in findings:
