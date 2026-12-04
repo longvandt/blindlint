@@ -31,3 +31,18 @@ def test_page_ids_are_unique():
     for mode in ("server", "pyodide"):
         ids = Counter(re.findall(r'\bid="([^"]+)"', render_page(mode)))
         assert [i for i, n in ids.items() if n > 1] == []
+
+
+def test_guide_explains_every_step():
+    import re
+
+    from paper_preflight.ui import render_page
+
+    for mode in ("server", "pyodide"):
+        page = render_page(mode)
+        steps = re.findall(r'data-step="([^"]+)"', page)
+        assert steps == ["paper", "venue", "you", "results", "online"]
+        for step in steps:
+            assert re.search(rf"\b{step}: \{{step: \d", page), f"no help text for step {step}"
+            assert f'data-for="{step}"' in page and f'data-why="{step}"' in page
+        assert 'id="guide"' in page and "{{" not in page
