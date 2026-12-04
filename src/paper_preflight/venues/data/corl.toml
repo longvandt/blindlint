@@ -1,0 +1,14 @@
+name = "CoRL"
+full_name = "Conference on Robot Learning"
+fields = ["robotics", "ml"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 8
+source = "https://www.corl.org/contributions/instruction-for-authors"
+checked = "2026-12-04"
+notes = "8 pages for the main paper, Limitations section included; references and appendices come after."
+
+[[required_sections]]
+heading = "Limitations"
+severity = "error"
+why = "CoRL requires a Limitations section, and it counts toward the 8 pages."

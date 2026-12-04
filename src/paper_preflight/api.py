@@ -7,16 +7,15 @@ from __future__ import annotations
 
 import json
 import tempfile
-from dataclasses import asdict
 from pathlib import Path
 
-from .engine import check_document
+from .engine import check_document, skipped_modules
 from .registry import Context
 from .venues import VENUES, custom_venue, get_venue
 
 
 def venues() -> list[dict]:
-    return [asdict(v) | {"label": v.label} for v in VENUES.values()]
+    return [v.to_dict() for v in VENUES.values()]
 
 
 MAX_ZIP_BYTES = 300 * 1024 * 1024
@@ -88,7 +87,14 @@ def run_check(data: bytes, filename: str, options: dict) -> dict:
     if notation:
         for r in notation["rows"]:
             r["defined_at"] = r["defined_at"].replace(f"upload{suffix}:", f"{filename}:")
-    return {"file": filename, "venue": venue.label if venue else None, "findings": out, "notation": notation}
+    return {
+        "file": filename,
+        "venue": venue.label if venue else None,
+        "venue_info": venue.to_dict() if venue else None,
+        "skipped": sorted(skipped_modules(ctx)),
+        "findings": out,
+        "notation": notation,
+    }
 
 
 def check_file_json(path: str, filename: str, options_json: str) -> str:

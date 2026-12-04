@@ -1,0 +1,16 @@
+name = "NeurIPS"
+full_name = "Conference on Neural Information Processing Systems"
+fields = ["ml"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 9
+exempt_headings = ["Acknowledgments", "Acknowledgements", "NeurIPS Paper Checklist"]
+aliases = ["nips"]
+source = "https://www.overleaf.com/latex/templates/formatting-instructions-for-neurips-2026/bjdwqfdkyftc.pdf"
+checked = "2026-12-04"
+notes = "9 content pages; acknowledgments, references, checklist and appendices do not count. NeurIPS 2027 rules were not published when this was checked, so these are the 2026 rules."
+
+[[required_sections]]
+heading = "NeurIPS Paper Checklist"
+severity = "warning"
+why = "NeurIPS requires the paper checklist in the submitted PDF."

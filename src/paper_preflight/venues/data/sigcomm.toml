@@ -1,0 +1,9 @@
+name = "SIGCOMM"
+full_name = "ACM SIGCOMM Conference"
+fields = ["networking"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 12
+source = "https://conferences.sigcomm.org/sigcomm/2026/cfp/"
+checked = "2026-12-04"
+notes = "12 pages, plus as many pages as needed for references and optional appendices."

@@ -1,0 +1,8 @@
+name = "TACL"
+full_name = "Transactions of the Association for Computational Linguistics"
+kind = "journal"
+fields = ["nlp"]
+review = "double-blind"
+max_pages = 10
+source = "https://transacl.org/index.php/tacl/about/submissions"
+notes = "Unverified: the submission page could not be read when this was added. TACL has allowed 10 pages of content plus unlimited references, with double-blind review."

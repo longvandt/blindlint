@@ -1,0 +1,8 @@
+name = "TMLR"
+full_name = "Transactions on Machine Learning Research"
+kind = "journal"
+fields = ["ml"]
+review = "double-blind"
+source = "https://jmlr.org/tmlr/author-guide.html"
+checked = "2026-12-04"
+notes = "No fixed page limit. Review is double-blind: the submission and supplementary material must be anonymized, and must not link to a non-anonymous version."

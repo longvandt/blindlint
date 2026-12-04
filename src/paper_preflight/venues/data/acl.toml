@@ -1,0 +1,15 @@
+name = "ACL Rolling Review (long)"
+full_name = "ACL Rolling Review: ACL, EMNLP, NAACL, EACL, AACL long papers"
+fields = ["nlp"]
+review = "double-blind"
+max_pages = 8
+exempt_headings = ["Limitations", "Ethics Statement", "Ethical Considerations"]
+aliases = ["arr", "acl-long", "arr-long", "emnlp", "emnlp-long", "naacl", "naacl-long", "eacl", "eacl-long", "aacl", "aacl-long", "acl-findings"]
+source = "https://aclrollingreview.org/cfp"
+checked = "2026-12-04"
+notes = "8 pages of content; Limitations, ethics, references and appendices do not count."
+
+[[required_sections]]
+heading = "Limitations"
+severity = "error"
+why = "ARR desk rejects papers without a section titled \"Limitations\"."

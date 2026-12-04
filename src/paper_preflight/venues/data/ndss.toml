@@ -1,0 +1,10 @@
+name = "NDSS"
+full_name = "Network and Distributed System Security Symposium"
+fields = ["security"]
+rules_year = "2027"
+review = "double-blind"
+max_pages = 13
+exempt_headings = ["Ethics Considerations", "Ethical Considerations"]
+source = "https://www.ndss-symposium.org/ndss2027/submissions/call-for-papers/"
+checked = "2026-12-04"
+notes = "13 pages, excluding the Ethics Considerations section, references and appendices."
