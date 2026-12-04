@@ -1,0 +1,7 @@
+name = "SOSP"
+full_name = "ACM Symposium on Operating Systems Principles"
+fields = ["systems"]
+review = "double-blind"
+max_pages = 12
+source = "https://sigops.org/s/conferences/sosp/"
+notes = "Unverified: taken from earlier calls (12 pages excluding references, double-blind). Check the current call."

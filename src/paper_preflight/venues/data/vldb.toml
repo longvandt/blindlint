@@ -1,0 +1,10 @@
+name = "VLDB"
+full_name = "Proceedings of the VLDB Endowment (PVLDB), research track"
+fields = ["databases"]
+rules_year = "2027"
+review = "single-blind"
+max_pages = 12
+aliases = ["pvldb"]
+source = "https://www.vldb.org/pvldb/volumes/20/submission/"
+checked = "2026-12-04"
+notes = "PVLDB volume 20: regular research papers up to 12 pages excluding references. VLDB is single-blind, so author names are expected."

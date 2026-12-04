@@ -1,0 +1,11 @@
+name = "ICSE"
+full_name = "IEEE/ACM International Conference on Software Engineering (research track)"
+fields = ["se"]
+rules_year = "2027"
+review = "double-blind"
+max_pages = 10
+max_total_pages = 12
+appendix_counts = true
+source = "https://conf.researchr.org/track/icse-2027/icse-2027-research-track"
+checked = "2026-12-04"
+notes = "10 pages of main text including figures, tables and appendices, plus 2 pages of references only. IEEE format this year."

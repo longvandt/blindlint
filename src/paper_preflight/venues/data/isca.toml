@@ -1,0 +1,7 @@
+name = "ISCA"
+full_name = "International Symposium on Computer Architecture"
+fields = ["systems"]
+review = "double-blind"
+max_pages = 11
+source = "https://www.iscaconf.org/"
+notes = "Unverified: taken from earlier calls (11 pages excluding references, double-blind). Check the current call."

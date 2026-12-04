@@ -1,0 +1,9 @@
+name = "OSDI"
+full_name = "USENIX Symposium on Operating Systems Design and Implementation"
+fields = ["systems"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 12
+source = "https://www.usenix.org/conference/osdi26/call-for-papers"
+checked = "2026-12-04"
+notes = "12 pages including figures and tables, plus references. Research-track papers must also anonymize institutions and system names used elsewhere."

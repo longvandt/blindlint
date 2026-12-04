@@ -1,0 +1,7 @@
+name = "SDM"
+full_name = "SIAM International Conference on Data Mining"
+fields = ["data-mining"]
+review = "double-blind"
+max_pages = 9
+source = "https://www.siam.org/conferences-events/"
+notes = "Unverified: taken from earlier calls (9 pages excluding references). Check the current call."

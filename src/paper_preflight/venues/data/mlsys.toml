@@ -1,0 +1,9 @@
+name = "MLSys"
+full_name = "Conference on Machine Learning and Systems"
+fields = ["ml", "systems"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 10
+source = "https://mlsys.org/Conferences/2026/CallForPapers"
+checked = "2026-12-04"
+notes = "Up to 10 pages in 2-column format, not including references. Research-track papers must anonymize authors and institutions; the industrial track only hides author names."

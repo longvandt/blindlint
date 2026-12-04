@@ -1,0 +1,9 @@
+name = "ICDM"
+full_name = "IEEE International Conference on Data Mining"
+fields = ["data-mining"]
+review = "double-blind"
+max_pages = 10
+max_total_pages = 10
+appendix_counts = true
+source = "https://www.icdm-conference.org/"
+notes = "Unverified: taken from earlier calls (10 pages in IEEE 2-column format, references and appendices included). Check the current call."

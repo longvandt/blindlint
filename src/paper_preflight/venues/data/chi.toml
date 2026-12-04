@@ -1,0 +1,8 @@
+name = "CHI"
+full_name = "ACM CHI Conference on Human Factors in Computing Systems (papers)"
+fields = ["hci"]
+rules_year = "2027"
+review = "double-blind"
+source = "https://chi2027.acm.org/for-authors/papers/"
+checked = "2026-12-04"
+notes = "No page limit; length is counted in words. 5,000 to 8,000 words is encouraged; over 12,000 words (excluding references, captions and appendices) is desk rejected without a strong justification. Abstracts are at most 150 words."

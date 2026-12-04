@@ -25,7 +25,7 @@ Python 3.10 or newer.
 preflight check paper.pdf --venue iclr --identity "Your Name" --identity "Your University"
 preflight check paper/                     # a LaTeX project folder (finds main.tex)
 preflight check paper.pdf paper/main.tex   # both at once
-preflight venues                           # built-in venues and their sources
+preflight venues robotics                  # search the built-in venues (name, alias, full name or field)
 preflight rules                            # every check, with its ID
 ```
 
@@ -97,6 +97,7 @@ so it fits in a Makefile or a pre-submit script. `--format json` gives machine-r
 | ANON008 | error | Author names or affiliations printed above the abstract on page 1, found without any `--identity` terms |
 | PAGE001 | error | Main text over the venue's page limit |
 | PAGE002 | per venue | Required sections missing, such as "Limitations" for ACL Rolling Review |
+| PAGE003 | error | Whole PDF over the venue's total page cap, references included (AAAI, IJCAI, ICRA, S&P, …) |
 
 ## Accuracy
 
@@ -122,20 +123,27 @@ Method, per-paper results and the labels: [eval/](eval/results.md). To rerun it:
 
 ## Venues
 
-| Key | Limit | Not counted |
-|---|---|---|
-| `iclr` | 9 pages (2027 call) | references, appendix, ethics/reproducibility/AI-use statements, acknowledgements |
-| `icml` | 8 pages (2027 call) | references, impact statement, AI disclosure, appendix |
-| `neurips` | 9 pages (2026 call; 2027 not out yet) | acknowledgments, references, checklist, appendix |
-| `acl` / `acl-short` (aliases `arr`, `emnlp`, `naacl`) | 8 / 4 pages | Limitations (required), ethics, references, appendix |
-| `cvpr` | 8 pages (2027 call) | references, LLM usage statement |
+68 venues across machine learning, NLP, vision, AI, robotics, speech, data mining, IR, databases, systems,
+networking, security, software engineering, HCI, graphics and theory: **[full list](docs/VENUES.md)**.
 
-Venues are named without a year. Each one holds the rules from the latest call for papers we have checked, and
-`preflight venues` shows which year that is. Typing a year (`iclr2027`, `"ICLR 2027"`) also works.
-Each venue in [`venues.py`](src/paper_preflight/venues.py) links the official call for papers and the date it was
-checked (2026-12-04 for all of the above). NeurIPS 2027 rules were not out yet. Calls change every year, so check
-the official page before you rely on a number, and open a PR if one is out of date. For any other venue, use
-`--max-pages N`.
+```bash
+preflight venues                    # all of them, grouped by field
+preflight venues web conference     # search: name, alias, full name or field; typos are fine ("neurps")
+preflight venues --field security   # one field
+preflight check paper.pdf --venue emnlp   # aliases work: emnlp, naacl, arr -> acl; oakland -> sp
+```
+
+Each venue records its page limit, whether review is double-blind, sections that must be present (ACL's
+Limitations, the NeurIPS checklist), the edition the numbers come from, a link to the official call and the date
+someone checked it. 53 were checked against the official page on 2026-12-04; the rest are marked **unverified**
+in every output until someone checks them. Venues are named without a year (`iclr2027` and `"ICLR 2027"` also
+work), and each holds the latest call that was checked. Calls change every year, so read the official page before
+you rely on a number. A venue that is missing or out of date is a small TOML file to add or fix:
+[CONTRIBUTING.md](CONTRIBUTING.md#adding-or-fixing-a-venue). For anything else, use `--max-pages N`.
+
+Some venues cap the whole PDF (AAAI: 7 pages of content, 9 in total; ICRA: 8 including references) or count
+appendices toward the limit (SIGIR, ICSE); PAGE003 and the per-venue settings handle both. At a single-blind
+venue (VLDB, MobiSys) the anonymity checks are switched off.
 
 How pages are counted: the main text ends at the first heading, on its own line, that the venue does not count
 (References, Appendix, Limitations, …). The report names the heading it used. Unusual layouts can fool it, so
@@ -182,7 +190,7 @@ Keep `identity` terms in `preflight.toml` in a private repo rather than in workf
 - **numbers**: every number in a results table traced back to an experiment log, with CI failing when they drift.
 - **notation**: symbols used before they are defined, or one symbol with two meanings; an auto-generated notation table.
 - **citations**: references that do not exist (opt-in, needs the network).
-- More venues, and a larger test set (OpenReview submissions, ACL and CVPR templates).
+- A larger test set (OpenReview submissions, ACL and CVPR templates).
 
 Design notes and prior art: [docs/DESIGN.md](docs/DESIGN.md). New rules plug in through an entry point, so modules
 can live in separate packages.

@@ -10,6 +10,7 @@ def test_build_site(tmp_path):
     names = zipfile.ZipFile(tmp_path / "py.zip").namelist()
     assert "paper_preflight/api.py" in names and "paper_preflight/rules/anonymity.py" in names
     assert "pypdf/__init__.py" in names
+    assert "paper_preflight/venues/data/iclr.toml" in names
     assert not any("__pycache__" in n for n in names)
     assert (tmp_path / "leaky-paper.pdf").is_file()
 

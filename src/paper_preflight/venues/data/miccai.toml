@@ -1,0 +1,8 @@
+name = "MICCAI"
+full_name = "Medical Image Computing and Computer Assisted Intervention"
+fields = ["medical", "cv"]
+review = "double-blind"
+max_pages = 8
+max_total_pages = 10
+source = "https://conferences.miccai.org/"
+notes = "Unverified: taken from earlier calls (8 pages of text in LNCS format plus up to 2 pages of references, double-blind). Check the current call."

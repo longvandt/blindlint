@@ -1,0 +1,9 @@
+name = "EuroSys"
+full_name = "European Conference on Computer Systems"
+fields = ["systems"]
+rules_year = "2027"
+review = "double-blind"
+max_pages = 12
+source = "https://2027.eurosys.org/cfp.html"
+checked = "2026-12-04"
+notes = "12 pages of technical content plus as many pages as needed for references."

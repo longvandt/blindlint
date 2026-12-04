@@ -1,0 +1,11 @@
+name = "The Web Conference"
+full_name = "The ACM Web Conference (WWW), research tracks"
+fields = ["ir", "data-mining"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 8
+max_total_pages = 12
+aliases = ["thewebconf", "webconf", "the-web-conference"]
+source = "https://www2026.thewebconf.org/calls/research-tracks.html"
+checked = "2026-12-04"
+notes = "8 pages of main paper, then references and an optional appendix, up to 12 pages in total."

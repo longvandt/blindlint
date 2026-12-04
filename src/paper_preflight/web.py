@@ -21,7 +21,7 @@ DEFAULT_PYODIDE_URL = f"https://cdn.jsdelivr.net/npm/pyodide@{PYODIDE_VERSION}/"
 
 def _add_package(zf: zipfile.ZipFile, pkg_dir: Path) -> None:
     for f in sorted(pkg_dir.rglob("*")):
-        if f.is_file() and "__pycache__" not in f.parts and f.suffix in (".py", ".typed"):
+        if f.is_file() and "__pycache__" not in f.parts and f.suffix in (".py", ".typed", ".toml"):
             zf.write(f, f.relative_to(pkg_dir.parent).as_posix())
 
 
