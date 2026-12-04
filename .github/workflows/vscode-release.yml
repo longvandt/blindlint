@@ -1,0 +1,43 @@
+name: Publish VS Code extension
+# Push a tag such as vscode-v0.1.0 (matching editors/vscode/package.json) to publish. Needs repository secrets:
+# VSCE_PAT for the Visual Studio Marketplace and/or OVSX_PAT for Open VSX; a store without its secret is skipped.
+on:
+  push:
+    tags: ["vscode-v*"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      VSCE_PAT: ${{ secrets.VSCE_PAT }}
+      OVSX_PAT: ${{ secrets.OVSX_PAT }}
+    defaults:
+      run:
+        working-directory: editors/vscode
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm ci
+      - run: npm test
+      - name: Tag matches package.json
+        if: startsWith(github.ref, 'refs/tags/')
+        run: test "vscode-v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
+      - run: npm run package
+      - name: Visual Studio Marketplace
+        if: env.VSCE_PAT != ''
+        run: npx vsce publish --packagePath paper-preflight.vsix
+      - name: Open VSX
+        if: env.OVSX_PAT != ''
+        run: npx --yes ovsx@0 publish paper-preflight.vsix
+      - name: Attach to the GitHub release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes="Install in VS Code with Extensions > Install from VSIX."
+          gh release create "$GITHUB_REF_NAME" paper-preflight.vsix --title "VS Code extension ${GITHUB_REF_NAME#vscode-v}" --notes "$notes" \
+            || gh release upload "$GITHUB_REF_NAME" paper-preflight.vsix --clobber

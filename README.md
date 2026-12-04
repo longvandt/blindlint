@@ -28,11 +28,22 @@ Python 3.10 or newer.
 preflight check paper.pdf --venue iclr --identity "Your Name" --identity "Your University"
 preflight check paper/                     # a LaTeX project folder (finds main.tex)
 preflight check paper.pdf paper/main.tex   # both at once
+preflight check paper.zip                  # a zipped project, e.g. Overleaf's Menu > Download > Source
+preflight check https://github.com/me/paper/tree/main/tex   # a Git repository (or one folder of it)
 preflight check paper.pdf --venue iclr --format markdown --for-ai   # the full report, ready to paste into an AI chat
 preflight notation paper/                  # the notation table: every symbol, its meaning, where it is defined
 preflight venues robotics                  # search the built-in venues (name, alias, full name or field)
 preflight rules                            # every check, with its ID
 ```
+
+### In Overleaf, VS Code and Git hooks
+
+- **Overleaf**: a bookmarklet checks the open project in one click, on any plan; Git-enabled projects also work as
+  `preflight check https://www.overleaf.com/project/<id>`.
+- **VS Code**: an extension shows findings as you save, on the line they are about.
+- **pre-commit**: a hook stops commits that would leak your name or break the page limit.
+
+Setup for each: [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md).
 
 ### Web UI
 
