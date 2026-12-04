@@ -1,0 +1,28 @@
+name: Add or fix a venue
+description: A venue is missing, or its page limit or rules are out of date.
+title: "Venue: "
+labels: [venue]
+body:
+  - type: input
+    id: venue
+    attributes:
+      label: Venue and year
+      placeholder: e.g. KDD 2027 research track
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Link to the official call for papers or author guide
+    validations:
+      required: true
+  - type: textarea
+    id: rules
+    attributes:
+      label: What the call says
+      description: Page limit, what does not count (references, appendix, ethics statement…), review type, required sections. Quote the call if you can.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: Even faster is a pull request with one TOML file; see CONTRIBUTING.md, "Adding or fixing a venue".

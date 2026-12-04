@@ -7,16 +7,15 @@ from __future__ import annotations
 
 import json
 import tempfile
-from dataclasses import asdict
 from pathlib import Path
 
-from .engine import check_document
+from .engine import check_document, skipped_modules
 from .registry import Context
 from .venues import VENUES, custom_venue, get_venue
 
 
 def venues() -> list[dict]:
-    return [asdict(v) | {"label": v.label} for v in VENUES.values()]
+    return [v.to_dict() for v in VENUES.values()]
 
 
 def run_check(data: bytes, filename: str, options: dict) -> dict:
@@ -43,7 +42,13 @@ def run_check(data: bytes, filename: str, options: dict) -> dict:
         d["file"] = filename
         d["location"] = str(f.location)
         out.append(d)
-    return {"file": filename, "venue": venue.label if venue else None, "findings": out}
+    return {
+        "file": filename,
+        "venue": venue.label if venue else None,
+        "venue_info": venue.to_dict() if venue else None,
+        "skipped": sorted(skipped_modules(ctx)),
+        "findings": out,
+    }
 
 
 def check_file_json(path: str, filename: str, options_json: str) -> str:

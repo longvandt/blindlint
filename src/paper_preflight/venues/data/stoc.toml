@@ -1,0 +1,8 @@
+name = "STOC"
+full_name = "ACM Symposium on Theory of Computing"
+fields = ["theory"]
+rules_year = "2026"
+review = "double-blind"
+source = "https://acm-stoc.org/stoc2026/stoc2026-cfp.html"
+checked = "2026-12-04"
+notes = "Lightweight double-blind review: hide author names, but do not omit or anonymize important references. Accepted papers get 12 pages in the proceedings; check the call for the submission format."

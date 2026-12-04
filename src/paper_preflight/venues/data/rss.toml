@@ -1,0 +1,11 @@
+name = "RSS"
+full_name = "Robotics: Science and Systems"
+fields = ["robotics"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 5
+max_total_pages = 6
+appendix_counts = true
+source = "https://roboticsconference.org/information/cfp/"
+checked = "2026-12-04"
+notes = "Stage 1: 5 pages of content plus 1 page of references. Papers that go on to stage 2 may have 8 pages excluding references (use --max-pages 8)."

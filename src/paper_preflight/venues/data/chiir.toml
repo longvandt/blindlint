@@ -1,0 +1,10 @@
+name = "CHIIR"
+full_name = "ACM SIGIR Conference on Human Information Interaction and Retrieval (full papers)"
+fields = ["ir", "hci"]
+rules_year = "2027"
+review = "double-blind"
+max_pages = 10
+appendix_counts = true
+source = "https://chiir2027.github.io/full-papers.html"
+checked = "2026-12-04"
+notes = "10 pages including figures, tables, proofs, acknowledgements and appendices; only references may go past page 10."

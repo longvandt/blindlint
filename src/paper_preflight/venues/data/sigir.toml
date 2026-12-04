@@ -1,0 +1,10 @@
+name = "SIGIR"
+full_name = "ACM SIGIR Conference on Research and Development in Information Retrieval (full papers)"
+fields = ["ir"]
+rules_year = "2025"
+review = "double-blind"
+max_pages = 9
+appendix_counts = true
+source = "https://sigir2025.dei.unipd.it/call-full-papers.html"
+checked = "2026-12-04"
+notes = "9 pages including appendices and acknowledgments; only references may go past page 9. These are the 2025 rules; check the current call."
