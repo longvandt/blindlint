@@ -9,12 +9,13 @@ from pathlib import Path
 
 from . import __version__
 from .config import ConfigError, find_config, load_config
-from .engine import check_document
+from .engine import check_document, skipped_modules
 from .loaders import LoadError
 from .model import Severity
 from .numbers.results import ResultSpec, describe, load_registry
 from .registry import Context, all_rules
 from .report import format_github, format_json, format_text
+from .score import report_entry
 from .venues import FIELDS, VENUES, Venue, VenueFileError, custom_venue, get_venue, load_venue_file, search_venues
 
 
@@ -49,7 +50,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     c.add_argument("--ignore", action="append", default=[], metavar="RULE", help="skip a rule, e.g. ANON002 (repeatable)")
     c.add_argument("--config", type=Path, help="path to preflight.toml (default: search from the current directory up)")
-    c.add_argument("--format", choices=["text", "json", "github"], default="text")
+    c.add_argument(
+        "--format",
+        choices=["text", "json", "github", "markdown"],
+        default="text",
+        help="markdown prints the full report with the readiness score",
+    )
     c.add_argument(
         "--fail-on",
         choices=["error", "warning", "never"],
@@ -57,6 +63,18 @@ def build_parser() -> argparse.ArgumentParser:
         help="exit with status 1 when findings at this level or above exist (default: error)",
     )
     c.add_argument("--show-info", action="store_true", help="also show notes such as the page count")
+    c.add_argument(
+        "--report",
+        type=Path,
+        metavar="PATH",
+        help="also write the full report as Markdown (score, what lowered it, every finding) to this file",
+    )
+    c.add_argument(
+        "--for-ai",
+        action="store_true",
+        help="with --format markdown or --report: start the report with a request, ready to paste into an AI chat",
+    )
+    c.add_argument("--no-score", action="store_true", help="do not print the readiness score")
 
     u = sub.add_parser("ui", help="open a local web page: drop a PDF, pick a venue, see the findings")
     u.add_argument("--port", type=int, default=8765)
@@ -227,6 +245,7 @@ def run_check(args: argparse.Namespace) -> int:
     ignore = set(cfg.ignore) | set(args.ignore)
 
     results = {}
+    entries = {}
     load_failed = False
     for path in args.paths:
         try:
@@ -236,14 +255,21 @@ def run_check(args: argparse.Namespace) -> int:
             load_failed = True
             continue
         results[path] = findings
+        kind = "pdf" if Path(path).suffix.lower() == ".pdf" else "tex"
+        entries[path] = report_entry(path, findings, ctx, kind, ignore, skipped_modules(ctx))
+    scores = None if args.no_score else {p: e["readiness"] for p, e in entries.items()}
 
     shown = {k: [f for f in v if args.show_info or f.severity is not Severity.INFO] for k, v in results.items()}
-    if args.format == "json":
-        print(format_json(shown))
+    if args.format == "markdown":
+        from .text_report import render_markdown
+
+        print(render_markdown(list(entries.values()), for_ai=args.for_ai), end="")
+    elif args.format == "json":
+        print(format_json(shown, scores))
     elif args.format == "github":
-        print(format_github(shown))
+        print(format_github(shown, scores))
     else:
-        print(format_text(shown))
+        print(format_text(shown, readiness=scores))
         if venue is not None and args.format == "text":
             if not venue.verified:
                 print(f"note: the {venue.name} rules here are unverified; check them against {venue.source}")
@@ -253,6 +279,12 @@ def run_check(args: argparse.Namespace) -> int:
             print("tip: pass --venue to check page limits and required sections; `preflight venues` lists them.")
         if not ctx.identity and args.format == "text" and not (venue and venue.review == "single-blind"):
             print("tip: add your names and affiliations with --identity or in preflight.toml to catch them anywhere.")
+
+    if args.report and entries:
+        from .text_report import render_markdown
+
+        args.report.write_text(render_markdown(list(entries.values()), for_ai=args.for_ai), encoding="utf-8")
+        print(f"preflight: wrote the report to {args.report}", file=sys.stderr)
 
     if load_failed:
         return 2
