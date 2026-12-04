@@ -423,8 +423,9 @@ pytest
 ```
 
 Bug reports with a false positive or a missed leak are the most useful thing you can send. A minimal LaTeX
-snippet or a one-page PDF that reproduces it is perfect.
+snippet or a one-page PDF that reproduces it is perfect. See [CONTRIBUTING.md](CONTRIBUTING.md) for the pull request
+flow, adding a venue and writing a rule.
 
 ## License
 
-MIT
+[MIT](LICENSE)
