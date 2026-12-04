@@ -34,6 +34,7 @@ MODULE_LABELS = {
     "numbers": "Numbers match your results",
     "notation": "Math notation",
     "citations": "Citations",
+    "self-citation": "Self-citation",
 }
 
 
@@ -178,6 +179,8 @@ def coverage(
             note = "Needs the LaTeX source (.tex or .zip)." if kind == "pdf" else "Needs the PDF."
         elif module == "pages" and venue is None:
             status, note = "not-checked", "No venue picked, so there was no page limit to check against."
+        elif module == "self-citation" and not identity:
+            status, note = "not-checked", "Add your names (--identity, or the names field in the web UI) to count self-citations."
         elif module == "anonymity" and not identity:
             status, note = (
                 "partial",

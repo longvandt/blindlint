@@ -43,6 +43,9 @@ class Settings:
     openalex_api_key: str | None = None
     sources: tuple[str, ...] = ("crossref", "dblp", "semanticscholar", "openalex", "arxiv")
     browser: bool = False  # only use sources that allow cross-origin requests
+    retractions: bool = True  # check found references for retraction notices (CITE006, CITE007)
+    related: bool = True  # suggest related work from the citation graph (CITE008)
+    related_top: int = 5
 
 
 def _get_json(body: str):

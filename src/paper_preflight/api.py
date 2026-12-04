@@ -13,9 +13,9 @@ import sys
 import tempfile
 from pathlib import Path
 
-from .citations.refs import references_for, should_check
+from .citations.pipeline import Progress, pipeline
+from .citations.refs import references_for
 from .citations.sources import Request, Response, settings_from
-from .citations.verify import SKIPPED, Result, lookup
 from .engine import check_document, skipped_modules
 from .loaders import load
 from .loaders import unpack_zip as _unpack_zip
@@ -128,7 +128,7 @@ class CitationSession:
     ({"done": true, "findings": [...]}), fetches the URL itself, and hands the answer back with `feed()`.
     """
 
-    def __init__(self, path: str, filename: str):
+    def __init__(self, path: str, filename: str, ignore: list[str] | None = None):
         suffix = Path(filename).suffix.lower()
         with tempfile.TemporaryDirectory(prefix="preflight-") as tmp:
             if suffix == ".zip":
@@ -139,38 +139,37 @@ class CitationSession:
             refs = references_for(load(p))
         self.filename = filename
         self.settings = settings_from(browser=True)
-        self.todo = [r for r in refs if should_check(r)]
-        self.results: list[Result] = [Result(r, SKIPPED) for r in refs if not should_check(r)]
-        self.i = 0
-        self.gen = None
+        ignore = set(ignore or [])
+        self.settings.retractions = not {"CITE006", "CITE007"} <= ignore
+        self.settings.related = "CITE008" not in ignore
+        self.progress = Progress()
+        self.gen = pipeline(refs, self.settings, self.progress)
+        self.report = None
         self.pending: Request | None = None
+        self._advance(None)
 
     def _advance(self, resp: Response | None) -> None:
         try:
             self.pending = self.gen.send(resp)
         except StopIteration as stop:
-            self.results.append(stop.value)
-            self.gen, self.pending = None, None
-            self.i += 1
+            self.report, self.pending = stop.value, None
 
     def next(self) -> str:
-        while self.pending is None:
-            if self.i >= len(self.todo):
-                from .rules.citations import findings_from_results
+        if self.pending is None:
+            from .rules.citations import findings_from_report
 
-                findings = findings_from_results(self.results, self.filename)
-                return json.dumps({"done": True, "findings": _finding_dicts(findings, self.filename)}, ensure_ascii=False)
-            self.gen = lookup(self.todo[self.i], self.settings)
-            self._advance(None)
-        req = self.pending
+            findings = findings_from_report(self.report, self.filename)
+            return json.dumps({"done": True, "findings": _finding_dicts(findings, self.filename)}, ensure_ascii=False)
+        req, p = self.pending, self.progress
         return json.dumps(
             {
                 "url": req.url,
                 "source": req.source,
                 "interval": req.interval,
                 "headers": req.headers,
-                "progress": [self.i + 1, len(self.todo)],
-                "label": self.todo[self.i].label,
+                "step": p.step,
+                "progress": [p.i, p.n],
+                "label": p.label,
             }
         )
 

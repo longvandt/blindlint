@@ -10,7 +10,9 @@ symbols used before they are defined, one symbol with two meanings, `\mathbf{x}`
 writes the notation table for you.
 
 With `--online` it also looks every reference up in Crossref, DBLP, Semantic Scholar, OpenAlex and arXiv, and
-flags references that do not exist, DOIs that lead nowhere, and real titles cited with the wrong authors.
+flags references that do not exist, DOIs that lead nowhere, real titles cited with the wrong authors, and papers
+that were retracted. It then suggests related work you may have missed, from the citation graph of the papers you
+already cite. Given your names, it also compares your self-citation rate with published papers (offline).
 
 Everything else runs locally. Your paper never leaves your machine; online checks send only reference titles.
 
@@ -170,6 +172,10 @@ On the command line, `--format markdown` prints the same report (`--for-ai` adds
 | CITE003 | warning | A real title cited with none of its real authors (`--online`) |
 | CITE004 | note | Title and authors match, but the year is off by more than one (`--online`) |
 | CITE005 | note | Summary: how many references were checked and verified (`--online`) |
+| CITE006 | error | A cited paper was retracted, withdrawn or removed (Crossref and Retraction Watch; `--online`) |
+| CITE007 | warning | A cited paper carries an expression of concern (`--online`) |
+| CITE008 | note | Related work you may have missed: papers that many of your references cite, or that cite many of them (OpenAlex; `--online`; shown without `--show-info`) |
+| CITE009 | warning | Self-citation well above published papers (names from `identity`; a note when within the usual range) |
 
 NUM006 and NUM007 need no setup and also work on PDFs (NUM006) or LaTeX tables (NUM007). The others are opt-in:
 see [Numbers that match your results](#numbers-that-match-your-results).
@@ -373,7 +379,7 @@ citation_sources = ["crossref", "dblp", "semanticscholar", "openalex", "arxiv"]
 without a key but share a small anonymous quota. "Not found" is a reason to look, not proof: very new preprints,
 books and workshop papers are sometimes missing from every database.
 
-In the browser demo, tick "Check that every reference exists". The page asks Crossref, Semantic Scholar,
+In the browser demo, tick "Check references online". The page asks Crossref, Semantic Scholar,
 OpenAlex and doi.org directly from your browser; DBLP and arXiv do not allow requests from other websites, so
 the command line checks more sources.
 
@@ -444,14 +450,66 @@ Check the PDF your LaTeX build produces on every push, with findings shown as an
     online: true   # optional: also look every reference up
 ```
 
+### Retracted references (CITE006, CITE007)
+
+After the lookups, the DOIs of the references that were found are checked against Crossref, whose metadata
+includes the [Retraction Watch](https://retractionwatch.com/) database since 2023 as well as notices that
+publishers deposit themselves. One request covers 40 references. Retractions, withdrawals and removals are errors
+(CITE006); an expression of concern is a warning (CITE007). The message names the year and links the notice.
+OpenAlex's own retraction flag is also used for references whose DOI Crossref does not hold. arXiv preprints
+carry no retraction notices and are not checked.
+
+```text
+  error   CITE006  line 1, @article{wakefield1998}  This reference was retracted: a retraction was issued in 2010
+                   (Retraction Watch); notice: https://doi.org/10.1016/s0140-6736(10)60175-4
+```
+
+### Related work you may have missed (CITE008)
+
+From the references that were found, OpenAlex gives two signals: papers that many of your references cite
+(co-citation: the foundations of your topic) and papers that cite many of your references (coupling: often recent
+work on the same problem). The top five that you do not cite yet are listed, each with its reason:
+
+```text
+  info    CITE008  references  Related work you may have missed: “Visual Prompt Tuning” (Jia et al., 2022),
+                   cited by 7 of your 54 references and cites 10 of them
+```
+
+Only the identifiers of your references are sent, never the paper. Papers that cite nearly all of your references
+are left out (that is usually your own preprint), and so are other versions of papers you cite.
+
+How good is it? `eval/related.py` hides each reference of the 59 eval papers in turn and checks whether the
+suggestions made from the others bring it back: 10.4% of hidden references come back in the top 5 and 15.1% in the
+top 10 (co-citation alone: 9.2% and 13.4%). For a paper with 50 references, about 5 of them would have been
+suggested had the authors forgotten them. Details in [eval/related.md](eval/related.md). The suggestions lean
+towards well-known papers; that is the point (reviewers know them too), but read them as suggestions.
+
+### Self-citation (CITE009)
+
+Give your names with `--identity` (or `identity` in `preflight.toml`, or the names field in the web UI) and the
+references that list one of you are counted, matching the forms reference lists use ("Jane Doe", "J. Doe",
+"Doe, J.", "Doe J"). Affiliations and handles in `identity` are ignored here. This check runs offline.
+
+The norm comes from `eval/selfcite.py`, which applies the same matching to published papers' reference lists from
+OpenAlex ([eval/selfcite.md](eval/selfcite.md)):
+
+| sample | median | 90th percentile | 95th percentile |
+|---|---|---|---|
+| 59 ICLR 2025, NeurIPS 2024, ICML 2024 papers | 6.6% | 16.7% | 25.4% |
+| 395 random computer-science papers, 2023-2024 | 3.4% | 18.8% | 26.7% |
+
+Above the 95th percentile of the ML papers (and at least 4 self-citations) is a warning; above the 90th is a note
+with the hint; otherwise a note states your rate next to the median. Common family names matched by initial
+("W. Zhang") can be counted when they are someone else, so the finding lists which references it counted.
+
 Keep `identity` terms in `preflight.toml` in a private repo rather than in workflow inputs, since logs show them.
 
 ## Roadmap
 
 - **numbers**: done in v0.2 (see above). Next: claims such as "improves by 2.3 points" checked against the two
   numbers they come from, and a mode that writes `\pfnum` around existing table numbers for you.
-- **citations**: done in v0.2 (`--online`). Next: venue and page checks against DBLP, and a report of
-  retracted papers.
+- **citations**: done in v0.2 (`--online`), with retracted references, related-work suggestions and
+  self-citation. Next: venue and page checks against DBLP.
 - A larger test set (OpenReview submissions, ACL and CVPR templates).
 - **readiness score and report**: done (see above).
 

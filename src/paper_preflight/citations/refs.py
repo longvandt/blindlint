@@ -46,6 +46,7 @@ class Reference:
     arxiv: str | None = None
     venue: str | None = None
     kind: str = "pdf"  # BibTeX entry type, or "pdf"/"bibitem"
+    author_text: str = ""  # the author list as written (BibTeX), for self-citation matching
 
     @property
     def weak(self) -> bool:
@@ -129,9 +130,15 @@ def from_bib_entry(e: BibEntry, file: str) -> Reference:
         arxiv=arxiv,
         venue=venue,
         kind=e.type,
+        author_text=" and ".join(_bib_names(e.get("author") or e.get("editor"))),
     )
     ref.raw = ref.describe()
     return ref
+
+
+def _bib_names(field_value: str) -> list[str]:
+    """Full names from a BibTeX author field, in "First Last" or "Last, First" form as written."""
+    return [n.strip() for n in re.split(r"\s+and\s+", latex_to_text(field_value)) if n.strip() and n.strip() != "others"]
 
 
 def should_check(ref: Reference) -> bool:
