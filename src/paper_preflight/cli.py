@@ -1,4 +1,4 @@
-"""Command-line interface: `preflight check`, `preflight rules`, `preflight venues`."""
+"""Command-line interface: `preflight check`, `preflight notation`, `preflight rules`, `preflight venues`."""
 
 from __future__ import annotations
 
@@ -53,6 +53,15 @@ def build_parser() -> argparse.ArgumentParser:
     u.add_argument("--port", type=int, default=8765)
     u.add_argument("--no-browser", action="store_true", help="do not open a browser window")
 
+    n = sub.add_parser("notation", help="print the paper's notation table: every symbol, its meaning, where it is defined")
+    n.add_argument("path", help="main.tex or a LaTeX project directory (a PDF works too, with less detail)")
+    n.add_argument("--format", choices=["markdown", "latex", "csv", "json"], default="markdown")
+    n.add_argument("--all", action="store_true", help="also list symbols that are used but never defined")
+    n.add_argument(
+        "--sort", choices=["alpha", "appearance"], default="alpha", help="group by alphabet (default) or keep reading order"
+    )
+    n.add_argument("-o", "--output", type=Path, help="write to this file instead of the terminal")
+
     sub.add_parser("rules", help="list all rules")
     sub.add_parser("venues", help="list built-in venues and where their numbers come from")
     return p
@@ -66,6 +75,8 @@ def main(argv: list[str] | None = None) -> int:
 
         serve(port=args.port, open_browser=not args.no_browser)
         return 0
+    if args.command == "notation":
+        return run_notation(args)
     if args.command == "rules":
         for r in all_rules():
             print(f"{r.id}  {r.severity.value:<7} {r.module:<10} {r.name}\n        {r.description}")
@@ -133,6 +144,27 @@ def run_check(args: argparse.Namespace) -> int:
     threshold = Severity.ERROR.rank if args.fail_on == "error" else Severity.WARNING.rank
     worst = max((f.severity.rank for fs in results.values() for f in fs), default=-1)
     return 1 if worst >= threshold else 0
+
+
+def run_notation(args: argparse.Namespace) -> int:
+    from .loaders import load
+    from .notation.table import notation_rows, pdf_rows, render_table
+
+    try:
+        doc = load(args.path)
+    except LoadError as e:
+        print(f"preflight: {e}", file=sys.stderr)
+        return 2
+    rows = notation_rows(doc, include_undefined=args.all, sort=args.sort) if doc.kind == "tex" else pdf_rows(doc)
+    out = render_table(rows, args.format)
+    if args.output:
+        args.output.write_text(out, encoding="utf-8")
+        print(f"wrote {len(rows)} symbols to {args.output}", file=sys.stderr)
+    else:
+        print(out, end="")
+    if not rows:
+        print("preflight: no symbol definitions found", file=sys.stderr)
+    return 0
 
 
 if __name__ == "__main__":  # pragma: no cover

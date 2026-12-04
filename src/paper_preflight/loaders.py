@@ -131,13 +131,20 @@ def find_main_tex(directory: Path) -> Path:
     candidates = sorted(directory.rglob("*.tex"))
     if not candidates:
         raise LoadError(f"{directory}: no .tex files found")
-    with_docclass = [c for c in candidates if r"\documentclass" in strip_tex_comments(_read(c))]
+    sources = {c: strip_tex_comments(_read(c)) for c in candidates}
+    with_docclass = [c for c in candidates if r"\documentclass" in sources[c]]
     for preferred in ("main.tex", "paper.tex"):
         for c in with_docclass:
             if c.name == preferred:
                 return c
     if with_docclass:
-        return with_docclass[0]
+        # A thesis may keep stand-alone test files in chapter folders; the real main file has \begin{document},
+        # sits highest in the tree and pulls in the most other files.
+        def score(c: Path) -> tuple:
+            src = sources[c]
+            return (r"\begin{document}" not in src, len(c.relative_to(directory).parts), -len(_INPUT_RE.findall(src)))
+
+        return min(with_docclass, key=score)
     return candidates[0]
 
 

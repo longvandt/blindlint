@@ -1,0 +1,2258 @@
+[
+ {
+  "version": "2402.04676v3",
+  "kind": "paper",
+  "title": "Group Distributionally Robust Dataset Distillation with Risk Minimization",
+  "files": 18,
+  "chars": 98511,
+  "symbols": 67,
+  "seconds": 0.253,
+  "findings": [
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "sections/introduction.tex",
+    "line": 13,
+    "message": "$\\mathcal{Q}$ is used here but defined later, at sections/theory.tex:5 (\"partition\")",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "sections/introduction.tex",
+    "line": 13,
+    "message": "16 symbols are used but never defined: $m$ (18×, first at sections/algorithm.tex:22), $S$ (5×, first at sections/theory.tex:9), $g$ (4×, first at sections/appendix.tex:105), $x$ (3×, first at sections/algorithm.tex:6), $y$ (3×, first at sections/algorithm.tex:6), $\\mathcal{X}$ (2×, first at sections/introduction.tex:29), $Q$ (2×, first at sections/theory.tex:9), $\\lambda$ (2×, first at sections/theory.tex:9), $\\epsilon$ (2×, first at sections/appendix.tex:22), $T$ (2×, first at sections/appendix.tex:37), $B$ (2×, first at sections/appendix.tex:51), $\\sigma$ (2×, first at sections/appendix.tex:105), and 4 more",
+    "label": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2402.15449v2",
+  "kind": "paper",
+  "title": "Repetition Improves Language Model Embeddings",
+  "files": 32,
+  "chars": 128635,
+  "symbols": 33,
+  "seconds": 0.202,
+  "findings": [
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "figures/toy.tex",
+    "line": 4,
+    "message": "8 symbols are used but never defined: $B$ (7×, first at figures/toy.tex:4), $\\mathbf{x}$ (2×, first at sections/toy.tex:29), $\\mathbf{A}^{+}$ (1×, first at sections/toy.tex:12), $\\mathbf{A}^{-}$ (1×, first at sections/toy.tex:12), $\\mathbf{B}^{+}$ (1×, first at sections/toy.tex:14), $\\mathbf{B}^{-}$ (1×, first at sections/toy.tex:14), $\\mathcal{X}$ (1×, first at sections/appendix_toy.tex:10), $R$ (1×, first at sections/appendix_toy.tex:10)",
+    "label": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2407.01492v2",
+  "kind": "paper",
+  "title": "RegMix: Data Mixture as Regression for Language Model Pre-training",
+  "files": 15,
+  "chars": 126900,
+  "symbols": 17,
+  "seconds": 0.289,
+  "findings": [
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "sections/Appendix/01_Implementation.tex",
+    "line": 27,
+    "message": "2 symbols are used but never defined: $d$ (2×, first at sections/Appendix/01_Implementation.tex:27), $\\mathbf{\\alpha}$ (1×, first at sections/Appendix/03_Rebuttal.tex:15)",
+    "label": "",
+    "note": ""
+   },
+   {
+    "rule": "NOT008",
+    "severity": "warning",
+    "file": "sections/Appendix/03_Rebuttal.tex",
+    "line": 15,
+    "message": "\\mathbf{\\alpha} is not bold: \\mathbf has no effect on lowercase Greek letters",
+    "label": "tp",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2407.07356v2",
+  "kind": "paper",
+  "title": "Video In-context Learning: Autoregressive Transformers are Zero-Shot Video Imitators",
+  "files": 12,
+  "chars": 69002,
+  "symbols": 15,
+  "seconds": 0.168,
+  "findings": []
+ },
+ {
+  "version": "2407.07829v3",
+  "kind": "paper",
+  "title": "Disentangled Representation Learning with the Gromov-Monge Gap",
+  "files": 15,
+  "chars": 127092,
+  "symbols": 108,
+  "seconds": 0.291,
+  "findings": [
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "sections/introduction.tex",
+    "line": 9,
+    "message": "$\\mathcal{Y}$ is used here but defined later, at sections/background.tex:76 (\"latent space\")",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "sections/introduction.tex",
+    "line": 9,
+    "message": "34 symbols are used but never defined: $Y$ (115×, first at sections/background.tex:35), $y$ (61×, first at sections/background.tex:35), $t$ (32×, first at sections/gromovgap.tex:88), $z$ (20×, first at sections/background.tex:15), $\\bm{e}$ (14×, first at sections/gromovgap.tex:23), $D$ (12×, first at sections/appendix/proofs.tex:488), $\\delta$ (11×, first at sections/background.tex:63), $\\bm{b}$ (7×, first at sections/gromovgap.tex:23), $\\bm{l}$ (7×, first at sections/gromovgap.tex:23), $\\bm{u}$ (7×, first at sections/gromovgap.tex:23), $\\bm{T}$ (7×, first at sections/gromovgap.tex:23), $\\bm{r}$ (7×, first at sections/gromovgap.tex:23), and 22 more",
+    "label": "",
+    "note": ""
+   },
+   {
+    "rule": "NOT003",
+    "severity": "warning",
+    "file": "sections/gromovgap.tex",
+    "line": 131,
+    "message": "$\\gamma$ means \"functional\" at sections/gromovgap.tex:128 and \"greater non-convexity\" here",
+    "label": "fp",
+    "note": "meaning read from the wrong phrase"
+   },
+   {
+    "rule": "NOT005",
+    "severity": "warning",
+    "file": "sections/gromovgap.tex",
+    "line": 24,
+    "message": "x is set as \\mathbf{x} (8×) and as \\boldsymbol{x} (2×); they print differently (upright bold (\\mathbf) vs italic bold (\\bm or \\boldsymbol))",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT005",
+    "severity": "warning",
+    "file": "sections/gromovgap.tex",
+    "line": 87,
+    "message": "\"GW\" is written as \\mathrm{GW} (31×) and as \\texttt{GW} (2×) in math; they print in different fonts (upright vs typewriter)",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT006",
+    "severity": "warning",
+    "file": "sections/background.tex",
+    "line": 69,
+    "message": "Transpose is written ^{T} here (1×) but ^{\\top} elsewhere (76×)",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT006",
+    "severity": "info",
+    "file": "sections/appendix/experimental_details.tex",
+    "line": 15,
+    "message": "Both \\epsilon (1×) and \\varepsilon (63×) are used; if they are the same quantity, pick one glyph",
+    "label": "tp",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2409.01156v2",
+  "kind": "paper",
+  "title": "TempMe: Video Temporal Token Merging for Efficient Text-Video Retrieval",
+  "files": 2,
+  "chars": 94174,
+  "symbols": 27,
+  "seconds": 0.404,
+  "findings": [
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "iclr2025_conference.tex",
+    "line": 592,
+    "message": "4 symbols are used but never defined: $x$ (9×, first at iclr2025_conference.tex:592), $d$ (2×, first at iclr2025_conference.tex:592), $w$ (1×, first at iclr2025_conference.tex:752), $o$ (1×, first at iclr2025_conference.tex:752)",
+    "label": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2410.02847v3",
+  "kind": "paper",
+  "title": "Deep Signature: Characterization of Large-Scale Molecular Dynamics",
+  "files": 2,
+  "chars": 85416,
+  "symbols": 63,
+  "seconds": 0.263,
+  "findings": [
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "main.tex",
+    "line": 187,
+    "message": "10 symbols are used but never defined: $b$ (10×, first at main.tex:576), $r$ (9×, first at main.tex:208), $a$ (9×, first at main.tex:576), $M$ (5×, first at main.tex:206), $\\bm{x}$ (4×, first at main.tex:665), $N$ (3×, first at main.tex:187), $\\mathbf{W}_{\\text{GNN}}$ (3×, first at main.tex:196), $\\mathbf{b}$ (3×, first at main.tex:202), $\\mathbf{W}_{\\text{MLP}}$ (2×, first at main.tex:202), $\\beta$ (1×, first at main.tex:697)",
+    "label": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2410.03016v2",
+  "kind": "paper",
+  "title": "Learning a Fast Mixing Exogenous Block MDP using a Single Trajectory",
+  "files": 2,
+  "chars": 224202,
+  "symbols": 122,
+  "seconds": 0.79,
+  "findings": [
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "main.tex",
+    "line": 97,
+    "message": "$k$ is used here but defined later, at main.tex:380",
+    "label": "unsure",
+    "note": "k used informally in the overview, defined formally in the algorithm"
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "main.tex",
+    "line": 152,
+    "message": "$b$ is used here but defined later, at main.tex:188",
+    "label": "fp",
+    "note": "dummy letters in an example of notation ([a,b]·[c,d])"
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "main.tex",
+    "line": 152,
+    "message": "$c$ is used here but defined later, at main.tex:397",
+    "label": "fp",
+    "note": "dummy letters in an example of notation ([a,b]·[c,d])"
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "main.tex",
+    "line": 224,
+    "message": "$m$ is used here but defined later, at main.tex:547",
+    "label": "fp",
+    "note": "generic integers in a congruence (n ≡ m mod k)"
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "main.tex",
+    "line": 619,
+    "message": "$p$ is used here but defined later, at main.tex:774",
+    "label": "unsure",
+    "note": ""
+   },
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "main.tex",
+    "line": 66,
+    "message": "6 symbols are used but never defined: $\\mathcal{P}$ (5×, first at main.tex:66), $y$ (4×, first at main.tex:152), $R$ (4×, first at main.tex:854), $S$ (3×, first at main.tex:477), $B$ (2×, first at main.tex:152), $F$ (1×, first at main.tex:217)",
+    "label": "",
+    "note": ""
+   },
+   {
+    "rule": "NOT005",
+    "severity": "warning",
+    "file": "main.tex",
+    "line": 504,
+    "message": "\"init\" is written as \\text{init} (4×) and as plain init (1×) in math; they print in different fonts (upright vs italic)",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT005",
+    "severity": "warning",
+    "file": "main.tex",
+    "line": 494,
+    "message": "\"cyc\" is written as \\text{cyc} (25×) and as plain cyc (15×) in math; they print in different fonts (upright vs italic)",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT005",
+    "severity": "warning",
+    "file": "main.tex",
+    "line": 639,
+    "message": "\"FPR\" is written as \\text{FPR} (5×) and as plain FPR (3×) in math; they print in different fonts (upright vs italic)",
+    "label": "tp",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2410.04070v7",
+  "kind": "paper",
+  "title": "PAD: Personalized Alignment of LLMs at Decoding-Time",
+  "files": 17,
+  "chars": 105855,
+  "symbols": 53,
+  "seconds": 0.114,
+  "findings": [
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "tex/3_methodv4.tex",
+    "line": 27,
+    "message": "$p^{\\star}$ is used here but defined later, at tex/3_methodv4.tex:70",
+    "label": "fp",
+    "note": "a display equation introduces the symbol after a relation the checker does not treat as a definition (≻)"
+   },
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "tex/3_methodv4.tex",
+    "line": 9,
+    "message": "8 symbols are used but never defined: $D$ (3×, first at tex/appendix/0_exp_details.tex:54), $\\sigma$ (2×, first at tex/3_methodv4.tex:34), $\\psi$ (2×, first at tex/3_methodv4.tex:84), $\\mathcal{W}$ (2×, first at tex/3_methodv4.tex:133), $H$ (2×, first at tex/3_methodv4.tex:135), $\\Delta$ (1×, first at tex/3_methodv4.tex:9), $\\mathcal{D}$ (1×, first at tex/3_methodv4.tex:40), $d$ (1×, first at tex/3_methodv4.tex:82)",
+    "label": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2410.06264v2",
+  "kind": "paper",
+  "title": "Think While You Generate: Discrete Diffusion with Planned Denoising",
+  "files": 26,
+  "chars": 173806,
+  "symbols": 55,
+  "seconds": 0.268,
+  "findings": [
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "2_background.tex",
+    "line": 12,
+    "message": "7 symbols are used but never defined: $\\delta$ (34×, first at 2_background.tex:12), $k$ (13×, first at 5_experiments.tex:6), $\\omega$ (7×, first at appendix/proof.tex:64), $s$ (2×, first at appendix/reformulation.tex:29), $c$ (1×, first at appendix/proof.tex:137), $m$ (1×, first at appendix/proof.tex:137), $\\mathbf{e}$ (1×, first at appendix/reformulation.tex:8)",
+    "label": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2410.13502v3",
+  "kind": "paper",
+  "title": "MathGAP: Out-of-Distribution Evaluation on Problems with Arbitrarily Complex Proofs",
+  "files": 4,
+  "chars": 93501,
+  "symbols": 11,
+  "seconds": 0.189,
+  "findings": [
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "iclr_2025_template/tables/lf_examples.tex",
+    "line": 55,
+    "message": "4 symbols are used but never defined: $v$ (25×, first at iclr2025_conference.tex:452), $r$ (12×, first at iclr2025_conference.tex:456), $m$ (8×, first at iclr_2025_template/tables/lf_examples.tex:55), $q$ (1×, first at iclr2025_conference.tex:476)",
+    "label": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2410.13643v2",
+  "kind": "paper",
+  "title": "Fine-Tuning Discrete Diffusion Models via Reward Optimization with Applications to DNA and Protein Design",
+  "files": 12,
+  "chars": 102493,
+  "symbols": 49,
+  "seconds": 0.291,
+  "findings": [
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "main_related.tex",
+    "line": 19,
+    "message": "$p$ is used here but defined later, at main_prelim.tex:51",
+    "label": "unsure",
+    "note": "related work uses p(x|c) informally before the preliminaries define it"
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "main_related.tex",
+    "line": 19,
+    "message": "$x$ is used here but defined later, at main_prelim.tex:26",
+    "label": "unsure",
+    "note": "related work uses p(x|c) informally before the preliminaries define it"
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "main_related.tex",
+    "line": 19,
+    "message": "$c$ is used here but defined later, at main_prelim.tex:45",
+    "label": "unsure",
+    "note": "related work uses p(x|c) informally before the preliminaries define it"
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "main_related.tex",
+    "line": 19,
+    "message": "$r$ is used here but defined later, at main_prelim.tex:51",
+    "label": "unsure",
+    "note": "related work uses p(x|c) informally before the preliminaries define it"
+   },
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "main_prelim.tex",
+    "line": 4,
+    "message": "10 symbols are used but never defined: $d$ (43×, first at main_prelim.tex:8), $C$ (11×, first at main_appendix.tex:140), $G$ (9×, first at main_algorithm.tex:63), $\\Delta$ (6×, first at main_prelim.tex:4), $z$ (5×, first at main_theory.tex:56), $\\mathcal{C}$ (3×, first at main_prelim.tex:45), $N$ (3×, first at main_algorithm.tex:63), $\\mathring{A}$ (2×, first at main_appendix.tex:443), $\\Theta$ (1×, first at main_algorithm.tex:28), $\\delta$ (1×, first at main_appendix.tex:150)",
+    "label": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2501.13545v1",
+  "kind": "paper",
+  "title": "LLMs Can Plan Only If We Tell Them",
+  "files": 2,
+  "chars": 117493,
+  "symbols": 4,
+  "seconds": 0.434,
+  "findings": [
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "iclr2025_conference.tex",
+    "line": 316,
+    "message": "1 symbol is used but never defined: $z$ (1×, first at iclr2025_conference.tex:316)",
+    "label": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2501.14002v3",
+  "kind": "paper",
+  "title": "Advancing Mathematical Reasoning in Language Models: The Impact of Problem-Solving Data, Data Synthesis Methods, and Training Stages",
+  "files": 2,
+  "chars": 80972,
+  "symbols": 5,
+  "seconds": 0.025,
+  "findings": [
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "iclr2025.tex",
+    "line": 393,
+    "message": "1 symbol is used but never defined: $x$ (2×, first at iclr2025.tex:393)",
+    "label": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2501.16718v2",
+  "kind": "paper",
+  "title": "Outlier Synthesis via Hamiltonian Monte Carlo for Out-of-Distribution Detection",
+  "files": 2,
+  "chars": 192790,
+  "symbols": 85,
+  "seconds": 0.366,
+  "findings": [
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "my_iclr.tex",
+    "line": 651,
+    "message": "$k$ is used here but defined later, at my_iclr.tex:933 (\"similarity kernel function\")",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "my_iclr.tex",
+    "line": 429,
+    "message": "$\\mathcal{L}_{\\text{CE}}$ is used here but defined later, at my_iclr.tex:758 (\"Cross-entropy loss\")",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "my_iclr.tex",
+    "line": 205,
+    "message": "10 symbols are used but never defined: $y$ (11×, first at my_iclr.tex:421), $F$ (3×, first at my_iclr.tex:902), $K$ (2×, first at my_iclr.tex:375), $T$ (2×, first at my_iclr.tex:835), $\\eta$ (2×, first at my_iclr.tex:835), $\\mathcal{H}$ (1×, first at my_iclr.tex:205), $\\Sigma$ (1×, first at my_iclr.tex:802), $J$ (1×, first at my_iclr.tex:805), $N$ (1×, first at my_iclr.tex:954), $\\mathcal{D}_{\\text{ID}}$ (1×, first at my_iclr.tex:984)",
+    "label": "",
+    "note": ""
+   },
+   {
+    "rule": "NOT005",
+    "severity": "warning",
+    "file": "my_iclr.tex",
+    "line": 766,
+    "message": "I is set as \\mathbf{I} (5×) and as \\boldsymbol{I} (3×); they print differently (upright bold (\\mathbf) vs italic bold (\\bm or \\boldsymbol))",
+    "label": "tp",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2501.17403v1",
+  "kind": "paper",
+  "title": "General Scene Adaptation for Vision-and-Language Navigation",
+  "files": 1,
+  "chars": 104589,
+  "symbols": 25,
+  "seconds": 0.283,
+  "findings": [
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "iclr2025_conference.tex",
+    "line": 191,
+    "message": "$\\alpha$ is used here but defined later, at iclr2025_conference.tex:364",
+    "label": "tp",
+    "note": "alpha is a step size here and a threshold where it is defined"
+   },
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "iclr2025_conference.tex",
+    "line": 163,
+    "message": "5 symbols are used but never defined: $x$ (3×, first at iclr2025_conference.tex:163), $\\mathbf{A}$ (2×, first at iclr2025_conference.tex:176), $\\mathbf{P}$ (2×, first at iclr2025_conference.tex:176), $L$ (1×, first at iclr2025_conference.tex:163), $\\mathcal{L}$ (1×, first at iclr2025_conference.tex:191)",
+    "label": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2502.01084v2",
+  "kind": "paper",
+  "title": "Continuous Autoregressive Modeling with Stochastic Monotonic Alignment for Speech Synthesis",
+  "files": 2,
+  "chars": 70564,
+  "symbols": 50,
+  "seconds": 0.138,
+  "findings": [
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "iclr2025_conference.tex",
+    "line": 133,
+    "message": "10 symbols are used but never defined: $\\omega$ (6×, first at iclr2025_conference.tex:178), $\\mathbf{\\nu}$ (4×, first at iclr2025_conference.tex:178), $k$ (3×, first at iclr2025_conference.tex:133), $\\bm{\\mu}$ (2×, first at iclr2025_conference.tex:161), $\\mathbf{y}$ (2×, first at iclr2025_conference.tex:382), $\\bm{\\tau}$ (2×, first at iclr2025_conference.tex:421), $\\beta$ (1×, first at iclr2025_conference.tex:138), $\\bm{\\sigma}$ (1×, first at iclr2025_conference.tex:161), $\\mathbf{\\Sigma}$ (1×, first at iclr2025_conference.tex:162), $\\bm{\\nu}$ (1×, first at iclr2025_conference.tex:424)",
+    "label": "",
+    "note": ""
+   },
+   {
+    "rule": "NOT008",
+    "severity": "warning",
+    "file": "iclr2025_conference.tex",
+    "line": 178,
+    "message": "\\mathbf{\\nu} is not bold: \\mathbf has no effect on lowercase Greek letters",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT008",
+    "severity": "warning",
+    "file": "iclr2025_conference.tex",
+    "line": 178,
+    "message": "\\mathbf{\\tau} is not bold: \\mathbf has no effect on lowercase Greek letters",
+    "label": "tp",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2502.14087v1",
+  "kind": "paper",
+  "title": "Learning from End User Data with Shuffled Differential Privacy over Kernel Densities",
+  "files": 2,
+  "chars": 136453,
+  "symbols": 75,
+  "seconds": 0.41,
+  "findings": [
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "main.tex",
+    "line": 346,
+    "message": "$\\delta$ is used here but defined later, at main.tex:401",
+    "label": "unsure",
+    "note": "delta in the standard (epsilon, delta)-DP definition"
+   },
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "main.tex",
+    "line": 303,
+    "message": "6 symbols are used but never defined: $m$ (8×, first at main.tex:303), $C$ (4×, first at main.tex:615), $\\sigma$ (4×, first at main.tex:1319), $o$ (3×, first at main.tex:846), $\\epsilon$ (1×, first at main.tex:1209), $N$ (1×, first at main.tex:1239)",
+    "label": "",
+    "note": ""
+   },
+   {
+    "rule": "NOT006",
+    "severity": "info",
+    "file": "main.tex",
+    "line": 1209,
+    "message": "Both \\epsilon (1×) and \\varepsilon (75×) are used; if they are the same quantity, pick one glyph",
+    "label": "tp",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2502.19665v2",
+  "kind": "paper",
+  "title": "Out-of-distribution Generalization for Total Variation based Invariant Risk Minimization",
+  "files": 2,
+  "chars": 80637,
+  "symbols": 57,
+  "seconds": 0.132,
+  "findings": [
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "OOD-TV-IRM.tex",
+    "line": 264,
+    "message": "$\\Delta$ is used here but defined later, at OOD-TV-IRM.tex:442",
+    "label": "unsure",
+    "note": ""
+   },
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "OOD-TV-IRM.tex",
+    "line": 250,
+    "message": "6 symbols are used but never defined: $\\zeta$ (5×, first at OOD-TV-IRM.tex:929), $\\mathcal{Z}$ (4×, first at OOD-TV-IRM.tex:264), $L$ (2×, first at OOD-TV-IRM.tex:275), $J$ (2×, first at OOD-TV-IRM.tex:891), $\\mathcal{Y}$ (1×, first at OOD-TV-IRM.tex:250), $y$ (1×, first at OOD-TV-IRM.tex:251)",
+    "label": "",
+    "note": ""
+   },
+   {
+    "rule": "NOT005",
+    "severity": "warning",
+    "file": "OOD-TV-IRM.tex",
+    "line": 358,
+    "message": "\"max\" is written as plain max (4×) and as \\operatorname{max} (1×) in math; they print in different fonts (italic vs upright)",
+    "label": "tp",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2503.07603v1",
+  "kind": "paper",
+  "title": "Should VLMs be Pre-trained with Image Data?",
+  "files": 8,
+  "chars": 76344,
+  "symbols": 8,
+  "seconds": 0.075,
+  "findings": [
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "appendix.tex",
+    "line": 10,
+    "message": "5 symbols are used but never defined: $n_{\\text{layers}}$ (2×, first at appendix.tex:10), $n_{\\text{heads}}$ (2×, first at appendix.tex:10), $d_{\\text{model}}$ (2×, first at appendix.tex:10), $d_{\\text{head}}$ (2×, first at appendix.tex:10), $M$ (1×, first at appendix.tex:11)",
+    "label": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2305.09993v2",
+  "kind": "paper",
+  "title": "Reprompting: Automated Chain-of-Thought Prompt Inference Through Gibbs Sampling",
+  "files": 7,
+  "chars": 50063,
+  "symbols": 17,
+  "seconds": 0.047,
+  "findings": []
+ },
+ {
+  "version": "2307.16704v3",
+  "kind": "paper",
+  "title": "Lookbehind-SAM: k steps back, 1 step forward",
+  "files": 1,
+  "chars": 80605,
+  "symbols": 31,
+  "seconds": 0.193,
+  "findings": [
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "example_paper.tex",
+    "line": 376,
+    "message": "1 symbol is used but never defined: $\\sigma$ (1×, first at example_paper.tex:376)",
+    "label": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2308.10379v3",
+  "kind": "paper",
+  "title": "Algorithm of Thoughts: Enhancing Exploration of Ideas in Large Language Models",
+  "files": 1,
+  "chars": 124902,
+  "symbols": 8,
+  "seconds": 0.247,
+  "findings": [
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "main.tex",
+    "line": 163,
+    "message": "2 symbols are used but never defined: $c$ (6×, first at main.tex:163), $b$ (1×, first at main.tex:252)",
+    "label": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2311.01455v3",
+  "kind": "paper",
+  "title": "RoboGen: Towards Unleashing Infinite Data for Automated Robot Learning via Generative Simulation",
+  "files": 5,
+  "chars": 179393,
+  "symbols": 3,
+  "seconds": 0.097,
+  "findings": []
+ },
+ {
+  "version": "2312.17173v3",
+  "kind": "paper",
+  "title": "Non-Vacuous Generalization Bounds for Large Language Models",
+  "files": 1,
+  "chars": 75811,
+  "symbols": 52,
+  "seconds": 0.299,
+  "findings": [
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "arxiv_new.tex",
+    "line": 182,
+    "message": "$R$ is used here but defined later, at arxiv_new.tex:220",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "arxiv_new.tex",
+    "line": 182,
+    "message": "$h$ is used here but defined later, at arxiv_new.tex:220",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "arxiv_new.tex",
+    "line": 206,
+    "message": "$r$ is used here but defined later, at arxiv_new.tex:381",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "arxiv_new.tex",
+    "line": 220,
+    "message": "$\\Delta$ is used here but defined later, at arxiv_new.tex:273",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "arxiv_new.tex",
+    "line": 220,
+    "message": "$X$ is used here but defined later, at arxiv_new.tex:238 (\"entire document\")",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "arxiv_new.tex",
+    "line": 254,
+    "message": "$k$ is used here but defined later, at arxiv_new.tex:398 (\"document index\")",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "arxiv_new.tex",
+    "line": 254,
+    "message": "$p$ is used here but defined later, at arxiv_new.tex:266",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "arxiv_new.tex",
+    "line": 201,
+    "message": "8 symbols are used but never defined: $a$ (5×, first at arxiv_new.tex:206), $M$ (4×, first at arxiv_new.tex:812), $\\mathcal{H}$ (3×, first at arxiv_new.tex:220), $D$ (2×, first at arxiv_new.tex:201), $\\rho$ (2×, first at arxiv_new.tex:727), $\\mathcal{L}$ (2×, first at arxiv_new.tex:727), $\\Pi$ (1×, first at arxiv_new.tex:266), $Z$ (1×, first at arxiv_new.tex:755)",
+    "label": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2401.18018v4",
+  "kind": "paper",
+  "title": "On Prompt-Driven Safeguarding for Large Language Models",
+  "files": 1,
+  "chars": 80873,
+  "symbols": 30,
+  "seconds": 0.129,
+  "findings": [
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "icml2024.tex",
+    "line": 299,
+    "message": "6 symbols are used but never defined: $f_{\\text{r}}$ (9×, first at icml2024.tex:304), $\\bm{a}$ (2×, first at icml2024.tex:299), $b_{\\text{r}}$ (2×, first at icml2024.tex:304), $b_{\\text{h}}$ (2×, first at icml2024.tex:357), $\\mathcal{D}^{-}$ (2×, first at icml2024.tex:840), $\\mathcal{D}^{+}$ (1×, first at icml2024.tex:840)",
+    "label": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2402.05173v2",
+  "kind": "paper",
+  "title": "Towards Understanding Inductive Bias in Transformers: A View From Infinity",
+  "files": 2,
+  "chars": 112962,
+  "symbols": 110,
+  "seconds": 0.303,
+  "findings": [
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "main.tex",
+    "line": 176,
+    "message": "$L$ is used here but defined later, at main.tex:278",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "main.tex",
+    "line": 178,
+    "message": "$K$ is used here but defined later, at main.tex:611",
+    "label": "unsure",
+    "note": ""
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "main.tex",
+    "line": 215,
+    "message": "$\\sigma$ is used here but defined later, at main.tex:272 (\"variance of the noise added\")",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "main.tex",
+    "line": 368,
+    "message": "$S$ is used here but defined later, at main.tex:628 (\"symmetric group\")",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "main.tex",
+    "line": 782,
+    "message": "$\\hat{Y}$ is used here but defined later, at main.tex:904 (\"Young symmetrizer\")",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "main.tex",
+    "line": 177,
+    "message": "14 symbols are used but never defined: $V$ (7×, first at main.tex:178), $U$ (7×, first at main.tex:226), $\\rho^{+}$ (4×, first at main.tex:992), $\\nu^{-}$ (4×, first at main.tex:992), $\\rho^{-}$ (4×, first at main.tex:992), $\\xi^{-}$ (4×, first at main.tex:992), $Y$ (3×, first at main.tex:244), $u$ (2×, first at main.tex:262), $l$ (1×, first at main.tex:177), $Q$ (1×, first at main.tex:178), $\\mathcal{S}$ (1×, first at main.tex:447), $\\nu^{\\star}$ (1×, first at main.tex:998), and 2 more",
+    "label": "",
+    "note": ""
+   },
+   {
+    "rule": "NOT005",
+    "severity": "warning",
+    "file": "main.tex",
+    "line": 968,
+    "message": "\"even\" is written as \\mathrm{even} (21×) and as plain even (3×) in math; they print in different fonts (upright vs italic)",
+    "label": "tp",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2402.15567v2",
+  "kind": "paper",
+  "title": "Foundation Policies with Hilbert Representations",
+  "files": 1,
+  "chars": 111514,
+  "symbols": 51,
+  "seconds": 0.415,
+  "findings": [
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "icml2024.tex",
+    "line": 293,
+    "message": "$a$ is used here but defined later, at icml2024.tex:808",
+    "label": "tp",
+    "note": "the action a is only introduced in the appendix"
+   },
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "icml2024.tex",
+    "line": 476,
+    "message": "3 symbols are used but never defined: $\\Delta$ (2×, first at icml2024.tex:476), $T$ (1×, first at icml2024.tex:974), $L$ (1×, first at icml2024.tex:1573)",
+    "label": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2402.17879v2",
+  "kind": "paper",
+  "title": "Automated Statistical Model Discovery with Language Models",
+  "files": 21,
+  "chars": 62126,
+  "symbols": 45,
+  "seconds": 0.218,
+  "findings": [
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "sections/methods.tex",
+    "line": 10,
+    "message": "13 symbols are used but never defined: $c$ (24×, first at figures_tex/stan/stan_anomalies.tex:14), $b$ (23×, first at figures_tex/stan/stan_anomalies.tex:14), $\\beta$ (15×, first at figures_tex/stan/stan_anomalies.tex:11), $\\delta$ (5×, first at sections/appendix.tex:65), $\\eta$ (2×, first at sections/methods.tex:10), $f$ (2×, first at sections/experiments.tex:8), $q$ (2×, first at sections/experiments.tex:14), $K$ (2×, first at figures_tex/stan/stan_anomalies.tex:10), $r$ (1×, first at figures_tex/stan/stan_anomalies.tex:10), $n$ (1×, first at figures_tex/stan/stan_anomalies.tex:11), $L_{\\text{inf}}$ (1×, first at figures_tex/stan/stan_anomalies.tex:12), $a$ (1×, first at figures_tex/stan/stan_anomalies.tex:14), and 1 more",
+    "label": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2403.00514v2",
+  "kind": "paper",
+  "title": "Overestimation, Overfitting, and Plasticity in Actor-Critic: the Bitter Lesson of Reinforcement Learning",
+  "files": 1,
+  "chars": 74980,
+  "symbols": 27,
+  "seconds": 0.181,
+  "findings": [
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "main.tex",
+    "line": 222,
+    "message": "8 symbols are used but never defined: $a$ (12×, first at main.tex:222), $\\alpha$ (4×, first at main.tex:222), $T$ (3×, first at main.tex:292), $D$ (3×, first at main.tex:292), $B$ (1×, first at main.tex:676), $\\mathcal{H}^{\\star}$ (1×, first at main.tex:680), $\\mathcal{A}$ (1×, first at main.tex:680), $\\tau$ (1×, first at main.tex:681)",
+    "label": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2405.09783v1",
+  "kind": "paper",
+  "title": "LLM and Simulation as Bilevel Optimizers: A New Paradigm to Advance Physical Scientific Discovery",
+  "files": 9,
+  "chars": 86881,
+  "symbols": 28,
+  "seconds": 0.107,
+  "findings": [
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "src/3_method.tex",
+    "line": 20,
+    "message": "$o$ is used here but defined later, at src/3_method.tex:68",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "src/3_method.tex",
+    "line": 16,
+    "message": "6 symbols are used but never defined: $\\mathcal{M}_{\\text{exploit}}$ (3×, first at src/3_method.tex:71), $\\mathcal{M}_{\\text{explore}}$ (3×, first at src/3_method.tex:71), $\\mathcal{P}$ (2×, first at src/3_method.tex:16), $G$ (2×, first at src/3_method.tex:21), $N$ (1×, first at src/3_method.tex:44), $f$ (1×, first at src/n_appendix.tex:198)",
+    "label": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2405.11718v2",
+  "kind": "paper",
+  "title": "Feasibility Consistent Representation Learning for Safe Reinforcement Learning",
+  "files": 10,
+  "chars": 72553,
+  "symbols": 55,
+  "seconds": 0.134,
+  "findings": [
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "texfiles/03_preliminary.tex",
+    "line": 4,
+    "message": "5 symbols are used but never defined: $t$ (10×, first at texfiles/03_preliminary.tex:4), $\\mathcal{Z}$ (7×, first at texfiles/04_method.tex:63), $p$ (7×, first at texfiles/A2_experiments.tex:4), $\\bm{f}$ (4×, first at texfiles/03_preliminary.tex:7), $\\Delta$ (3×, first at texfiles/05_experiment.tex:21)",
+    "label": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2405.19919v2",
+  "kind": "paper",
+  "title": "Unraveling the Impact of Heterophilic Structures on Graph Positive-Unlabeled Learning",
+  "files": 1,
+  "chars": 80942,
+  "symbols": 79,
+  "seconds": 0.372,
+  "findings": [
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "main.tex",
+    "line": 222,
+    "message": "7 symbols are used but never defined: $p$ (45×, first at main.tex:222), $n$ (7×, first at main.tex:233), $H$ (6×, first at main.tex:316), $\\alpha$ (4×, first at main.tex:222), $\\beta$ (4×, first at main.tex:779), $\\mathcal{L}$ (2×, first at main.tex:284), $\\tau$ (1×, first at main.tex:855)",
+    "label": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2406.00806v1",
+  "kind": "paper",
+  "title": "Envisioning Outlier Exposure by Large Language Models for Out-of-Distribution Detection",
+  "files": 1,
+  "chars": 164592,
+  "symbols": 24,
+  "seconds": 0.454,
+  "findings": [
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "draft.tex",
+    "line": 304,
+    "message": "3 symbols are used but never defined: $\\mathcal{X}$ (2×, first at draft.tex:304), $l$ (2×, first at draft.tex:347), $T$ (1×, first at draft.tex:2090)",
+    "label": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2406.01977v1",
+  "kind": "paper",
+  "title": "What Improves the Generalization of Graph Transformers? A Theoretical Dive into the Self-attention and Positional Encoding",
+  "files": 8,
+  "chars": 320031,
+  "symbols": 123,
+  "seconds": 0.766,
+  "findings": [
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "theory.tex",
+    "line": 37,
+    "message": "$\\bm{\\mu}$ is used here but defined later, at theory.tex:200",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "appendix.tex",
+    "line": 2461,
+    "message": "$v$ is used here but defined later, at appendix.tex:2825",
+    "label": "unsure",
+    "note": ""
+   },
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "theory.tex",
+    "line": 290,
+    "message": "16 symbols are used but never defined: $\\bm{z}$ (28×, first at appendix.tex:342), $A$ (23×, first at appendix.tex:2810), $\\Omega$ (10×, first at theory.tex:290), $\\bm{o}$ (9×, first at appendix.tex:342), $\\bm{y}$ (9×, first at appendix.tex:2968), $\\bm{n}$ (8×, first at appendix.tex:342), $\\beta$ (7×, first at appendix.tex:1549), $\\mathcal{Z}$ (7×, first at appendix.tex:2803), $\\Psi$ (6×, first at appendix.tex:950), $\\theta$ (6×, first at appendix.tex:2668), $\\tau$ (4×, first at appendix.tex:2461), $d$ (3×, first at simulation.tex:8), and 4 more",
+    "label": "",
+    "note": ""
+   },
+   {
+    "rule": "NOT005",
+    "severity": "warning",
+    "file": "appendix.tex",
+    "line": 338,
+    "message": "\"Loss\" is written as \\textbf{Loss} (20×) and as \\text{Loss} (4×) in math; they print in different fonts (bold vs upright)",
+    "label": "unsure",
+    "note": "words in \\text inside math, possibly styled on purpose"
+   }
+  ]
+ },
+ {
+  "version": "2406.19320v1",
+  "kind": "paper",
+  "title": "Efficient World Models with Context-Aware Tokenization",
+  "files": 17,
+  "chars": 66680,
+  "symbols": 30,
+  "seconds": 0.26,
+  "findings": [
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "02_Method.tex",
+    "line": 4,
+    "message": "3 symbols are used but never defined: $\\mathcal{X}$ (5×, first at 02_Method.tex:4), $\\mathcal{A}$ (3×, first at 02_Method.tex:4), $\\mathcal{Y}$ (2×, first at 02_Method.tex:35)",
+    "label": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2407.00529v1",
+  "kind": "paper",
+  "title": "Detecting and Identifying Selection Structure in Sequential Data",
+  "files": 11,
+  "chars": 166021,
+  "symbols": 55,
+  "seconds": 0.638,
+  "findings": [
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "sections/appx_alg_condenced.tex",
+    "line": 24,
+    "message": "7 symbols are used but never defined: $m$ (64×, first at sections/appx_alg_condenced.tex:54), $R$ (7×, first at sections/appx_proof.tex:80), $s$ (4×, first at sections/appx_alg_condenced.tex:58), $l$ (3×, first at sections/appx_alg_condenced.tex:24), $\\mathcal{T}$ (3×, first at sections/appx_proof.tex:140), $A$ (1×, first at sections/appx_alg_condenced.tex:150), $D$ (1×, first at sections/appx_alg_condenced.tex:150)",
+    "label": "",
+    "note": ""
+   },
+   {
+    "rule": "NOT003",
+    "severity": "warning",
+    "file": "sections/appx_proof.tex",
+    "line": 298,
+    "message": "$X$ means \"observed variable\" at sections/appx_proof.tex:103 and \"cause\" here",
+    "label": "fp",
+    "note": "'is the cause of' states a property, not a meaning"
+   }
+  ]
+ },
+ {
+  "version": "2407.04949v1",
+  "kind": "paper",
+  "title": "Beyond the Federation: Topology-aware Federated Learning for Generalization to Unseen Clients",
+  "files": 9,
+  "chars": 74961,
+  "symbols": 46,
+  "seconds": 0.071,
+  "findings": [
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "sec_submit/sec3_method.tex",
+    "line": 11,
+    "message": "$\\bm{p}$ is used here but defined later, at sec_submit/sec3_method.tex:68",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "sec_submit/sec2_prelim.tex",
+    "line": 23,
+    "message": "5 symbols are used but never defined: $F$ (11×, first at sec_submit/sec2_prelim.tex:25), $\\mathcal{P}$ (3×, first at sec_submit/sec3_method.tex:93), $\\ell$ (2×, first at sec_submit/sec2_prelim.tex:29), $\\mathcal{X}$ (1×, first at sec_submit/sec2_prelim.tex:23), $\\mathcal{Y}$ (1×, first at sec_submit/sec2_prelim.tex:23)",
+    "label": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2407.12505v1",
+  "kind": "paper",
+  "title": "Subequivariant Reinforcement Learning in 3D Multi-Entity Physical Environments",
+  "files": 10,
+  "chars": 97792,
+  "symbols": 70,
+  "seconds": 0.211,
+  "findings": [
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "sec/2-Background.tex",
+    "line": 14,
+    "message": "10 symbols are used but never defined: $\\bm{Z}$ (12×, first at sec/2-Background.tex:14), $\\bm{M}$ (8×, first at sec/3-Method.tex:76), $\\bm{m}$ (5×, first at sec/3-Method.tex:58), $\\gamma$ (3×, first at sec/2-Background.tex:24), $\\phi$ (3×, first at sec/3-Method.tex:58), $\\vec{\\bm{x}}$ (2×, first at sec/2-Background.tex:18), $\\bm{b}$ (2×, first at sec/7-Appendix.tex:37), $\\kappa$ (1×, first at sec/3-Method.tex:15), $\\zeta$ (1×, first at sec/3-Method.tex:15), $\\delta$ (1×, first at sec/3-Method.tex:15)",
+    "label": "",
+    "note": ""
+   },
+   {
+    "rule": "NOT006",
+    "severity": "info",
+    "file": "sec/3-Method.tex",
+    "line": 58,
+    "message": "Both \\phi (3×) and \\varphi (6×) are used; if they are the same quantity, pick one glyph",
+    "label": "unsure",
+    "note": "phi and varphi may be different quantities"
+   }
+  ]
+ },
+ {
+  "version": "2407.13364v1",
+  "kind": "paper",
+  "title": "Geometric Active Exploration in Markov Decision Processes: the Benefit of Abstraction",
+  "files": 15,
+  "chars": 117915,
+  "symbols": 113,
+  "seconds": 0.305,
+  "findings": [
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "sections/algorithm.tex",
+    "line": 41,
+    "message": "$\\bar{\\mathcal{L}}^{+}$ is used here but defined later, at sections/analysis_proof.tex:6",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "sections/preliminaries.tex",
+    "line": 13,
+    "message": "12 symbols are used but never defined: $F_{\\text{max}}$ (41×, first at sections/preliminaries.tex:13), $\\beta$ (35×, first at sections/analysis_proof.tex:7), $\\gamma$ (13×, first at sections/analysis_proof.tex:83), $\\mathcal{X}$ (8×, first at sections/preliminaries.tex:18), $w$ (3×, first at sections/problem_proof.tex:4), $\\Gamma$ (3×, first at sections/analysis_proof.tex:78), $\\Theta$ (3×, first at sections/analysis_proof.tex:162), $\\mathcal{Y}$ (2×, first at sections/preliminaries.tex:18), $\\mathcal{B}$ (2×, first at sections/problem.tex:1), $\\mathcal{P}$ (2×, first at sections/analysis_proof.tex:268), $R$ (1×, first at main.tex:290), $\\mathcal{F}$ (1×, first at sections/analysis_proof.tex:268)",
+    "label": "",
+    "note": ""
+   },
+   {
+    "rule": "NOT003",
+    "severity": "warning",
+    "file": "main.tex",
+    "line": 287,
+    "message": "$\\mathcal{S}$ means \"space of experiments\" at sections/introduction.tex:1 and \"State space\" here",
+    "label": "unsure",
+    "note": "the paper maps experiments to states on purpose"
+   }
+  ]
+ },
+ {
+  "version": "2311.08803v4",
+  "kind": "paper",
+  "title": "StrategyLLM: Large Language Models as Strategy Generators, Executors, Optimizers, and Evaluators for Problem Solving",
+  "files": 2,
+  "chars": 160153,
+  "symbols": 50,
+  "seconds": 0.123,
+  "findings": [
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "strategyllm.tex",
+    "line": 173,
+    "message": "7 symbols are used but never defined: $C$ (6×, first at strategyllm.tex:1562), $\\mathcal{V}$ (4×, first at strategyllm.tex:255), $o$ (3×, first at strategyllm.tex:173), $h$ (2×, first at strategyllm.tex:2185), $R$ (2×, first at strategyllm.tex:2323), $S$ (2×, first at strategyllm.tex:2331), $Z$ (1×, first at strategyllm.tex:2346)",
+    "label": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2401.02561v2",
+  "kind": "paper",
+  "title": "CONTRAST: Continual Multi-source Adaptation to Dynamic Distributions",
+  "files": 15,
+  "chars": 124895,
+  "symbols": 68,
+  "seconds": 0.368,
+  "findings": [
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "neurips_2024.tex",
+    "line": 295,
+    "message": "9 symbols are used but never defined: $X$ (10×, first at neurips_2024.tex:894), $\\varphi$ (6×, first at neurips_2024.tex:454), $\\Psi$ (4×, first at neurips_2024.tex:454), $\\epsilon_{\\text{test}}$ (3×, first at neurips_2024.tex:295), $\\tau$ (3×, first at neurips_2024.tex:462), $m$ (1×, first at neurips_2024.tex:384), $M$ (1×, first at neurips_2024.tex:657), $\\Gamma$ (1×, first at neurips_2024.tex:671), $\\mathcal{\\nu}$ (1×, first at neurips_2024.tex:675)",
+    "label": "",
+    "note": ""
+   },
+   {
+    "rule": "NOT008",
+    "severity": "warning",
+    "file": "neurips_2024.tex",
+    "line": 384,
+    "message": "\\mathbf{\\theta} is not bold: \\mathbf has no effect on lowercase Greek letters",
+    "label": "tp",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2402.06861v2",
+  "kind": "paper",
+  "title": "UrbanKGent: A Unified Large Language Model Agent Framework for Urban Knowledge Graph Construction",
+  "files": 1,
+  "chars": 112793,
+  "symbols": 15,
+  "seconds": 0.091,
+  "findings": [
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "main.tex",
+    "line": 583,
+    "message": "3 symbols are used but never defined: $\\mathcal{P}$ (3×, first at main.tex:583), $\\mathcal{D}_{\\text{RTE}}$ (1×, first at main.tex:584), $\\mathcal{D}_{\\text{KGC}}$ (1×, first at main.tex:584)",
+    "label": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2402.15978v2",
+  "kind": "paper",
+  "title": "Shaving Weights with Occam's Razor: Bayesian Sparsification for Neural Networks Using the Marginal Likelihood",
+  "files": 14,
+  "chars": 107167,
+  "symbols": 50,
+  "seconds": 0.126,
+  "findings": [
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "sections/background.tex",
+    "line": 4,
+    "message": "8 symbols are used but never defined: $\\mathbf{Q}$ (32×, first at sections/method.tex:31), $\\bm{\\Lambda}$ (17×, first at sections/method.tex:31), $\\mathbf{f}$ (6×, first at sections/background.tex:4), $\\mathbf{G}$ (3×, first at sections/background.tex:40), $L$ (3×, first at sections/appendix.tex:657), $\\Theta$ (3×, first at sections/appendix.tex:657), $\\alpha$ (1×, first at sections/method.tex:65), $F$ (1×, first at sections/appendix.tex:657)",
+    "label": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2402.17946v4",
+  "kind": "paper",
+  "title": "SparseLLM: Towards Global Pruning for Pre-trained Language Models",
+  "files": 1,
+  "chars": 74637,
+  "symbols": 30,
+  "seconds": 0.216,
+  "findings": [
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "main.tex",
+    "line": 340,
+    "message": "$\\Omega$ is used here but defined later, at main.tex:361 (\"set of layers subject\")",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "main.tex",
+    "line": 340,
+    "message": "4 symbols are used but never defined: $\\beta$ (23×, first at main.tex:405), $h$ (7×, first at main.tex:531), $n$ (3×, first at main.tex:531), $\\mathbf{y}$ (2×, first at main.tex:340)",
+    "label": "",
+    "note": ""
+   },
+   {
+    "rule": "NOT005",
+    "severity": "warning",
+    "file": "main.tex",
+    "line": 484,
+    "message": "a is set as \\boldsymbol{a} (64×) and as \\mathbf{a} (1×); they print differently (italic bold (\\bm or \\boldsymbol) vs upright bold (\\mathbf))",
+    "label": "tp",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2405.06525v2",
+  "kind": "paper",
+  "title": "SSA-Seg: Semantic and Spatial Adaptive Pixel-level Classifier for Semantic Segmentation",
+  "files": 1,
+  "chars": 96214,
+  "symbols": 24,
+  "seconds": 0.276,
+  "findings": [
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "neurips_2024.tex",
+    "line": 138,
+    "message": "2 symbols are used but never defined: $H$ (2×, first at neurips_2024.tex:138), $W$ (2×, first at neurips_2024.tex:138)",
+    "label": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2405.18199v2",
+  "kind": "paper",
+  "title": "Adam with model exponential moving average is effective for nonconvex optimization",
+  "files": 1,
+  "chars": 82347,
+  "symbols": 47,
+  "seconds": 0.134,
+  "findings": [
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "main_neurips.tex",
+    "line": 346,
+    "message": "$G$ is used here but defined later, at main_neurips.tex:652",
+    "label": "fp",
+    "note": "an assumption (‖∇F‖ ≤ G) introduces the constant; the checker does not read assumptions as definitions"
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "main_neurips.tex",
+    "line": 349,
+    "message": "$\\sigma$ is used here but defined later, at main_neurips.tex:652",
+    "label": "fp",
+    "note": "an assumption (‖∇F‖ ≤ G) introduces the constant; the checker does not read assumptions as definitions"
+   },
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "main_neurips.tex",
+    "line": 379,
+    "message": "3 symbols are used but never defined: $\\eta$ (3×, first at main_neurips.tex:491), $L$ (1×, first at main_neurips.tex:379), $\\Omega$ (1×, first at main_neurips.tex:584)",
+    "label": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2406.02383v2",
+  "kind": "paper",
+  "title": "Learning to Edit Visual Programs with Self-Supervision",
+  "files": 19,
+  "chars": 85318,
+  "symbols": 22,
+  "seconds": 0.047,
+  "findings": [
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "06-appendix.tex",
+    "line": 88,
+    "message": "10 symbols are used but never defined: $F$ (16×, first at 06-appendix.tex:114), $T$ (4×, first at 06-appendix.tex:114), $y$ (3×, first at 06-appendix.tex:88), $X$ (3×, first at 06-appendix.tex:88), $Y$ (3×, first at 06-appendix.tex:88), $p$ (3×, first at 06-appendix.tex:287), $w$ (2×, first at 06-appendix.tex:88), $h$ (2×, first at 06-appendix.tex:88), $Z$ (1×, first at 06-appendix.tex:135), $C$ (1×, first at 06-appendix.tex:260)",
+    "label": "",
+    "note": ""
+   },
+   {
+    "rule": "NOT005",
+    "severity": "warning",
+    "file": "06-appendix.tex",
+    "line": 88,
+    "message": "\"Move\" is written as plain Move (2×) and as \\texttt{Move} (1×) in math; they print in different fonts (italic vs typewriter)",
+    "label": "unsure",
+    "note": "words in \\text inside math, possibly styled on purpose"
+   },
+   {
+    "rule": "NOT005",
+    "severity": "warning",
+    "file": "06-appendix.tex",
+    "line": 88,
+    "message": "\"Scale\" is written as plain Scale (2×) and as \\texttt{Scale} (1×) in math; they print in different fonts (italic vs typewriter)",
+    "label": "unsure",
+    "note": "words in \\text inside math, possibly styled on purpose"
+   }
+  ]
+ },
+ {
+  "version": "2406.04312v2",
+  "kind": "paper",
+  "title": "ReNO: Enhancing One-step Text-to-Image Models through Reward-based Noise Optimization",
+  "files": 11,
+  "chars": 79325,
+  "symbols": 42,
+  "seconds": 0.06,
+  "findings": [
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "main.tex",
+    "line": 157,
+    "message": "6 symbols are used but never defined: $\\lambda$ (4×, first at main.tex:208), $T$ (2×, first at main.tex:157), $m$ (2×, first at sections/algorithm.tex:5), $\\mathcal{L}_{\\text{s}}$ (1×, first at main.tex:158), $\\chi$ (1×, first at main.tex:185), $d$ (1×, first at main.tex:185)",
+    "label": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2407.13623v3",
+  "kind": "paper",
+  "title": "Scaling Laws with Vocabulary: Larger Models Deserve Larger Vocabularies",
+  "files": 11,
+  "chars": 106174,
+  "symbols": 33,
+  "seconds": 0.169,
+  "findings": [
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "sec/2-background.tex",
+    "line": 13,
+    "message": "$p$ is used here but defined later, at sec/3-1preliminary.tex:27 (\"frequency\")",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "sec/2-background.tex",
+    "line": 13,
+    "message": "4 symbols are used but never defined: $T$ (3×, first at sec/2-background.tex:13), $\\ell$ (2×, first at sec/3-3method.tex:48), $\\rho$ (2×, first at sec/6-appendix.tex:120), $F$ (1×, first at sec/6-appendix.tex:60)",
+    "label": "",
+    "note": ""
+   },
+   {
+    "rule": "NOT005",
+    "severity": "warning",
+    "file": "sec/4-discussion.tex",
+    "line": 36,
+    "message": "\"opt\" is written as \\mathrm{opt} (18×) and as plain opt (2×) in math; they print in different fonts (upright vs italic)",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT005",
+    "severity": "warning",
+    "file": "sec/3-3method.tex",
+    "line": 40,
+    "message": "\"RMSE\" is written as plain RMSE (3×) and as \\mathrm{RMSE} (1×) in math; they print in different fonts (italic vs upright)",
+    "label": "tp",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2409.07146v2",
+  "kind": "paper",
+  "title": "Gated Slot Attention for Efficient Linear-Time Sequence Modeling",
+  "files": 25,
+  "chars": 146835,
+  "symbols": 58,
+  "seconds": 0.127,
+  "findings": [
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "content/preliminaries.tex",
+    "line": 6,
+    "message": "10 symbols are used but never defined: $t$ (27×, first at content/preliminaries.tex:16), $p$ (24×, first at appendix/alg.tex:260), $\\bm{v}$ (20×, first at content/preliminaries.tex:36), $\\mathcal{A}$ (19×, first at appendix/la.tex:63), $\\mathbf{P}$ (11×, first at appendix/alg.tex:48), $\\bm{\\phi}$ (6×, first at content/preliminaries.tex:36), $f$ (5×, first at content/preliminaries.tex:6), $\\mathbf{o}$ (2×, first at content/preliminaries.tex:36), $\\mathbf{q}$ (2×, first at content/preliminaries.tex:36), $\\mathbf{x}$ (1×, first at content/preliminaries.tex:41)",
+    "label": "",
+    "note": ""
+   },
+   {
+    "rule": "NOT005",
+    "severity": "warning",
+    "file": "content/preliminaries.tex",
+    "line": 41,
+    "message": "x is set as \\boldsymbol{x} (14×) and as \\mathbf{x} (1×); they print differently (italic bold (\\bm or \\boldsymbol) vs upright bold (\\mathbf))",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT005",
+    "severity": "warning",
+    "file": "content/preliminaries.tex",
+    "line": 36,
+    "message": "q is set as \\boldsymbol{q} (19×) and as \\mathbf{q} (2×); they print differently (italic bold (\\bm or \\boldsymbol) vs upright bold (\\mathbf))",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT005",
+    "severity": "warning",
+    "file": "content/preliminaries.tex",
+    "line": 36,
+    "message": "o is set as \\boldsymbol{o} (21×) and as \\mathbf{o} (2×); they print differently (italic bold (\\bm or \\boldsymbol) vs upright bold (\\mathbf))",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT006",
+    "severity": "warning",
+    "file": "content/preliminaries.tex",
+    "line": 36,
+    "message": "Transpose is written ^{T} here (6×) but ^{\\top} elsewhere (20×)",
+    "label": "tp",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2410.15430v2",
+  "kind": "paper",
+  "title": "BoostAdapter: Improving Vision-Language Test-Time Adaptation via Regional Bootstrapping",
+  "files": 28,
+  "chars": 119125,
+  "symbols": 72,
+  "seconds": 0.144,
+  "findings": [
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "sections/Method.tex",
+    "line": 60,
+    "message": "$n$ is used here but defined later, at sections/Method.tex:86",
+    "label": "unsure",
+    "note": ""
+   },
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "sections/Method.tex",
+    "line": 9,
+    "message": "7 symbols are used but never defined: $d$ (10×, first at sections/Method.tex:128), $T$ (4×, first at sections/Appendix.tex:33), $X$ (3×, first at sections/Appendix.tex:111), $\\mathcal{H}$ (1×, first at sections/Method.tex:9), $\\mathcal{X}$ (1×, first at sections/Method.tex:9), $\\gamma$ (1×, first at sections/Appendix.tex:110), $\\kappa$ (1×, first at sections/Appendix.tex:193)",
+    "label": "",
+    "note": ""
+   },
+   {
+    "rule": "NOT003",
+    "severity": "warning",
+    "file": "sections/Appendix.tex",
+    "line": 150,
+    "message": "$n$ means \"number of confident previously predicted samples\" at sections/Method.tex:161 and \"total number of data\" here",
+    "label": "unsure",
+    "note": ""
+   },
+   {
+    "rule": "NOT005",
+    "severity": "warning",
+    "file": "sections/Method.tex",
+    "line": 54,
+    "message": "\"exp\" is written as plain exp (8×) and as \\text{exp} (1×) in math; they print in different fonts (italic vs upright)",
+    "label": "tp",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2410.18712v1",
+  "kind": "paper",
+  "title": "Retrieval-Augmented Diffusion Models for Time Series Forecasting",
+  "files": 2,
+  "chars": 85328,
+  "symbols": 45,
+  "seconds": 0.138,
+  "findings": [
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "main.tex",
+    "line": 179,
+    "message": "$t$ is used here but defined later, at main.tex:267",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "main.tex",
+    "line": 171,
+    "message": "4 symbols are used but never defined: $\\Sigma$ (4×, first at main.tex:171), $\\phi$ (2×, first at main.tex:227), $\\bm{z}$ (2×, first at main.tex:245), $y$ (1×, first at main.tex:599)",
+    "label": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2410.20290v2",
+  "kind": "paper",
+  "title": "Fast Best-of-N Decoding via Speculative Rejection",
+  "files": 4,
+  "chars": 74128,
+  "symbols": 34,
+  "seconds": 0.212,
+  "findings": [
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "3-main.tex",
+    "line": 110,
+    "message": "5 symbols are used but never defined: $Z$ (6×, first at 3-main.tex:437), $c$ (2×, first at 3-main.tex:223), $k$ (2×, first at 3-main.tex:261), $\\beta$ (1×, first at 3-main.tex:110), $R_{\\text{Kendall}}$ (1×, first at 4-appendix.tex:255)",
+    "label": "",
+    "note": ""
+   },
+   {
+    "rule": "NOT003",
+    "severity": "warning",
+    "file": "3-main.tex",
+    "line": 274,
+    "message": "$\\tau$ means \"decision token\" at 3-main.tex:193 and \"max number\" here",
+    "label": "tp",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2410.21042v1",
+  "kind": "paper",
+  "title": "Improving Visual Prompt Tuning by Gaussian Neighborhood Minimization for Long-Tailed Visual Recognition",
+  "files": 17,
+  "chars": 96214,
+  "symbols": 53,
+  "seconds": 0.089,
+  "findings": [
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "sec/3_method.tex",
+    "line": 6,
+    "message": "$\\mathbf{p}$ is used here but defined later, at sec/3_method.tex:15 (\"learnable prompt\")",
+    "label": "unsure",
+    "note": "entries p_i of a vector P = [p_1, ...] that is itself being introduced"
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "sec/3_method.tex",
+    "line": 25,
+    "message": "$\\bm{\\theta}$ is used here but defined later, at sec/3_method.tex:180",
+    "label": "unsure",
+    "note": ""
+   },
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "sec/3_method.tex",
+    "line": 15,
+    "message": "9 symbols are used but never defined: $\\bm{\\varepsilon}$ (17×, first at sec/3_method.tex:27), $\\mathcal{T}$ (9×, first at sec/3_method.tex:26), $\\varepsilon$ (5×, first at sec/3_method.tex:106), $\\delta$ (4×, first at sec/3_method.tex:180), $\\mathbf{z}$ (3×, first at sec/3_method.tex:15), $T$ (3×, first at tab/Alg.tex:12), $d$ (2×, first at sec/X_suppl.tex:15), $r_{\\text{SAM}}$ (1×, first at sec/X_suppl.tex:126), $\\tilde{\\epsilon}$ (1×, first at sec/X_suppl.tex:135)",
+    "label": "",
+    "note": ""
+   },
+   {
+    "rule": "NOT006",
+    "severity": "info",
+    "file": "sec/X_suppl.tex",
+    "line": 135,
+    "message": "Both \\epsilon (1×) and \\varepsilon (37×) are used; if they are the same quantity, pick one glyph",
+    "label": "tp",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2411.00394v1",
+  "kind": "paper",
+  "title": "Right this way: Can VLMs Guide Us to See More to Answer Questions?",
+  "files": 1,
+  "chars": 78571,
+  "symbols": 15,
+  "seconds": 0.096,
+  "findings": [
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "main.tex",
+    "line": 168,
+    "message": "2 symbols are used but never defined: $w$ (2×, first at main.tex:168), $p$ (1×, first at main.tex:429)",
+    "label": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2411.00409v1",
+  "kind": "paper",
+  "title": "Black-Box Forgetting",
+  "files": 1,
+  "chars": 68655,
+  "symbols": 32,
+  "seconds": 0.084,
+  "findings": [
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "arXiv.tex",
+    "line": 138,
+    "message": "$\\mathbf{z}_{\\text{all}}$ is used here but defined later, at arXiv.tex:382",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "arXiv.tex",
+    "line": 138,
+    "message": "$\\mathbf{z}$ is used here but defined later, at arXiv.tex:382",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "arXiv.tex",
+    "line": 383,
+    "message": "1 symbol is used but never defined: $\\tau$ (2×, first at arXiv.tex:383)",
+    "label": "",
+    "note": ""
+   },
+   {
+    "rule": "NOT006",
+    "severity": "warning",
+    "file": "arXiv.tex",
+    "line": 291,
+    "message": "Transpose is written ^{T} here (1×) but ^{\\top} elsewhere (2×)",
+    "label": "tp",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2411.01846v1",
+  "kind": "paper",
+  "title": "KptLLM: Unveiling the Power of Large Language Model for Keypoint Comprehension",
+  "files": 6,
+  "chars": 47329,
+  "symbols": 25,
+  "seconds": 0.035,
+  "findings": [
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "sec/method.tex",
+    "line": 29,
+    "message": "4 symbols are used but never defined: $A$ (6×, first at sec/experiment.tex:144), $h$ (1×, first at sec/method.tex:29), $W$ (1×, first at sec/method.tex:29), $R$ (1×, first at sec/experiment.tex:144)",
+    "label": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2411.03313v2",
+  "kind": "paper",
+  "title": "Classification Done Right for Vision-Language Pre-Training",
+  "files": 9,
+  "chars": 77613,
+  "symbols": 13,
+  "seconds": 0.026,
+  "findings": [
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "subtex/3method.tex",
+    "line": 14,
+    "message": "1 symbol is used but never defined: $N$ (1×, first at subtex/3method.tex:14)",
+    "label": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2411.05832v1",
+  "kind": "paper",
+  "title": "Diversify, Contextualize, and Adapt: Efficient Entropy Modeling for Neural Image Codec",
+  "files": 6,
+  "chars": 46392,
+  "symbols": 27,
+  "seconds": 0.073,
+  "findings": [
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "sec/3_methods.tex",
+    "line": 13,
+    "message": "3 symbols are used but never defined: $\\bm{\\sigma}$ (3×, first at sec/3_methods.tex:13), $H$ (1×, first at sec/3_methods.tex:66), $W$ (1×, first at sec/3_methods.tex:66)",
+    "label": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2110.01430v1",
+  "kind": "thesis",
+  "title": "Causality and Generalizability: Identifiability and Learning Methods",
+  "files": 10,
+  "chars": 1050188,
+  "symbols": 288,
+  "seconds": 2.757,
+  "findings": [
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "intro.tex",
+    "line": 634,
+    "message": "$\\varepsilon$ is used here but defined later, at pulse/Main.tex:465",
+    "label": "fp",
+    "note": "noise term defined in a later chapter; standard in the field"
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "intro.tex",
+    "line": 30,
+    "message": "$x$ is used here but defined later, at intro.tex:170",
+    "label": "fp",
+    "note": "lower-case value of a random variable X (E[Y|X=x])"
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "generalization/Main.tex",
+    "line": 628,
+    "message": "$k$ is used here but defined later, at generalization/Main.tex:2585",
+    "label": "unsure",
+    "note": ""
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "generalization/Supp.tex",
+    "line": 770,
+    "message": "$u$ is used here but defined later, at generalization/Supp.tex:991",
+    "label": "unsure",
+    "note": ""
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "intro.tex",
+    "line": 78,
+    "message": "$f$ is used here but defined later, at intro.tex:93",
+    "label": "unsure",
+    "note": "defined two displays later in a where-clause beyond the paragraph"
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "trees/trees_Supp.tex",
+    "line": 754,
+    "message": "$\\Omega$ is used here but defined later, at trees/trees_Supp.tex:832",
+    "label": "fp",
+    "note": "probability space Omega, standard"
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "intro.tex",
+    "line": 170,
+    "message": "$n$ is used here but defined later, at intro.tex:689",
+    "label": "fp",
+    "note": "n is a noise vector here and a sample size later: two meanings, not a late definition"
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "intro.tex",
+    "line": 116,
+    "message": "$\\alpha$ is used here but defined later, at intro.tex:354",
+    "label": "unsure",
+    "note": "coefficients of a worked example"
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "intro.tex",
+    "line": 170,
+    "message": "$\\rho$ is used here but defined later, at intro.tex:634",
+    "label": "fp",
+    "note": "defined right after the span by apposition across another math span ($\\rho(B)$, the spectral radius of $B$)"
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "intro.tex",
+    "line": 409,
+    "message": "$Z$ is used here but defined later, at intro.tex:430",
+    "label": "fp",
+    "note": "node names in a causal graph example"
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "pulse/Supp.tex",
+    "line": 148,
+    "message": "$z$ is used here but defined later, at pulse/Supp.tex:344",
+    "label": "unsure",
+    "note": ""
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "intro.tex",
+    "line": 598,
+    "message": "$l_{\\text{OLS}}$ is used here but defined later, at pulse/Main.tex:829",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "pulse/Main.tex",
+    "line": 113,
+    "message": "$q$ is used here but defined later, at pulse/Main.tex:1531",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "pulse/Main.tex",
+    "line": 484,
+    "message": "$\\bm{\\varepsilon}$ is used here but defined later, at pulse/Main.tex:748 (\"first columns\")",
+    "label": "unsure",
+    "note": ""
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "trees/trees_Main.tex",
+    "line": 895,
+    "message": "$W$ is used here but defined later, at trees/trees_Main.tex:989",
+    "label": "unsure",
+    "note": ""
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "pulse/Supp.tex",
+    "line": 1850,
+    "message": "$G$ is used here but defined later, at pulse/Supp.tex:2057",
+    "label": "unsure",
+    "note": ""
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "generalization/Main.tex",
+    "line": 167,
+    "message": "$\\mathcal{I}$ is used here but defined later, at generalization/Main.tex:1197",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "generalization/Main.tex",
+    "line": 448,
+    "message": "$h$ is used here but defined later, at generalization/Main.tex:647",
+    "label": "unsure",
+    "note": ""
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "generalization/Main.tex",
+    "line": 1903,
+    "message": "$K$ is used here but defined later, at generalization/Main.tex:2627",
+    "label": "unsure",
+    "note": ""
+   },
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "pulse/Main.tex",
+    "line": 829,
+    "message": "4 symbols are used but never defined: $\\mathbf{Y}$ (37×, first at pulse/Main.tex:829), $\\mathbf{Z}$ (8×, first at pulse/Main.tex:1265), $\\mathcal{J}$ (2×, first at generalization/Supp.tex:1751), $\\mathcal{L}$ (1×, first at pulse/Supp.tex:443)",
+    "label": "",
+    "note": ""
+   },
+   {
+    "rule": "NOT003",
+    "severity": "warning",
+    "file": "pulse/Supp.tex",
+    "line": 1089,
+    "message": "$B$ means \"fixed B-spline basis\" at generalization/Main.tex:2532 and \"lower triangular\" here",
+    "label": "tp",
+    "note": "B is a spline basis in one chapter and a lower-triangular matrix in another"
+   },
+   {
+    "rule": "NOT003",
+    "severity": "warning",
+    "file": "generalization/Main.tex",
+    "line": 2811,
+    "message": "$\\alpha$ means \"hypothesis\" at pulse/Main.tex:1210 and \"fixed significance level\" here",
+    "label": "fp",
+    "note": "meaning taken from H_0(alpha), a hypothesis about alpha"
+   },
+   {
+    "rule": "NOT003",
+    "severity": "warning",
+    "file": "pulse/Supp.tex",
+    "line": 1664,
+    "message": "$\\lambda_{\\text{max}}$ means \"largest eigenvalue\" at generalization/Main.tex:2850 and \"last boundaries achieved\" here",
+    "label": "tp",
+    "note": "lambda_max is an eigenvalue in one chapter and a search boundary in another"
+   },
+   {
+    "rule": "NOT004",
+    "severity": "warning",
+    "file": "pulse/Main.tex",
+    "line": 478,
+    "message": "\"expectation\" is written $E$ here but $\\mathbb{E}$ at intro.tex:626",
+    "label": "tp",
+    "note": "E and \\mathbb{E} both used for expectation"
+   },
+   {
+    "rule": "NOT004",
+    "severity": "warning",
+    "file": "generalization/Supp.tex",
+    "line": 509,
+    "message": "\"projection\" is written $\\mathbf{P}$ here but $P$ at pulse/Main.tex:491",
+    "label": "tp",
+    "note": "P and \\mathbf{P} both used for a projection"
+   },
+   {
+    "rule": "NOT005",
+    "severity": "warning",
+    "file": "c4c/Main.tex",
+    "line": 298,
+    "message": "X is set as \\mathbf{X} (10×) and as \\bm{X} (6×); they print differently (upright bold (\\mathbf) vs italic bold (\\bm or \\boldsymbol))",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT005",
+    "severity": "warning",
+    "file": "c4c/Main.tex",
+    "line": 291,
+    "message": "B is set as \\mathbf{B} (33×) and as \\boldsymbol{B} (8×); they print differently (upright bold (\\mathbf) vs italic bold (\\bm or \\boldsymbol))",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT005",
+    "severity": "warning",
+    "file": "generalization/Main.tex",
+    "line": 119,
+    "message": "\"Cov\" is written as \\mathrm{Cov} (10×) and as plain Cov (1×) in math; they print in different fonts (upright vs italic)",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT005",
+    "severity": "warning",
+    "file": "generalization/Main.tex",
+    "line": 1096,
+    "message": "\"under\" is written as plain under (2×) and as \\text{under} (2×) in math; they print in different fonts (italic vs upright)",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT005",
+    "severity": "warning",
+    "file": "generalization/Main.tex",
+    "line": 1500,
+    "message": "\"confounding-removing\" is written as \\text{confounding-removing} (1×) and as \\mathit{confounding-removing} (1×) in math; they print in different fonts (upright vs italic)",
+    "label": "unsure",
+    "note": "words in \\text inside math, possibly styled on purpose"
+   },
+   {
+    "rule": "NOT006",
+    "severity": "warning",
+    "file": "pulse/Main.tex",
+    "line": 1179,
+    "message": "Transpose is written ^{\\top} here (100×) but ^{\\intercal} elsewhere (427×)",
+    "label": "tp",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2208.13880v1",
+  "kind": "thesis",
+  "title": "Inference and Optimization for Engineering and Physical Systems",
+  "files": 18,
+  "chars": 126052,
+  "symbols": 76,
+  "seconds": 0.196,
+  "findings": [
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "chapters/1_schatten.tex",
+    "line": 44,
+    "message": "$V$ is used here but defined later, at chapters/1_schatten.tex:54",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "chapters/1_schatten.tex",
+    "line": 57,
+    "message": "$\\beta$ is used here but defined later, at chapters/2_epsdp.tex:321 (\"Lipschitz constant\")",
+    "label": "fp",
+    "note": "a different chapter uses the same letter for something else"
+   },
+   {
+    "rule": "NOT001",
+    "severity": "warning",
+    "file": "chapters/1_schatten.tex",
+    "line": 57,
+    "message": "$\\alpha$ is used here but defined later, at chapters/1_schatten.tex:197",
+    "label": "unsure",
+    "note": ""
+   },
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "chapters/1_schatten.tex",
+    "line": 44,
+    "message": "9 symbols are used but never defined: $g$ (6×, first at chapters/2_epsdp.tex:47), $m$ (4×, first at chapters/2_epsdp.tex:223), $Z$ (4×, first at chapters/2_epsdp.tex:246), $v$ (2×, first at chapters/1_schatten.tex:44), $\\epsilon$ (2×, first at chapters/2_epsdp.tex:277), $\\eta$ (2×, first at chapters/2_epsdp.tex:284), $\\mathbf{v}$ (2×, first at chapters/2_epsdp.tex:316), $c$ (2×, first at chapters/3_mitigation.tex:122), $u$ (1×, first at chapters/2_epsdp.tex:198)",
+    "label": "",
+    "note": ""
+   },
+   {
+    "rule": "NOT006",
+    "severity": "warning",
+    "file": "chapters/2_epsdp.tex",
+    "line": 109,
+    "message": "Transpose is written ^{T} here (5×) but ^{\\top} elsewhere (17×)",
+    "label": "tp",
+    "note": ""
+   },
+   {
+    "rule": "NOT006",
+    "severity": "info",
+    "file": "chapters/2_epsdp.tex",
+    "line": 277,
+    "message": "Both \\epsilon (2×) and \\varepsilon (47×) are used; if they are the same quantity, pick one glyph",
+    "label": "tp",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "version": "2508.18001v1",
+  "kind": "thesis",
+  "title": "A Novel Framework for Uncertainty Quantification via Proper Scores for Classification and Beyond",
+  "files": 12,
+  "chars": 198210,
+  "symbols": 98,
+  "seconds": 0.252,
+  "findings": [
+   {
+    "rule": "NOT002",
+    "severity": "info",
+    "file": "chapters/introduction.tex",
+    "line": 161,
+    "message": "8 symbols are used but never defined: $q$ (17×, first at chapters/introduction.tex:784), $b$ (3×, first at chapters/introduction.tex:856), $F$ (2×, first at chapters/introduction.tex:161), $z$ (2×, first at chapters/introduction.tex:314), $L$ (2×, first at chapters/introduction.tex:1003), $\\Gamma$ (2×, first at chapters/introduction.tex:1560), $\\sigma$ (1×, first at chapters/introduction.tex:163), $M$ (1×, first at chapters/introduction.tex:1002)",
+    "label": "",
+    "note": ""
+   }
+  ]
+ }
+]

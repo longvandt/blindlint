@@ -16,7 +16,7 @@ from .model import Document, Finding, Severity
 from .venues import Venue
 
 ENTRY_POINT_GROUP = "paper_preflight.rules"
-BUILTIN_MODULES = ("paper_preflight.rules.anonymity", "paper_preflight.rules.pages")
+BUILTIN_MODULES = ("paper_preflight.rules.anonymity", "paper_preflight.rules.pages", "paper_preflight.rules.notation")
 
 
 @dataclass

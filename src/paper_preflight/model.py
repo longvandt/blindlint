@@ -31,7 +31,8 @@ class Location:
         if self.page is not None:
             parts.append(f"page {self.page}")
         if self.line is not None:
-            parts.append(f"line {self.line}")
+            # In a multi-file LaTeX project the file matters: "chapters/intro.tex:12".
+            parts.append(f"{self.file}:{self.line}" if self.file.endswith(".tex") else f"line {self.line}")
         if self.where:
             parts.append(self.where)
         return ", ".join(parts) or "document"

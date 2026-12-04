@@ -88,11 +88,35 @@ Planned modules use the same interface:
 - **numbers (NUM…)**: the user marks values in LaTeX (`\pfnum{acc.test}{93.4}` or a table macro) and points at log
   files (JSON/CSV/TensorBoard). The rule loads the logs, resolves each key, and fails if the printed value differs
   beyond the stated rounding. Needs `Context` to carry a log path, added as a config section.
-- **notation (NOT…)**: parse math spans from LaTeX, build a symbol table from definitions ("let $x$ denote…",
-  `\newcommand`), flag symbols used before definition or defined twice with different meanings, and optionally
-  emit a notation table.
 - **citations (CITE…)**: resolve `.bib` entries against Crossref/OpenAlex/arXiv to flag references that do not
   exist. Opt-in because it needs the network.
+
+## Notation module (NOT001-NOT008)
+
+Implemented in `src/paper_preflight/notation/` (analysis) and `rules/notation.py` (rules).
+
+1. **Flatten.** Starting from the main file, follow `\input`, `\include`, `\subfile` and `\import` in reading order
+   into one string, with a segment map from offsets back to `file:line`. Comments, verbatim, TikZ and `\iffalse`
+   blocks are blanked so offsets stay aligned.
+2. **Macros.** Collect `\newcommand`, `\def`, `\let`, `\DeclareMathOperator` and `\NewDocumentCommand` from the
+   sources and local `.sty` files, and expand them inside math (with depth and size limits).
+3. **Symbols.** A small math tokenizer turns each math span into atoms keyed by style, base letter, accent and
+   textual subscript (`\mathcal{L}_{\text{CE}}`). Bound variables (sums, integrals, `\forall`, set builders) and
+   compound terms (`$k$-means`, `top-$k$`) are not uses.
+4. **Definitions.** Prose around each span gives a definition and a meaning noun phrase: strong patterns ("let",
+   "denote … by", "where $x$ is the", `:=`, notation tables, `\nomenclature`) and weak ones (appositives,
+   "$n$ samples").
+5. **Rules.** NOT001 used before defined, NOT002 never defined (one info note), NOT003 one symbol with two meanings,
+   NOT004 one meaning with two symbols, NOT005 mixed bold or operator fonts, NOT006 mixed transpose or variant Greek
+   letters, NOT007 macro redefined mid-document, NOT008 `\mathbf` on lowercase Greek.
+6. **Table.** `preflight notation` prints the symbol table as Markdown, LaTeX (`longtable`), CSV or JSON.
+
+PDF input gets NOT003/NOT004 only, from "let x denote" sentences, because extracted PDF text loses the maths.
+
+Measured on 60 accepted papers and 3 PhD theses from arXiv (`eval/notation.py`, results in
+`eval/notation_results.md`). Known limits: meanings are compared by words, so synonyms the list does not know can
+cause NOT003 false positives; NOT001 cannot tell a symbol defined informally in a figure caption; macros defined by
+packages (not local files) are not expanded.
 
 ## Known limits in v0.1
 

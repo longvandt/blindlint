@@ -124,6 +124,13 @@ button:disabled{opacity:.5;cursor:default}
 .snip{margin:6px 0 0;padding:6px 10px;border-left:3px solid var(--line);color:var(--muted);font-size:13px;word-break:break-word}
 .hint{margin-top:6px;font-size:13px}
 .err-box{color:var(--err)}
+details.nt summary{cursor:pointer;font-weight:600}
+.nt table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+.nt th,.nt td{text-align:left;padding:5px 8px;border-top:1px solid var(--line);vertical-align:top}
+.nt th{color:var(--muted);font-weight:600}
+.nt code{font-family:ui-monospace,Menlo,monospace;font-size:12px}
+.nt .none{color:var(--muted)}
+.nt button{margin-top:10px;padding:6px 12px;font-size:13px}
 a{color:var(--accent)}
 footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}
 </style>
@@ -135,9 +142,9 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}
 
   <div class="card">
     <div id="drop" tabindex="0" role="button" aria-label="Choose a PDF">
-      <strong id="dropTitle">Drop your PDF here</strong>
-      <span id="dropSub">or click to choose a file (.pdf, or a single .tex)</span>
-      <input id="file" type="file" accept=".pdf,.tex" hidden>
+      <strong id="dropTitle">Drop your paper here</strong>
+      <span id="dropSub">or click to choose a file: a .pdf, a single .tex, or a .zip of your LaTeX project (for notation checks)</span>
+      <input id="file" type="file" accept=".pdf,.tex,.zip" hidden>
     </div>
     <div class="grid">
       <div>
@@ -229,7 +236,25 @@ function render(data) {
   }
   if (!data.venue) html += `<p class="loc">Pick a venue to also check the page limit.</p>`;
   html += `</div>`;
+  html += renderNotation(data.notation);
   $('#results').innerHTML = html;
+  const copy = $('#copyNotation');
+  if (copy) copy.addEventListener('click', () => {
+    navigator.clipboard.writeText(data.notation.latex).then(() => { copy.textContent = 'Copied'; });
+  });
+}
+
+function renderNotation(nt) {
+  if (!nt || !nt.rows.length) return '';
+  let rows = '';
+  for (const r of nt.rows) {
+    rows += `<tr><td><code>${esc(r.symbol)}</code></td><td>${r.meaning ? esc(r.meaning) : '<span class="none">not found in the text</span>'}</td>
+      <td class="loc">${esc(r.defined_at)}</td><td class="loc">${r.uses}</td></tr>`;
+  }
+  return `<div class="card nt"><details><summary>Notation table: ${nt.rows.length} symbols found in the LaTeX source</summary>
+    <p class="loc">Each symbol with the meaning read from the sentence that introduces it. Check the meanings before you paste the table into your paper or thesis.</p>
+    <table><thead><tr><th>Symbol (LaTeX)</th><th>Meaning</th><th>Defined at</th><th>Uses</th></tr></thead><tbody>${rows}</tbody></table>
+    <button id="copyNotation" type="button">Copy as a LaTeX table</button></details></div>`;
 }
 </script>
 </body>
@@ -257,7 +282,7 @@ let booting = null;
 function boot() {
   if (!booting) booting = (async () => {
     const status = document.getElementById('status');
-    status.textContent = 'Loading the checker into your browser. The first visit downloads about 10 MB; your PDF is never uploaded.';
+    status.textContent = 'Loading the checker into your browser. The first visit downloads about 10 MB; your file is never uploaded.';
     await new Promise((ok, fail) => {
       const s = document.createElement('script'); s.src = PYODIDE_URL + 'pyodide.js'; s.onload = ok;
       s.onerror = () => fail(new Error('Could not load Pyodide from ' + PYODIDE_URL)); document.head.appendChild(s);
@@ -306,7 +331,7 @@ def render_page(mode: str, pyodide_url: str = "") -> str:
             PAGE.replace("{{BACKEND}}", SERVER_BACKEND)
             .replace(
                 "{{SUBTITLE}}",
-                "Check a paper for anonymity leaks and page limits before you submit. "
+                "Check a paper for anonymity leaks, page limits and math notation before you submit. "
                 "Your file is checked on this computer and never uploaded anywhere.",
             )
             .replace("{{FOOTER}}", f"paper-preflight {__version__} · running locally")
@@ -315,8 +340,8 @@ def render_page(mode: str, pyodide_url: str = "") -> str:
         PAGE.replace("{{BACKEND}}", PYODIDE_BACKEND.replace("{{PYODIDE_URL}}", pyodide_url))
         .replace(
             "{{SUBTITLE}}",
-            "Check a paper for anonymity leaks and page limits before you submit. The check runs inside your browser: "
-            'your PDF is never uploaded. No paper at hand? <a href="#" id="sample">Try a made-up leaky paper</a>. '
+            "Check a paper for anonymity leaks, page limits and math notation before you submit. The check runs inside your browser: "
+            'your file is never uploaded. No paper at hand? <a href="#" id="sample">Try a made-up leaky paper</a>. '
             '<a href="https://github.com/longvandt/paper-preflight">Source and CLI on GitHub</a>.',
         )
         .replace("{{FOOTER}}", f"paper-preflight {__version__} · running in your browser with Pyodide")
