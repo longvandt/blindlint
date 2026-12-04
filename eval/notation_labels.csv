@@ -1,0 +1,119 @@
+version,rule,file,line,message,label,note
+2402.04676v3,NOT001,sections/introduction.tex,13,"$\mathcal{Q}$ is used here but defined later, at sections/theory.tex:5 (""partition"")",tp,
+2407.01492v2,NOT008,sections/Appendix/03_Rebuttal.tex,15,\mathbf{\alpha} is not bold: \mathbf has no effect on lowercase Greek letters,tp,
+2407.07829v3,NOT001,sections/introduction.tex,9,"$\mathcal{Y}$ is used here but defined later, at sections/background.tex:76 (""latent space"")",tp,
+2407.07829v3,NOT003,sections/gromovgap.tex,131,"$\gamma$ means ""functional"" at sections/gromovgap.tex:128 and ""greater non-convexity"" here",fp,meaning read from the wrong phrase
+2407.07829v3,NOT005,sections/gromovgap.tex,24,x is set as \mathbf{x} (8×) and as \boldsymbol{x} (2×); they print differently (upright bold (\mathbf) vs italic bold (\bm or \boldsymbol)),tp,
+2407.07829v3,NOT005,sections/gromovgap.tex,87,"""GW"" is written as \mathrm{GW} (31×) and as \texttt{GW} (2×) in math; they print in different fonts (upright vs typewriter)",tp,
+2407.07829v3,NOT006,sections/background.tex,69,Transpose is written ^{T} here (1×) but ^{\top} elsewhere (76×),tp,
+2407.07829v3,NOT006,sections/appendix/experimental_details.tex,15,"Both \epsilon (1×) and \varepsilon (63×) are used; if they are the same quantity, pick one glyph",tp,
+2410.03016v2,NOT001,main.tex,97,"$k$ is used here but defined later, at main.tex:380",unsure,"k used informally in the overview, defined formally in the algorithm"
+2410.03016v2,NOT001,main.tex,152,"$b$ is used here but defined later, at main.tex:188",fp,"dummy letters in an example of notation ([a,b]·[c,d])"
+2410.03016v2,NOT001,main.tex,152,"$c$ is used here but defined later, at main.tex:397",fp,"dummy letters in an example of notation ([a,b]·[c,d])"
+2410.03016v2,NOT001,main.tex,224,"$m$ is used here but defined later, at main.tex:547",fp,generic integers in a congruence (n ≡ m mod k)
+2410.03016v2,NOT001,main.tex,619,"$p$ is used here but defined later, at main.tex:774",unsure,
+2410.03016v2,NOT005,main.tex,504,"""init"" is written as \text{init} (4×) and as plain init (1×) in math; they print in different fonts (upright vs italic)",tp,
+2410.03016v2,NOT005,main.tex,494,"""cyc"" is written as \text{cyc} (25×) and as plain cyc (15×) in math; they print in different fonts (upright vs italic)",tp,
+2410.03016v2,NOT005,main.tex,639,"""FPR"" is written as \text{FPR} (5×) and as plain FPR (3×) in math; they print in different fonts (upright vs italic)",tp,
+2410.04070v7,NOT001,tex/3_methodv4.tex,27,"$p^{\star}$ is used here but defined later, at tex/3_methodv4.tex:70",fp,a display equation introduces the symbol after a relation the checker does not treat as a definition (≻)
+2410.13643v2,NOT001,main_related.tex,19,"$p$ is used here but defined later, at main_prelim.tex:51",unsure,related work uses p(x|c) informally before the preliminaries define it
+2410.13643v2,NOT001,main_related.tex,19,"$x$ is used here but defined later, at main_prelim.tex:26",unsure,related work uses p(x|c) informally before the preliminaries define it
+2410.13643v2,NOT001,main_related.tex,19,"$c$ is used here but defined later, at main_prelim.tex:45",unsure,related work uses p(x|c) informally before the preliminaries define it
+2410.13643v2,NOT001,main_related.tex,19,"$r$ is used here but defined later, at main_prelim.tex:51",unsure,related work uses p(x|c) informally before the preliminaries define it
+2410.13643v2,NOT003,main_appendix.tex,283,"$r$ means ""exponential reward"" at main_appendix.tex:4 and ""target property"" here",fp,two descriptions of the same reward
+2501.16718v2,NOT001,my_iclr.tex,651,"$k$ is used here but defined later, at my_iclr.tex:933 (""similarity kernel function"")",tp,
+2501.16718v2,NOT001,my_iclr.tex,429,"$\mathcal{L}_{\text{CE}}$ is used here but defined later, at my_iclr.tex:758 (""Cross-entropy loss"")",tp,
+2501.16718v2,NOT005,my_iclr.tex,766,I is set as \mathbf{I} (5×) and as \boldsymbol{I} (3×); they print differently (upright bold (\mathbf) vs italic bold (\bm or \boldsymbol)),tp,
+2501.17403v1,NOT001,iclr2025_conference.tex,191,"$\alpha$ is used here but defined later, at iclr2025_conference.tex:364",tp,alpha is a step size here and a threshold where it is defined
+2502.01084v2,NOT008,iclr2025_conference.tex,178,\mathbf{\nu} is not bold: \mathbf has no effect on lowercase Greek letters,tp,
+2502.01084v2,NOT008,iclr2025_conference.tex,178,\mathbf{\tau} is not bold: \mathbf has no effect on lowercase Greek letters,tp,
+2502.14087v1,NOT001,main.tex,346,"$\delta$ is used here but defined later, at main.tex:401",unsure,"delta in the standard (epsilon, delta)-DP definition"
+2502.14087v1,NOT006,main.tex,1209,"Both \epsilon (1×) and \varepsilon (75×) are used; if they are the same quantity, pick one glyph",tp,
+2502.19665v2,NOT001,OOD-TV-IRM.tex,264,"$\Delta$ is used here but defined later, at OOD-TV-IRM.tex:442",unsure,
+2502.19665v2,NOT005,OOD-TV-IRM.tex,358,"""max"" is written as plain max (4×) and as \operatorname{max} (1×) in math; they print in different fonts (italic vs upright)",tp,
+2312.17173v3,NOT001,arxiv_new.tex,182,"$R$ is used here but defined later, at arxiv_new.tex:220",tp,
+2312.17173v3,NOT001,arxiv_new.tex,182,"$h$ is used here but defined later, at arxiv_new.tex:220",tp,
+2312.17173v3,NOT001,arxiv_new.tex,206,"$r$ is used here but defined later, at arxiv_new.tex:381",tp,
+2312.17173v3,NOT001,arxiv_new.tex,220,"$\Delta$ is used here but defined later, at arxiv_new.tex:273",tp,
+2312.17173v3,NOT001,arxiv_new.tex,220,"$X$ is used here but defined later, at arxiv_new.tex:238 (""entire document"")",tp,
+2312.17173v3,NOT001,arxiv_new.tex,254,"$k$ is used here but defined later, at arxiv_new.tex:398 (""document index"")",tp,
+2312.17173v3,NOT001,arxiv_new.tex,254,"$p$ is used here but defined later, at arxiv_new.tex:266",tp,
+2312.17173v3,NOT003,arxiv_new.tex,592,"$R$ means ""proportion of tokens accurately predicted"" at arxiv_new.tex:400 and ""expected risk"" here",tp,"R(h, X_k) is a per-document accuracy, R(h) the expected risk"
+2402.05173v2,NOT001,main.tex,176,"$L$ is used here but defined later, at main.tex:278",tp,
+2402.05173v2,NOT001,main.tex,178,"$K$ is used here but defined later, at main.tex:611",unsure,
+2402.05173v2,NOT001,main.tex,215,"$\sigma$ is used here but defined later, at main.tex:272 (""variance of the noise added"")",tp,
+2402.05173v2,NOT001,main.tex,368,"$S$ is used here but defined later, at main.tex:628 (""symmetric group"")",tp,
+2402.05173v2,NOT001,main.tex,782,"$\hat{Y}$ is used here but defined later, at main.tex:904 (""Young symmetrizer"")",tp,
+2402.05173v2,NOT005,main.tex,968,"""even"" is written as \mathrm{even} (21×) and as plain even (3×) in math; they print in different fonts (upright vs italic)",tp,
+2402.15567v2,NOT001,icml2024.tex,293,"$a$ is used here but defined later, at icml2024.tex:808",tp,the action a is only introduced in the appendix
+2405.09783v1,NOT001,src/3_method.tex,20,"$o$ is used here but defined later, at src/3_method.tex:68",tp,
+2406.01977v1,NOT001,theory.tex,37,"$\bm{\mu}$ is used here but defined later, at theory.tex:200",tp,
+2406.01977v1,NOT001,appendix.tex,2461,"$v$ is used here but defined later, at appendix.tex:2825",unsure,
+2406.01977v1,NOT005,appendix.tex,338,"""Loss"" is written as \textbf{Loss} (20×) and as \text{Loss} (4×) in math; they print in different fonts (bold vs upright)",unsure,"words in \text inside math, possibly styled on purpose"
+2407.00529v1,NOT003,sections/appx_proof.tex,298,"$X$ means ""observed variable"" at sections/appx_proof.tex:103 and ""cause"" here",fp,"'is the cause of' states a property, not a meaning"
+2407.04949v1,NOT001,sec_submit/sec3_method.tex,11,"$\bm{p}$ is used here but defined later, at sec_submit/sec3_method.tex:68",tp,
+2407.12505v1,NOT006,sec/3-Method.tex,58,"Both \phi (3×) and \varphi (6×) are used; if they are the same quantity, pick one glyph",unsure,phi and varphi may be different quantities
+2407.13364v1,NOT001,sections/algorithm.tex,41,"$\bar{\mathcal{L}}^{+}$ is used here but defined later, at sections/analysis_proof.tex:6",tp,
+2407.13364v1,NOT003,main.tex,287,"$\mathcal{S}$ means ""space of experiments"" at sections/introduction.tex:1 and ""State space"" here",unsure,the paper maps experiments to states on purpose
+2401.02561v2,NOT008,neurips_2024.tex,384,\mathbf{\theta} is not bold: \mathbf has no effect on lowercase Greek letters,tp,
+2402.17946v4,NOT001,main.tex,340,"$\Omega$ is used here but defined later, at main.tex:361 (""set of layers subject"")",tp,
+2402.17946v4,NOT005,main.tex,484,a is set as \boldsymbol{a} (64×) and as \mathbf{a} (1×); they print differently (italic bold (\bm or \boldsymbol) vs upright bold (\mathbf)),tp,
+2405.18199v2,NOT001,main_neurips.tex,346,"$G$ is used here but defined later, at main_neurips.tex:652",fp,an assumption (‖∇F‖ ≤ G) introduces the constant; the checker does not read assumptions as definitions
+2405.18199v2,NOT001,main_neurips.tex,349,"$\sigma$ is used here but defined later, at main_neurips.tex:652",fp,an assumption (‖∇F‖ ≤ G) introduces the constant; the checker does not read assumptions as definitions
+2406.02383v2,NOT005,06-appendix.tex,88,"""Move"" is written as plain Move (2×) and as \texttt{Move} (1×) in math; they print in different fonts (italic vs typewriter)",unsure,"words in \text inside math, possibly styled on purpose"
+2406.02383v2,NOT005,06-appendix.tex,88,"""Scale"" is written as plain Scale (2×) and as \texttt{Scale} (1×) in math; they print in different fonts (italic vs typewriter)",unsure,"words in \text inside math, possibly styled on purpose"
+2407.13623v3,NOT001,sec/2-background.tex,13,"$p$ is used here but defined later, at sec/3-1preliminary.tex:27 (""frequency"")",tp,
+2407.13623v3,NOT005,sec/4-discussion.tex,36,"""opt"" is written as \mathrm{opt} (18×) and as plain opt (2×) in math; they print in different fonts (upright vs italic)",tp,
+2407.13623v3,NOT005,sec/3-3method.tex,40,"""RMSE"" is written as plain RMSE (3×) and as \mathrm{RMSE} (1×) in math; they print in different fonts (italic vs upright)",tp,
+2409.07146v2,NOT005,content/preliminaries.tex,41,x is set as \boldsymbol{x} (14×) and as \mathbf{x} (1×); they print differently (italic bold (\bm or \boldsymbol) vs upright bold (\mathbf)),tp,
+2409.07146v2,NOT005,content/preliminaries.tex,36,q is set as \boldsymbol{q} (19×) and as \mathbf{q} (2×); they print differently (italic bold (\bm or \boldsymbol) vs upright bold (\mathbf)),tp,
+2409.07146v2,NOT005,content/preliminaries.tex,36,o is set as \boldsymbol{o} (21×) and as \mathbf{o} (2×); they print differently (italic bold (\bm or \boldsymbol) vs upright bold (\mathbf)),tp,
+2409.07146v2,NOT006,content/preliminaries.tex,36,Transpose is written ^{T} here (6×) but ^{\top} elsewhere (20×),tp,
+2410.15430v2,NOT001,sections/Method.tex,60,"$n$ is used here but defined later, at sections/Method.tex:86",unsure,
+2410.15430v2,NOT003,sections/Appendix.tex,150,"$n$ means ""number of confident previously predicted samples"" at sections/Method.tex:161 and ""total number of data"" here",unsure,
+2410.15430v2,NOT005,sections/Method.tex,54,"""exp"" is written as plain exp (8×) and as \text{exp} (1×) in math; they print in different fonts (italic vs upright)",tp,
+2410.18712v1,NOT001,main.tex,179,"$t$ is used here but defined later, at main.tex:267",tp,
+2410.20290v2,NOT003,3-main.tex,274,"$\tau$ means ""decision token"" at 3-main.tex:193 and ""max number"" here",tp,
+2410.21042v1,NOT001,sec/3_method.tex,6,"$\mathbf{p}$ is used here but defined later, at sec/3_method.tex:15 (""learnable prompt"")",unsure,"entries p_i of a vector P = [p_1, ...] that is itself being introduced"
+2410.21042v1,NOT001,sec/3_method.tex,25,"$\bm{\theta}$ is used here but defined later, at sec/3_method.tex:180",unsure,
+2410.21042v1,NOT006,sec/X_suppl.tex,135,"Both \epsilon (1×) and \varepsilon (37×) are used; if they are the same quantity, pick one glyph",tp,
+2411.00409v1,NOT001,arXiv.tex,138,"$\mathbf{z}_{\text{all}}$ is used here but defined later, at arXiv.tex:382",tp,
+2411.00409v1,NOT001,arXiv.tex,138,"$\mathbf{z}$ is used here but defined later, at arXiv.tex:382",tp,
+2411.00409v1,NOT006,arXiv.tex,291,Transpose is written ^{T} here (1×) but ^{\top} elsewhere (2×),tp,
+2110.01430v1,NOT001,intro.tex,634,"$\varepsilon$ is used here but defined later, at pulse/Main.tex:465",fp,noise term defined in a later chapter; standard in the field
+2110.01430v1,NOT001,intro.tex,30,"$x$ is used here but defined later, at intro.tex:170",fp,lower-case value of a random variable X (E[Y|X=x])
+2110.01430v1,NOT001,generalization/Main.tex,628,"$k$ is used here but defined later, at generalization/Main.tex:2585",unsure,
+2110.01430v1,NOT001,generalization/Supp.tex,770,"$u$ is used here but defined later, at generalization/Supp.tex:991",unsure,
+2110.01430v1,NOT001,intro.tex,78,"$f$ is used here but defined later, at intro.tex:93",unsure,defined two displays later in a where-clause beyond the paragraph
+2110.01430v1,NOT001,trees/trees_Supp.tex,754,"$\Omega$ is used here but defined later, at trees/trees_Supp.tex:832",fp,"probability space Omega, standard"
+2110.01430v1,NOT001,intro.tex,170,"$n$ is used here but defined later, at intro.tex:689",fp,"n is a noise vector here and a sample size later: two meanings, not a late definition"
+2110.01430v1,NOT001,intro.tex,116,"$\alpha$ is used here but defined later, at intro.tex:354",unsure,coefficients of a worked example
+2110.01430v1,NOT001,intro.tex,170,"$\rho$ is used here but defined later, at intro.tex:634",fp,"defined right after the span by apposition across another math span ($\rho(B)$, the spectral radius of $B$)"
+2110.01430v1,NOT001,intro.tex,409,"$Z$ is used here but defined later, at intro.tex:430",fp,node names in a causal graph example
+2110.01430v1,NOT001,pulse/Supp.tex,148,"$z$ is used here but defined later, at pulse/Supp.tex:344",unsure,
+2110.01430v1,NOT001,intro.tex,598,"$l_{\text{OLS}}$ is used here but defined later, at pulse/Main.tex:829",tp,
+2110.01430v1,NOT001,pulse/Main.tex,113,"$q$ is used here but defined later, at pulse/Main.tex:1531",tp,
+2110.01430v1,NOT001,pulse/Main.tex,484,"$\bm{\varepsilon}$ is used here but defined later, at pulse/Main.tex:748 (""first columns"")",unsure,
+2110.01430v1,NOT001,trees/trees_Main.tex,895,"$W$ is used here but defined later, at trees/trees_Main.tex:989",unsure,
+2110.01430v1,NOT001,pulse/Supp.tex,1850,"$G$ is used here but defined later, at pulse/Supp.tex:2057",unsure,
+2110.01430v1,NOT001,generalization/Main.tex,167,"$\mathcal{I}$ is used here but defined later, at generalization/Main.tex:1197",tp,
+2110.01430v1,NOT001,generalization/Main.tex,448,"$h$ is used here but defined later, at generalization/Main.tex:647",unsure,
+2110.01430v1,NOT001,generalization/Main.tex,1903,"$K$ is used here but defined later, at generalization/Main.tex:2627",unsure,
+2110.01430v1,NOT003,pulse/Supp.tex,1089,"$B$ means ""fixed B-spline basis"" at generalization/Main.tex:2532 and ""lower triangular"" here",tp,B is a spline basis in one chapter and a lower-triangular matrix in another
+2110.01430v1,NOT003,generalization/Main.tex,2811,"$\alpha$ means ""hypothesis"" at pulse/Main.tex:1210 and ""fixed significance level"" here",fp,"meaning taken from H_0(alpha), a hypothesis about alpha"
+2110.01430v1,NOT003,pulse/Main.tex,1646,"$l_{\text{OLS}}$ means ""population"" at pulse/Main.tex:1035 and ""objective"" here",fp,meanings read from the wrong phrase
+2110.01430v1,NOT003,pulse/Supp.tex,1664,"$\lambda_{\text{max}}$ means ""largest eigenvalue"" at generalization/Main.tex:2850 and ""last boundaries achieved"" here",tp,lambda_max is an eigenvalue in one chapter and a search boundary in another
+2110.01430v1,NOT004,pulse/Main.tex,478,"""expectation"" is written $E$ here but $\mathbb{E}$ at intro.tex:626",tp,E and \mathbb{E} both used for expectation
+2110.01430v1,NOT004,generalization/Supp.tex,509,"""projection"" is written $\mathbf{P}$ here but $P$ at pulse/Main.tex:491",tp,P and \mathbf{P} both used for a projection
+2110.01430v1,NOT005,c4c/Main.tex,298,X is set as \mathbf{X} (10×) and as \bm{X} (6×); they print differently (upright bold (\mathbf) vs italic bold (\bm or \boldsymbol)),tp,
+2110.01430v1,NOT005,c4c/Main.tex,291,B is set as \mathbf{B} (33×) and as \boldsymbol{B} (8×); they print differently (upright bold (\mathbf) vs italic bold (\bm or \boldsymbol)),tp,
+2110.01430v1,NOT005,generalization/Main.tex,119,"""Cov"" is written as \mathrm{Cov} (10×) and as plain Cov (1×) in math; they print in different fonts (upright vs italic)",tp,
+2110.01430v1,NOT005,generalization/Main.tex,1096,"""under"" is written as plain under (2×) and as \text{under} (2×) in math; they print in different fonts (italic vs upright)",tp,
+2110.01430v1,NOT005,generalization/Main.tex,1500,"""confounding-removing"" is written as \text{confounding-removing} (1×) and as \mathit{confounding-removing} (1×) in math; they print in different fonts (upright vs italic)",unsure,"words in \text inside math, possibly styled on purpose"
+2110.01430v1,NOT006,pulse/Main.tex,1179,Transpose is written ^{\top} here (100×) but ^{\intercal} elsewhere (427×),tp,
+2208.13880v1,NOT001,chapters/1_schatten.tex,44,"$V$ is used here but defined later, at chapters/1_schatten.tex:54",tp,
+2208.13880v1,NOT001,chapters/1_schatten.tex,57,"$\beta$ is used here but defined later, at chapters/2_epsdp.tex:321 (""Lipschitz constant"")",fp,a different chapter uses the same letter for something else
+2208.13880v1,NOT001,chapters/1_schatten.tex,57,"$\alpha$ is used here but defined later, at chapters/1_schatten.tex:197",unsure,
+2208.13880v1,NOT006,chapters/2_epsdp.tex,109,Transpose is written ^{T} here (5×) but ^{\top} elsewhere (17×),tp,
+2208.13880v1,NOT006,chapters/2_epsdp.tex,277,"Both \epsilon (2×) and \varepsilon (47×) are used; if they are the same quantity, pick one glyph",tp,
+2508.18001v1,NOT003,chapters/introduction.tex,1459,"$H$ means ""entropy function"" at chapters/introduction.tex:1458 and ""noise term"" here",fp,"the value H(P) is described, not the function H"

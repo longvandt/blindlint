@@ -17,7 +17,12 @@ from .numbers.results import NumbersSettings
 from .venues import Venue
 
 ENTRY_POINT_GROUP = "paper_preflight.rules"
-BUILTIN_MODULES = ("paper_preflight.rules.anonymity", "paper_preflight.rules.pages", "paper_preflight.rules.numbers")
+BUILTIN_MODULES = (
+    "paper_preflight.rules.anonymity",
+    "paper_preflight.rules.pages",
+    "paper_preflight.rules.numbers",
+    "paper_preflight.rules.notation",
+)
 
 
 @dataclass

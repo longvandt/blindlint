@@ -34,7 +34,7 @@ def post(base, data, filename, options, origin=None):
 
 def test_page_and_venues(server):
     with urllib.request.urlopen(server + "/") as r:
-        assert b"Drop your PDF here" in r.read()
+        assert b"Drop your paper here" in r.read()
     with urllib.request.urlopen(server + "/api/venues") as r:
         assert any(v["key"] == "iclr" for v in json.loads(r.read()))
 
@@ -52,3 +52,21 @@ def test_rejects_bad_input_and_cross_origin(server, pdf):
     assert post(server, b"not a pdf", "x.pdf", {})[0] == 400
     p = pdf([["x"]])
     assert post(server, p.read_bytes(), "x.pdf", {}, origin="https://evil.example")[0] == 403
+
+
+def test_zip_project_gets_notation_checks_and_table(server):
+    import io
+    import zipfile
+
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as zf:
+        zf.writestr("paper/main.tex", "\\documentclass{article}\\begin{document}\n\\input{sec/method}\n\\end{document}\n")
+        zf.writestr("paper/sec/method.tex", "Let $\\eta$ denote the learning rate.\n\n$\\mathbf{\\theta}$ here.\n")
+        zf.writestr("../evil.tex", "outside")
+    code, data = post(server, buf.getvalue(), "paper.zip", {})
+    assert code == 200
+    assert any(f["rule"] == "NOT008" and f["location"] == "sec/method.tex:3" for f in data["findings"])
+    assert data["notation"]["rows"][0]["symbol"] == "\\eta"
+    assert "learning rate" in data["notation"]["latex"]
+    code, data = post(server, b"not a zip", "paper.zip", {})
+    assert code == 400 and "zip" in data["error"]

@@ -5,7 +5,9 @@ LaTeX source) and reports what gets papers desk rejected for procedure rather th
 the PDF metadata, emails, acknowledgements and grant numbers, "our previous work [12]", links to your GitHub
 account or a Dropbox folder, a template left in camera-ready mode, a main text one page too long, a missing
 Limitations section. It also checks that the numbers in your paper still match your experiment results, and that
-the abstract, the text and the tables agree with each other.
+the abstract, the text and the tables agree with each other. On LaTeX sources it checks the math notation too:
+symbols used before they are defined, one symbol with two meanings, `\mathbf{x}` here and `\bm{x}` there, and it
+writes the notation table for you.
 
 Everything runs locally. Your paper never leaves your machine.
 
@@ -26,6 +28,7 @@ Python 3.10 or newer.
 preflight check paper.pdf --venue iclr --identity "Your Name" --identity "Your University"
 preflight check paper/                     # a LaTeX project folder (finds main.tex)
 preflight check paper.pdf paper/main.tex   # both at once
+preflight notation paper/                  # the notation table: every symbol, its meaning, where it is defined
 preflight venues robotics                  # search the built-in venues (name, alias, full name or field)
 preflight rules                            # every check, with its ID
 ```
@@ -107,9 +110,44 @@ so it fits in a Makefile or a pre-submit script. `--format json` gives machine-r
 | NUM006 | warning | A number in the abstract that the paper only reports in a slightly different form (93.5 vs 93.42) |
 | NUM007 | warning | A table column where one value has fewer decimals than the rest (48.8 among 60.61, 54.51) |
 | NUM008 | error | A result file that is missing or unreadable, or a malformed `\pfnum` |
+| NOT001 | warning | A symbol used paragraphs before the sentence that introduces it ("let $x$ denote…" comes later) |
+| NOT002 | note | Symbols used but never introduced, listed in one note (standard ones like `\mathbb{R}`, `\mathbb{E}`, `O(·)` are skipped) |
+| NOT003 | warning | One symbol, two meanings: "$d$ denotes the dimension" and later "$d$ denotes the distance" |
+| NOT004 | warning | One meaning, two symbols: the learning rate is $\eta$ in one section and $\alpha$ in another |
+| NOT005 | warning | One letter in two bold styles (`\mathbf{x}` upright, `\bm{x}` italic) or one operator in two fonts (`\mathrm{softmax}` and italic *softmax*) |
+| NOT006 | warning | Transpose written two ways (`^\top` and `^T`); `\epsilon` and `\varepsilon` both used (note) |
+| NOT007 | warning | A notation macro redefined in the middle of the document, e.g. chapters of a thesis with their own `\renewcommand{\vx}` |
+| NOT008 | warning | `\mathbf{\theta}`, which prints a normal θ: `\mathbf` does nothing to lowercase Greek letters |
 
 NUM006 and NUM007 need no setup and also work on PDFs (NUM006) or LaTeX tables (NUM007). The others are opt-in:
 see [Numbers that match your results](#numbers-that-match-your-results).
+
+## Math notation
+
+The notation checks (NOT…) read LaTeX, because a PDF keeps no math structure. Point them at the main file or the
+project folder; `\input`, `\include`, `\subfile` and `\import` are followed in reading order, and your own macros
+(`\newcommand{\vx}{\bm{x}}`, including those in a local `.sty` or the ICLR `math_commands.tex`) are expanded before
+symbols are compared. A 1 MB, 10-chapter PhD thesis is checked in under three seconds.
+
+A symbol counts as defined by sentences such as "let $x$ denote the input", "where $\eta$ is the learning rate",
+"we denote the loss by $L$", "the learning rate $\eta$", "$x \in \mathbb{R}^d$", `x := …`, a display equation
+`L = …`, a row of a notation table, or `\nomenclature{$x$}{…}`. A definition right after an equation ("…, where
+$x$ is …") is on time. Index letters (`x_i`), symbols bound in the same formula (`\sum_i`, `\max_\theta`,
+`\forall x`, `dx`), `$k$-means`-style names and upright labels (`\mathrm{s}`) are not counted as uses.
+
+```bash
+preflight notation thesis/ --format latex -o notation.tex   # a longtable to \input into your thesis
+preflight notation paper/ --format markdown --all          # also list symbols nobody defines
+preflight notation paper/ --sort appearance --format csv   # in reading order, for a spreadsheet
+```
+
+The table groups symbols as Latin, Greek, bold, calligraphic and blackboard, and takes each meaning from the
+sentence that introduces the symbol. Read it before you use it: the meaning is a phrase cut from your text, not a
+summary. In the web UI and the browser demo, drop a `.zip` of your LaTeX project to get the notation checks and
+the table next to the other findings.
+
+For a PDF, only NOT003 and NOT004 run, from explicit sentences such as "let d denote the dimension"; give the
+checker the LaTeX source when you have it.
 
 ## Accuracy
 
@@ -129,6 +167,24 @@ what the authors would have submitted. Every finding on the review-mode builds w
 
 Switching the template to review mode was not enough for 52 of the 59 papers: the anonymous build still had an
 acknowledgements section, a link to the authors' GitHub, or an email.
+
+The notation checks were measured on the LaTeX sources of the same 60 papers plus three PhD theses (the largest has
+10 files and 1 MB of LaTeX). Every warning was read and labelled by hand; "unsure" counts as half.
+
+| Notation check | Warnings | Precision |
+|---|---|---|
+| Used before defined (NOT001) | 67 | 63% (30 real, 13 false, 24 unsure) |
+| One symbol, two meanings (NOT003) | 8 | 50% (3 real, 3 false, 2 unsure) |
+| One meaning, two symbols (NOT004) | 2 | 2 of 2 real |
+| Mixed styles (NOT005) | 23 | 91% (19 real, 4 unsure) |
+| Mixed transpose (NOT006) | 5 | 5 of 5 real |
+| `\mathbf` on Greek (NOT008) | 4 | 4 of 4 real |
+
+The style checks are reliable. The two that read meaning from prose are not: they surface real problems (a symbol
+used three sections before it is introduced, `\lambda_{\max}` meaning an eigenvalue in one chapter and a search
+bound in another) but about a third of what they report is noise, mostly assumptions such as
+"$\|\nabla F\| \le G$" that introduce a constant without saying so. Treat them as a reading list, not a verdict.
+Details: [eval/notation_results.md](eval/notation_results.md).
 
 Method, per-paper results and the labels: [eval/](eval/results.md). To rerun it: `python eval/evaluate.py collect`,
 `build`, then `run` (needs TeX Live; downloads about 2 GB of PDFs and sources from arXiv, which is not committed).
@@ -292,7 +348,6 @@ Keep `identity` terms in `preflight.toml` in a private repo rather than in workf
 
 - **numbers**: done in v0.2 (see above). Next: claims such as "improves by 2.3 points" checked against the two
   numbers they come from, and a mode that writes `\pfnum` around existing table numbers for you.
-- **notation**: symbols used before they are defined, or one symbol with two meanings; an auto-generated notation table.
 - **citations**: references that do not exist (opt-in, needs the network).
 - A larger test set (OpenReview submissions, ACL and CVPR templates).
 
