@@ -1,0 +1,11 @@
+name = "IMWUT"
+full_name = "Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies (UbiComp)"
+kind = "journal"
+fields = ["hci", "systems"]
+review = "double-blind"
+max_abstract_words = 200
+aliases = ["ubicomp"]
+source = "https://dl.acm.org/journal/imwut/author-guidelines"
+archive = "https://web.archive.org/web/20250809154430/https://dl.acm.org/journal/imwut/author-guidelines"
+checked = "2026-12-05"
+notes = "Checked from an archived copy (August 2025). No page or word limit; about 8,000 to 10,000 words (13 to 16 pages) without references or figures is typical. Abstract 150 to 200 words. Anonymized submissions; papers that break the anonymization policy may be desk-rejected."

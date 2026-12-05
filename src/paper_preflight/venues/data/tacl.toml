@@ -5,4 +5,6 @@ fields = ["nlp"]
 review = "double-blind"
 max_pages = 10
 source = "https://transacl.org/index.php/tacl/about/submissions"
-notes = "Unverified: the submission page could not be read when this was added. TACL has allowed 10 pages of content plus unlimited references, with double-blind review."
+archive = "https://web.archive.org/web/20251206221504/https://transacl.org/index.php/tacl/about/submissions"
+checked = "2026-12-05"
+notes = "Checked from an archived copy (December 2025). 10 pages of content plus unlimited references; submissions must be fully anonymized."

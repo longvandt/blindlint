@@ -1,8 +1,10 @@
 name = "ICWSM"
 full_name = "International AAAI Conference on Web and Social Media"
 fields = ["society", "ir"]
+rules_year = "2027"
 review = "double-blind"
-max_pages = 12
+max_pages = 11
 exempt_headings = ["Ethics Checklist", "Paper Checklist"]
-source = "https://icwsm-proceedings.aaai.org/info"
-notes = "Unverified: the AAAI proceedings page gives 12 pages for full papers, references included; the ethics checklist and appendices after the references do not count. It does not say whether review is blind."
+source = "https://www.icwsm.org/2027/submit/"
+checked = "2026-12-05"
+notes = "Full papers: up to 11 pages at first submission (8 recommended), references included, AAAI two-column format, double-blind. The mandatory checklist after the references and appendices after it do not count. Posters 5 pages; demos 3 pages and single-blind."

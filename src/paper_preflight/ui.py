@@ -479,7 +479,7 @@ function showVenueInfo(v) {
   if (!v) { box.innerHTML = ''; return; }
   const review = v.review === 'single-blind' ? 'Names allowed (single-blind)' : v.review === 'double-blind' ? 'Anonymous review' : esc(v.review);
   const call = `<a href="${esc(v.source)}" target="_blank" rel="noopener">official call</a>`;
-  box.innerHTML = `${review} · ${v.verified ? `rules from the ${call}, checked ${esc(v.checked)}` : `<strong>unverified</strong>, check the ${call}`}`;
+  box.innerHTML = `${review} · ${v.verified ? `rules from the ${call}, checked ${esc(v.checked)}${v.archive ? ' (from an archived copy)' : ''}` : `<strong>unverified</strong>, check the ${call}`}`;
   if (v.notes) box.title = v.notes; else box.removeAttribute('title');
 }
 const venueInput = $('#venue');

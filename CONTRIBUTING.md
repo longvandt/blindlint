@@ -72,6 +72,7 @@ The file name is the key people type (`--venue iclr` reads `iclr.toml`). No Pyth
    aliases = ["aaai-conf"]             # optional: other names people type, lowercase, no year
    source = "https://aaai.org/conference/aaai/aaai-27/submission-instructions/"
    checked = "2026-12-04"              # the day you read `source`; leave out if you did not
+   archive = ""                        # optional: Wayback link if you read an archived copy of `source`
    notes = "7 pages of content and 9 in total; pages 8 and 9 may hold only references."
 
    [[required_sections]]               # optional, repeatable
@@ -84,10 +85,14 @@ The file name is the key people type (`--venue iclr` reads `iclr.toml`). No Pyth
    `networking`, `security`, `se`, `hci`, `graphics`, `theory`, `pl`, `multimedia`, `medical`, `bio`, `society`,
    `econ`, `science`. Set `kind = "journal"` for a journal and `kind = "workshop"` for a workshop.
 
-3. If you could not read the official page, leave out `checked` and start `notes` with "Unverified:" and where the
-   numbers came from. Unverified venues are labelled as such in the CLI, the web page and the docs.
-4. A single-blind venue (`review = "single-blind"`) turns the anonymity checks off, so be sure about it.
-5. Check the file and regenerate the venue list:
+3. If the official page blocks scripts or is gone, read an archived copy (the Wayback Machine,
+   `https://web.archive.org/web/<timestamp>/<source>`), keep `source` as the official link, put the snapshot link in
+   `archive` and say so in `notes`. A copy of the official call on a mailing list may be used as `source` too; say
+   where it was posted. Venues checked this way are labelled "from an archived copy".
+4. If you could not read the official page or an archived copy, leave out `checked` and start `notes` with
+   "Unverified:" and where the numbers came from. Unverified venues are labelled as such in the CLI, the web page and the docs.
+5. A single-blind venue (`review = "single-blind"`) turns the anonymity checks off, so be sure about it.
+6. Check the file and regenerate the venue list:
 
    ```bash
    preflight venues --validate src/paper_preflight/venues/data/aaai.toml
@@ -95,7 +100,7 @@ The file name is the key people type (`--venue iclr` reads `iclr.toml`). No Pyth
    pytest tests/test_venues.py
    ```
 
-6. Open a pull request with the link you used. One venue per pull request is easiest to review.
+7. Open a pull request with the link you used. One venue per pull request is easiest to review.
 
 CI runs `preflight venues --validate` on every file and fails if `docs/VENUES.md` is out of date.
 

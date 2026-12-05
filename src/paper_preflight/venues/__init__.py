@@ -83,6 +83,9 @@ class Venue:
     source: str = ""
     checked: str = ""  # date the numbers were checked against `source`; empty = unverified
     notes: str = ""
+    # Set when `source` could not be read directly and the numbers were checked against an archived copy of it
+    # (a Wayback Machine snapshot or the venue's own template), so readers know how fresh the check is.
+    archive: str = ""
 
     @property
     def verified(self) -> bool:
@@ -130,6 +133,7 @@ class Venue:
             "checked": self.checked,
             "verified": self.verified,
             "notes": self.notes,
+            "archive": self.archive,
         }
 
 
@@ -157,6 +161,7 @@ _ALLOWED = {
     "source": str,
     "checked": str,
     "notes": str,
+    "archive": str,
 }
 _REQUIRED = ("name", "full_name", "fields", "review", "source")
 
@@ -199,6 +204,10 @@ def parse_venue(key: str, data: dict) -> Venue:
         problems.append("max_total_pages needs max_pages")
     if not data["source"].startswith("https://"):
         problems.append("source must be an https:// link to the official call for papers or author guide")
+    if data.get("archive") and not data["archive"].startswith("https://"):
+        problems.append("archive must be an https:// link to the archived copy that was checked")
+    if data.get("archive") and not data.get("checked"):
+        problems.append("archive needs checked (the date you read the archived copy)")
     if data.get("checked") and not _DATE.match(data["checked"]):
         problems.append("checked must be a date like 2026-12-04 (or leave it out if nobody has checked)")
     if data.get("rules_year") and not re.fullmatch(r"(19|20)\d\d", data["rules_year"]):
@@ -240,6 +249,7 @@ def parse_venue(key: str, data: dict) -> Venue:
         source=data["source"],
         checked=data.get("checked", ""),
         notes=data.get("notes", ""),
+        archive=data.get("archive", ""),
     )
 
 

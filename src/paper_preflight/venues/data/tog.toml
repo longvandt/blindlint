@@ -1,0 +1,9 @@
+name = "ACM TOG"
+full_name = "ACM Transactions on Graphics"
+kind = "journal"
+fields = ["graphics"]
+review = "double-blind"
+source = "https://dl.acm.org/journal/tog/author-guidelines"
+archive = "https://web.archive.org/web/20260711104824/https://dl.acm.org/journal/tog/author-guidelines"
+checked = "2026-12-05"
+notes = "Checked from an archived copy (July 2026); dl.acm.org blocks automated reads. No page limit is stated. Use \\documentclass[acmtog,anonymous,review]{acmart}; submissions may not identify the authors."

@@ -1,0 +1,8 @@
+name = "IEEE TSE"
+full_name = "IEEE Transactions on Software Engineering"
+kind = "journal"
+fields = ["se"]
+review = "single-blind"
+source = "https://computer.org/web/tse/author"
+checked = "2026-12-05"
+notes = "No hard submission limit is stated; regular papers longer than 12 double-column pages after final layout pay overlength charges. The author page does not mention anonymous review."

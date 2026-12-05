@@ -1,0 +1,7 @@
+name = "IEEE TKDE"
+full_name = "IEEE Transactions on Knowledge and Data Engineering"
+kind = "journal"
+fields = ["data-mining", "databases"]
+review = "single-blind"
+source = "https://www.computer.org/csdl/journal/tk/write-for-us/15081"
+notes = "Unverified: the IEEE Computer Society author page is a JavaScript app that could not be read, and no archived copy exists. Check page limits there before relying on this entry."

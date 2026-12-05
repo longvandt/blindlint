@@ -1,0 +1,8 @@
+name = "ECOOP"
+full_name = "European Conference on Object-Oriented Programming"
+fields = ["pl", "se"]
+rules_year = "2027"
+review = "double-blind"
+source = "https://2027.ecoop.org/track/ecoop-2027-technical-papers"
+checked = "2026-12-05"
+notes = "No page limit on submissions, but the camera-ready version must fit in 25 LIPIcs pages, references excluded. Double-anonymous, following the POPL guidelines; PACMPL and TOPLAS formats are accepted for resubmissions."

@@ -1,0 +1,12 @@
+name = "IEEE VR"
+full_name = "IEEE Conference on Virtual Reality and 3D User Interfaces (conference and TVCG papers)"
+fields = ["graphics", "hci"]
+rules_year = "2027"
+review = "double-blind"
+max_pages = 9
+max_total_pages = 11
+appendix_counts = true
+aliases = ["ieeevr", "vr"]
+source = "https://listserv.uni-tuebingen.de/pipermail/ieee_vis/2026/003316.html"
+checked = "2026-12-05"
+notes = "From the official 2027 call as posted to the IEEE VIS mailing list (ieeevr.org could not be read). 4 to 9 pages of main content, appendices included; references at most 2 more pages. IEEE Computer Society VGTC conference format; anonymized for double-blind review. One shared review for TVCG journal papers and conference papers."

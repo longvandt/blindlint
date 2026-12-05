@@ -35,6 +35,8 @@ def test_every_venue_is_findable_by_key_and_alias():
         ({"checked": "Dec 4"}, "checked must be a date"),
         ({"max_words": 0}, "max_words must be positive"),
         ({"kind": "poster"}, "kind must be one of"),
+        ({"archive": "http://web.archive.org/x", "checked": "2026-12-05"}, "archive must be an https"),
+        ({"archive": "https://web.archive.org/web/2026/https://x.org/cfp"}, "archive needs checked"),
         ({"pages": 8}, "unknown field 'pages'"),
         ({"aliases": ["ICLR 2027"]}, "must be lowercase"),
         ({"required_sections": [{"heading": "Limitations"}]}, "needs exactly heading, severity and why"),
@@ -43,6 +45,12 @@ def test_every_venue_is_findable_by_key_and_alias():
 def test_schema_rejects_bad_files(change, message):
     with pytest.raises(VenueFileError, match=message):
         parse_venue("test", GOOD | change)
+
+
+def test_archive_copy_is_kept_and_labelled():
+    v = parse_venue("test", GOOD | {"archive": "https://web.archive.org/web/2026/https://x.org/cfp", "checked": "2026-12-05"})
+    assert v.archive.startswith("https://web.archive.org/")
+    assert v.to_dict()["archive"] == v.archive
 
 
 def test_schema_requires_core_fields():

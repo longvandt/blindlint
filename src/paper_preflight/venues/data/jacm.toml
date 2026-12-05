@@ -1,0 +1,9 @@
+name = "JACM"
+full_name = "Journal of the ACM"
+kind = "journal"
+fields = ["theory"]
+review = "single-blind"
+source = "https://dl.acm.org/journal/jacm/author-guidelines"
+archive = "https://web.archive.org/web/20250217121250/https://dl.acm.org/journal/jacm/author-guidelines"
+checked = "2026-12-05"
+notes = "Checked from an archived copy (February 2025). No page limit is stated; LaTeX or Word. The guidelines do not ask for anonymous submissions."

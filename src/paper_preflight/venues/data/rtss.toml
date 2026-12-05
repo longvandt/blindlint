@@ -1,0 +1,11 @@
+name = "RTSS"
+full_name = "IEEE Real-Time Systems Symposium"
+fields = ["systems"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 11
+appendix_counts = true
+exempt_headings = ["Acknowledgments", "Acknowledgements"]
+source = "https://2026.rtss.org/submissions/submission/"
+checked = "2026-12-05"
+notes = "11 pages of technical content; extra pages only for acknowledgements and bibliography. Optional supplementary material is not a way around the limit. Follows the IEEE TCRTS double-anonymous rules."

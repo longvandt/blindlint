@@ -24,7 +24,7 @@
   <a href="https://github.com/longvandt/paper-preflight/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/longvandt/paper-preflight/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-111111">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-111111"></a>
-  <img alt="163 venues" src="https://img.shields.io/badge/venues-163-E63312">
+  <img alt="187 venues" src="https://img.shields.io/badge/venues-187-E63312">
   <img alt="Runs offline" src="https://img.shields.io/badge/your%20PDF-never%20uploaded-E63312">
 </p>
 
@@ -96,7 +96,7 @@ whether to paste it into a chat.
 | | What it catches |
 |---|---|
 | **Anonymity** | Author names in the PDF metadata or above the abstract, emails, acknowledgements and grant numbers, "our previous work [12]", links to your GitHub or a Dropbox folder, a template left in camera-ready mode |
-| **Page and word limits** | Main text one page too long, total page caps, too many words in the main text or abstract (Nature, PNAS, CHI), a missing Limitations section, for 163 venues |
+| **Page and word limits** | Main text one page too long, total page caps, too many words in the main text or abstract (Nature, PNAS, CHI), a missing Limitations section, for 187 venues |
 | **Numbers** | Numbers in the paper that no longer match your result files, and an abstract, text and tables that disagree |
 | **Math notation** | Symbols used before they are defined, one symbol with two meanings, `\mathbf{x}` here and `\bm{x}` there; writes the notation table for you |
 | **References** (`--online`) | References that do not exist, DOIs that lead nowhere, wrong authors on a real title, retracted papers, related work you may have missed |
@@ -485,7 +485,7 @@ the command line checks more sources.
 
 ## Venues
 
-163 venues across machine learning, NLP, vision, AI, robotics, speech, data mining, IR, databases, systems,
+187 venues across machine learning, NLP, vision, AI, robotics, speech, data mining, IR, databases, systems,
 networking, security, software engineering, HCI, graphics, theory, programming languages, multimedia, medical
 imaging, bioinformatics, AI and society, economics and computation, and general-science journals:
 **[full list](docs/VENUES.md)**.

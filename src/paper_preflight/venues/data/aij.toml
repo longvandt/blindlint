@@ -1,0 +1,10 @@
+name = "AIJ"
+full_name = "Artificial Intelligence (Elsevier)"
+kind = "journal"
+fields = ["ai"]
+review = "single-blind"
+aliases = ["artificial-intelligence"]
+source = "https://www.sciencedirect.com/journal/artificial-intelligence/publish/guide-for-authors"
+archive = "https://web.archive.org/web/20240327100337/https://www.sciencedirect.com/journal/artificial-intelligence/publish/guide-for-authors"
+checked = "2026-12-05"
+notes = "Checked from an archived copy (March 2024); sciencedirect blocks automated reads. No length limit for full papers (over about 40 pages slows review); Research Notes at most 4,500 words. The guide does not ask for anonymous submissions."

@@ -1,0 +1,14 @@
+name = "Pattern Recognition"
+full_name = "Pattern Recognition (Elsevier)"
+kind = "journal"
+fields = ["cv", "ml"]
+review = "single-blind"
+max_pages = 35
+max_total_pages = 35
+appendix_counts = true
+max_abstract_words = 150
+aliases = ["pr"]
+source = "https://www.sciencedirect.com/journal/pattern-recognition/publish/guide-for-authors"
+archive = "https://web.archive.org/web/20240318080304/https://www.sciencedirect.com/journal/pattern-recognition/publish/guide-for-authors"
+checked = "2026-12-05"
+notes = "Checked from an archived copy (March 2024). 20 to 35 pages, double-spaced single column with figures and tables included (surveys up to 40); under 10 pages belongs in Pattern Recognition Letters. Abstract at most 150 words; author biographies at most 50 words. Single anonymized review."
