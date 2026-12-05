@@ -47,7 +47,7 @@ unless you ask it to.
 | "The tool phones home." | There is no server, no account, no analytics, no telemetry and no cookies. The only things the page downloads are itself and the Pyodide runtime from the jsDelivr CDN. |
 | "The local app sends my file somewhere." | `preflight ui` listens only on `127.0.0.1` (your own computer), writes the file to a temporary file for the length of one check and deletes it right after. The command line reads your files in place. |
 | "It needs the internet." | Without `--online`, nothing goes over the network: every check works offline (after `pip install`, or once the web page has loaded). The only exception is a link you give it on purpose, such as a Git repository or a PDF URL, which it downloads from there. |
-| "What about the reference checks?" | They are **off by default**. With `--online` (or the "Check references online" box), only your **reference list** is looked up: each entry's text (authors, title, year, venue), DOIs and arXiv IDs, sent to Crossref, DBLP, Semantic Scholar, OpenAlex and arXiv. Never the abstract, the body, the figures or your names. Answers are cached on your disk for a month so the same reference is not asked twice. An e-mail is added to these requests only if you set `contact` in `preflight.toml`. |
+| "What about the reference checks?" | They are **off by default**. With `--online` (or "Check my references online" in step 5 of the web page), only your **reference list** is looked up: each entry's text (authors, title, year, venue), DOIs and arXiv IDs, sent to Crossref, DBLP, Semantic Scholar, OpenAlex and arXiv. Never the abstract, the body, the figures or your names. Answers are cached on your disk for a month so the same reference is not asked twice. An e-mail is added to these requests only if you set `contact` in `preflight.toml`. |
 | "It remembers my name." | Names you type in the web page are kept only in your own browser's local storage, so you don't retype them. They are used to search your paper on your device and are never sent, not even with `--online`. |
 | "I can't verify any of this." | It's MIT-licensed open source, about 10,000 lines of plain Python whose only dependency is `pypdf`. Read [`ui.py`](src/paper_preflight/ui.py), the [network code](src/paper_preflight/citations/http.py), or [host the web page yourself](#in-browser-demo) on your lab's server, including your own copy of Pyodide (`--pyodide-url`). |
 
@@ -476,7 +476,7 @@ citation_sources = ["crossref", "dblp", "semanticscholar", "openalex", "arxiv"]
 without a key but share a small anonymous quota. "Not found" is a reason to look, not proof: very new preprints,
 books and workshop papers are sometimes missing from every database.
 
-In the browser demo, tick "Check references online". The page asks Crossref, Semantic Scholar,
+In the browser demo, tick "Check my references online" (step 5). The page asks Crossref, Semantic Scholar,
 OpenAlex and doi.org directly from your browser; DBLP and arXiv do not allow requests from other websites, so
 the command line checks more sources.
 
