@@ -148,15 +148,15 @@ preflight ui
 Your browser opens a page on `http://127.0.0.1:8765`, the same page as the [online demo](https://longvandt.github.io/paper-preflight/).
 The server only listens on your own computer, and the file is deleted as soon as it has been checked.
 
-The form has five numbered steps; only the paper is required. The panel on the right lists the nine checks and
-shows which ones will run with what you have filled in. Point at any step and the panel explains what it is for,
-what to type, and which checks it turns on.
+Everything fits on one screen: five short steps on the left (only the paper is required) and the nine checks on
+the right, each showing whether it will run with what you have filled in. Click **?** next to a step, or click a
+check, and a side panel explains it in plain words.
 
 <p align="center">
-  <img src="docs/img/ui.png" alt="The web page: five numbered steps on the left, and on the right the list of checks that will run" width="820">
+  <img src="docs/img/ui.png" alt="The web page: five short steps on the left, and on the right a grid of the nine checks with their status" width="820">
 </p>
 <p align="center">
-  <img src="docs/img/ui-guide.png" alt="Pointing at step 3 'About you': the right panel explains what to type, gives an example, and lists the checks it unlocks" width="820">
+  <img src="docs/img/ui-guide.png" alt="After clicking ? next to step 3 'About you': a side panel explains what to type, gives an example, and lists the checks it turns on" width="820">
 </p>
 
 Prefer a video? [Watch the 30-second walkthrough (MP4)](docs/img/demo.mp4).
