@@ -97,7 +97,7 @@ PAGE = r"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>paper-preflight · check your paper before you submit</title>
-<meta name="description" content="Check a research paper for anonymity leaks, page limits, numbers, notation and references before you submit.">
+<meta name="description" content="Check a research paper for anonymity leaks, page and word limits, numbers, notation and references before you submit.">
 <link rel="icon" href="data:image/svg+xml,{{FAVICON}}">
 <style>
 :root{--bg:#f6f6f3;--card:#fff;--fg:#111111;--muted:#64646b;--line:#e2e2de;--soft:#f0f0ec;--tint:#ececE8;--accent:#111111;--onaccent:#fff;--brand:#E63312;--plane:#fff;
@@ -689,7 +689,7 @@ const CHECKS = [
   {id: 'anonymity', title: 'Anonymity', desc: 'Anything that tells reviewers who wrote the paper.',
    rules: ['Names or affiliations under the title', 'Your name in the PDF file info', 'Email addresses', 'Your names anywhere in the text',
      'Links to your GitHub or homepage', 'Acknowledgements and grant numbers', '“Our previous work [12]”', 'Template left in camera-ready mode']},
-  {id: 'pages', title: 'Page limit', desc: 'Fits the venue’s page limit and has the sections it requires.',
+  {id: 'pages', title: 'Page and word limits', desc: 'Fits the venue’s page or word limit and has the sections it requires.',
    rules: ['Main text too long', 'Whole PDF over the total cap', 'Missing required sections, like “Limitations”']},
   {id: 'numbers', title: 'Numbers', desc: 'Numbers agree with each other and with your experiment logs.',
    rules: ['Abstract and body disagree', 'A table value with fewer decimals than its column', 'A number that differs from your logs',
@@ -730,7 +730,9 @@ function checkStatus(id, s) {
     case 'pages':
       if (!s.limit) return OFF('Pick a venue', 'Pick a venue or enter a page limit (step 2).');
       if (s.kind === 'bib') return OFF('Needs the PDF', 'Counting pages needs the PDF.');
-      if (s.kind === 'tex') return PART('Sections only', 'Counting pages needs the PDF. Required sections are checked.');
+      if (s.kind === 'tex') return s.venue && (s.venue.max_words || s.venue.max_abstract_words)
+        ? PART('Words and sections', 'Counting pages needs the PDF. Word limits and required sections are checked.')
+        : PART('Sections only', 'Counting pages needs the PDF. Required sections are checked.');
       return ON();
     case 'numbers':
       if (s.kind === 'bib') return OFF('Needs the paper', 'A .bib file has no numbers to check.');

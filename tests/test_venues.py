@@ -33,6 +33,8 @@ def test_every_venue_is_findable_by_key_and_alias():
         ({"max_pages": "eight"}, "'max_pages' must be a int"),
         ({"max_pages": 9, "max_total_pages": 8}, "must not be smaller"),
         ({"checked": "Dec 4"}, "checked must be a date"),
+        ({"max_words": 0}, "max_words must be positive"),
+        ({"kind": "poster"}, "kind must be one of"),
         ({"pages": 8}, "unknown field 'pages'"),
         ({"aliases": ["ICLR 2027"]}, "must be lowercase"),
         ({"required_sections": [{"heading": "Limitations"}]}, "needs exactly heading, severity and why"),
@@ -75,7 +77,8 @@ def test_unknown_venue_suggests_close_names():
 def test_labels():
     assert get_venue("aaai").label == "AAAI (7 pages, 9 in total, 2027 rules)"
     assert get_venue("icra").label == "ICRA (8 pages in total, 2027 rules)"
-    assert get_venue("chi").label.startswith("CHI (no page limit")
+    assert get_venue("chi").label == "CHI (12,000 words, 2027 rules)"
+    assert get_venue("jair").label.startswith("JAIR (no page limit")
 
 
 def test_total_page_limit(pdf):
