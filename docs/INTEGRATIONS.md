@@ -83,7 +83,7 @@ The extension in [`editors/vscode`](../editors/vscode) runs `preflight check` wh
 about, with the hint in the hover. The status bar shows the count of errors and warnings; click it to check again.
 Findings about the PDF, which have no source line, go to the **Paper Preflight** output panel.
 
-1. Install the checker: `pip install git+https://github.com/longvandt/paper-preflight`.
+1. Install the checker: `pip install git+https://github.com/longvandt/paper-preflight@v0.1.0`.
 2. Install the extension. Until it is on the Marketplace, download `paper-preflight.vsix` from the latest
    [CI run](https://github.com/longvandt/paper-preflight/actions/workflows/ci.yml) (the `vscode-extension` artifact)
    or build it with `cd editors/vscode && npm ci && npm run package`, then run
@@ -103,7 +103,7 @@ With [pre-commit](https://pre-commit.com), add this to `.pre-commit-config.yaml`
 ```yaml
 repos:
   - repo: https://github.com/longvandt/paper-preflight
-    rev: main            # better: a release tag or commit hash; `pre-commit autoupdate` pins it
+    rev: v0.1.0          # `pre-commit autoupdate` moves it to the latest release
     hooks:
       - id: paper-preflight
         args: [--venue, iclr]                # and a folder, such as `paper/`, if main.tex is not at the top
