@@ -66,6 +66,8 @@ The file name is the key people type (`--venue iclr` reads `iclr.toml`). No Pyth
    max_pages = 7                       # main text, before references; leave out if there is no page limit
    max_total_pages = 9                 # optional: cap on the whole PDF, references included
    appendix_counts = true              # optional: appendices count toward max_pages (default false)
+   max_words = 3500                    # optional: words of main text, for venues that count words (journals)
+   max_abstract_words = 150            # optional: words in the abstract
    exempt_headings = ["Ethics Statement"]  # optional: sections after the main text that do not count
    aliases = ["aaai-conf"]             # optional: other names people type, lowercase, no year
    source = "https://aaai.org/conference/aaai/aaai-27/submission-instructions/"
@@ -79,7 +81,8 @@ The file name is the key people type (`--venue iclr` reads `iclr.toml`). No Pyth
    ```
 
    Fields: `ml`, `nlp`, `cv`, `ai`, `robotics`, `speech`, `data-mining`, `ir`, `databases`, `systems`,
-   `networking`, `security`, `se`, `hci`, `graphics`, `theory`, `medical`. Set `kind = "journal"` for a journal.
+   `networking`, `security`, `se`, `hci`, `graphics`, `theory`, `pl`, `multimedia`, `medical`, `bio`, `society`,
+   `econ`, `science`. Set `kind = "journal"` for a journal and `kind = "workshop"` for a workshop.
 
 3. If you could not read the official page, leave out `checked` and start `notes` with "Unverified:" and where the
    numbers came from. Unverified venues are labelled as such in the CLI, the web page and the docs.
@@ -99,7 +102,10 @@ CI runs `preflight venues --validate` on every file and fails if `docs/VENUES.md
 How a limit is checked: the main text ends at the first heading, alone on its line, that the venue does not count
 (References and Bibliography always; Appendix and Supplementary Material unless `appendix_counts = true`; plus
 `exempt_headings`). PAGE001 compares that with `max_pages`, and PAGE003 compares the whole PDF with
-`max_total_pages`.
+`max_total_pages`. WORD001 counts the words between the abstract and that heading and compares them with
+`max_words` (so a journal that does not count Methods lists "Methods" in `exempt_headings`), and WORD002 compares
+the abstract with `max_abstract_words`. Word counts from a PDF include captions and equations, so a PDF up to 10%
+over is a warning; from LaTeX source, figures, tables, math and citations are skipped.
 
 ## Adding a rule
 
