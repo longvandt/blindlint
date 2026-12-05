@@ -1,0 +1,9 @@
+name = "POPL"
+full_name = "ACM SIGPLAN Symposium on Principles of Programming Languages"
+fields = ["pl"]
+rules_year = "2027"
+review = "double-blind"
+max_pages = 25
+source = "https://popl27.sigplan.org/track/POPL-2027-popl-research-papers"
+checked = "2026-12-05"
+notes = "25 pages of text in the PACMPL format (acmart, acmsmall), bibliography excluded. Full double-blind: supplementary material must be anonymized too."

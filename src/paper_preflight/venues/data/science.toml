@@ -1,0 +1,9 @@
+name = "Science"
+full_name = "Science (Research Articles and Reports)"
+kind = "journal"
+fields = ["science"]
+review = "single-blind"
+max_abstract_words = 125
+exempt_headings = ["References and Notes", "Materials and Methods"]
+source = "https://www.science.org/content/page/instructions-preparing-initial-manuscript"
+notes = "Unverified: science.org could not be read. Science has asked for an abstract of at most 125 words; Reports run to about 2,500 words and Research Articles to about 4,500 including references, notes and captions. Check the current instructions."

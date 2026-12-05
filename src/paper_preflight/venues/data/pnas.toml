@@ -1,0 +1,10 @@
+name = "PNAS"
+full_name = "Proceedings of the National Academy of Sciences (research reports)"
+kind = "journal"
+fields = ["science"]
+review = "single-blind"
+max_words = 4000
+max_abstract_words = 250
+exempt_headings = ["Materials and Methods", "Data, Materials, and Software Availability"]
+source = "https://www.pnas.org/author-center/submitting-your-manuscript"
+notes = "Unverified: pnas.org could not be read; numbers are from the PNAS 2025 LaTeX template. Abstract at most 250 words; a significance statement of 50 to 120 words; a 6-page article is about 4,000 words, 50 references and 4 medium figures or tables (6 pages preferred)."

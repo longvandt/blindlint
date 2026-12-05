@@ -1,0 +1,8 @@
+name = "CCC"
+full_name = "Computational Complexity Conference"
+fields = ["theory"]
+rules_year = "2026"
+review = "double-blind"
+source = "https://computationalcomplexity.org/Archive/2026/cfp.html"
+checked = "2026-12-05"
+notes = "No length limit, but anything beyond the abstract, the references and the first 10 pages is supplementary and read at the committee's discretion. Lightweight double-blind review."

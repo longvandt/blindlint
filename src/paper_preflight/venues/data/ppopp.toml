@@ -1,0 +1,10 @@
+name = "PPoPP"
+full_name = "ACM SIGPLAN Symposium on Principles and Practice of Parallel Programming"
+fields = ["systems", "pl"]
+rules_year = "2027"
+review = "double-blind"
+max_pages = 10
+appendix_counts = true
+source = "https://ppopp27.sigplan.org/track/PPoPP-2027-papers"
+checked = "2026-12-05"
+notes = "10 pages of text and figures; references are unlimited and must list every author. Abstract of 100 to 400 words in the submission form. Do not omit important references for anonymity."

@@ -1,9 +1,11 @@
 name = "ASE"
 full_name = "IEEE/ACM International Conference on Automated Software Engineering"
 fields = ["se"]
+rules_year = "2026"
 review = "double-blind"
 max_pages = 10
 max_total_pages = 12
 appendix_counts = true
-source = "https://conf.researchr.org/series/ase"
-notes = "Unverified: taken from earlier calls (10 pages plus 2 pages of references, double-blind). Check the current call."
+source = "https://conf.researchr.org/track/ase-2026/ase-2026-research-track"
+checked = "2026-12-05"
+notes = "10 pages in ACM sigconf (review, anonymous), plus 2 pages that hold only references. The mandatory Data Availability statement goes after the conclusions and inside the 10 pages."

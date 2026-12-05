@@ -1,0 +1,11 @@
+name = "ISSTA"
+full_name = "ACM SIGSOFT International Symposium on Software Testing and Analysis"
+fields = ["se"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 18
+appendix_counts = true
+exempt_headings = ["Data Availability"]
+source = "https://conf.researchr.org/track/issta-2026/issta-2026-research-papers"
+checked = "2026-12-05"
+notes = "18 pages of text and figures in ACM acmsmall, references unlimited. A Data Availability section before the references is required and does not count. ISSTA 2027 rules were not published when this was checked."

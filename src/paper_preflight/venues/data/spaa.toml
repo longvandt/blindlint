@@ -1,0 +1,9 @@
+name = "SPAA"
+full_name = "ACM Symposium on Parallelism in Algorithms and Architectures"
+fields = ["theory", "systems"]
+rules_year = "2027"
+review = "double-blind"
+max_pages = 11
+source = "https://spaa.acm.org/?p=1541"
+checked = "2026-12-05"
+notes = "Regular papers: 10 pages in ACM sigconf, plus a designated title page that does not count (so 11 PDF pages before the references here); bibliography and appendix are free. Brief announcements: 3 pages."

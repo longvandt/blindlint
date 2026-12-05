@@ -1,0 +1,8 @@
+name = "ICWSM"
+full_name = "International AAAI Conference on Web and Social Media"
+fields = ["society", "ir"]
+review = "double-blind"
+max_pages = 12
+exempt_headings = ["Ethics Checklist", "Paper Checklist"]
+source = "https://icwsm-proceedings.aaai.org/info"
+notes = "Unverified: the AAAI proceedings page gives 12 pages for full papers, references included; the ethics checklist and appendices after the references do not count. It does not say whether review is blind."

@@ -1,0 +1,9 @@
+name = "CVPR workshop"
+full_name = "CVPR workshops (generic: most use the main CVPR template)"
+kind = "workshop"
+fields = ["cv"]
+review = "double-blind"
+max_pages = 8
+aliases = ["cvpr-ws", "cvprw"]
+source = "https://cvpr.thecvf.com/Conferences/2027/CallForWorkshops"
+notes = "Unverified and generic: most CVPR workshops use the CVPR template and its 8-page limit with references free, but some take 4-page extended abstracts. Check your workshop's call and use --max-pages N if it differs."

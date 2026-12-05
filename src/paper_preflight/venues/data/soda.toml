@@ -1,0 +1,7 @@
+name = "SODA"
+full_name = "ACM-SIAM Symposium on Discrete Algorithms"
+fields = ["theory"]
+rules_year = "2027"
+review = "double-blind"
+source = "https://www.siam.org/conferences-events/siam-conferences/soda27/"
+notes = "Unverified: the SIAM page could not be read. SODA has had no hard page limit, with reviewers expected to read only the first pages, and lightweight double-blind review. Check the call before relying on this."

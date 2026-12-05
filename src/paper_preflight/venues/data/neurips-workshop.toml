@@ -1,0 +1,8 @@
+name = "NeurIPS workshop"
+full_name = "NeurIPS workshops (generic: each workshop sets its own limit)"
+kind = "workshop"
+fields = ["ml"]
+review = "double-blind"
+aliases = ["neurips-ws"]
+source = "https://neurips.cc/Conferences/2026/CallForWorkshops"
+notes = "Unverified and generic: every NeurIPS workshop writes its own call, usually 4 to 9 pages with references and appendices free. Use --max-pages N with your workshop's limit to check pages."

@@ -1,0 +1,9 @@
+name = "LICS"
+full_name = "ACM/IEEE Symposium on Logic in Computer Science"
+fields = ["theory", "pl"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 12
+source = "https://lics.siglog.org/lics26/cfp.php"
+checked = "2026-12-05"
+notes = "12 pages in ACM sigconf two-column format, references excluded. Lightweight double-blind: do not omit or anonymize important references to your own work."

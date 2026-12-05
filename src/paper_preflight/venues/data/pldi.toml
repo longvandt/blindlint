@@ -1,0 +1,10 @@
+name = "PLDI"
+full_name = "ACM SIGPLAN Conference on Programming Language Design and Implementation"
+fields = ["pl"]
+rules_year = "2027"
+review = "double-blind"
+max_pages = 20
+exempt_headings = ["Data Availability Statement", "Data-Availability Statement"]
+source = "https://pldi27.sigplan.org/track/pldi-2027-papers"
+checked = "2026-12-05"
+notes = "20 pages of text in the ACM format (the AI-use paragraph counts); the data availability statement, references and appendices do not. Supplementary material must be anonymized."

@@ -1,0 +1,8 @@
+name = "ICALP"
+full_name = "EATCS International Colloquium on Automata, Languages and Programming"
+fields = ["theory"]
+rules_year = "2027"
+review = "double-blind"
+source = "https://icalp.uj.edu.pl/track-b/"
+checked = "2026-12-05"
+notes = "No page limit; the full version of the paper is encouraged. Lightweight double-blind review: anonymize, but do not weaken the paper to do so."

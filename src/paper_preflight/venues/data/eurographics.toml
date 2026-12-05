@@ -1,0 +1,9 @@
+name = "Eurographics"
+full_name = "Annual Conference of the European Association for Computer Graphics (full papers, Computer Graphics Forum)"
+fields = ["graphics"]
+rules_year = "2027"
+review = "double-blind"
+aliases = ["eg"]
+source = "https://srmv2.eg.org/COMFy/Conference/EG_2027/Instruction"
+checked = "2026-12-05"
+notes = "No strict page limit: research papers are recommended to stay within 10 pages in the CGF style (images included, references excluded), surveys within 20."

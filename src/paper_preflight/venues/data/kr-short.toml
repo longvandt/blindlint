@@ -1,0 +1,11 @@
+name = "KR (short)"
+full_name = "International Conference on Principles of Knowledge Representation and Reasoning, short papers"
+fields = ["ai"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 4
+appendix_counts = true
+exempt_headings = ["Acknowledgments", "Acknowledgements"]
+source = "https://kr.org/KR2026/call_main_track.html"
+checked = "2026-12-05"
+notes = "Short papers: 4 pages including appendices; references and acknowledgements do not count."

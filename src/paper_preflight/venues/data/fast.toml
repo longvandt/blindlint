@@ -1,0 +1,9 @@
+name = "FAST"
+full_name = "USENIX Conference on File and Storage Technologies"
+fields = ["systems"]
+rules_year = "2027"
+review = "double-blind"
+max_pages = 12
+source = "https://www.usenix.org/conference/fast27/call-for-papers"
+checked = "2026-12-05"
+notes = "Long papers: 12 pages excluding references; short papers: 6. Supplemental material goes in a separate anonymized PDF."

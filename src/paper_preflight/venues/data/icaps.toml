@@ -1,0 +1,10 @@
+name = "ICAPS"
+full_name = "International Conference on Automated Planning and Scheduling"
+fields = ["ai"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 8
+appendix_counts = true
+source = "https://icaps26.icaps-conference.org/calls/cfp"
+checked = "2026-12-05"
+notes = "Long papers: 8 pages plus pages for references only. An appendix in the paper must fit in the 8 pages; otherwise use supplementary material. ICAPS 2027 rules were not published when this was checked."

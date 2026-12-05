@@ -1,0 +1,12 @@
+name = "IEEE TMI"
+full_name = "IEEE Transactions on Medical Imaging"
+kind = "journal"
+fields = ["medical"]
+review = "single-blind"
+max_pages = 10
+max_total_pages = 10
+appendix_counts = true
+max_abstract_words = 250
+source = "https://www.embs.org/tmi/authors-instructions/"
+checked = "2026-12-05"
+notes = "Initial submissions over 10 pages, references included, are returned without review. Abstract at most 250 words. Author names and affiliations go on the first page."

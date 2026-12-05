@@ -1,0 +1,10 @@
+name = "ICAPS (short)"
+full_name = "International Conference on Automated Planning and Scheduling, short papers"
+fields = ["ai"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 4
+appendix_counts = true
+source = "https://icaps26.icaps-conference.org/calls/cfp"
+checked = "2026-12-05"
+notes = "Short papers: 4 pages plus pages for references only."

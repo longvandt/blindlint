@@ -1,0 +1,10 @@
+name = "SIGDIAL (short)"
+full_name = "Annual Meeting of the Special Interest Group on Discourse and Dialogue, short papers"
+fields = ["nlp", "speech"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 4
+exempt_headings = ["Limitations", "Ethics Statement", "Ethical Considerations"]
+source = "https://2026.sigdial.org/calls/main_conference/"
+checked = "2026-12-05"
+notes = "Short papers: 4 pages, references and appendices excluded."

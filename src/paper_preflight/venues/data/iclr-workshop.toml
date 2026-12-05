@@ -1,0 +1,8 @@
+name = "ICLR workshop"
+full_name = "ICLR workshops (generic: each workshop sets its own limit)"
+kind = "workshop"
+fields = ["ml"]
+review = "double-blind"
+aliases = ["iclr-ws"]
+source = "https://iclr.cc/Conferences/2027/CallForWorkshops"
+notes = "Unverified and generic: every ICLR workshop writes its own call, often 4 to 9 pages in the ICLR style. Use --max-pages N with your workshop's limit to check pages."

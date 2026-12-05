@@ -1,0 +1,11 @@
+name = "PRICAI"
+full_name = "Pacific Rim International Conference on Artificial Intelligence"
+fields = ["ai", "ml"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 16
+max_total_pages = 16
+appendix_counts = true
+source = "https://2026.pricai.org/submission"
+checked = "2026-12-05"
+notes = "Up to 16 pages in Springer LNAI format, references included. Accepted regular papers get 12-16 pages, short papers 6-11. The first page holds the title and abstract only: no names, affiliations or acknowledgements. PRICAI 2027 rules were not published when this was checked."

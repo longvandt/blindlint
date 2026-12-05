@@ -1,0 +1,9 @@
+name = "EC"
+full_name = "ACM Conference on Economics and Computation"
+fields = ["econ", "theory"]
+rules_year = "2027"
+review = "double-blind"
+max_pages = 18
+source = "https://ec27.sigecom.org/call-for-contributions-acm/papers/"
+checked = "2026-12-05"
+notes = "18 pages of body in the EC'27 style, title page and bibliography excluded; an appendix of any length is read at the reviewers' discretion. A 2-page summary is also required."

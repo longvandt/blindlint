@@ -1,0 +1,10 @@
+name = "HRI"
+full_name = "ACM/IEEE International Conference on Human-Robot Interaction (full papers)"
+fields = ["robotics", "hci"]
+rules_year = "2027"
+review = "double-blind"
+max_pages = 8
+appendix_counts = true
+source = "https://humanrobotinteraction.org/2027/full-papers/"
+checked = "2026-12-05"
+notes = "8 pages of content including figures, references excluded; longer submissions are desk rejected. Supplementary material may not extend the page limit and must be anonymized too."

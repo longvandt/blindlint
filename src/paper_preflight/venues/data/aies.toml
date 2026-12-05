@@ -1,0 +1,9 @@
+name = "AIES"
+full_name = "AAAI/ACM Conference on AI, Ethics, and Society"
+fields = ["society", "ai"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 10
+source = "https://www.aies-conference.com/2026/call-for-papers/"
+checked = "2026-12-05"
+notes = "10 pages in the two-column AAAI author kit, figures and tables included; references are unlimited. Ethical considerations and positionality statements are optional. Do not cite your own preprint of the paper."

@@ -1,0 +1,12 @@
+name = "ACM MM"
+full_name = "ACM International Conference on Multimedia"
+fields = ["multimedia", "cv"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 8
+max_total_pages = 10
+appendix_counts = true
+aliases = ["acmmm", "mm"]
+source = "https://2026.acmmm.org/site/cfp-guidelines.html"
+checked = "2026-12-05"
+notes = "6 to 8 pages in the ACM sigconf format, plus up to 2 pages that hold only references. No appendix in the paper: extra content goes in the supplementary material."

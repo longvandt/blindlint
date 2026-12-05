@@ -1,7 +1,9 @@
 name = "AAMAS"
 full_name = "International Conference on Autonomous Agents and Multiagent Systems"
 fields = ["ai"]
+rules_year = "2027"
 review = "double-blind"
 max_pages = 8
-source = "https://www.ifaamas.org/"
-notes = "Unverified: taken from earlier calls (8 pages plus references, double-blind). Check the current call."
+source = "https://warwick.ac.uk/fac/sci/dcs/aamas2027/calls/instructions/"
+checked = "2026-12-05"
+notes = "Main track: 8 pages plus any number of pages of references, double-blind, LaTeX only with unmodified style files. An abstract of about 100 to 300 words is registered a week before the deadline."

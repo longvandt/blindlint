@@ -1,0 +1,10 @@
+name = "FAccT"
+full_name = "ACM Conference on Fairness, Accountability, and Transparency"
+fields = ["society"]
+rules_year = "2027"
+review = "double-blind"
+max_pages = 14
+exempt_headings = ["Endmatter", "Generative AI Usage Statement", "Ethical Considerations Statement", "Positionality Statement", "Adverse Impact Statement"]
+source = "https://facctconference.org/2027/authorguide.html"
+checked = "2026-12-05"
+notes = "14 single-column pages (acmart manuscript, anonymous), figures and tables included; references are unlimited, and one extra page may hold only endmatter statements. Endmatter that identifies authors waits until acceptance."

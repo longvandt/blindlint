@@ -1,0 +1,9 @@
+name = "ICDT"
+full_name = "International Conference on Database Theory"
+fields = ["databases", "theory"]
+rules_year = "2027"
+review = "double-blind"
+max_pages = 15
+source = "https://databasetheory.org/node/154"
+checked = "2026-12-05"
+notes = "Regular papers: 15 pages excluding references, anonymized. Database Theory in Action papers: 4 pages plus references, not anonymized."

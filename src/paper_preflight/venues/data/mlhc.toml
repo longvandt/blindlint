@@ -1,0 +1,8 @@
+name = "MLHC"
+full_name = "Machine Learning for Healthcare Conference (research track)"
+fields = ["medical", "ml"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 15
+source = "https://groups.google.com/g/ml-news/c/Bvpw6HJZtvE"
+notes = "Unverified: from the organizers' 2026 call, which asks for 10 to 15 page papers but does not say what counts toward the limit. Double-blind review."

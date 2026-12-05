@@ -1,0 +1,11 @@
+name = "ICIP"
+full_name = "IEEE International Conference on Image Processing"
+fields = ["cv", "multimedia"]
+rules_year = "2027"
+review = "double-blind"
+max_pages = 5
+max_total_pages = 6
+appendix_counts = true
+source = "https://2027.ieeeicip.org/?p=1547"
+checked = "2026-12-05"
+notes = "5 pages of technical content, figures and references included; an optional 6th page may hold only references. Review was double-blind in 2026 (anonymized PDF without names, funding or acknowledgements, at most two self-citations); the 2027 page does not restate it."

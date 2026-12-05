@@ -1,0 +1,10 @@
+name = "INLG"
+full_name = "International Natural Language Generation Conference"
+fields = ["nlp"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 8
+exempt_headings = ["Limitations", "Ethics Statement", "Ethical Considerations", "Supplementary Materials"]
+source = "https://www.aclweb.org/portal/content/inlg-2026-call-papers"
+checked = "2026-12-05"
+notes = "Long papers: 8 pages of content in the ACL format; ethical considerations, the supplementary material statement and references are unlimited."

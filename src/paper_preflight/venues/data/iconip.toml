@@ -1,0 +1,10 @@
+name = "ICONIP"
+full_name = "International Conference on Neural Information Processing"
+fields = ["ml"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 15
+max_total_pages = 15
+appendix_counts = true
+source = "https://easychair.org/cfp/iconip2026"
+notes = "Unverified review type: the call does not say whether review is blind. Papers must be 12 to 15 pages in Springer LNCS format, figures and references included."

@@ -1,0 +1,11 @@
+name = "PETS"
+full_name = "Privacy Enhancing Technologies Symposium (PoPETs)"
+fields = ["security"]
+rules_year = "2027"
+review = "double-blind"
+max_pages = 12
+exempt_headings = ["Ethical Considerations", "Open Science", "AI Use", "Use of AI", "Acknowledgments", "Acknowledgements"]
+aliases = ["popets"]
+source = "https://www.petsymposium.org/authors-2027.php"
+checked = "2026-12-05"
+notes = "12 pages of main body at submission (13 camera-ready) in the PoPETs 2027 template; the mandatory ethical considerations, open science and AI use sections, acknowledgements, references and appendices do not count."

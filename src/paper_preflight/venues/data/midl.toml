@@ -1,0 +1,10 @@
+name = "MIDL"
+full_name = "Medical Imaging with Deep Learning"
+fields = ["medical", "ml"]
+rules_year = "2026"
+review = "single-blind"
+max_pages = 10
+exempt_headings = ["Acknowledgments", "Acknowledgements"]
+source = "https://2026.midl.io/call-for-papers"
+checked = "2026-12-05"
+notes = "Main track: 10 pages excluding references, acknowledgements and appendices (validation-studies track: 14; short papers: 3). Single-blind review. MIDL 2027 rules were not published when this was checked."

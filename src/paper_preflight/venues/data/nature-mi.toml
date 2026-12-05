@@ -1,0 +1,12 @@
+name = "Nature Machine Intelligence"
+full_name = "Nature Machine Intelligence (Articles)"
+kind = "journal"
+fields = ["ml", "ai"]
+review = "single-blind"
+max_words = 3500
+max_abstract_words = 150
+exempt_headings = ["Methods"]
+aliases = ["nmi", "natmachintell"]
+source = "https://www.nature.com/natmachintell/content"
+checked = "2026-12-05"
+notes = "Articles: main text up to 3,500 words, excluding abstract, Methods, references and figure legends; abstract up to 150 words, unreferenced; up to 6 display items. Double-blind review is optional."

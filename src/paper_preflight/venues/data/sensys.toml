@@ -1,0 +1,9 @@
+name = "SenSys"
+full_name = "ACM/IEEE Conference on Embedded Artificial Intelligence and Sensing Systems"
+fields = ["networking", "systems"]
+rules_year = "2027"
+review = "double-blind"
+max_pages = 12
+source = "https://sensys.acm.org/2027/cfp.html"
+checked = "2026-12-05"
+notes = "Full papers: 12 pages; short papers: 6. References and optional appendices may use as many extra pages as needed. Artifact links must be anonymous."

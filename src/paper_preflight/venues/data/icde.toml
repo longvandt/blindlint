@@ -1,0 +1,11 @@
+name = "ICDE"
+full_name = "IEEE International Conference on Data Engineering"
+fields = ["databases"]
+rules_year = "2027"
+review = "single-blind"
+max_pages = 12
+appendix_counts = true
+exempt_headings = ["AI-Generated Content Acknowledgement", "AI-Generated Content Declaration"]
+source = "https://icde2027.github.io/cf-research-papers.html"
+checked = "2026-12-05"
+notes = "Research papers: 12 pages in the IEEE format, references and the AI-generated content declaration excluded. Review is single-blind, so author names stay on the paper."
