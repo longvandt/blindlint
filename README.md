@@ -159,7 +159,7 @@ check, and a side panel explains it in plain words.
   <img src="docs/img/ui-guide.png" alt="After clicking ? next to step 3 'About you': a side panel explains what to type, gives an example, and lists the checks it turns on" width="820">
 </p>
 
-Prefer a video? [Watch the 30-second walkthrough (MP4)](docs/img/demo.mp4).
+Prefer a video? [Watch the 30-second walkthrough with sound (MP4)](docs/img/demo.mp4).
 
 ### Example
 
