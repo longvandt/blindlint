@@ -7,4 +7,5 @@ max_pages = 14
 max_total_pages = 14
 appendix_counts = true
 source = "https://www.computer.org/csdl/journal/tk/write-for-us/15073"
-notes = "Unverified: the IEEE Computer Society author page is a JavaScript app that could not be read; numbers come from a 2024 blog post quoting it. Regular papers: 12 double-column pages, up to 14 with overlength charges, and up to 18 only with the editor-in-chief's approval; references and author biographies count. Review type not stated; IEEE Computer Society journals review with author names shown."
+checked = "2026-12-05"
+notes = "Checked against the official author page text (copied from computer.org by a maintainer, since the page is a JavaScript app). Regular papers: 12 double-column pages, up to 14 with overlength charges, up to 18 only with the editor-in-chief's approval; references and author biographies count. Concise papers 6 pages, comments 2, surveys 20. Supplementary material goes in separate files, not in the main PDF. Review type not stated; IEEE Computer Society journals review with author names shown."
