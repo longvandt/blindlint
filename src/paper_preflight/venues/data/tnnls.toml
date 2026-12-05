@@ -1,0 +1,9 @@
+name = "TNNLS"
+full_name = "IEEE Transactions on Neural Networks and Learning Systems"
+kind = "journal"
+fields = ["ml"]
+review = "single-blind"
+max_pages = 14
+source = "https://cis.ieee.org/publications/t-neural-networks-and-learning-systems/tnnls-information-for-authors"
+checked = "2026-12-05"
+notes = "Full papers must be under 15 pages (brief papers under 9); pages beyond 10 (brief: 6) carry overlength charges. Supplementary material does not count. Single-blind review."

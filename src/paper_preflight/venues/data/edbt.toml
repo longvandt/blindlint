@@ -1,0 +1,11 @@
+name = "EDBT"
+full_name = "International Conference on Extending Database Technology (research papers)"
+fields = ["databases"]
+rules_year = "2027"
+review = "single-blind"
+max_pages = 12
+appendix_counts = true
+exempt_headings = ["Artifacts"]
+source = "https://edbticdt2027.github.io/contents/EDBT_CFP.html"
+checked = "2026-12-05"
+notes = "Regular research and experiments and analysis papers: 12 pages, appendices included, plus unlimited references; short and vision papers 6 pages. Single-anonymous: author names and affiliations are required. A section named Artifacts right before the references does not count."

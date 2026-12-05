@@ -1,0 +1,8 @@
+name = "ALT"
+full_name = "International Conference on Algorithmic Learning Theory"
+fields = ["theory", "ml"]
+rules_year = "2027"
+review = "double-blind"
+source = "https://algorithmiclearningtheory.org/alt2027/submission-instructions/"
+checked = "2026-12-05"
+notes = "No page limit, but reviewers may not read past the first 12 pages (references excluded). JMLR format with the ALT template. Names and affiliations are left out; only the senior PC member sees them."

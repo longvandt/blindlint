@@ -55,6 +55,8 @@ match maps straight back to a location.
 | PAGE001 | error | PDF | Main text longer than the venue allows |
 | PAGE002 | per venue | both | Required sections missing (ACL "Limitations", NeurIPS checklist) |
 | PAGE003 | error | PDF | Whole PDF longer than the venue's total cap, references included |
+| WORD001 | error | both | Main text (abstract to the first exempt heading) over `max_words`; PDF counts up to 10% over are warnings |
+| WORD002 | error | both | Abstract over `max_abstract_words` |
 | NUM001 | error | LaTeX | `\pfnum` value differs from its result at the printed precision |
 | NUM002 | error | LaTeX | `\pfnum` key missing from the result files, or ambiguous |
 | NUM003 | warning | LaTeX | Truncated or double-rounded value |
@@ -73,8 +75,14 @@ Venues are data, one TOML file per venue in `src/paper_preflight/venues/data/`, 
 writing Python. The loader checks each file against a strict schema (unknown keys, bad types, missing `source`,
 duplicate aliases all fail), and CI runs `preflight venues --validate` and checks that `docs/VENUES.md` matches
 `preflight venues --markdown`. Each file has `rules_year`, `review` (double-blind, single-blind or open), `source`
-(official URL) and `checked` (date); a file without `checked` is shown as unverified everywhere. Optional
+(official URL) and `checked` (date); a file without `checked` is shown as unverified everywhere. When the
+official page blocks scripts, `archive` holds the Wayback snapshot that was read, and the venue is labelled
+"from an archived copy" so readers know the rules may be older than the live page. Optional
 `max_total_pages` caps the whole PDF (PAGE003), and `appendix_counts` stops appendices from ending the main text.
+`max_words` and `max_abstract_words` (WORD001, WORD002) cover journals that count words: from a PDF the text
+between the abstract and the first exempt heading is counted, line numbers dropped and hyphenation joined; from
+LaTeX the flattened source is counted with figures, tables, math, citations and labels removed. `kind` is
+conference, journal or workshop.
 A single-blind venue switches off the anonymity module. Search (`preflight venues QUERY`, the web picker, and
 "did you mean" on a wrong `--venue`) ranks exact key or alias, then prefix, then phrase or all-words match over
 names, full names and fields, then close spellings.

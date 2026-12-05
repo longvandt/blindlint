@@ -1,0 +1,9 @@
+name = "ACM TOSEM"
+full_name = "ACM Transactions on Software Engineering and Methodology"
+kind = "journal"
+fields = ["se"]
+review = "single-blind"
+source = "https://dl.acm.org/journal/tosem/author-guidelines"
+archive = "https://web.archive.org/web/20250726022147/https://dl.acm.org/journal/tosem/author-guidelines"
+checked = "2026-12-05"
+notes = "Checked from an archived copy (July 2025). No page limit is stated; appendices over one page are published online only. The guidelines do not ask for anonymous submissions."

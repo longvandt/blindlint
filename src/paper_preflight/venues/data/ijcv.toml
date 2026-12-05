@@ -1,0 +1,9 @@
+name = "IJCV"
+full_name = "International Journal of Computer Vision"
+kind = "journal"
+fields = ["cv"]
+review = "single-blind"
+max_abstract_words = 250
+source = "https://link.springer.com/journal/11263/submission-guidelines"
+checked = "2026-12-05"
+notes = "No page or word limit is stated. Abstract of 150 to 250 words. The guidelines do not say the review is anonymized, so this assumes author names stay on the paper."

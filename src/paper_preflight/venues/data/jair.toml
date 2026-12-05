@@ -1,0 +1,8 @@
+name = "JAIR"
+full_name = "Journal of Artificial Intelligence Research"
+kind = "journal"
+fields = ["ai"]
+review = "single-blind"
+source = "https://www.jair.org/index.php/jair/about/submissions"
+checked = "2026-12-05"
+notes = "No page limit; authors are asked to be concise. Reviewers are anonymous, authors are not. The submission form asks for a statement of up to 150 words on why the work matters."

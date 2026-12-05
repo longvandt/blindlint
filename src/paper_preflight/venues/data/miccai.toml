@@ -1,8 +1,11 @@
 name = "MICCAI"
 full_name = "Medical Image Computing and Computer Assisted Intervention"
 fields = ["medical", "cv"]
+rules_year = "2026"
 review = "double-blind"
 max_pages = 8
 max_total_pages = 10
-source = "https://conferences.miccai.org/"
-notes = "Unverified: taken from earlier calls (8 pages of text in LNCS format plus up to 2 pages of references, double-blind). Check the current call."
+appendix_counts = true
+source = "https://conferences.miccai.org/2026/en/PAPER-SUBMISSION-GUIDELINES.html"
+checked = "2026-12-05"
+notes = "8 pages of text, figures, tables, conclusion and acknowledgements, plus up to 2 pages of references, in the unmodified MICCAI 2026 template. Double-blind."

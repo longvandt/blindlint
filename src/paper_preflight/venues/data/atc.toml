@@ -1,0 +1,10 @@
+name = "ATC"
+full_name = "USENIX/SIGOPS Annual Technical Conference"
+fields = ["systems"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 12
+aliases = ["usenix-atc"]
+source = "https://atc.sigops.org/2026/cfp.html"
+checked = "2026-12-05"
+notes = "Long papers: 12 pages; short papers: 6. References and appendices do not count. A separate 2-page extended abstract is also required. Systems already known by name must be renamed for review."

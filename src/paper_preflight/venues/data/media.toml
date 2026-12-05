@@ -1,0 +1,10 @@
+name = "MedIA"
+full_name = "Medical Image Analysis (Elsevier)"
+kind = "journal"
+fields = ["medical", "cv"]
+review = "single-blind"
+aliases = ["medical-image-analysis"]
+source = "https://www.sciencedirect.com/journal/medical-image-analysis/publish/guide-for-authors"
+archive = "https://web.archive.org/web/20240224213732/https://www.sciencedirect.com/journal/medical-image-analysis/publish/guide-for-authors"
+checked = "2026-12-05"
+notes = "Checked from an archived copy (February 2024). Single anonymized review; no page limit is stated. Figures, tables and captions go inside the text; vitae at most 100 words per author."

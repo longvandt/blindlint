@@ -1,0 +1,12 @@
+name = "Nature Computational Science"
+full_name = "Nature Computational Science (Articles)"
+kind = "journal"
+fields = ["science", "ml"]
+review = "single-blind"
+max_words = 3500
+max_abstract_words = 150
+exempt_headings = ["Methods"]
+aliases = ["natcomputsci"]
+source = "https://www.nature.com/natcomputsci/content"
+checked = "2026-12-05"
+notes = "Articles: main text up to 3,500 words, excluding abstract, Methods, references and figure legends; abstract up to 150 words; up to 6 display items. Double-blind review is optional."

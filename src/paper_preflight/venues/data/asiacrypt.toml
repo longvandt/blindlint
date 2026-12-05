@@ -1,0 +1,10 @@
+name = "ASIACRYPT"
+full_name = "International Conference on the Theory and Application of Cryptology and Information Security"
+fields = ["security", "theory"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 28
+appendix_counts = true
+source = "https://asiacrypt.iacr.org/2026/papersubmission.php"
+checked = "2026-12-05"
+notes = "At most 28 pages in unmodified Springer LNCS format, excluding references and separate supplementary material; everything before the references, appendices included, counts. Anonymous: no author names, affiliations or acknowledgments. Pages must be numbered."

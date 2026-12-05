@@ -1,4 +1,4 @@
-"""Venue rules: page limits, review type and required sections.
+"""Venue rules: page and word limits, review type and required sections.
 
 Each venue is one small TOML file in ``venues/data/`` (see CONTRIBUTING.md for the format). Every file records
 where its numbers come from and the date someone checked them against that page; a venue without a ``checked``
@@ -28,7 +28,7 @@ APPENDIX_HEADINGS = ("Appendix", "Appendices", "Supplementary Material")
 ALWAYS_EXEMPT = REFERENCE_HEADINGS + APPENDIX_HEADINGS
 
 REVIEW_TYPES = ("double-blind", "single-blind", "open")
-KINDS = ("conference", "journal")
+KINDS = ("conference", "journal", "workshop")
 FIELDS = {
     "ml": "Machine learning",
     "nlp": "Natural language processing",
@@ -46,7 +46,13 @@ FIELDS = {
     "hci": "Human-computer interaction",
     "graphics": "Graphics",
     "theory": "Theory",
-    "medical": "Medical imaging",
+    "pl": "Programming languages",
+    "multimedia": "Multimedia",
+    "medical": "Medical imaging and health",
+    "bio": "Bioinformatics and computational biology",
+    "society": "AI, ethics and society",
+    "econ": "Economics and computation",
+    "science": "General science",
 }
 SEVERITIES = ("error", "warning", "info")
 
@@ -65,6 +71,10 @@ class Venue:
     max_total_pages: int | None = None
     # True when appendices count toward max_pages (only the references are free).
     appendix_counts: bool = False
+    # Words of main text (after the abstract, before the references and other exempt sections), for venues that
+    # count words instead of, or as well as, pages (Nature: about 3,000 words; Nature puts Methods after the cap).
+    max_words: int | None = None
+    max_abstract_words: int | None = None
     # Headings that may sit between the main text and the references without counting.
     exempt_headings: tuple[str, ...] = ()
     # (heading, severity, why) that must appear somewhere in the submission.
@@ -73,6 +83,9 @@ class Venue:
     source: str = ""
     checked: str = ""  # date the numbers were checked against `source`; empty = unverified
     notes: str = ""
+    # Set when `source` could not be read directly and the numbers were checked against an archived copy of it
+    # (a Wayback Machine snapshot or the venue's own template), so readers know how fresh the check is.
+    archive: str = ""
 
     @property
     def verified(self) -> bool:
@@ -81,13 +94,15 @@ class Venue:
     @property
     def label(self) -> str:
         if self.max_pages is None:
-            size = "no page limit"
+            size = "" if self.max_words else "no page limit"
         elif self.max_total_pages == self.max_pages:
             size = f"{self.max_pages} pages in total"
         elif self.max_total_pages:
             size = f"{self.max_pages} pages, {self.max_total_pages} in total"
         else:
             size = f"{self.max_pages} pages"
+        if self.max_words:
+            size = ", ".join(x for x in (size, f"{self.max_words:,} words") if x)
         year = f", {self.rules_year} rules" if self.rules_year else ""
         return f"{self.name} ({size}{year})"
 
@@ -109,6 +124,8 @@ class Venue:
             "max_pages": self.max_pages,
             "max_total_pages": self.max_total_pages,
             "appendix_counts": self.appendix_counts,
+            "max_words": self.max_words,
+            "max_abstract_words": self.max_abstract_words,
             "exempt_headings": list(self.exempt_headings),
             "required_sections": [{"heading": h, "severity": s, "why": w} for h, s, w in self.required_sections],
             "aliases": list(self.aliases),
@@ -116,6 +133,7 @@ class Venue:
             "checked": self.checked,
             "verified": self.verified,
             "notes": self.notes,
+            "archive": self.archive,
         }
 
 
@@ -135,12 +153,15 @@ _ALLOWED = {
     "max_pages": int,
     "max_total_pages": int,
     "appendix_counts": bool,
+    "max_words": int,
+    "max_abstract_words": int,
     "exempt_headings": list,
     "required_sections": list,
     "aliases": list,
     "source": str,
     "checked": str,
     "notes": str,
+    "archive": str,
 }
 _REQUIRED = ("name", "full_name", "fields", "review", "source")
 
@@ -174,7 +195,7 @@ def parse_venue(key: str, data: dict) -> Venue:
     unknown_fields = [f for f in data["fields"] if f not in FIELDS]
     if not data["fields"] or unknown_fields:
         problems.append(f"fields must be a non-empty list from: {', '.join(FIELDS)}")
-    for k in ("max_pages", "max_total_pages"):
+    for k in ("max_pages", "max_total_pages", "max_words", "max_abstract_words"):
         if k in data and data[k] <= 0:
             problems.append(f"{k} must be positive")
     if "max_total_pages" in data and data["max_total_pages"] < data.get("max_pages", 0):
@@ -183,6 +204,10 @@ def parse_venue(key: str, data: dict) -> Venue:
         problems.append("max_total_pages needs max_pages")
     if not data["source"].startswith("https://"):
         problems.append("source must be an https:// link to the official call for papers or author guide")
+    if data.get("archive") and not data["archive"].startswith("https://"):
+        problems.append("archive must be an https:// link to the archived copy that was checked")
+    if data.get("archive") and not data.get("checked"):
+        problems.append("archive needs checked (the date you read the archived copy)")
     if data.get("checked") and not _DATE.match(data["checked"]):
         problems.append("checked must be a date like 2026-12-04 (or leave it out if nobody has checked)")
     if data.get("rules_year") and not re.fullmatch(r"(19|20)\d\d", data["rules_year"]):
@@ -216,12 +241,15 @@ def parse_venue(key: str, data: dict) -> Venue:
         review=data["review"],
         max_total_pages=data.get("max_total_pages"),
         appendix_counts=data.get("appendix_counts", False),
+        max_words=data.get("max_words"),
+        max_abstract_words=data.get("max_abstract_words"),
         exempt_headings=tuple(data.get("exempt_headings", ())),
         required_sections=tuple(required),
         aliases=tuple(data.get("aliases", ())),
         source=data["source"],
         checked=data.get("checked", ""),
         notes=data.get("notes", ""),
+        archive=data.get("archive", ""),
     )
 
 

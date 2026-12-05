@@ -1,0 +1,12 @@
+name = "ICME"
+full_name = "IEEE International Conference on Multimedia and Expo"
+fields = ["multimedia", "cv"]
+rules_year = "2027"
+review = "double-blind"
+max_pages = 6
+max_total_pages = 6
+appendix_counts = true
+max_abstract_words = 150
+source = "https://2027.ieeeicme.org/authors/initial-author-instructions"
+checked = "2026-12-05"
+notes = "Regular papers at most 6 pages including all text, figures and references; abstract about 100 to 150 words. Double-blind: author block replaced by \"Anonymous ICME Submission\". Appendices may go in anonymized supplementary material. Demo papers: 2 pages."

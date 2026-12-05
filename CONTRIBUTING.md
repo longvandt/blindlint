@@ -66,10 +66,13 @@ The file name is the key people type (`--venue iclr` reads `iclr.toml`). No Pyth
    max_pages = 7                       # main text, before references; leave out if there is no page limit
    max_total_pages = 9                 # optional: cap on the whole PDF, references included
    appendix_counts = true              # optional: appendices count toward max_pages (default false)
+   max_words = 3500                    # optional: words of main text, for venues that count words (journals)
+   max_abstract_words = 150            # optional: words in the abstract
    exempt_headings = ["Ethics Statement"]  # optional: sections after the main text that do not count
    aliases = ["aaai-conf"]             # optional: other names people type, lowercase, no year
    source = "https://aaai.org/conference/aaai/aaai-27/submission-instructions/"
    checked = "2026-12-04"              # the day you read `source`; leave out if you did not
+   archive = ""                        # optional: Wayback link if you read an archived copy of `source`
    notes = "7 pages of content and 9 in total; pages 8 and 9 may hold only references."
 
    [[required_sections]]               # optional, repeatable
@@ -79,12 +82,17 @@ The file name is the key people type (`--venue iclr` reads `iclr.toml`). No Pyth
    ```
 
    Fields: `ml`, `nlp`, `cv`, `ai`, `robotics`, `speech`, `data-mining`, `ir`, `databases`, `systems`,
-   `networking`, `security`, `se`, `hci`, `graphics`, `theory`, `medical`. Set `kind = "journal"` for a journal.
+   `networking`, `security`, `se`, `hci`, `graphics`, `theory`, `pl`, `multimedia`, `medical`, `bio`, `society`,
+   `econ`, `science`. Set `kind = "journal"` for a journal and `kind = "workshop"` for a workshop.
 
-3. If you could not read the official page, leave out `checked` and start `notes` with "Unverified:" and where the
-   numbers came from. Unverified venues are labelled as such in the CLI, the web page and the docs.
-4. A single-blind venue (`review = "single-blind"`) turns the anonymity checks off, so be sure about it.
-5. Check the file and regenerate the venue list:
+3. If the official page blocks scripts or is gone, read an archived copy (the Wayback Machine,
+   `https://web.archive.org/web/<timestamp>/<source>`), keep `source` as the official link, put the snapshot link in
+   `archive` and say so in `notes`. A copy of the official call on a mailing list may be used as `source` too; say
+   where it was posted. Venues checked this way are labelled "from an archived copy".
+4. If you could not read the official page or an archived copy, leave out `checked` and start `notes` with
+   "Unverified:" and where the numbers came from. Unverified venues are labelled as such in the CLI, the web page and the docs.
+5. A single-blind venue (`review = "single-blind"`) turns the anonymity checks off, so be sure about it.
+6. Check the file and regenerate the venue list:
 
    ```bash
    preflight venues --validate src/paper_preflight/venues/data/aaai.toml
@@ -92,14 +100,17 @@ The file name is the key people type (`--venue iclr` reads `iclr.toml`). No Pyth
    pytest tests/test_venues.py
    ```
 
-6. Open a pull request with the link you used. One venue per pull request is easiest to review.
+7. Open a pull request with the link you used. One venue per pull request is easiest to review.
 
 CI runs `preflight venues --validate` on every file and fails if `docs/VENUES.md` is out of date.
 
 How a limit is checked: the main text ends at the first heading, alone on its line, that the venue does not count
 (References and Bibliography always; Appendix and Supplementary Material unless `appendix_counts = true`; plus
 `exempt_headings`). PAGE001 compares that with `max_pages`, and PAGE003 compares the whole PDF with
-`max_total_pages`.
+`max_total_pages`. WORD001 counts the words between the abstract and that heading and compares them with
+`max_words` (so a journal that does not count Methods lists "Methods" in `exempt_headings`), and WORD002 compares
+the abstract with `max_abstract_words`. Word counts from a PDF include captions and equations, so a PDF up to 10%
+over is a warning; from LaTeX source, figures, tables, math and citations are skipped.
 
 ## Adding a rule
 

@@ -1,0 +1,9 @@
+name = "RECOMB"
+full_name = "International Conference on Research in Computational Molecular Biology"
+fields = ["bio"]
+rules_year = "2027"
+review = "single-blind"
+max_pages = 10
+source = "https://easychair.org/cfp/RECOMB2027"
+checked = "2026-12-05"
+notes = "10 Letter pages with figures, tables and captions, at least 10pt and 1-inch margins; the bibliography does not count and the appendix is unlimited (read at the reviewers' discretion). Single-blind: no need to anonymize."

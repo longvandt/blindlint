@@ -1,0 +1,12 @@
+name = "ECML PKDD"
+full_name = "European Conference on Machine Learning and Principles and Practice of Knowledge Discovery in Databases"
+fields = ["ml", "data-mining"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 16
+max_total_pages = 16
+appendix_counts = true
+aliases = ["ecml", "pkdd", "ecmlpkdd"]
+source = "https://ecmlpkdd.org/2026/submissions-research-track/"
+checked = "2026-12-05"
+notes = "Research track: 16 pages in Springer LNCS format, references included. An appendix goes in a separate file; reviewers may judge the paper on the 16 pages alone."

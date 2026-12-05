@@ -1,0 +1,12 @@
+name = "Nature Communications"
+full_name = "Nature Communications (Articles)"
+kind = "journal"
+fields = ["science"]
+review = "single-blind"
+max_words = 5000
+max_abstract_words = 200
+exempt_headings = ["Methods"]
+aliases = ["nature-communications"]
+source = "https://www.nature.com/ncomms/submit/article"
+checked = "2026-12-05"
+notes = "Main text ideally at most 5,000 words, excluding abstract, Methods, references and figure legends; abstract at most 200 words; title at most 15 words; up to 10 display items. Double-blind review is optional."

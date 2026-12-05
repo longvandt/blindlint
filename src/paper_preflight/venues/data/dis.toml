@@ -1,0 +1,9 @@
+name = "DIS"
+full_name = "ACM Designing Interactive Systems Conference"
+fields = ["hci"]
+rules_year = "2027"
+review = "double-blind"
+max_words = 12000
+source = "https://dis.acm.org/2027/call-for-papers/"
+checked = "2026-12-05"
+notes = "No page limit. Typical papers are 7,000 to 8,000 words; over 12,000 or under 4,000 words (excluding references, captions and appendices) may be desk rejected. Citations to your own work stay unanonymized."

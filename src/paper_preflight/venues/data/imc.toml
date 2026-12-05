@@ -1,0 +1,10 @@
+name = "IMC"
+full_name = "ACM Internet Measurement Conference"
+fields = ["networking"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 13
+exempt_headings = ["Ethics"]
+source = "https://conferences.sigcomm.org/imc/2026/submission-instructions"
+checked = "2026-12-05"
+notes = "Full papers: 13 pages of text and figures; short papers: 6. References and appendices (including the ethics discussion) are unlimited. A paper over 6 pages is reviewed as a full paper."

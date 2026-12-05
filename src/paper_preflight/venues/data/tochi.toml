@@ -1,0 +1,9 @@
+name = "ACM TOCHI"
+full_name = "ACM Transactions on Computer-Human Interaction"
+kind = "journal"
+fields = ["hci"]
+review = "single-blind"
+source = "https://dl.acm.org/journal/tochi/author-guidelines"
+archive = "https://web.archive.org/web/20250221103053/https://dl.acm.org/journal/tochi/author-guidelines"
+checked = "2026-12-05"
+notes = "Checked from an archived copy (February 2025). No hard page limit; submissions are usually 25 to 35 pages, and past about 70 to 75 pages with references you should shorten. The guidelines do not ask for anonymous submissions."

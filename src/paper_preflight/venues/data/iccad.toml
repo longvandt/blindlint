@@ -1,0 +1,11 @@
+name = "ICCAD"
+full_name = "IEEE/ACM International Conference on Computer-Aided Design"
+fields = ["systems"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 8
+max_total_pages = 9
+appendix_counts = true
+source = "https://confcats-siteplex.s3.amazonaws.com/iccad/files/iccad26-cfp_web-17.pdf"
+checked = "2026-12-05"
+notes = "At most 8 double-column pages (abstract, figures and tables included), 9 or 10pt, plus 1 page of references. Double-blind; cite your own work in the third person and do not link non-anonymous code. Source is the official 2026 call PDF."

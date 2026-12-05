@@ -1,0 +1,8 @@
+name = "ESA"
+full_name = "European Symposium on Algorithms"
+fields = ["theory"]
+rules_year = "2026"
+review = "single-blind"
+source = "https://algo-conference.org/2026/esa/"
+checked = "2026-12-05"
+notes = "LIPIcs format (socg-lipics class) with a line limit rather than a page limit; proofs that do not fit go in an appendix, which may hold the full version. Submissions are not anonymous."

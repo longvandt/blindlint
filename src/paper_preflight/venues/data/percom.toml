@@ -1,0 +1,11 @@
+name = "PerCom"
+full_name = "IEEE International Conference on Pervasive Computing and Communications"
+fields = ["networking", "systems"]
+rules_year = "2027"
+review = "double-blind"
+max_pages = 9
+max_total_pages = 10
+appendix_counts = true
+source = "https://percom.org/call-for-papers/"
+checked = "2026-12-05"
+notes = "At most 9 pages of technical content (10pt, 2 columns), appendices included, plus up to 1 page for references only. IEEE template. Double-blind: cite your own work in the third person; arXiv posting is allowed."

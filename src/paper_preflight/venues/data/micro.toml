@@ -1,7 +1,10 @@
 name = "MICRO"
 full_name = "IEEE/ACM International Symposium on Microarchitecture"
 fields = ["systems"]
+rules_year = "2026"
 review = "double-blind"
 max_pages = 11
-source = "https://www.microarch.org/"
-notes = "Unverified: taken from earlier calls (11 pages excluding references, double-blind). Check the current call."
+appendix_counts = true
+source = "https://www.microarch.org/micro59/submit/guidelines.php"
+checked = "2026-12-05"
+notes = "MICRO-59: 11 pages of two-column text (9pt minimum), references excluded and unlimited; no appendix is allowed. References must list every author."

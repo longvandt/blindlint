@@ -1,0 +1,11 @@
+name = "TPAMI"
+full_name = "IEEE Transactions on Pattern Analysis and Machine Intelligence"
+kind = "journal"
+fields = ["cv", "ml"]
+review = "single-blind"
+max_pages = 18
+max_total_pages = 18
+appendix_counts = true
+source = "https://computer.org/web/tpami/author"
+checked = "2026-12-05"
+notes = "Regular papers: 18 double-column pages at most; pages beyond 12 carry overlength charges after acceptance; references and author biographies count. The author page does not state the review type; IEEE Computer Society journals review with author names shown."

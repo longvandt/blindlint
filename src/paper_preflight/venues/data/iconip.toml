@@ -1,0 +1,11 @@
+name = "ICONIP"
+full_name = "International Conference on Neural Information Processing"
+fields = ["ml"]
+rules_year = "2026"
+review = "single-blind"
+max_pages = 15
+max_total_pages = 15
+appendix_counts = true
+source = "https://easychair.org/cfp/iconip2026"
+checked = "2026-12-05"
+notes = "Pages checked against the official ICONIP 2026 submission guidelines (copied from the conference site by a maintainer, since the site blocks automated reads): 12 to 15 pages in Springer LNCS format, figures and references included; there is also a 12-page minimum. The guidelines do not say whether review is anonymous, so the anonymity checks are off for this venue."

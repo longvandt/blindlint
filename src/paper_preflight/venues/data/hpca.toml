@@ -1,0 +1,10 @@
+name = "HPCA"
+full_name = "IEEE International Symposium on High-Performance Computer Architecture"
+fields = ["systems"]
+rules_year = "2027"
+review = "double-blind"
+max_pages = 11
+appendix_counts = true
+source = "https://conf.researchr.org/track/hpca-2027/hpca-2027-main-conference"
+checked = "2026-12-05"
+notes = "11 pages of two-column text, references excluded and unlimited. Do not omit or anonymize references to your own work; cite them in the third person."

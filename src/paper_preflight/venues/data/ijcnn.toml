@@ -1,0 +1,11 @@
+name = "IJCNN"
+full_name = "International Joint Conference on Neural Networks"
+fields = ["ml"]
+rules_year = "2027"
+review = "double-blind"
+max_pages = 10
+max_total_pages = 10
+appendix_counts = true
+source = "https://ijcnn.org/2027/authors/initial-author-instructions"
+checked = "2026-12-05"
+notes = "6 pages in IEEE two-column format, figures, references and appendices included. Up to 4 extra pages (10 in total) are allowed at 100 USD per page."

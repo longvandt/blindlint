@@ -1,0 +1,10 @@
+name = "Computational Linguistics"
+full_name = "Computational Linguistics (MIT Press journal)"
+kind = "journal"
+fields = ["nlp"]
+review = "single-blind"
+max_abstract_words = 250
+aliases = ["coli"]
+source = "https://cljournal.org/submissions.html"
+checked = "2026-12-05"
+notes = "Long papers are typically 30 to 40 journal pages, short papers 15 to 25, not counting acknowledgements, references and appendices. Abstract of about 150 to 250 words. Not double-blind: names and affiliations go on the first page."

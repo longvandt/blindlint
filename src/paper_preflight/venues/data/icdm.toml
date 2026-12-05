@@ -1,9 +1,11 @@
 name = "ICDM"
 full_name = "IEEE International Conference on Data Mining"
 fields = ["data-mining"]
+rules_year = "2026"
 review = "double-blind"
 max_pages = 10
 max_total_pages = 10
 appendix_counts = true
-source = "https://www.icdm-conference.org/"
-notes = "Unverified: taken from earlier calls (10 pages in IEEE 2-column format, references and appendices included). Check the current call."
+source = "https://www3.cs.stonybrook.edu/~icdm2026/calls/list.htm"
+checked = "2026-12-05"
+notes = "10 pages in the IEEE two-column format, references and appendices included. Triple-blind: references to your own work must be anonymized too."

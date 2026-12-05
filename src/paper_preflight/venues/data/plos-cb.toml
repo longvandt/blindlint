@@ -1,0 +1,10 @@
+name = "PLOS Computational Biology"
+full_name = "PLOS Computational Biology"
+kind = "journal"
+fields = ["bio"]
+review = "single-blind"
+max_abstract_words = 300
+aliases = ["ploscompbiol", "plos-comp-bio"]
+source = "https://journals.plos.org/ploscompbiol/s/submission-guidelines"
+checked = "2026-12-05"
+notes = "No length limit for research articles. Abstract at most 300 words, followed by a 150 to 200 word non-technical author summary. Software articles: under 3,500 words."

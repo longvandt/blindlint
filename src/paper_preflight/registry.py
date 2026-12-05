@@ -21,6 +21,7 @@ ENTRY_POINT_GROUP = "paper_preflight.rules"
 BUILTIN_MODULES = (
     "paper_preflight.rules.anonymity",
     "paper_preflight.rules.pages",
+    "paper_preflight.rules.words",
     "paper_preflight.rules.numbers",
     "paper_preflight.rules.notation",
     "paper_preflight.rules.citations",

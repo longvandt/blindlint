@@ -24,7 +24,7 @@
   <a href="https://github.com/longvandt/paper-preflight/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/longvandt/paper-preflight/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-111111">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-111111"></a>
-  <img alt="68 venues" src="https://img.shields.io/badge/venues-68-E63312">
+  <img alt="187 venues" src="https://img.shields.io/badge/venues-187-E63312">
   <img alt="Runs offline" src="https://img.shields.io/badge/your%20PDF-never%20uploaded-E63312">
 </p>
 
@@ -82,8 +82,9 @@ whether to paste it into a chat.
 
 - **Nothing to set up.** Open the [web page](https://longvandt.github.io/paper-preflight/), drop your PDF, pick
   the venue. The checker runs inside your browser, so the paper is never uploaded anywhere.
-- **Knows your venue.** 68 conferences and journals (NeurIPS, ICLR, ICML, ACL, CVPR, AAAI, ICRA, …) with their
-  page limits, page caps, required sections and review rules, most of them checked against the official call.
+- **Knows your venue.** 163 conferences, journals and workshops (NeurIPS, ICLR, ICML, ACL, CVPR, AAAI, ICRA,
+  Nature, PNAS, …) with their page and word limits, page caps, required sections and review rules, most of them
+  checked against the official call.
 - **Tells you what to do.** Every finding shows the page, the quoted text and the fix. A readiness score from 0 to
   100 puts the problems that can get you desk-rejected first.
 - **Works where you write.** Browser, command line, [Overleaf, VS Code and pre-commit](docs/INTEGRATIONS.md), and a
@@ -95,7 +96,7 @@ whether to paste it into a chat.
 | | What it catches |
 |---|---|
 | **Anonymity** | Author names in the PDF metadata or above the abstract, emails, acknowledgements and grant numbers, "our previous work [12]", links to your GitHub or a Dropbox folder, a template left in camera-ready mode |
-| **Page limits** | Main text one page too long, total page caps, a missing Limitations section, for 68 venues |
+| **Page and word limits** | Main text one page too long, total page caps, too many words in the main text or abstract (Nature, PNAS, CHI), a missing Limitations section, for 187 venues |
 | **Numbers** | Numbers in the paper that no longer match your result files, and an abstract, text and tables that disagree |
 | **Math notation** | Symbols used before they are defined, one symbol with two meanings, `\mathbf{x}` here and `\bm{x}` there; writes the notation table for you |
 | **References** (`--online`) | References that do not exist, DOIs that lead nowhere, wrong authors on a real title, retracted papers, related work you may have missed |
@@ -248,6 +249,8 @@ On the command line, `--format markdown` prints the same report (`--for-ai` adds
 | PAGE001 | error | Main text over the venue's page limit |
 | PAGE002 | per venue | Required sections missing, such as "Limitations" for ACL Rolling Review |
 | PAGE003 | error | Whole PDF over the venue's total page cap, references included (AAAI, IJCAI, ICRA, S&P, …) |
+| WORD001 | error | Main text over the venue's word limit (Nature, Nature Communications, PNAS, CHI, DIS); a PDF up to 10% over is a warning, since captions and equations are counted |
+| WORD002 | error | Abstract over the venue's word limit (Nature 200, PNAS 250, CHI 150, PAKDD 200, …) |
 | NUM001 | error | A number marked with `\pfnum` that does not match its result file at the printed precision |
 | NUM002 | error | A `\pfnum` key that no result file has (with a "did you mean"), or that two files share |
 | NUM003 | warning | A number truncated (92.15 → 92.1) or rounded twice (93.449 → 93.45 → 93.5) |
@@ -482,8 +485,10 @@ the command line checks more sources.
 
 ## Venues
 
-68 venues across machine learning, NLP, vision, AI, robotics, speech, data mining, IR, databases, systems,
-networking, security, software engineering, HCI, graphics and theory: **[full list](docs/VENUES.md)**.
+187 venues across machine learning, NLP, vision, AI, robotics, speech, data mining, IR, databases, systems,
+networking, security, software engineering, HCI, graphics, theory, programming languages, multimedia, medical
+imaging, bioinformatics, AI and society, economics and computation, and general-science journals:
+**[full list](docs/VENUES.md)**.
 
 ```bash
 preflight venues                    # all of them, grouped by field
@@ -494,14 +499,17 @@ preflight check paper.pdf --venue emnlp   # aliases work: emnlp, naacl, arr -> a
 
 Each venue records its page limit, whether review is double-blind, sections that must be present (ACL's
 Limitations, the NeurIPS checklist), the edition the numbers come from, a link to the official call and the date
-someone checked it. 53 were checked against the official page on 2026-12-04; the rest are marked **unverified**
+someone checked it. 150 were checked against the official page (on 2026-12-04 and 2026-12-05); the rest are
+marked **unverified**
 in every output until someone checks them. Venues are named without a year (`iclr2027` and `"ICLR 2027"` also
 work), and each holds the latest call that was checked. Calls change every year, so read the official page before
 you rely on a number. A venue that is missing or out of date is a small TOML file to add or fix:
 [CONTRIBUTING.md](CONTRIBUTING.md#adding-or-fixing-a-venue). For anything else, use `--max-pages N`.
 
 Some venues cap the whole PDF (AAAI: 7 pages of content, 9 in total; ICRA: 8 including references) or count
-appendices toward the limit (SIGIR, ICSE); PAGE003 and the per-venue settings handle both. At a single-blind
+appendices toward the limit (SIGIR, ICSE); PAGE003 and the per-venue settings handle both. Journals that count
+words instead of pages (Nature: about 4,300 words and a 200-word summary; PNAS: 250-word abstract) are checked by
+WORD001 and WORD002. Workshop entries are generic, because every workshop writes its own call. At a single-blind
 venue (VLDB, MobiSys) the anonymity checks are switched off.
 
 How pages are counted: the main text ends at the first heading, on its own line, that the venue does not count

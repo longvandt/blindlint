@@ -1,0 +1,10 @@
+name = "INLG (short)"
+full_name = "International Natural Language Generation Conference, short papers"
+fields = ["nlp"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 4
+exempt_headings = ["Limitations", "Ethics Statement", "Ethical Considerations", "Supplementary Materials"]
+source = "https://www.aclweb.org/portal/content/inlg-2026-call-papers"
+checked = "2026-12-05"
+notes = "Short papers: 4 pages of content (5 in the final version); references unlimited."

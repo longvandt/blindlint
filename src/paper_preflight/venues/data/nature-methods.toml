@@ -1,0 +1,12 @@
+name = "Nature Methods"
+full_name = "Nature Methods (Articles)"
+kind = "journal"
+fields = ["bio", "science"]
+review = "single-blind"
+max_words = 5000
+max_abstract_words = 150
+exempt_headings = ["Methods", "Online Methods"]
+aliases = ["nmeth"]
+source = "https://www.nature.com/nmeth/content"
+checked = "2026-12-05"
+notes = "Articles: main text 3,000 words, up to 5,000 at the editors' discretion, excluding abstract, Methods, references and figure legends; abstract up to 150 words; up to 6 display items."

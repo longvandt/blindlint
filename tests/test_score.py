@@ -74,7 +74,7 @@ def test_markdown_report():
     md = render_markdown([entry])
     assert md.startswith("# Submission readiness report")
     assert "**76/100, Not ready**" in md and "| -12 | Error | ANON005 |" in md
-    assert "## What was checked" in md and "- Page limit and required sections: not checked. No venue picked" in md
+    assert "## What was checked" in md and "- Page and word limits, required sections: not checked. No venue picked" in md
     assert "2. **Error ANON007** (page 1): a | b" in md and "   - Text: “x y”" in md and "   - Fix: do it" in md
     ai = render_markdown([entry], for_ai=True)
     assert ai.startswith("I am about to submit") and ai.endswith(md)

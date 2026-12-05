@@ -1,0 +1,12 @@
+name = "ISMB"
+full_name = "Intelligent Systems for Molecular Biology (proceedings track, Bioinformatics)"
+fields = ["bio"]
+rules_year = "2026"
+review = "single-blind"
+max_pages = 9
+max_total_pages = 9
+appendix_counts = true
+max_abstract_words = 250
+source = "https://www.iscb.org/ismb2026/call-for-submissions/proceedings"
+checked = "2026-12-05"
+notes = "9 pages in the OUP Bioinformatics template, including author information, abstract, figures, tables and bibliography. Structured abstract (Motivation, Results, Availability and Implementation, Contact) of at most 250 words. Not double-blind."

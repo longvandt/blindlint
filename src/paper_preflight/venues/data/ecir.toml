@@ -1,0 +1,10 @@
+name = "ECIR"
+full_name = "European Conference on Information Retrieval"
+fields = ["ir"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 12
+appendix_counts = true
+source = "https://ecir2026.dryfta.com/calls/call-for-full-papers"
+checked = "2026-12-05"
+notes = "Full papers: 12 pages in Springer LNCS format plus unlimited pages of references; appendices count toward the 12. Short papers have their own call. ECIR 2027 rules were not found when this was checked."

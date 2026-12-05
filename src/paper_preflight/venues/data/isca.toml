@@ -1,7 +1,10 @@
 name = "ISCA"
 full_name = "International Symposium on Computer Architecture"
 fields = ["systems"]
+rules_year = "2026"
 review = "double-blind"
 max_pages = 11
-source = "https://www.iscaconf.org/"
-notes = "Unverified: taken from earlier calls (11 pages excluding references, double-blind). Check the current call."
+appendix_counts = true
+source = "https://www.iscaconf.org/isca2026/submit/guidelines.php"
+checked = "2026-12-05"
+notes = "11 pages of two-column text including appendices; references are unlimited and must list every author. Do not omit or anonymize references to your own work. ISCA 2027 rules were not published when this was checked."

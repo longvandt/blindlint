@@ -1,0 +1,11 @@
+name = "IEEE TKDE"
+full_name = "IEEE Transactions on Knowledge and Data Engineering"
+kind = "journal"
+fields = ["data-mining", "databases"]
+review = "single-blind"
+max_pages = 14
+max_total_pages = 14
+appendix_counts = true
+source = "https://www.computer.org/csdl/journal/tk/write-for-us/15073"
+checked = "2026-12-05"
+notes = "Checked against the official author page text (copied from computer.org by a maintainer, since the page is a JavaScript app). Regular papers: 12 double-column pages, up to 14 with overlength charges, up to 18 only with the editor-in-chief's approval; references and author biographies count. Concise papers 6 pages, comments 2, surveys 20. Supplementary material goes in separate files, not in the main PDF. Review type not stated; IEEE Computer Society journals review with author names shown."

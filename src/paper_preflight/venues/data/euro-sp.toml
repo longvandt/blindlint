@@ -1,0 +1,10 @@
+name = "Euro S&P"
+full_name = "IEEE European Symposium on Security and Privacy"
+fields = ["security"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 13
+aliases = ["eurosp", "euro-s-p", "eurosnp"]
+source = "https://eurosp2026.ieee-security.org/cfp.html"
+checked = "2026-12-05"
+notes = "13 pages of body text in the IEEE conference format on A4 paper; references and appendices are unlimited, and reviewers need not read appendices. Euro S&P 2027 rules were not published when this was checked."

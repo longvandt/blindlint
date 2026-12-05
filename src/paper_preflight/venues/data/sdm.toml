@@ -1,7 +1,9 @@
 name = "SDM"
 full_name = "SIAM International Conference on Data Mining"
 fields = ["data-mining"]
+rules_year = "2026"
 review = "double-blind"
-max_pages = 9
-source = "https://www.siam.org/conferences-events/"
-notes = "Unverified: taken from earlier calls (9 pages excluding references). Check the current call."
+max_pages = 8
+source = "https://groups.google.com/g/ml-news/c/K0gI_9aldQg"
+checked = "2026-12-05"
+notes = "8 pages of text and figures on US Letter paper, LaTeX2e in the SIAM format; references and appendices are unlimited and may not be reviewed. Triple-blind. Source is the official 2026 call as posted by the program chairs; siam.org blocks automated reads."

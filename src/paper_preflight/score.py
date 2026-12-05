@@ -30,7 +30,7 @@ READY, ALMOST = 90, 75
 
 MODULE_LABELS = {
     "anonymity": "Anonymity",
-    "pages": "Page limit and required sections",
+    "pages": "Page and word limits, required sections",
     "numbers": "Numbers match your results",
     "notation": "Math notation",
     "citations": "Citations",
@@ -178,7 +178,7 @@ def coverage(
         elif not any(kind in r.kinds for r in rules):
             note = "Needs the LaTeX source (.tex or .zip)." if kind == "pdf" else "Needs the PDF."
         elif module == "pages" and venue is None:
-            status, note = "not-checked", "No venue picked, so there was no page limit to check against."
+            status, note = "not-checked", "No venue picked, so there was no page or word limit to check against."
         elif module == "self-citation" and not identity:
             status, note = "not-checked", "Add your names (--identity, or the names field in the web UI) to count self-citations."
         elif module == "anonymity" and not identity:

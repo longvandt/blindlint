@@ -216,6 +216,8 @@ def venues_markdown(venues: list[Venue]) -> str:
         for v in sorted(by_field[field], key=lambda v: v.name.lower()):
             limit = v.label[len(v.name) + 2 : -1]
             checked = f"[{v.checked}]({v.source})" if v.verified else f"[unverified]({v.source})"
+            if v.archive:
+                checked += f" ([archived copy]({v.archive}))"
             aliases = ", ".join(f"`{a}`" for a in v.aliases)
             out.append(f"| `{v.key}` | {v.full_name} | {limit} | {v.review} | {checked} | {aliases} |")
     return "\n".join(out)
@@ -223,6 +225,8 @@ def venues_markdown(venues: list[Venue]) -> str:
 
 def _venue_block(v: Venue) -> str:
     status = f"checked {v.checked}" if v.verified else "UNVERIFIED, check the official call"
+    if v.archive:
+        status += " from an archived copy"
     aliases = f"  also: {', '.join(v.aliases)}" if v.aliases else ""
     lines = [
         f"{v.key:<16} {v.label}  [{v.review}; {status}]{aliases}",

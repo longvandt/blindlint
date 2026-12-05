@@ -1,0 +1,12 @@
+name = "SC"
+full_name = "International Conference for High Performance Computing, Networking, Storage and Analysis (Supercomputing)"
+fields = ["systems"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 10
+appendix_counts = true
+exempt_headings = ["Artifact Description", "Artifact Evaluation", "Paper Checklist"]
+aliases = ["supercomputing"]
+source = "https://sc26.supercomputing.org/program/papers/"
+checked = "2026-12-05"
+notes = "10 two-column pages in the IEEE template, bibliography excluded. The paper checklist and the artifact description (AD) and evaluation (AE) appendices do not count."

@@ -1,0 +1,10 @@
+name = "ACSAC"
+full_name = "Annual Computer Security Applications Conference"
+fields = ["security"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 11
+max_total_pages = 16
+source = "https://www.acsac.org/2026/submissions/papers/"
+checked = "2026-12-05"
+notes = "11 double-column pages, excluding well-marked references and appendices (appendices at most 5 pages); the whole PDF at most 16 pages."

@@ -1,0 +1,11 @@
+name = "KR"
+full_name = "International Conference on Principles of Knowledge Representation and Reasoning"
+fields = ["ai"]
+rules_year = "2026"
+review = "double-blind"
+max_pages = 9
+appendix_counts = true
+exempt_headings = ["Acknowledgments", "Acknowledgements"]
+source = "https://kr.org/KR2026/call_main_track.html"
+checked = "2026-12-05"
+notes = "Regular papers: 9 pages including abstract, figures and appendices; references and acknowledgements do not count. Extra material goes in a separate file."

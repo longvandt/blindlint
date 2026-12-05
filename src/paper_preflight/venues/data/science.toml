@@ -1,0 +1,12 @@
+name = "Science"
+full_name = "Science (Research Articles)"
+kind = "journal"
+fields = ["science"]
+review = "single-blind"
+max_words = 3000
+max_abstract_words = 125
+exempt_headings = ["References and Notes", "Materials and Methods"]
+source = "https://www.science.org/content/page/science-information-authors"
+archive = "https://web.archive.org/web/20250808075821/https://www.science.org/content/page/science-information-authors"
+checked = "2026-12-05"
+notes = "Checked from archived copies (August 2025); science.org blocks automated reads. Research Articles: at most 3,000 words of main text, plus abstract, 3 to 5 display items and about 50 references (the extended online format allows up to 6,000 words). Abstract at most 125 words (instructions-preparing-initial-manuscript, archived 2025-08-10)."
