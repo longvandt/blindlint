@@ -44,5 +44,5 @@ def test_guide_explains_every_step():
         assert steps == ["paper", "venue", "you", "results", "online"]
         for step in steps:
             assert re.search(rf"\b{step}: \{{step: \d", page), f"no help text for step {step}"
-            assert f'data-for="{step}"' in page and f'data-why="{step}"' in page
-        assert 'id="guide"' in page and "{{" not in page
+            assert f'data-help="{step}"' in page
+        assert 'id="guide"' in page and 'id="drawer"' in page and "{{" not in page
