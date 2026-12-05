@@ -108,11 +108,10 @@ the optional online reference check sends only your reference list ([details](#y
 ## Install
 
 ```bash
-pip install git+https://github.com/longvandt/paper-preflight@v0.1.0
+pip install git+https://github.com/longvandt/paper-preflight
 ```
 
-Python 3.10 or newer. Drop `@v0.1.0` to get the latest code from `main`. What changed in each release:
-[CHANGELOG.md](CHANGELOG.md).
+Python 3.10 or newer.
 
 ## Use
 
@@ -547,7 +546,7 @@ to `main`.
 Check the PDF your LaTeX build produces on every push, with findings shown as annotations:
 
 ```yaml
-- uses: longvandt/paper-preflight@v0.1.0
+- uses: longvandt/paper-preflight@main
   with:
     paths: build/paper.pdf
     venue: neurips
