@@ -5,6 +5,14 @@ version (0.2, 0.3) may change rule codes, options or the config file.
 
 ## [Unreleased]
 
+### Added
+
+- `blindlint mcp`: an MCP server over stdio with five tools (`check_paper`, `check_latex`, `find_venue`,
+  `list_rules`, `notation_table`), so Claude, Codex, Gemini CLI, Cursor and VS Code can run the checks. No new
+  dependencies.
+- A Claude Code plugin (`/plugin marketplace add longvandt/blindlint`) with the MCP server and a `check-paper` skill,
+  and a Gemini CLI extension (`gemini-extension.json`). Setup for each client: [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md#ai-assistants-mcp).
+
 ## [0.1.0] - 2026-12-06
 
 First release. 42 rules, 187 venues, a command line tool, a web page that runs in your browser, and plugins for the

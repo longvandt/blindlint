@@ -106,6 +106,7 @@ blindlint never touches the network unless you ask it to.
 | "The web page uploads my PDF." | It doesn't. The [web page](https://longvandt.github.io/blindlint/) is static files on GitHub Pages running the same Python package in your tab with [Pyodide](https://pyodide.org). Your file stays in the tab's memory; your browser's Network tab shows no request carrying it. |
 | "The tool phones home." | No server, account, analytics, telemetry or cookies. The page downloads only itself and the Pyodide runtime (jsDelivr CDN). |
 | "The local app sends my file somewhere." | `blindlint ui` listens only on `127.0.0.1` and keeps the file in a temporary file for one check, then deletes it. The command line reads your files in place. |
+| "The MCP server sends my paper to the AI." | `blindlint mcp` runs on your computer and returns only the report (findings with short snippets) to the assistant that asked for it. What that assistant does with the report, and whether it reads the paper itself, is up to the assistant and your settings in it. |
 | "It needs the internet." | Without `--online`, every check works offline (after `pip install`, or once the web page has loaded). The only exception is a link you give it on purpose, such as a Git repository or a PDF URL. |
 | "What about the reference checks?" | **Off by default.** With `--online` (or "Check my references online" in step 5 of the web page), only your **reference list** (authors, title, year, venue, DOIs, arXiv IDs) is sent to Crossref, DBLP, Semantic Scholar, OpenAlex and arXiv, with a user agent naming only this tool. Never the abstract, body, figures or your names. Answers are cached on your disk for a month. An e-mail is added only if you set `contact` in `blindlint.toml`. |
 | "It remembers my name." | Names typed in the web page stay in your browser's local storage so you don't retype them. They are used only on your device and never sent, not even with `--online`. |
@@ -147,17 +148,20 @@ blindlint check paper.pdf --venue iclr --format markdown --for-ai   # the full r
 blindlint check paper/ --online            # also look every cited reference up (ghost citations)
 blindlint check refs.bib --online          # or just a .bib file
 blindlint check refs.txt --online          # or a reference list pasted as plain text
+blindlint mcp                              # an MCP server for Claude, Codex, Gemini CLI, Cursor, VS Code
 blindlint notation paper/                  # the notation table: every symbol, its meaning, where it is defined
 blindlint venues robotics                  # search the built-in venues (name, alias, full name or field)
 blindlint rules                            # every check, with its ID
 ```
 
-### In Overleaf, VS Code and Git hooks
+### In Overleaf, VS Code, Git hooks and AI assistants
 
 - **Overleaf**: a bookmarklet checks the open project in one click, on any plan; Git-enabled projects also work
   as `blindlint check https://www.overleaf.com/project/<id>`.
 - **VS Code**: an extension shows findings as you save, on the line they are about.
 - **pre-commit**: a hook stops commits that would leak your name or break the page limit.
+- **AI assistants**: an MCP server and a Claude Code plugin let Claude, Codex, Gemini CLI, Cursor or Copilot run the
+  checks on your paper and help fix what they find.
 
 Setup for each: [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md).
 

@@ -1,7 +1,7 @@
 # Using blindlint where you write
 
 blindlint is one command, `blindlint check`. This page shows how to run it from the places where papers get
-written: Overleaf, VS Code, a Git pre-commit hook, and GitHub. Every route runs the same checks and reads the same
+written: Overleaf, VS Code, a Git pre-commit hook, GitHub, and AI assistants. Every route runs the same checks and reads the same
 `blindlint.toml`, so set the venue and your names once:
 
 ```toml
@@ -118,3 +118,79 @@ and `git commit --no-verify` skips the check once.
 
 See [GitHub Action](../README.md#github-action) in the README: the action annotates each finding on the line of the pull
 request it is about.
+
+## AI assistants (MCP)
+
+`blindlint mcp` runs blindlint as an [MCP](https://modelcontextprotocol.io) server, so an AI assistant can check
+your paper while you work on it and then help you fix what it finds. It speaks MCP over stdio and needs no extra
+packages. The server runs on your computer and reads the paper from disk, like `blindlint check`; the paper is not
+uploaded anywhere. With `online=true` it sends reference titles to the lookup services, as `--online` does.
+
+It gives the assistant five tools: `check_paper` (a file, folder, `.zip`, Git or Overleaf link), `check_latex`
+(LaTeX pasted in the chat), `find_venue`, `list_rules` and `notation_table`.
+
+Every setup below starts the server with [uv](https://docs.astral.sh/uv/)'s `uvx blindlint mcp`, which fetches
+blindlint on first use. If you installed it with `pip install blindlint`, use `blindlint` as the command and `mcp`
+as the only argument instead.
+
+### Claude Code
+
+Install the plugin. It adds the MCP server and a `/blindlint:check-paper` skill that asks for the venue and your
+names, runs the check and walks you through the fixes:
+
+```
+/plugin marketplace add longvandt/blindlint
+/plugin install blindlint@blindlint
+```
+
+Or add only the server: `claude mcp add blindlint -- uvx blindlint mcp`.
+
+### Claude Desktop, Cursor, Windsurf and other `mcpServers` clients
+
+Add this to the client's MCP config (Claude Desktop: **Settings > Developer > Edit Config**; Cursor:
+`~/.cursor/mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "blindlint": { "command": "uvx", "args": ["blindlint", "mcp"] }
+  }
+}
+```
+
+### VS Code (GitHub Copilot agent mode)
+
+`.vscode/mcp.json` in your paper's folder:
+
+```json
+{
+  "servers": {
+    "blindlint": { "type": "stdio", "command": "uvx", "args": ["blindlint", "mcp"] }
+  }
+}
+```
+
+### OpenAI Codex CLI
+
+```bash
+codex mcp add blindlint -- uvx blindlint mcp
+```
+
+Reference lookups (`online=true`) can take longer than Codex's default 60-second tool timeout; raise it in
+`~/.codex/config.toml` with `tool_timeout_sec = 300` under `[mcp_servers.blindlint]`.
+
+### Gemini CLI
+
+```bash
+gemini extensions install https://github.com/longvandt/blindlint
+```
+
+The extension adds the MCP server and the same instructions as the Claude Code skill. Or add only the server:
+`gemini mcp add blindlint uvx blindlint mcp`.
+
+### ChatGPT, Gemini and Grok on the web
+
+Their web apps only connect to MCP servers on the internet. blindlint does not run one, because that would mean
+uploading unpublished papers to a server. Use the [web page](https://longvandt.github.io/blindlint/), which checks
+the paper inside your browser, or run `blindlint check paper.pdf --format markdown --for-ai` and paste the report
+into the chat: it starts with a request asking the assistant to explain and fix each finding.

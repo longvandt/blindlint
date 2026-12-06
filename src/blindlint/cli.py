@@ -1,4 +1,4 @@
-"""Command-line interface: `blindlint check`, `blindlint notation`, `blindlint rules`, `blindlint venues`."""
+"""Command-line interface: `blindlint check`, `blindlint notation`, `blindlint rules`, `blindlint venues`, `blindlint mcp`."""
 
 from __future__ import annotations
 
@@ -112,6 +112,9 @@ def build_parser() -> argparse.ArgumentParser:
     k.add_argument("--grep", help="only keys containing this text")
     nsub.add_parser("latex", help="print the two LaTeX lines that define \\pfnum and \\pfresults")
 
+    sub.add_parser(
+        "mcp", help="run an MCP server on stdin/stdout so AI assistants (Claude, Codex, Gemini CLI, Cursor) can run the checks"
+    )
     sub.add_parser("rules", help="list all rules")
     v = sub.add_parser("venues", help="list or search built-in venues and where their numbers come from")
     v.add_argument("query", nargs="?", help="search by name, alias, full name or field, e.g. `neurips`, `robotics`")
@@ -144,6 +147,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.command == "notation":
         return run_notation(args)
+    if args.command == "mcp":
+        from .mcp_server import serve
+
+        return serve()
     if args.command == "rules":
         for r in all_rules():
             print(f"{r.id}  {r.severity.value:<7} {r.module:<10} {r.name}\n        {r.description}")

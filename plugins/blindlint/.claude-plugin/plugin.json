@@ -1,0 +1,19 @@
+{
+  "name": "blindlint",
+  "description": "Check a paper before double-blind submission: author leaks, venue page and word limits, numbers vs result files, references that exist",
+  "author": {
+    "name": "Long Van",
+    "url": "https://github.com/longvandt"
+  },
+  "homepage": "https://github.com/longvandt/blindlint",
+  "repository": "https://github.com/longvandt/blindlint",
+  "license": "MIT",
+  "keywords": [
+    "latex",
+    "pdf",
+    "double-blind",
+    "peer review",
+    "academic",
+    "paper"
+  ]
+}
