@@ -4,157 +4,10 @@
  "run": "2026-12-06",
  "flags": [
   {
-   "paper": "2405.11718v2",
-   "where": "@article{garcia2015comprehensive}",
-   "rule": "CITE003",
-   "message": "“A comprehensive survey on safe reinforcement learning” (García et al., 2015, DBLP) exists, but Garcıa, Javier is not among its authors (Javier García, Fernando Fernández)",
-   "snippet": "Garcıa and Fernández (2015): A comprehensive survey on safe reinforcement learning"
-  },
-  {
-   "paper": "2405.11718v2",
-   "where": "@article{lesort2018state}",
-   "rule": "CITE003",
-   "message": "“State representation learning for control: An overview” (Lesort et al., 2018, Crossref) exists, but D\\'ıaz-Rodr\\'ıguez, Natalia is not among its authors (Timothée Lesort, Natalia Díaz-Rodríguez, Jean-Frano̧is Goudou, David Filliat)",
-   "snippet": "Lesort et al. (2018): State representation learning for control: An overview"
-  },
-  {
-   "paper": "2405.11718v2",
-   "where": "@article{ray2019benchmarking}",
-   "rule": "CITE003",
-   "message": "“Benchmarking Safe Exploration in Deep Reinforcement Learning” (Achiam et al., 2019, Semantic Scholar) exists, but Ray, Alex is not among its authors (Josh Achiam, Dario Amodei)",
-   "snippet": "Ray et al. (2019): Benchmarking safe exploration in deep reinforcement learning"
-  },
-  {
-   "paper": "2405.11718v2",
-   "where": "@book{altman1999constrained}",
-   "rule": "CITE004",
-   "message": "Year 1999 differs from every version found (2021): “Constrained Markov Decision Processes: Stochastic Modeling” (Altman, 2021, OpenAlex)",
-   "snippet": "Altman (1999): Constrained Markov decision processes: stochastic modeling"
-  },
-  {
-   "paper": "2407.00529v1",
-   "where": "@article{radford2018improving}",
-   "rule": "CITE003",
-   "message": "“Improving Language Understanding by Generative Pre-Training” (Radford et al., 2018, Semantic Scholar) exists, but Salimans, Tim, Sutskever, Ilya are not among its authors (A. Radford, Karthik Narasimhan)",
-   "snippet": "Radford et al. (2018): Improving language understanding by generative pre-training"
-  },
-  {
-   "paper": "2407.00529v1",
-   "where": "@article{hernan2004structural}",
-   "rule": "CITE003",
-   "message": "“A Structural Approach to Selection Bias” (Hernán et al., 2004, Crossref) exists, but Hernández-D\\'ıaz, Sonia is not among its authors (Miguel A. Hernán, Sonia Hernández-Díaz, James M. Robins)",
-   "snippet": "Hernán et al. (2004): A structural approach to selection bias"
-  },
-  {
-   "paper": "2407.00529v1",
-   "where": "@article{chen2024modeling}",
-   "rule": "CITE001",
-   "message": "ArXiv:2401.06925 is a different paper: it is “Foundations of Structural Causal Models with Latent Selection” (Chen et al., 2024, arXiv)",
-   "snippet": "Chen et al. (2024): Modeling Latent Selection with Structural Causal Models"
-  },
-  {
-   "paper": "2407.00529v1",
-   "where": "@book{o1999speech}",
-   "rule": "CITE003",
-   "message": "“Speech Communications Human And Machine” (Eberhart, 2016, Semantic Scholar) exists, but none of its authors (M. Eberhart) are in this reference",
-   "snippet": "O'Shaughnessy and Douglas (1999): Speech Communications: Human and Machine"
-  },
-  {
-   "paper": "2407.00529v1",
-   "where": "@article{pearl2000models}",
-   "rule": "CITE002",
-   "message": "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv; closest title is “Causality : Models , Reasoning , and Inference” (Semantic Scholar)",
-   "snippet": "Pearl (2000): Models, reasoning and inference"
-  },
-  {
-   "paper": "2407.07829v3",
-   "where": "@inproceedings{eastwood2023selfsupervised}",
-   "rule": "CITE012",
-   "message": "Cited as published in Causal Representation Learning Workshop at NeurIPS 2023, but only a preprint was found: “Self-Supervised Disentanglement by Leveraging Structure in Data Augmentations” (Eastwood et al., 2023, DBLP)",
-   "snippet": "Eastwood et al. (2023): Self-Supervised Disentanglement by Leveraging Structure in Data Augmentations"
-  },
-  {
-   "paper": "2407.07829v3",
-   "where": "@article{birkhoff}",
-   "rule": "CITE002",
-   "message": "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv",
-   "snippet": "Birkhoff: Tres observaciones sobre el algebra lineal"
-  },
-  {
-   "paper": "2407.07829v3",
-   "where": "@inproceedings{kantorovich1942transfer}",
-   "rule": "CITE002",
-   "message": "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv",
-   "snippet": "Kantorovich: On the transfer of masses (in Russian)"
-  },
-  {
-   "paper": "2407.07829v3",
-   "where": "@article{Monge1781}",
-   "rule": "CITE011",
-   "message": "No paper has this exact title; the closest, by the same authors, is “Mémoire sur la théorie des déblais et des remblais, par M. Monge.” (2023, OpenAlex)",
-   "snippet": "Monge: Mémoire sur la théorie des déblais et des remblais"
-  },
-  {
-   "paper": "2407.07829v3",
-   "where": "@misc{sejourne2023the-unbalanced-gromov}",
-   "rule": "CITE004",
-   "message": "Year 2023 differs from every version found (2020, 2021): “The Unbalanced Gromov Wasserstein Distance: Conic Formulation and Relaxation” (Séjourné et al., 2020, arXiv)",
-   "snippet": "Séjourné et al. (2023): The Unbalanced Gromov Wasserstein Distance: Conic Formulation and Relaxation"
-  },
-  {
-   "paper": "2407.07829v3",
-   "where": "@inproceedings{Kingma2014}",
-   "rule": "CITE001",
-   "message": "ArXiv:http://arxiv.org/abs/1312.6114 does not exist",
-   "snippet": "Kingma and Welling (2014): Auto-Encoding Variational Bayes"
-  },
-  {
-   "paper": "2407.07829v3",
-   "where": "@inproceedings{pmlr-v119-locatello20a}",
-   "rule": "CITE003",
-   "message": "“Weakly-Supervised Disentanglement Without Compromises” (Poole et al., 2020, DBLP) exists, but Raetsch, Gunnar is not among its authors (Ben Poole, Gunnar Rätsch, Bernhard Schölkopf, Olivier Bachem, Michael Tschannen, Francesco Locatello)",
-   "snippet": "Locatello et al. (2020): Weakly-Supervised Disentanglement Without Compromises"
-  },
-  {
-   "paper": "2407.07829v3",
-   "where": "@inproceedings{pmlr-v97-locatello19a}",
-   "rule": "CITE003",
-   "message": "“Challenging Common Assumptions in the Unsupervised Learning of Disentangled Representations” (Bachem et al., 2019, DBLP) exists, but Raetsch, Gunnar is not among its authors (Olivier Bachem, Bernhard Schölkopf, Sylvain Gelly, Gunnar Rätsch, Mario Lucic, Stefan Bauer …)",
-   "snippet": "Locatello et al. (2019): Challenging Common Assumptions in the Unsupervised Learning of Disentangled Representations"
-  },
-  {
-   "paper": "2407.07829v3",
-   "where": "@article{burgess2018annealedvae}",
-   "rule": "CITE011",
-   "message": "No paper has this exact title; the closest, by the same authors, is “Understanding disentangling in $β$-VAE” (Burgess et al., 2018, arXiv)",
-   "snippet": "Burgess et al. (2018): Understanding disentangling in Beta-VAE"
-  },
-  {
-   "paper": "2410.03016v2",
-   "where": "@article{williams1992n}",
-   "rule": "CITE011",
-   "message": "No paper has this exact title; the closest, by the same authors, is “The <i>n</i>th Power of a 2 × 2 Matrix” (Williams, 1992, Crossref)",
-   "snippet": "Williams (1992): The n th power of a 2 2 matrix"
-  },
-  {
-   "paper": "2410.03016v2",
-   "where": "@article{levine2024multistep}",
-   "rule": "CITE012",
-   "message": "Cited as published in Reinforcement Learning Journal, but only a preprint was found: “Multistep Inverse Is Not All You Need” (Levine et al., 2024, DBLP)",
-   "snippet": "Levine et al. (2024): Multistep Inverse Is Not All You Need"
-  },
-  {
-   "paper": "2410.03016v2",
-   "where": "@article{xu2024posterior}",
-   "rule": "CITE012",
-   "message": "Cited as published in Reinforcement Learning Journal, but only a preprint was found: “Posterior Sampling for Continuing Environments” (Xu et al., 2024, DBLP)",
-   "snippet": "Xu et al. (2024): Posterior Sampling for Continuing Environments"
-  },
-  {
    "paper": "2410.03016v2",
    "where": "@inproceedings{kooi2023interpretable}",
    "rule": "CITE002",
-   "message": "Reference not found in Crossref, DBLP, OpenAlex, arXiv; closest title is “Disentangled (Un)Controllable Features” (Kooi et al., 2023, Crossref) (Semantic Scholar could not be reached)",
+   "message": "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv; closest title is “Disentangled (Un)Controllable Features” (Kooi et al., 2023, Crossref)",
    "snippet": "Kooi et al. (2023): Interpretable (Un)Controllable Features in MDP's"
   },
   {
@@ -186,25 +39,11 @@
    "snippet": "AI@Meta (2024): Llama 3 Model Card"
   },
   {
-   "paper": "2410.04070v7",
-   "where": "@article{ji2024aligner}",
-   "rule": "CITE001",
-   "message": "ArXiv:2402.02416 is a different paper: it is “Aligner: Efficient Alignment by Learning to Correct” (Ji et al., 2024, arXiv)",
-   "snippet": "Ji et al. (2024): Aligner: Achieving efficient alignment through weak-to-strong correction"
-  },
-  {
    "paper": "2410.15430v2",
    "where": "@article{soomro2012dataset}",
    "rule": "CITE011",
    "message": "No paper has this exact title; the closest, by the same authors, is “UCF101: A Dataset of 101 Human Actions Classes From Videos in The Wild” (Soomro et al., 2012, Semantic Scholar)",
    "snippet": "Soomro et al. (2012): A Dataset of 101 Human Action Classes from Videos in the Wild"
-  },
-  {
-   "paper": "2410.21042v1",
-   "where": "@article{Nitesh2002SMOTE}",
-   "rule": "CITE012",
-   "message": "Cited as published in JAIR, but only a preprint was found: “SMOTE: Synthetic Minority Over-sampling Technique” (Chawla et al., 2002, Crossref)",
-   "snippet": "Chawla et al. (2002): SMOTE: Synthetic Minority Over-sampling Technique"
   },
   {
    "paper": "2410.21042v1",
@@ -214,32 +53,11 @@
    "snippet": "Wang et al. (2019): Dynamic curriculum learning for imbalanced data classification"
   },
   {
-   "paper": "2410.21042v1",
-   "where": "@article{krizhevsky2009learning}",
-   "rule": "CITE003",
-   "message": "“Learning Multiple Layers of Features from Tiny Images” (Krizhevsky, 2009, OpenAlex) exists, but Hinton, Geoffrey is not among its authors (Alex Krizhevsky)",
-   "snippet": "Krizhevsky and Hinton (2009): Learning multiple layers of features from tiny images"
-  },
-  {
-   "paper": "2411.00394v1",
-   "where": "@book{latex2e}",
-   "rule": "CITE004",
-   "message": "Year 1994 differs from every version found (1985, 1986): “Latex : A Document Preparation System” (Lamport, 1985, Semantic Scholar)",
-   "snippet": "Lamport (1994): : a Document Preparation System"
-  },
-  {
    "paper": "2502.01084v2",
    "where": "@article{vaswani2017attention}",
    "rule": "CITE010",
    "message": "Lists 1 of the 8 authors of “Attention is All you Need” (Shazeer et al., 2017, DBLP), without “et al.”",
    "snippet": "Vaswani (2017): Attention is all you need"
-  },
-  {
-   "paper": "2502.01084v2",
-   "where": "@article{valle}",
-   "rule": "CITE011",
-   "message": "No paper has this exact title; the closest, by the same authors, is “Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers” (Chen et al., 2025, Crossref)",
-   "snippet": "Wang et al.: Neural Codec Language Models Are Zero-Shot Text to Speech Synthesizers, 2023"
   }
  ]
 }

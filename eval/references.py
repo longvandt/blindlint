@@ -100,7 +100,7 @@ def _gptzero_rows() -> list[dict]:
                     "id": f"{name}:{n}",
                     "text": " ".join(cols["example of verified hallucination"].split()),
                     "label": "HALLUCINATED",
-                    "kind": " ".join(cols["comment"].split()),
+                    "kind": name,  # GPTZero's comments are not copied into the committed results
                 })  # fmt: skip
     return rows
 
@@ -218,7 +218,8 @@ def run(args: argparse.Namespace) -> None:
         out.append({
             "id": row["id"], "label": row["label"], "kind": row["kind"], "status": r.status,
             "flagged": any(f.severity.value in FLAG for f in fs),
-            "findings": [[f.rule_id, f.severity.value, f.message] for f in fs],
+            "findings": [[f.rule_id, f.severity.value] for f in fs] if args.set == "gptzero"
+            else [[f.rule_id, f.severity.value, f.message] for f in fs],
             "failed": r.failed,
         })  # fmt: skip
     RUNS.mkdir(exist_ok=True)

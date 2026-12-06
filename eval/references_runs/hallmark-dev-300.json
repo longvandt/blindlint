@@ -4,7 +4,7 @@
  "seed": 0,
  "version": "0.1.0",
  "run": "2026-12-06",
- "seconds": 108,
+ "seconds": 63,
  "entries": [
   {
    "id": "c74be625b875",
@@ -310,16 +310,18 @@
    "id": "1c484516bb04",
    "label": "HALLUCINATED",
    "kind": "chimeric_title",
-   "status": "wrong_id",
+   "status": "title",
    "flagged": true,
    "findings": [
     [
-     "CITE001",
-     "error",
-     "ArXiv:2602.12132 is a different paper: it is “A Rule-based Computational Model for Gaidhlig Morphology” (Barclay, 2026, arXiv)"
+     "CITE011",
+     "warning",
+     "No paper has this exact title; the closest, by the same authors, is “A Rule-based Computational Model for Gaidhlig Morphology” (Barclay, 2026, arXiv)"
     ]
    ],
-   "failed": []
+   "failed": [
+    "Semantic Scholar"
+   ]
   },
   {
    "id": "c71d28d36945",
@@ -1105,9 +1107,15 @@
    "id": "ba41340acea8",
    "label": "HALLUCINATED",
    "kind": "nonexistent_venue",
-   "status": "verified",
-   "flagged": false,
-   "findings": [],
+   "status": "venue",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as International Conference on Multimodal Integration, but the paper was published in ICML; International Conference on Machine Learning: “Explanations for Monotonic Classifiers” (Marques-Silva et al., 2021, DBLP)"
+    ]
+   ],
    "failed": []
   },
   {
@@ -1123,27 +1131,45 @@
    "id": "b0a2f8946b95",
    "label": "HALLUCINATED",
    "kind": "nonexistent_venue",
-   "status": "verified",
-   "flagged": false,
-   "findings": [],
+   "status": "venue",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as Annual Workshop on AI Safety and Alignment, but the paper was published in 2023 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR); CVPR; Computer Vision and Pattern Recognition; IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings: “ACSeg: Adaptive Conceptualization for Unsupervised Semantic Segmentation” (Li et al., 2023, Crossref)"
+    ]
+   ],
    "failed": []
   },
   {
    "id": "caf6dd3ec4f8",
    "label": "HALLUCINATED",
    "kind": "nonexistent_venue",
-   "status": "verified",
-   "flagged": false,
-   "findings": [],
+   "status": "venue",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as Pacific Rim Symposium on Neural Information Systems, but the paper was published in ICLR; International Conference on Learning Representations: “On Graph Neural Networks versus Graph-Augmented MLPs” (Chen et al., 2021, DBLP)"
+    ]
+   ],
    "failed": []
   },
   {
    "id": "e1a8169dfd6c",
    "label": "HALLUCINATED",
    "kind": "nonexistent_venue",
-   "status": "verified",
-   "flagged": false,
-   "findings": [],
+   "status": "venue",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as Workshop on Scientific Machine Learning, but the paper was published in Advances in Neural Information Processing Systems 36; NeurIPS; Neural Information Processing Systems; neural information processing systems: “Rewrite Caption Semantics: Bridging Semantic Gaps for Language-Supervised Semantic Segmentation” (Xing et al., 2023, Crossref)"
+    ]
+   ],
    "failed": []
   },
   {
@@ -1168,18 +1194,30 @@
    "id": "f3af4d73da3a",
    "label": "HALLUCINATED",
    "kind": "nonexistent_venue",
-   "status": "verified",
-   "flagged": false,
-   "findings": [],
+   "status": "venue",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as Conference on Attention Mechanisms and Transformers, but the paper was published in 2023 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR); 2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR); CVPR; Computer Vision and Pattern Recognition; IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings: “Instance-Aware Domain Generalization for Face Anti-Spoofing” (Zhou et al., 2023, Crossref)"
+    ]
+   ],
    "failed": []
   },
   {
    "id": "f1c9fe34732c",
    "label": "HALLUCINATED",
    "kind": "nonexistent_venue",
-   "status": "verified",
-   "flagged": false,
-   "findings": [],
+   "status": "venue",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as Conference on Bio-Inspired Computing and AI, but the paper was published in ICLR; International Conference on Learning Representations: “GreaseLM: Graph REASoning Enhanced Language Models” (Zhang et al., 2022, DBLP)"
+    ]
+   ],
    "failed": []
   },
   {
@@ -1234,9 +1272,7 @@
      "Lists 3 of the 4 authors of “Domain Adversarial Training: A Game Perspective” (Acuna et al., 2022, DBLP), without “et al.”"
     ]
    ],
-   "failed": [
-    "Semantic Scholar"
-   ]
+   "failed": []
   },
   {
    "id": "f60287fa0074",
@@ -1752,13 +1788,13 @@
    "id": "f931c45e0af4",
    "label": "HALLUCINATED",
    "kind": "plausible_fabrication",
-   "status": "not_found",
+   "status": "authors",
    "flagged": true,
    "findings": [
     [
-     "CITE002",
+     "CITE003",
      "warning",
-     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+     "“ONLINE ENSEMBLES FOR DEEP REINFORCEMENT LEARNING IN CONTINUOUS ACTION SPACES” (OLIVEIRA, Crossref) exists, but none of its authors (RENATA GARCIA OLIVEIRA) are in this reference"
     ]
    ],
    "failed": []
@@ -3486,12 +3522,10 @@
     [
      "CITE012",
      "warning",
-     "Cited as CVPR, but the paper was published in AAAI; Proceedings of the AAAI Conference on Artificial Intelligence: “Rich Event Modeling for Script Event Prediction” (Bai et al., 2023, Crossref)"
+     "Cited as CVPR, but the paper was published in AAAI; AAAI Conference on Artificial Intelligence; Proceedings of the AAAI Conference on Artificial Intelligence: “Rich Event Modeling for Script Event Prediction” (Bai et al., 2023, Crossref)"
     ]
    ],
-   "failed": [
-    "Semantic Scholar"
-   ]
+   "failed": []
   },
   {
    "id": "d168da0ecb71",

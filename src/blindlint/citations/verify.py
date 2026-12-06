@@ -66,7 +66,10 @@ def lookup(ref: Reference, settings: Settings) -> Lookup:
 
     def result(status: str, match: Match | None = None, detail: str = "", weak: bool = False) -> Result:
         failed_only = [f for f in failed if f not in reached]
-        return Result(ref, status, match, detail, reached, failed_only, weak or (old_or_book and status != VERIFIED))
+        weak = weak or (old_or_book and status != VERIFIED)
+        # workshop papers are often only on OpenReview or a workshop page, which no database indexes
+        weak = weak or (status == NOT_FOUND and venue_key(ref.venue) == "workshop")
+        return Result(ref, status, match, detail, reached, failed_only, weak)
 
     structured = ref.kind not in ("pdf", "bibitem")  # title and venue fields, not guessed from formatted text
     cited_venue = venue_key(ref.venue) if structured else None
