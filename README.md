@@ -44,15 +44,15 @@ and, with `--identity`, your names and affiliations anywhere in the paper (ANON0
 
 On 59 papers accepted at ICLR 2025, NeurIPS 2024 and ICML 2024, rebuilt in review mode ([details](#accuracy)):
 ANON008 found the author block on all 59 camera-ready PDFs with no false alarm on the 59 anonymous builds; 113/113
-ANON002 and 34/42 ANON003 findings (81%) were correct. ANON004 to ANON007 are not measured yet, and nothing is
-measured on real submissions yet ([`eval/openreview_scan.py`](eval/openreview_scan.py) is the script for that).
+ANON002 and 34/42 ANON003 findings (81%) were correct. ANON004 to ANON007, and real submissions, are not measured
+yet.
 
 ### 2. Venue rules with a source
 
 187 venues, each a small data file: page or word limit, what does not count (references, appendix, limitations),
 required sections, review type, a link to the official call and the date it was checked ([list](docs/VENUES.md)).
-182 were checked against the official call (14 through an archived copy, because the page blocks automated
-access); the 5 generic workshop entries are unverified and say so in every output. The web page links the call
+182 were checked against the official call on 2026-12-04 and 2026-12-05 (14 through an archived copy, because
+the page blocks automated access); the 5 generic workshop entries are unverified and say so in every output. The web page links the call
 next to the venue you pick; `blindlint venues iclr` prints it.
 
 The end of the main text was found on 59/59 camera-ready PDFs and 58/59 review-mode builds. Total page caps,
@@ -76,6 +76,7 @@ CITE011, CITE012), dead links (CITE013), and retracted papers (CITE006, CITE007)
 ([details](#reference-checks)): 143 of GPTZero's 151 invented references (94.7%); on HALLMARK's test split 94.0%
 of invented entries flagged and 3.5% of correct ones; on Badalova & Mayr's 104 hand-checked references, precision
 86.1% and recall 93.9%, the fewest false flags among the tools compared there ([table](#next-to-other-tools)).
+How each reference is checked: [Checking references](#checking-references).
 
 It checks procedure, not science: it never judges your ideas, figures or experiments. Notation, related work,
 self-citation and the readiness score are under [More checks](#more-checks); most of them are experimental.
@@ -106,7 +107,7 @@ blindlint never touches the network unless you ask it to.
 | "The tool phones home." | No server, account, analytics, telemetry or cookies. The page downloads only itself and the Pyodide runtime (jsDelivr CDN). |
 | "The local app sends my file somewhere." | `blindlint ui` listens only on `127.0.0.1` and keeps the file in a temporary file for one check, then deletes it. The command line reads your files in place. |
 | "It needs the internet." | Without `--online`, every check works offline (after `pip install`, or once the web page has loaded). The only exception is a link you give it on purpose, such as a Git repository or a PDF URL. |
-| "What about the reference checks?" | **Off by default.** With `--online` (or "Check my references online" in step 5 of the web page), only your **reference list** (authors, title, year, venue, DOIs, arXiv IDs) is sent to Crossref, DBLP, Semantic Scholar, OpenAlex and arXiv. Never the abstract, body, figures or your names. Answers are cached on your disk for a month. An e-mail is added only if you set `contact` in `blindlint.toml`. |
+| "What about the reference checks?" | **Off by default.** With `--online` (or "Check my references online" in step 5 of the web page), only your **reference list** (authors, title, year, venue, DOIs, arXiv IDs) is sent to Crossref, DBLP, Semantic Scholar, OpenAlex and arXiv, with a user agent naming only this tool. Never the abstract, body, figures or your names. Answers are cached on your disk for a month. An e-mail is added only if you set `contact` in `blindlint.toml`. |
 | "It remembers my name." | Names typed in the web page stay in your browser's local storage so you don't retype them. They are used only on your device and never sent, not even with `--online`. |
 | "I can't verify any of this." | MIT-licensed, about 10,000 lines of plain Python whose only dependency is `pypdf`. Read [`ui.py`](src/blindlint/ui.py) and the [network code](src/blindlint/citations/http.py), or [host the web page yourself](#in-browser-demo) with your own copy of Pyodide (`--pyodide-url`). |
 
@@ -166,8 +167,8 @@ Setup for each: [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md).
 blindlint ui
 ```
 
-opens the same page as the [online demo](https://longvandt.github.io/blindlint/) on `http://127.0.0.1:8765`. The
-server listens only on your computer and deletes the file once it is checked.
+opens the same page as the [online demo](https://longvandt.github.io/blindlint/) on `http://127.0.0.1:8765`, served
+only to your own computer ([privacy](#your-paper-stays-private)).
 
 One screen: five short steps on the left (only the paper is required), and the nine checks on the right, each
 showing whether it will run with what you filled in. Click **?** next to a step, or a check, for a plain-words
@@ -252,7 +253,7 @@ the file stores 0.934 and the paper prints 93.4), rounds to the printed decimals
 what 93.449 rounds to; `93.40` would ask for two decimals. Options: `scale=100` (or `percent`) and `tol=0.05` for
 an extra absolute tolerance.
 
-**3. Run the check** as usual. Exit status is 1 on errors, so CI fails when the paper drifts from the results:
+**3. Run the check** as usual; CI fails when the paper drifts from the results:
 
 ```text
 $ blindlint check examples/numbers/main.tex
@@ -310,6 +311,73 @@ On the 59 papers of the [accuracy test](#accuracy), NUM006 found 15 abstract num
 of them in the body and raised no warnings. NUM007 raised 17 warnings in 10 of the 59 LaTeX sources; read by
 hand, each is a real mixed-precision value such as 48.8 in a column of 60.61, 54.51, 28.83.
 
+## Checking references
+
+Ghost citations (a reference to a paper that was never written, for example one invented by a language model) and
+miscited references are easy to miss. `--online` checks each reference:
+
+1. An identifier that was never filled in (`arXiv:2401.xxxxx`, `10.xxxx/…`, `example.com`) is reported at once.
+2. A DOI must be registered (asked at doi.org, so DataCite DOIs such as arXiv's count too; a version suffix such as
+   `…v1` on an arXiv DOI is dropped) and Crossref's record for it must have the same title.
+3. An arXiv ID must exist on arXiv and be the same paper, in the version cited (titles change between versions).
+4. Otherwise the title is searched in Crossref (with the whole citation), dblp (through its SPARQL endpoint, since
+   its search API answers scripts with a bot wall), Semantic Scholar, OpenAlex and arXiv. A record matches when the
+   title is at least 88% similar.
+5. Every version found (preprint, proceedings, journal, in every database) is then compared with the reference:
+   each cited author must be on one of them (CITE003), a BibTeX entry must not leave authors out without
+   `and others` (CITE010), its title must be one a version has, apart from case, punctuation or a subtitle
+   (CITE011), the year must be within one of a version's (CITE004), and the venue must be one the paper appeared at
+   (CITE012). The check stops early only when the first record agrees on all of these.
+6. A web page, repository or dataset that no database knows is fetched: a 404 or 410 is reported (CITE013).
+
+```text
+$ blindlint check refs.bib --online
+refs.bib
+  error   CITE001  line 26, @article{baddoi}  DOI 10.9999/this.does.not.exist.2020 is not registered anywhere
+  warning CITE002  line 14, @inproceedings{fake2024}  Reference not found in Crossref, Semantic Scholar, OpenAlex, arXiv
+  warning CITE003  line 20, @article{wrongauthors}  “Deep Residual Learning for Image Recognition” (He et al., 2016, Crossref)
+                                      exists, but none of its authors (Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun) are in this reference
+```
+
+Inputs: a LaTeX project (only entries you `\cite`, from `\bibliography{}`/`\addbibresource{}` or
+`thebibliography`), a `.bib` file, a reference list in a `.txt` file (numbered, or one per paragraph), or a PDF's
+References section (numbered and author–year styles; a heuristic, so LaTeX source is most precise). Web pages,
+software and `@misc` entries without a DOI or arXiv ID are skipped.
+
+Only the reference list is sent ([details](#your-paper-stays-private)). Answers are cached for 30 days in
+`~/.cache/blindlint/http` (`--no-cache` to skip). Requests are spaced per database (one per second for Crossref, one every three seconds for arXiv) and retried
+politely on HTTP 429: a 50-reference paper takes about a minute the first time, seconds after.
+
+Optional settings in `blindlint.toml`:
+
+```toml
+online = true                    # same as --online
+contact = "you@example.org"      # joins Crossref's faster "polite" pool; only sent if you set it
+ignore_refs = ["smith2020book"]  # keys or title fragments that are genuine but not indexed
+citation_sources = ["crossref", "dblp", "semanticscholar", "openalex", "arxiv"]
+```
+
+`SEMANTIC_SCHOLAR_API_KEY` and `OPENALEX_API_KEY` are used when set; without a key both share a small anonymous
+quota. "Not found" is a reason to look, not proof: very new preprints, books and workshop papers are sometimes in
+no database.
+
+In the browser demo, tick "Check my references online" (step 5). The page asks Crossref, dblp, Semantic Scholar,
+OpenAlex and doi.org from your browser; arXiv blocks requests from other websites and dead links are not checked
+there, so the command line checks a little more.
+
+### Retracted references (CITE006, CITE007)
+
+The DOIs of found references are checked against Crossref, whose metadata includes the
+[Retraction Watch](https://retractionwatch.com/) database since 2023 and publishers' own notices (one request per
+40 references). Retractions, withdrawals and removals are errors (CITE006); an expression of concern is a warning
+(CITE007); the message names the year and links the notice. OpenAlex's retraction flag covers DOIs Crossref does
+not hold. arXiv preprints carry no retraction notices and are not checked.
+
+```text
+  error   CITE006  line 1, @article{wakefield1998}  This reference was retracted: a retraction was issued in 2010
+                   (Retraction Watch); notice: https://doi.org/10.1016/s0140-6736(10)60175-4
+```
+
 ## Venues
 
 187 venues across machine learning, NLP, vision, AI, robotics, speech, data mining, IR, databases, systems,
@@ -324,13 +392,11 @@ blindlint venues --field security   # one field
 blindlint check paper.pdf --venue emnlp   # aliases work: emnlp, naacl, arr -> acl; oakland -> sp
 ```
 
-Each venue records its page limit, review type, required sections (ACL's Limitations, the NeurIPS checklist), the
-edition the numbers come from, a link to the official call and the date it was checked. 182 were checked against
-the official page (2026-12-04 and 2026-12-05; 14 through an archived copy); the 5 generic workshop entries are
-marked **unverified** in every output until someone checks them. Venues are named without a year (`iclr2027` and
-`"ICLR 2027"` also work) and hold the latest checked call. Calls change every year, so read the official page
-before you rely on a number. A venue checked more than 12 months ago, or with rules from an earlier year's call,
-is marked **may be out of date** in the report and the web page; `blindlint venues --stale` lists them. A missing
+Each venue file also records required sections (ACL's Limitations, the NeurIPS checklist) and the edition its
+numbers come from; what each holds and how it was verified is under [What it does](#2-venue-rules-with-a-source).
+Venues are named without a year (`iclr2027` and `"ICLR 2027"` also work) and hold the latest checked call. A venue
+checked more than 12 months ago, or with rules from an earlier year's call, is marked **may be out of date** in the
+report and the web page; `blindlint venues --stale` lists them. A missing
 or outdated venue is a small TOML file to add or fix: [CONTRIBUTING.md](CONTRIBUTING.md#adding-or-fixing-a-venue).
 For anything else, use `--max-pages N`.
 
@@ -348,7 +414,8 @@ a strong hint, not a guarantee.
 
 ## Config file
 
-A `blindlint.toml` next to your paper saves retyping (and keeps your name out of CI logs):
+A `blindlint.toml` next to your paper saves retyping and keeps your name out of CI logs (keep `identity` terms
+here, in a private repo, rather than in workflow inputs, since logs show those):
 
 ```toml
 venue = "acl-long"
@@ -424,9 +491,6 @@ the rule passes its tests but how often it is wrong on real papers is unknown.
 | CITE011 | warning | A BibTeX title that no version of the paper has, while the authors match (`--online`) | measured |
 | CITE012 | warning | A venue the paper did not appear at, or a venue for a paper only found as a preprint (`--online`) | measured |
 | CITE013 | warning | A web page, repository or dataset no database knows, whose link answers 404 (`--online`, command line only) | measured |
-
-NUM006 (PDF or LaTeX) and NUM007 (LaTeX tables) need no setup; the other NUM checks are opt-in, see
-[Numbers that match your results](#numbers-that-match-your-results).
 
 ## Accuracy
 
@@ -580,75 +644,7 @@ demo, drop a `.zip` of your LaTeX project to get the checks and the table.
 For a PDF, only NOT003 and NOT004 run, from explicit sentences such as "let d denote the dimension"; prefer the
 LaTeX source.
 
-### Ghost citations
-
-A reference to a paper that was never written, for example one invented by a language model, is easy to miss.
-`--online` checks each reference:
-
-1. An identifier that was never filled in (`arXiv:2401.xxxxx`, `10.xxxx/…`, `example.com`) is reported at once.
-2. A DOI must be registered (asked at doi.org, so DataCite DOIs such as arXiv's count too; a version suffix such as
-   `…v1` on an arXiv DOI is dropped) and Crossref's record for it must have the same title.
-3. An arXiv ID must exist on arXiv and be the same paper, in the version cited (titles change between versions).
-4. Otherwise the title is searched in Crossref (with the whole citation), dblp (through its SPARQL endpoint, since
-   its search API answers scripts with a bot wall), Semantic Scholar, OpenAlex and arXiv. A record matches when the
-   title is at least 88% similar.
-5. Every version found (preprint, proceedings, journal, in every database) is then compared with the reference:
-   each cited author must be on one of them (CITE003), a BibTeX entry must not leave authors out without
-   `and others` (CITE010), its title must be one a version has, apart from case, punctuation or a subtitle
-   (CITE011), the year must be within one of a version's (CITE004), and the venue must be one the paper appeared at
-   (CITE012). The check stops early only when the first record agrees on all of these.
-6. A web page, repository or dataset that no database knows is fetched: a 404 or 410 is reported (CITE013).
-
-```text
-$ blindlint check refs.bib --online
-refs.bib
-  error   CITE001  line 26, @article{baddoi}  DOI 10.9999/this.does.not.exist.2020 is not registered anywhere
-  warning CITE002  line 14, @inproceedings{fake2024}  Reference not found in Crossref, Semantic Scholar, OpenAlex, arXiv
-  warning CITE003  line 20, @article{wrongauthors}  “Deep Residual Learning for Image Recognition” (He et al., 2016, Crossref)
-                                      exists, but none of its authors (Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun) are in this reference
-```
-
-Inputs: a LaTeX project (only entries you `\cite`, from `\bibliography{}`/`\addbibresource{}` or
-`thebibliography`), a `.bib` file, a reference list in a `.txt` file (numbered, or one per paragraph), or a PDF's
-References section (numbered and author–year styles; a heuristic, so LaTeX source is most precise). Web pages,
-software and `@misc` entries without a DOI or arXiv ID are skipped.
-
-What is sent: reference titles, authors and years, to the databases above, with a user agent naming only this
-tool. The paper is never sent. Answers are cached for 30 days in `~/.cache/blindlint/http` (`--no-cache` to skip).
-Requests are spaced per database (one per second for Crossref, one every three seconds for arXiv) and retried
-politely on HTTP 429: a 50-reference paper takes about a minute the first time, seconds after.
-
-Optional settings in `blindlint.toml`:
-
-```toml
-online = true                    # same as --online
-contact = "you@example.org"      # joins Crossref's faster "polite" pool; only sent if you set it
-ignore_refs = ["smith2020book"]  # keys or title fragments that are genuine but not indexed
-citation_sources = ["crossref", "dblp", "semanticscholar", "openalex", "arxiv"]
-```
-
-`SEMANTIC_SCHOLAR_API_KEY` and `OPENALEX_API_KEY` are used when set; without a key both share a small anonymous
-quota. "Not found" is a reason to look, not proof: very new preprints, books and workshop papers are sometimes in
-no database.
-
-In the browser demo, tick "Check my references online" (step 5). The page asks Crossref, dblp, Semantic Scholar,
-OpenAlex and doi.org from your browser; arXiv blocks requests from other websites and dead links are not checked
-there, so the command line checks a little more.
-
-#### Retracted references (CITE006, CITE007)
-
-The DOIs of found references are checked against Crossref, whose metadata includes the
-[Retraction Watch](https://retractionwatch.com/) database since 2023 and publishers' own notices (one request per
-40 references). Retractions, withdrawals and removals are errors (CITE006); an expression of concern is a warning
-(CITE007); the message names the year and links the notice. OpenAlex's retraction flag covers DOIs Crossref does
-not hold. arXiv preprints carry no retraction notices and are not checked.
-
-```text
-  error   CITE006  line 1, @article{wakefield1998}  This reference was retracted: a retraction was issued in 2010
-                   (Retraction Watch); notice: https://doi.org/10.1016/s0140-6736(10)60175-4
-```
-
-#### Related work you may have missed (CITE008)
+### Related work you may have missed (CITE008)
 
 From the found references, OpenAlex gives two signals: papers many of your references cite (co-citation: the
 foundations of your topic) and papers that cite many of them (coupling: often recent work on the same problem).
@@ -685,8 +681,6 @@ The norm comes from `eval/selfcite.py`, the same matching on published papers' r
 Above the ML papers' 95th percentile (and at least 4 self-citations) is a warning; above the 90th, a note with the
 hint; otherwise a note gives your rate next to the median. Common family names matched by initial ("W. Zhang") may
 be someone else, so the finding lists the references it counted.
-
-Keep `identity` terms in `blindlint.toml` in a private repo, not in workflow inputs, since logs show them.
 
 ### Readiness score and report
 
