@@ -437,7 +437,7 @@ results = ["results/"]                                 # result files for \pfnum
 Checks the PDF your build produces on every push, with findings as annotations:
 
 ```yaml
-- uses: longvandt/blindlint@v0.1.0
+- uses: longvandt/blindlint@v0.2.0
   with:
     paths: build/paper.pdf
     venue: neurips

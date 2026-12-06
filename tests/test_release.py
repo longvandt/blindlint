@@ -33,3 +33,8 @@ def test_readme_example_matches_real_output():
     )
     assert run.returncode == 1
     assert run.stdout.strip() == shown, "README example is out of date: rerun the command and paste its output"
+
+
+def test_citation_file_has_current_version():
+    version = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"]
+    assert re.search(rf"^version: {re.escape(version)}$", (ROOT / "CITATION.cff").read_text(), re.M)
