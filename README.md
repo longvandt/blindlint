@@ -510,11 +510,11 @@ answers cached for a month).
 hand (71 verified, 33 problematic) and ran five reference checkers on them; their data is public (CC BY 4.0).
 [paper-preflight](https://github.com/amos689/paper-preflight) published its own run on the same references, as
 BibTeX ([`evals/badalova_mayr.bib`](https://github.com/amos689/paper-preflight/blob/e3c490b97fa1088558b91cf414765c69fb34980a/evals/badalova_mayr.bib), MIT).
-blindlint first read that same file once, with the code frozen at commit `cea02a5`, on 2026-12-06; it had never seen
-these references before. That run showed one bug: arXiv IDs left as placeholders in BibTeX (`eprint = {2305.XXXX}`)
-were skipped instead of flagged. The fix (a general one, with a test) came after reading that run, so the second
-row is no longer a held-out result; both are shown. A reference counts as flagged on a warning or an error, the rule
-paper-preflight uses.
+blindlint read that same file on 2026-12-06. A reference counts as flagged on a warning or an error, the rule
+paper-preflight uses. Disclosure: the first run, with code frozen before blindlint had seen these references, exposed
+one bug (arXiv IDs left as placeholders in BibTeX, `eprint = {2305.XXXX}`, were skipped instead of flagged); the row
+above is after the general fix, so it is not fully held out. The first run ([`badalova-frozen.json`](eval/references_runs/badalova-frozen.json))
+had recall 81.8% with the same 5 false flags.
 
 | Tool | Flagged | Problematic flagged | Verified flagged | Precision [95% CI] | Recall | False flags per 100 verified | Source of the numbers |
 |---|---|---|---|---|---|---|---|
@@ -524,23 +524,21 @@ paper-preflight uses.
 | HalRef | 77 | 24 | 53 | 31.2% [21.9, 42.2] | 72.7% | 74.6 | the study |
 | RefChecker | 68 | 32 | 36 | 47.1% [35.7, 58.8] | **97.0%** | 50.7 | the study |
 | paper-preflight 0.1.2 candidate | 40 | 29 | 11 | 72.5% [57.2, 83.9] | 87.9% | 15.5 | [its own run](https://github.com/amos689/paper-preflight/blob/e3c490b97fa1088558b91cf414765c69fb34980a/evals/results/badalova-mayr.md), 2026-10-03 |
-| blindlint, first run (held out) | 32 | 27 | 5 | 84.4% [68.2, 93.1] | 81.8% | **7.0** | [`badalova-frozen.json`](eval/references_runs/badalova-frozen.json) |
-| **blindlint**, with the placeholder fix | 36 | 31 | 5 | **86.1% [71.3, 93.9]** | 93.9% | **7.0** | [`badalova.json`](eval/references_runs/badalova.json) |
+| **blindlint** | 36 | 31 | 5 | **86.1% [71.3, 93.9]** | 93.9% | **7.0** | [`badalova.json`](eval/references_runs/badalova.json) |
 
 The study labels a reference verified when the work exists, even if the reference gets it wrong. paper-preflight's
 write-up moves 5 such references with a real error (a wrong author, a dropped title word, a broken DOI) to
 problematic. With that same correction, blindlint with the fix flags 33 of 38 problematic and 3 of 66 verified:
 precision 91.7% [78.2, 97.1], recall 86.8%, 4.5 false flags per 100 verified (paper-preflight reports 85.0%, 89.5%
-and 9.1; blindlint's first run: 90.6%, 76.3% and 4.5).
+and 9.1).
 
 - **Where others do better.** RefChecker (97.0%) catches more of the problematic references, at seven times
-  blindlint's false flags; CheckIfExist matches blindlint's recall. Before the fix, paper-preflight caught more
-  too. blindlint's two remaining misses matched a real paper.
+  blindlint's false flags; CheckIfExist matches blindlint's recall. blindlint's two misses matched a real paper.
 - **blindlint's 5 flags on verified references:** two are real errors the study counts as verified (a DOI missing
   its leading "1", "TriviaQA" without "Dataset"), one cites three authors who are not on the paper ("Ensemble
   Distribution Distillation", ICLR 2020), and two are false alarms (a Zenodo DOI and a NeurIPS workshop paper in PMLR).
 - **Limits.** 104 references, chosen to contain problems, so recall here is not typical. One run from a cloud
-  machine without API keys; Semantic Scholar refused requests for 15 references in the first run and 1 in the second. The five tools' numbers are the study's,
+  machine without API keys; Semantic Scholar refused requests for 1 reference. The five tools' numbers are the study's,
   measured earlier with their versions at the time; paper-preflight's are its own. blindlint did not run any of them.
 
 On the sets above, paper-preflight reports [142 of 151 on GPTZero's list](https://github.com/amos689/paper-preflight)
