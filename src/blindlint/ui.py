@@ -976,7 +976,7 @@ const backend = {
 
 
 ONLINE_NOTE_SERVER = "Looked up in Crossref, DBLP, Semantic Scholar, OpenAlex and arXiv. Answers are cached for a month."
-ONLINE_NOTE_BROWSER = "Looked up in Crossref, Semantic Scholar, OpenAlex and doi.org, straight from your browser."
+ONLINE_NOTE_BROWSER = "Looked up in Crossref, dblp, Semantic Scholar, OpenAlex and doi.org, straight from your browser."
 
 
 OVERLEAF_CARD = """<div class="card overleaf">
