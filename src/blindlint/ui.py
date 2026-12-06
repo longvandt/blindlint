@@ -303,7 +303,7 @@ text-decoration:none;font-weight:600;cursor:grab}
 
 <main class="wrap">
   <section class="hero">
-    <h1>Catch desk-reject problems before you submit.</h1>
+    <h1>Check your paper before double-blind review.</h1>
     <p>{{SUBTITLE}}</p>
   </section>
 
@@ -997,7 +997,7 @@ FAVICON = (
     '<path d="M15 32 l-4 5 M25 36 l-2 6 M39 36 l2 6 M49 32 l4 5" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>'
     '<rect x="9" y="47" width="46" height="7" rx="1" fill="#E63312"/></svg>'
 )
-SUBTITLE = "Get a readiness score and a fix list in seconds. "
+SUBTITLE = "Find what reveals the authors, apply your venue's limits, and check your numbers. "
 SAMPLE = '<p class="sample">No paper at hand? <a href="#" id="sample">Try a sample with planted problems</a></p>'
 
 
