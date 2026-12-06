@@ -1,0 +1,26 @@
+name: Missed problem
+description: Your paper had a problem blindlint should have caught, and it said nothing.
+title: "Missed: "
+labels: [missed]
+body:
+  - type: markdown
+    attributes:
+      value: Please do not attach your paper or paste text that reveals who the authors are. Describe the problem with names replaced.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What was missed
+      description: For example "the PDF metadata still had my name" or "the acknowledgements were in the appendix".
+    validations:
+      required: true
+  - type: input
+    id: venue
+    attributes:
+      label: Venue (--venue)
+  - type: input
+    id: version
+    attributes:
+      label: blindlint version
+      description: Output of `blindlint --version`, or "web page".
+    validations:
+      required: true

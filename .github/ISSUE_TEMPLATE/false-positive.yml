@@ -1,0 +1,45 @@
+name: Wrong finding (false positive)
+description: blindlint reported something that is not a problem in your paper.
+title: "False positive: "
+labels: [false-positive]
+body:
+  - type: markdown
+    attributes:
+      value: Please do not attach your paper or paste text that reveals who the authors are. A short quote with names replaced is enough.
+  - type: input
+    id: rule
+    attributes:
+      label: Rule code
+      placeholder: e.g. ANON003
+    validations:
+      required: true
+  - type: input
+    id: venue
+    attributes:
+      label: Venue (--venue)
+      placeholder: e.g. iclr
+  - type: textarea
+    id: finding
+    attributes:
+      label: What blindlint reported
+      description: Paste the finding line from the output (with names replaced if needed).
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it is not a problem
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: blindlint version
+      description: Output of `blindlint --version`, or "web page".
+    validations:
+      required: true
+  - type: dropdown
+    id: input
+    attributes:
+      label: What you checked
+      options: [PDF, LaTeX source, both, .bib file]
