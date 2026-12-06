@@ -11,12 +11,15 @@ Each paper gives a matched pair:
 * ``with-authors.pdf`` is the PDF arXiv serves (camera-ready, author names on page 1). The anonymity
   checks should fire on it.
 * ``anonymous.pdf`` is the same LaTeX source compiled with the template switched back to review mode
-  (``\\iclrfinalcopy`` commented out, ``[final]``/``[preprint]``/``[accepted]`` dropped). This is the PDF the
-  authors would have submitted for review, so the author-block check should stay silent on it.
+  (``\\iclrfinalcopy`` commented out, ``[final]``/``[preprint]``/``[accepted]`` dropped). The author block is
+  anonymous, so the author-block check should stay silent on it. It is NOT the PDF the authors submitted: the
+  source is the camera-ready one, which often gained acknowledgements, code links and emails after acceptance.
+  For real submissions see ``eval/openreview_scan.py``.
 
 Content checks (acknowledgements, links, emails, self-citations) can fire on either version for good reason:
 an anonymous build of a camera-ready source still carries its acknowledgements and GitHub link. Those findings
-are labelled by hand in ``eval/labels.csv`` as ``tp`` (a real leak an author would have to fix) or ``fp``.
+are labelled by hand in ``eval/labels.csv`` as ``tp`` (a correct detection: the section, link or email is there and
+would identify the authors if it were in a submission) or ``fp``.
 
 PDFs and sources are downloaded into ``eval/work/`` (git-ignored) and never committed: arXiv licences differ by
 paper. ``eval/manifest.csv`` pins the exact arXiv versions so anyone can rebuild the same set.
@@ -344,8 +347,10 @@ def report(results: list[dict], labels: dict) -> str:
         "",
         "## Content checks (hand-labelled)",
         "",
-        "Every finding on the anonymous builds was read and labelled in `labels.csv`: `tp` if it is a real leak the "
-        "authors would have had to remove before submitting, `fp` if it is harmless.",
+        "Every finding on the anonymous builds was read and labelled in `labels.csv`: `tp` if it is a correct "
+        "detection (the section, link or email is there and would identify the authors in a submission), `fp` if it "
+        "is harmless. This measures precision. It does not measure how often real submissions leak: the builds come "
+        "from camera-ready sources, and acknowledgements, code links and emails are often added after acceptance.",
         "",
         "| Rule | Findings | Papers | True | False | Precision |",
         "|---|---|---|---|---|---|",
@@ -372,8 +377,10 @@ def report(results: list[dict], labels: dict) -> str:
         lines.append(f"| {rule} | {total}{extra} | {len(rule_papers[rule])} | {tp} | {fp} | {prec} |")
     lines += [
         "",
-        f"Switching the template to review mode is not enough: {pct(len(leaky), n)} of the anonymous builds still "
-        "contain at least one real leak (an acknowledgements section, a link to the authors' GitHub, an email).",
+        f"{pct(len(leaky), n)} of the review-mode builds still contain at least one such item (an acknowledgements "
+        "section, a link to the authors' GitHub, an email). This shows that switching the template to review mode does "
+        "not remove them. It does not show that the authors' actual submissions leaked: these items are often added "
+        "for the camera-ready version. `eval/openreview_scan.py` measures real anonymous submissions instead.",
         "",
         "## Page limits",
         "",

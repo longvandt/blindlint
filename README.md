@@ -32,10 +32,6 @@
   <img src="docs/img/demo.gif" alt="Demo: drop a paper, pick a venue, get a readiness score and a fix for every problem" width="820">
 </p>
 
-> **52 of 59 papers accepted at ICLR, NeurIPS and ICML still leaked who their authors were** after the LaTeX
-> template was switched to review mode: an acknowledgements section, a link to the authors' GitHub, an email.
-> blindlint finds those in seconds. ([how we measured](#accuracy))
-
 ## Your paper stays private
 
 An unpublished paper is the last thing you want to leak, so blindlint is built to never see the network
@@ -310,21 +306,25 @@ checker the LaTeX source when you have it.
 ## Accuracy
 
 Tested on 59 papers accepted at ICLR 2025, NeurIPS 2024 and ICML 2024. Each was checked twice: the camera-ready
-PDF from arXiv, which shows the authors, and the same LaTeX source rebuilt in the template's review mode, which is
-what the authors would have submitted. Every finding on the review-mode builds was read and labelled by hand.
+PDF from arXiv, which shows the authors, and the same LaTeX source rebuilt in the template's review mode. Every
+finding on the review-mode builds was read and labelled by hand. The numbers below are precision (how many findings
+are correct), not how often submissions leak: the review-mode builds come from camera-ready sources, which often
+gained acknowledgements and code links after acceptance.
 
 | Check | Result |
 |---|---|
 | Author block on page 1 (ANON008) | caught on 59 of 59 camera-ready PDFs, 0 false alarms on the 59 anonymous builds |
 | Author in PDF metadata (ANON001) | 0 false alarms on the anonymous builds |
-| Acknowledgements and funding (ANON002) | 113 findings, all real |
-| Identifying links (ANON003) | 42 findings, 34 real (81%); the rest are links to other people's code or published projects |
-| Emails (ANON005) | 1 finding, real |
+| Acknowledgements and funding (ANON002) | 113 findings, all correct |
+| Identifying links (ANON003) | 42 findings, 34 correct (81%); the rest are links to other people's code or published projects |
+| Emails (ANON005) | 1 finding, correct |
 | Self-citation (ANON004) | 0 findings, so no false alarms but recall is untested |
 | End of main text (PAGE001) | found on 59 of 59 camera-ready PDFs and 58 of 59 anonymous builds |
 
-Switching the template to review mode was not enough for 52 of the 59 papers: the anonymous build still had an
-acknowledgements section, a link to the authors' GitHub, or an email.
+In 52 of the 59 review-mode builds at least one such item remained, so switching the template to review mode does
+not remove them by itself. This does not show that the authors' real submissions leaked, since these items are
+often added for the camera-ready version. [`eval/openreview_scan.py`](eval/openreview_scan.py) runs the checks on
+real anonymous submissions from OpenReview; its results will be added here once measured.
 
 The notation checks were measured on the LaTeX sources of the same 60 papers plus three PhD theses (the largest has
 10 files and 1 MB of LaTeX). Every warning was read and labelled by hand; "unsure" counts as half.
