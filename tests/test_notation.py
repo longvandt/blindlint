@@ -247,8 +247,8 @@ def test_pdf_we_denote_as_does_not_crash():
     # BERT (arXiv 1810.04805): "we denote X as Y" put the meaning in group 1 and crashed fold()
     from pathlib import Path
 
-    from paper_preflight.model import Document
-    from paper_preflight.notation.pdf import pdf_index
+    from blindlint.model import Document
+    from blindlint.notation.pdf import pdf_index
 
     text = (
         "Throughout this work, we denote input embedding asE, the final hidden vector of the special [CLS] token as "
