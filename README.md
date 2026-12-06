@@ -8,9 +8,9 @@
 <h1 align="center">blindlint</h1>
 
 <p align="center">
-  blindlint checks a paper before double-blind submission: it finds text and metadata that reveal the authors,
-  applies the venue's page and word limits with a link to the official call, and checks the numbers in the paper
-  against your result files.
+  blindlint checks a paper before double-blind submission: text and metadata that reveal the authors, the venue's
+  page and word limits (with a link to the official call), numbers against your result files, and references
+  against bibliographic databases.
 </p>
 
 <p align="center">
@@ -37,42 +37,48 @@
 
 ### 1. Anonymity for double-blind review
 
-It looks for what gives the authors away: names and affiliations above the abstract (ANON008), an author name in
-the PDF metadata (ANON001), emails (ANON005), acknowledgements and grant numbers (ANON002), links to your own
-GitHub or homepage and to file hosts that log visitors (ANON003), "our previous work [12]" (ANON004), a template
-left in camera-ready mode (ANON006), and, if you list them with `--identity`, your names and affiliations anywhere
-in the paper (ANON007).
+Names and affiliations above the abstract (ANON008), an author name in the PDF metadata (ANON001), emails
+(ANON005), acknowledgements and grant numbers (ANON002), links to your own GitHub or homepage and to file hosts
+that log visitors (ANON003), "our previous work [12]" (ANON004), a template left in camera-ready mode (ANON006),
+and, with `--identity`, your names and affiliations anywhere in the paper (ANON007).
 
-Measured on 59 papers accepted at ICLR 2025, NeurIPS 2024 and ICML 2024, with their LaTeX source rebuilt in review
-mode ([details](#accuracy)): ANON008 found the author block on all 59 camera-ready PDFs and raised no false alarm
-on the 59 anonymous builds; 113 of 113 ANON002 findings and 34 of 42 ANON003 findings (81%) were correct. ANON004
-to ANON007 are not measured yet. None of this has been measured on real submissions yet;
-[`eval/openreview_scan.py`](eval/openreview_scan.py) is the script for that.
+On 59 papers accepted at ICLR 2025, NeurIPS 2024 and ICML 2024, rebuilt in review mode ([details](#accuracy)):
+ANON008 found the author block on all 59 camera-ready PDFs with no false alarm on the 59 anonymous builds; 113/113
+ANON002 and 34/42 ANON003 findings (81%) were correct. ANON004 to ANON007 are not measured yet, and nothing is
+measured on real submissions yet ([`eval/openreview_scan.py`](eval/openreview_scan.py) is the script for that).
 
 ### 2. Venue rules with a source
 
-187 venues, each a small data file with the page or word limit, what does not count (references, appendix,
-limitations), required sections, the review type, a link to the official call and the date someone checked it
-([list](docs/VENUES.md)). 182 were checked against the official call, 14 of them through an archived copy because
-the page blocks automated access; the 5 generic workshop entries are unverified and say so in every output. The
-web page links the call next to the venue you pick, and `blindlint venues iclr` prints it.
+187 venues, each a small data file: page or word limit, what does not count (references, appendix, limitations),
+required sections, review type, a link to the official call and the date it was checked ([list](docs/VENUES.md)).
+182 were checked against the official call (14 through an archived copy, because the page blocks automated
+access); the 5 generic workshop entries are unverified and say so in every output. The web page links the call
+next to the venue you pick; `blindlint venues iclr` prints it.
 
-Finding the end of the main text was measured on the same 59 papers: found on 59 of 59 camera-ready PDFs and 58 of
-59 review-mode builds. Total page caps, required sections and word limits (PAGE002, PAGE003, WORD001, WORD002) are
-not measured yet. Calls change every year, so check the official page before you rely on a number.
+The end of the main text was found on 59/59 camera-ready PDFs and 58/59 review-mode builds. Total page caps,
+required sections and word limits (PAGE002, PAGE003, WORD001, WORD002) are not measured yet. Calls change every
+year, so check the official page before you rely on a number.
 
 ### 3. Numbers that match your result files
 
-Mark the numbers you print with `\pfnum{key}{value}` and point at your result files (JSON, JSON Lines, CSV,
-TensorBoard events). blindlint reports numbers that drifted from the file, were truncated or rounded twice, or are
-printed two ways ([how](#numbers-that-match-your-results)). Two checks need no setup: a number in the abstract that
-the body reports differently (NUM006), and a table value with fewer decimals than its column (NUM007; 17 of 17
-correct on the 59 papers). The `\pfnum` checks are tested on examples but not measured on real papers, since
-published papers do not use the macro.
+Mark printed numbers with `\pfnum{key}{value}` and point at your result files (JSON, JSON Lines, CSV, TensorBoard
+events). blindlint reports numbers that drifted from the file, were truncated or rounded twice, or are printed two
+ways ([how](#numbers-that-match-your-results)). Two checks need no setup: an abstract number the body reports
+differently (NUM006), and a table value with fewer decimals than its column (NUM007; 17/17 correct on the 59
+papers). The `\pfnum` checks are tested on examples but not measured on real papers, which do not use the macro.
 
-It checks procedure, not science: it never judges your ideas, figures or experiments. It also checks notation,
-references and self-citation and gives a readiness score; those are under [More checks](#more-checks), and most of
-them are experimental.
+### 4. References that exist and are cited right
+
+With `--online`, every reference is looked up in Crossref, dblp, Semantic Scholar, OpenAlex and arXiv (only the
+reference list is sent). It reports DOIs and arXiv IDs that do not exist or are placeholders (CITE001), references
+no database knows (CITE002), invented or missing authors (CITE003, CITE010), a wrong year, title or venue (CITE004,
+CITE011, CITE012), dead links (CITE013), and retracted papers (CITE006, CITE007). Measured
+([details](#reference-checks)): 143 of GPTZero's 151 invented references (94.7%); on HALLMARK's test split 94.0%
+of invented entries flagged and 3.5% of correct ones; on Badalova & Mayr's 104 hand-checked references, precision
+86.1% and recall 93.9%, the fewest false flags among the tools compared there ([table](#next-to-other-tools)).
+
+It checks procedure, not science: it never judges your ideas, figures or experiments. Notation, related work,
+self-citation and the readiness score are under [More checks](#more-checks); most of them are experimental.
 
 ## Install
 
@@ -87,45 +93,41 @@ Python 3.10 or newer; the only required dependency is `pypdf` (plus `tomli` on P
 
 ## Your paper stays private
 
-An unpublished paper is the last thing you want to leak, so blindlint is built to never see the network
-unless you ask it to.
+blindlint never touches the network unless you ask it to.
 
 | Your worry | What actually happens |
 |---|---|
-| "The web page uploads my PDF." | It doesn't. The [web page](https://longvandt.github.io/blindlint/) is static files on GitHub Pages. The checker is the same Python package, running inside your browser tab with [Pyodide](https://pyodide.org). Your file is read in the tab's memory and never sent anywhere. Open your browser's Network tab and watch: no request carries your paper. |
-| "The tool phones home." | There is no server, no account, no analytics, no telemetry and no cookies. The only things the page downloads are itself and the Pyodide runtime from the jsDelivr CDN. |
-| "The local app sends my file somewhere." | `blindlint ui` listens only on `127.0.0.1` (your own computer), writes the file to a temporary file for the length of one check and deletes it right after. The command line reads your files in place. |
-| "It needs the internet." | Without `--online`, nothing goes over the network: every check works offline (after `pip install`, or once the web page has loaded). The only exception is a link you give it on purpose, such as a Git repository or a PDF URL, which it downloads from there. |
-| "What about the reference checks?" | They are **off by default**. With `--online` (or "Check my references online" in step 5 of the web page), only your **reference list** is looked up: each entry's text (authors, title, year, venue), DOIs and arXiv IDs, sent to Crossref, DBLP, Semantic Scholar, OpenAlex and arXiv. Never the abstract, the body, the figures or your names. Answers are cached on your disk for a month so the same reference is not asked twice. An e-mail is added to these requests only if you set `contact` in `blindlint.toml`. |
-| "It remembers my name." | Names you type in the web page are kept only in your own browser's local storage, so you don't retype them. They are used to search your paper on your device and are never sent, not even with `--online`. |
-| "I can't verify any of this." | It's MIT-licensed open source, about 10,000 lines of plain Python whose only dependency is `pypdf`. Read [`ui.py`](src/blindlint/ui.py), the [network code](src/blindlint/citations/http.py), or [host the web page yourself](#in-browser-demo) on your lab's server, including your own copy of Pyodide (`--pyodide-url`). |
+| "The web page uploads my PDF." | It doesn't. The [web page](https://longvandt.github.io/blindlint/) is static files on GitHub Pages running the same Python package in your tab with [Pyodide](https://pyodide.org). Your file stays in the tab's memory; your browser's Network tab shows no request carrying it. |
+| "The tool phones home." | No server, account, analytics, telemetry or cookies. The page downloads only itself and the Pyodide runtime (jsDelivr CDN). |
+| "The local app sends my file somewhere." | `blindlint ui` listens only on `127.0.0.1` and keeps the file in a temporary file for one check, then deletes it. The command line reads your files in place. |
+| "It needs the internet." | Without `--online`, every check works offline (after `pip install`, or once the web page has loaded). The only exception is a link you give it on purpose, such as a Git repository or a PDF URL. |
+| "What about the reference checks?" | **Off by default.** With `--online` (or "Check my references online" in step 5 of the web page), only your **reference list** (authors, title, year, venue, DOIs, arXiv IDs) is sent to Crossref, DBLP, Semantic Scholar, OpenAlex and arXiv. Never the abstract, body, figures or your names. Answers are cached on your disk for a month. An e-mail is added only if you set `contact` in `blindlint.toml`. |
+| "It remembers my name." | Names typed in the web page stay in your browser's local storage so you don't retype them. They are used only on your device and never sent, not even with `--online`. |
+| "I can't verify any of this." | MIT-licensed, about 10,000 lines of plain Python whose only dependency is `pypdf`. Read [`ui.py`](src/blindlint/ui.py) and the [network code](src/blindlint/citations/http.py), or [host the web page yourself](#in-browser-demo) with your own copy of Pyodide (`--pyodide-url`). |
 
 ## How it works
 
-**No AI model is involved anywhere.** blindlint is a linter, like the spell checker in your editor: plain
-rules written by hand, run on your own computer. Your paper is never sent to ChatGPT, Claude, Gemini or any other
-LLM, and the same paper always gets the same findings (the optional online reference lookup aside).
+**No AI model is involved anywhere.** blindlint is a linter: hand-written rules run on your own computer. Your
+paper is never sent to ChatGPT, Claude, Gemini or any other LLM, and the same paper always gets the same findings
+(the optional online reference lookup aside).
 
-1. **Read the paper.** A PDF is read with [`pypdf`](https://pypdf.readthedocs.io): the text of each page, the
-   links, and the metadata fields such as Author. A LaTeX project is read as source, following `\input` and
-   `\include` and expanding your own macros.
-2. **Find the parts.** Simple layout rules find the author block above the abstract, the start of the references
-   and appendix, and the acknowledgements, so the page count covers only the main text.
-3. **Run the rules.** Each check is a small, readable function with patterns and thresholds: an email pattern,
-   a list of file-sharing hosts, "our previous work [12]", two macros for one bold letter, a number in a table
-   compared with the value in your result file. Every rule has an ID ([list](#checks)) and its source is in
-   [`src/blindlint/rules/`](src/blindlint/rules/).
-4. **Apply the venue's rules.** Page limits, page caps, required sections and review type come from one small
-   data file per venue ([`venues/data/`](src/blindlint/venues/data/)), each with a link to the official call.
-5. **Score and report.** The readiness score is plain arithmetic on the findings (see
-   [the table](#readiness-score-and-report)). Every finding comes with the page, the quoted text and a fix.
+1. **Read the paper.** A PDF is read with [`pypdf`](https://pypdf.readthedocs.io): page text, links and metadata
+   such as Author. A LaTeX project is read as source, following `\input` and `\include` and expanding your macros.
+2. **Find the parts.** Layout rules find the author block, the references, appendix and acknowledgements, so the
+   page count covers only the main text.
+3. **Run the rules.** Each check is a small, readable function: an email pattern, a list of file-sharing hosts,
+   "our previous work [12]", two macros for one bold letter, a table number compared with your result file. Every
+   rule has an ID ([list](#checks)); the source is in [`src/blindlint/rules/`](src/blindlint/rules/).
+4. **Apply the venue's rules.** Page limits, page caps, required sections and review type come from one data file
+   per venue ([`venues/data/`](src/blindlint/venues/data/)), each linking the official call.
+5. **Score and report.** The readiness score is plain arithmetic on the findings
+   ([table](#readiness-score-and-report)). Every finding comes with the page, the quoted text and a fix.
 
-The only optional network step is the reference lookup (`--online`), which asks public bibliographic databases
-whether each cited paper exists, was retracted, or is often cited alongside yours (see the
-[privacy table](#your-paper-stays-private) for exactly what is sent).
+The only optional network step is the reference lookup (`--online`): public bibliographic databases are asked
+whether each cited paper exists with these authors, title, year and venue, was retracted, or is often cited
+alongside yours ([what is sent](#your-paper-stays-private)).
 
-"Copy for AI" in the web page does not send anything either: it puts the report on your clipboard, and you decide
-whether to paste it into a chat.
+"Copy for AI" in the web page sends nothing either: it puts the report on your clipboard for you to paste.
 
 ## Use
 
@@ -146,8 +148,8 @@ blindlint rules                            # every check, with its ID
 
 ### In Overleaf, VS Code and Git hooks
 
-- **Overleaf**: a bookmarklet checks the open project in one click, on any plan; Git-enabled projects also work as
-  `blindlint check https://www.overleaf.com/project/<id>`.
+- **Overleaf**: a bookmarklet checks the open project in one click, on any plan; Git-enabled projects also work
+  as `blindlint check https://www.overleaf.com/project/<id>`.
 - **VS Code**: an extension shows findings as you save, on the line they are about.
 - **pre-commit**: a hook stops commits that would leak your name or break the page limit.
 
@@ -155,18 +157,16 @@ Setup for each: [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md).
 
 ### Web UI
 
-Prefer clicking to typing? Run
-
 ```bash
 blindlint ui
 ```
 
-Your browser opens a page on `http://127.0.0.1:8765`, the same page as the [online demo](https://longvandt.github.io/blindlint/).
-The server only listens on your own computer, and the file is deleted as soon as it has been checked.
+opens the same page as the [online demo](https://longvandt.github.io/blindlint/) on `http://127.0.0.1:8765`. The
+server listens only on your computer and deletes the file once it is checked.
 
-Everything fits on one screen: five short steps on the left (only the paper is required) and the nine checks on
-the right, each showing whether it will run with what you have filled in. Click **?** next to a step, or click a
-check, and a side panel explains it in plain words.
+One screen: five short steps on the left (only the paper is required), and the nine checks on the right, each
+showing whether it will run with what you filled in. Click **?** next to a step, or a check, for a plain-words
+side panel.
 
 <p align="center">
   <img src="docs/img/ui.png" alt="The web page: five short steps on the left, and on the right a grid of the nine checks with their status" width="820">
@@ -179,8 +179,8 @@ Prefer a video? [Watch the 30-second walkthrough with sound (MP4)](docs/img/demo
 
 ### Example
 
-Here is the output on [`examples/leaky-paper.pdf`](examples/leaky-paper.pdf), a made-up ICLR submission
-(build it with `python examples/make_demo.py`):
+Output on [`examples/leaky-paper.pdf`](examples/leaky-paper.pdf), a made-up ICLR submission (built by
+`python examples/make_demo.py`):
 
 ```text
 $ blindlint check examples/leaky-paper.pdf --venue iclr
@@ -217,17 +217,16 @@ tip: add your names and affiliations with --identity or in blindlint.toml to cat
 tip: add --online to check that every reference exists (catches invented citations).
 ```
 
-Exit status is 1 when errors are found (`--fail-on warning` to be stricter, `--fail-on never` to only report),
-so it fits in a Makefile or a pre-submit script. `--format json` gives machine-readable output.
+Exit status is 1 on errors (`--fail-on warning` to be stricter, `--fail-on never` to only report), so it fits in
+a Makefile or pre-submit script. `--format json` gives machine-readable output.
 
 ## Numbers that match your results
 
-A paper goes through many drafts while experiments keep running. Somewhere along the way the table gets the new
-numbers and the abstract keeps the old ones, or 0.9215 is typed as 92.1. blindlint can check every number against
-the result file it came from.
+Experiments keep running while the paper is drafted: the table gets the new numbers and the abstract keeps the
+old ones, or 0.9215 is typed as 92.1. blindlint checks each number against the result file it came from.
 
-**1. Define two commands** in your preamble (`blindlint numbers latex` prints them). They print nothing extra, so
-the PDF looks exactly the same:
+**1. Define two commands** in your preamble (`blindlint numbers latex` prints them). They change nothing in the
+PDF:
 
 ```latex
 \providecommand{\pfnum}[3][]{#3}
@@ -243,10 +242,10 @@ the PDF looks exactly the same:
 Our model reaches \pfnum[scale=100]{test.acc}{93.4}\% accuracy and an F1 of \pfnum{test.f1}{0.881}.
 ```
 
-`\pfnum[options]{key}{value}` prints `value`. blindlint looks `key` up, multiplies by `scale` (use `scale=100`
-when the file stores 0.934 and the paper prints 93.4), rounds to the number of decimals you printed, and compares.
-`93.4` must be what 93.449 rounds to; `93.40` would ask for two decimals. Options: `scale=100` (or `percent`) and
-`tol=0.05` for an extra absolute tolerance.
+`\pfnum[options]{key}{value}` prints `value`. blindlint looks `key` up, multiplies by `scale` (`scale=100` when
+the file stores 0.934 and the paper prints 93.4), rounds to the printed decimals, and compares: `93.4` must be
+what 93.449 rounds to; `93.40` would ask for two decimals. Options: `scale=100` (or `percent`) and `tol=0.05` for
+an extra absolute tolerance.
 
 **3. Run the check** as usual. Exit status is 1 on errors, so CI fails when the paper drifts from the results:
 
@@ -275,9 +274,9 @@ examples/numbers/main.tex
 | two-column CSV `key,value` | the key as written |
 | TensorBoard event files (`events.out.tfevents.*`), read without TensorFlow | each scalar tag: `seed1.eval/acc`, `seed1.eval/acc.max`; the prefix is the run folder |
 
-Every file's keys start with its name (`results.json` → `results.`). You can leave the prefix out when the rest of
-the key is unique, so `\pfnum{test.acc}{…}` works as long as only one file has `test.acc`, and a unique ending
-such as `bert.acc` also works. To see what blindlint reads:
+Every file's keys start with its name (`results.json` → `results.`). The prefix can be left out when the rest is
+unique: `\pfnum{test.acc}{…}` works if only one file has `test.acc`, and so does a unique ending such as
+`bert.acc`. To see what blindlint reads:
 
 ```bash
 blindlint numbers keys results/ --grep acc
@@ -292,20 +291,19 @@ tolerance = 0.0          # extra absolute tolerance on top of rounding
 require_tables = false   # true: flag untraced table numbers even in a paper without \pfnum
 ```
 
-In the web UI, drop the `.tex` file and add the result files in the "Result files" field; `\pfresults` paths are
+In the web UI, drop the `.tex` file and add result files in the "Result files" field; `\pfresults` paths are
 matched by file name.
 
 ### Without any setup
 
-Two checks run on every paper. NUM006 compares numbers in the abstract with the rest of the paper (PDF or LaTeX)
-and warns when the abstract has, say, 93.5 and the body only has 93.42. It ignores relative claims such as "by 2.3
-points" or "4.7x faster", and numbers with fewer than three digits. NUM007 looks at LaTeX tables and warns when a
-column of two-decimal numbers has one with a single decimal, which is usually a dropped trailing zero or a number
-copied from another table. Header rows and hyperparameter tables are skipped.
+Two checks run on every paper. NUM006 warns when the abstract has, say, 93.5 and the body (PDF or LaTeX) only
+93.42; it ignores relative claims ("by 2.3 points", "4.7x faster") and numbers under three digits. NUM007 warns
+when a LaTeX table column of two-decimal numbers has one with a single decimal, usually a dropped trailing zero or
+a number copied from another table; header rows and hyperparameter tables are skipped.
 
-On the 59 papers from the [accuracy test](#accuracy), NUM006 found 15 numbers worth checking in the abstracts,
-matched all of them in the body, and raised no warnings. NUM007 raised 17 warnings in 10 of the 59 LaTeX sources;
-each one, read by hand, is a real mixed-precision value such as 48.8 in a column of 60.61, 54.51, 28.83.
+On the 59 papers of the [accuracy test](#accuracy), NUM006 found 15 abstract numbers worth checking, matched all
+of them in the body and raised no warnings. NUM007 raised 17 warnings in 10 of the 59 LaTeX sources; read by
+hand, each is a real mixed-precision value such as 48.8 in a column of 60.61, 54.51, 28.83.
 
 ## Venues
 
@@ -321,32 +319,31 @@ blindlint venues --field security   # one field
 blindlint check paper.pdf --venue emnlp   # aliases work: emnlp, naacl, arr -> acl; oakland -> sp
 ```
 
-Each venue records its page limit, whether review is double-blind, sections that must be present (ACL's
-Limitations, the NeurIPS checklist), the edition the numbers come from, a link to the official call and the date
-someone checked it. 182 were checked against the official page (on 2026-12-04 and 2026-12-05; 14 through an
-archived copy); the 5 generic workshop entries are marked **unverified** in every output until someone checks them. Venues are named without a year (`iclr2027` and `"ICLR 2027"` also
-work), and each holds the latest call that was checked. Calls change every year, so read the official page before
-you rely on a number. A venue last checked more than 12 months ago, or whose rules come from an earlier year's
-call, is marked **may be out of date** in the report and the web page; `blindlint venues --stale` lists them. A
-venue that is missing or out of date is a small TOML file to add or fix:
-[CONTRIBUTING.md](CONTRIBUTING.md#adding-or-fixing-a-venue). For anything else, use `--max-pages N`.
+Each venue records its page limit, review type, required sections (ACL's Limitations, the NeurIPS checklist), the
+edition the numbers come from, a link to the official call and the date it was checked. 182 were checked against
+the official page (2026-12-04 and 2026-12-05; 14 through an archived copy); the 5 generic workshop entries are
+marked **unverified** in every output until someone checks them. Venues are named without a year (`iclr2027` and
+`"ICLR 2027"` also work) and hold the latest checked call. Calls change every year, so read the official page
+before you rely on a number. A venue checked more than 12 months ago, or with rules from an earlier year's call,
+is marked **may be out of date** in the report and the web page; `blindlint venues --stale` lists them. A missing
+or outdated venue is a small TOML file to add or fix: [CONTRIBUTING.md](CONTRIBUTING.md#adding-or-fixing-a-venue).
+For anything else, use `--max-pages N`.
 
-The same data is published as JSON for other tools, one file per venue with a JSON Schema:
-[`venues/`](venues/).
+The same data is published as JSON for other tools, one file per venue with a JSON Schema: [`venues/`](venues/).
 
 Some venues cap the whole PDF (AAAI: 7 pages of content, 9 in total; ICRA: 8 including references) or count
-appendices toward the limit (SIGIR, ICSE); PAGE003 and the per-venue settings handle both. Journals that count
-words instead of pages (Nature: about 4,300 words and a 200-word summary; PNAS: 250-word abstract) are checked by
-WORD001 and WORD002. Workshop entries are generic, because every workshop writes its own call. At a single-blind
-venue (VLDB, MobiSys) the anonymity checks are switched off.
+appendices (SIGIR, ICSE); PAGE003 and per-venue settings handle both. Journals that count words (Nature: about
+4,300 words and a 200-word summary; PNAS: 250-word abstract) are checked by WORD001 and WORD002. Workshop entries
+are generic, since every workshop writes its own call. At single-blind venues (VLDB, MobiSys) the anonymity checks
+are off.
 
 How pages are counted: the main text ends at the first heading, on its own line, that the venue does not count
-(References, Appendix, Limitations, …). The report names the heading it used. Unusual layouts can fool it, so
-treat a pass as a strong hint rather than a guarantee.
+(References, Appendix, Limitations, …), and the report names it. Unusual layouts can fool this, so treat a pass as
+a strong hint, not a guarantee.
 
 ## Config file
 
-Put a `blindlint.toml` next to your paper so you do not repeat yourself (and so your name stays out of CI logs):
+A `blindlint.toml` next to your paper saves retyping (and keeps your name out of CI logs):
 
 ```toml
 venue = "acl-long"
@@ -360,7 +357,7 @@ results = ["results/"]                                 # result files for \pfnum
 
 ## GitHub Action
 
-Check the PDF your LaTeX build produces on every push, with findings shown as annotations:
+Checks the PDF your build produces on every push, with findings as annotations:
 
 ```yaml
 - uses: longvandt/blindlint@main
@@ -374,10 +371,9 @@ Check the PDF your LaTeX build produces on every push, with findings shown as an
 
 ## Checks
 
-"Measured" is the share of findings that were correct when read by hand, on the 59-paper set described under
-[Accuracy](#accuracy) (and its notation counterpart), with the number of findings read. Small samples such as 2/2
-say little. **Experimental** means not measured yet: the rule passes its tests, but how often it is wrong on real
-papers is unknown.
+"Measured" is the share of findings correct when read by hand on the 59-paper set under [Accuracy](#accuracy)
+(or its notation counterpart), with the number read; small samples such as 2/2 say little. **Experimental** means
+the rule passes its tests but how often it is wrong on real papers is unknown.
 
 | ID | | What it catches | Measured |
 |---|---|---|---|
@@ -424,16 +420,15 @@ papers is unknown.
 | CITE012 | warning | A venue the paper did not appear at, or a venue for a paper only found as a preprint (`--online`) | measured |
 | CITE013 | warning | A web page, repository or dataset no database knows, whose link answers 404 (`--online`, command line only) | measured |
 
-NUM006 and NUM007 need no setup and also work on PDFs (NUM006) or LaTeX tables (NUM007). The others are opt-in:
-see [Numbers that match your results](#numbers-that-match-your-results).
+NUM006 (PDF or LaTeX) and NUM007 (LaTeX tables) need no setup; the other NUM checks are opt-in, see
+[Numbers that match your results](#numbers-that-match-your-results).
 
 ## Accuracy
 
-Tested on 59 papers accepted at ICLR 2025, NeurIPS 2024 and ICML 2024. Each was checked twice: the camera-ready
-PDF from arXiv, which shows the authors, and the same LaTeX source rebuilt in the template's review mode. Every
-finding on the review-mode builds was read and labelled by hand. The numbers below are precision (how many findings
-are correct), not how often submissions leak: the review-mode builds come from camera-ready sources, which often
-gained acknowledgements and code links after acceptance.
+59 papers accepted at ICLR 2025, NeurIPS 2024 and ICML 2024, each checked twice: the camera-ready PDF from arXiv
+(authors shown) and the same LaTeX source rebuilt in review mode. Every finding on the review-mode builds was
+labelled by hand. The numbers are precision, not leak rates: camera-ready sources often gained acknowledgements and
+code links after acceptance.
 
 | Check | Result |
 |---|---|
@@ -445,13 +440,13 @@ gained acknowledgements and code links after acceptance.
 | Self-citation (ANON004) | 0 findings, so no false alarms but recall is untested |
 | End of main text (PAGE001) | found on 59 of 59 camera-ready PDFs and 58 of 59 anonymous builds |
 
-In 52 of the 59 review-mode builds at least one such item remained, so switching the template to review mode does
-not remove them by itself. This does not show that the authors' real submissions leaked, since these items are
-often added for the camera-ready version. [`eval/openreview_scan.py`](eval/openreview_scan.py) runs the checks on
-real anonymous submissions from OpenReview; its results will be added here once measured.
+In 52 of the 59 review-mode builds at least one such item remained, so switching to review mode does not remove
+them by itself. This does not show that real submissions leaked, since these items are often added at
+camera-ready. [`eval/openreview_scan.py`](eval/openreview_scan.py) runs the checks on real anonymous OpenReview
+submissions; its results will be added here once measured.
 
-The notation checks were measured on the LaTeX sources of the same 60 papers plus three PhD theses (the largest has
-10 files and 1 MB of LaTeX). Every warning was read and labelled by hand; "unsure" counts as half.
+The notation checks were measured on the LaTeX sources of the same 60 papers plus three PhD theses (the largest:
+10 files, 1 MB of LaTeX). Every warning was labelled by hand; "unsure" counts as half.
 
 | Notation check | Warnings | Precision |
 |---|---|---|
@@ -462,10 +457,10 @@ The notation checks were measured on the LaTeX sources of the same 60 papers plu
 | Mixed transpose (NOT006) | 5 | 5 of 5 real |
 | `\mathbf` on Greek (NOT008) | 4 | 4 of 4 real |
 
-The style checks are reliable. The two that read meaning from prose are not: they surface real problems (a symbol
-used three sections before it is introduced, `\lambda_{\max}` meaning an eigenvalue in one chapter and a search
-bound in another) but about a third of what they report is noise, mostly assumptions such as
-"$\|\nabla F\| \le G$" that introduce a constant without saying so. Treat them as a reading list, not a verdict.
+The style checks are reliable. The two that read meaning from prose find real problems (a symbol used three
+sections before it is introduced, `\lambda_{\max}` meaning an eigenvalue in one chapter and a search bound in
+another), but about a third is noise, mostly assumptions such as "$\|\nabla F\| \le G$" that introduce a constant
+silently. Treat them as a reading list, not a verdict.
 Details: [eval/notation_results.md](eval/notation_results.md).
 
 Method, per-paper results and the labels: [eval/](eval/results.md). To rerun it: `python eval/evaluate.py collect`,
@@ -473,10 +468,9 @@ Method, per-paper results and the labels: [eval/](eval/results.md). To rerun it:
 
 ### Reference checks
 
-Measured with [`eval/references.py`](eval/references.py) on the public sets that other reference checkers report,
-with blindlint frozen before the final runs (one run each, 2026-12-06, from a cloud machine without API keys).
-Development used only HALLMARK's dev split and the nine papers below; GPTZero's list and HALLMARK's test split were
-not looked at while the rules were written.
+Measured with [`eval/references.py`](eval/references.py) on the public sets other reference checkers report, code
+frozen before the final runs (one run each, 2026-12-06, cloud machine, no API keys). Development used only
+HALLMARK's dev split and the nine papers below; GPTZero's list and HALLMARK's test split were unseen.
 
 | Set | Invented references flagged | Correct references flagged |
 |---|---|---|
@@ -553,15 +547,14 @@ printed as totals only.
 
 ## More checks
 
-These run too, but they are further from the main job, and most of them are experimental (see the
-[Checks](#checks) table).
+These run too, but are further from the main job; most are experimental ([Checks](#checks)).
 
 ### Math notation
 
-The notation checks (NOT…) read LaTeX, because a PDF keeps no math structure. Point them at the main file or the
-project folder; `\input`, `\include`, `\subfile` and `\import` are followed in reading order, and your own macros
-(`\newcommand{\vx}{\bm{x}}`, including those in a local `.sty` or the ICLR `math_commands.tex`) are expanded before
-symbols are compared. A 1 MB, 10-chapter PhD thesis is checked in under three seconds.
+The notation checks (NOT…) read LaTeX, since a PDF keeps no math structure. Give the main file or project folder;
+`\input`, `\include`, `\subfile` and `\import` are followed in reading order, and your macros
+(`\newcommand{\vx}{\bm{x}}`, also from a local `.sty` or ICLR's `math_commands.tex`) are expanded first. A 1 MB,
+10-chapter PhD thesis takes under three seconds.
 
 A symbol counts as defined by sentences such as "let $x$ denote the input", "where $\eta$ is the learning rate",
 "we denote the loss by $L$", "the learning rate $\eta$", "$x \in \mathbb{R}^d$", `x := …`, a display equation
@@ -575,18 +568,17 @@ blindlint notation paper/ --format markdown --all          # also list symbols n
 blindlint notation paper/ --sort appearance --format csv   # in reading order, for a spreadsheet
 ```
 
-The table groups symbols as Latin, Greek, bold, calligraphic and blackboard, and takes each meaning from the
-sentence that introduces the symbol. Read it before you use it: the meaning is a phrase cut from your text, not a
-summary. In the web UI and the browser demo, drop a `.zip` of your LaTeX project to get the notation checks and
-the table next to the other findings.
+The table groups symbols as Latin, Greek, bold, calligraphic and blackboard, with each meaning cut from the
+sentence that introduces it (a phrase from your text, not a summary, so read it before use). In the web UI and
+demo, drop a `.zip` of your LaTeX project to get the checks and the table.
 
-For a PDF, only NOT003 and NOT004 run, from explicit sentences such as "let d denote the dimension"; give the
-checker the LaTeX source when you have it.
+For a PDF, only NOT003 and NOT004 run, from explicit sentences such as "let d denote the dimension"; prefer the
+LaTeX source.
 
 ### Ghost citations
 
-A reference to a paper that was never written, for example one invented by a language model, is easy to miss
-in a long reference list. `--online` checks each reference:
+A reference to a paper that was never written, for example one invented by a language model, is easy to miss.
+`--online` checks each reference:
 
 1. An identifier that was never filled in (`arXiv:2401.xxxxx`, `10.xxxx/…`, `example.com`) is reported at once.
 2. A DOI must be registered (asked at doi.org, so DataCite DOIs such as arXiv's count too; a version suffix such as
@@ -611,17 +603,15 @@ refs.bib
                                       exists, but none of its authors (Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun) are in this reference
 ```
 
-Inputs: a LaTeX project (only entries you actually `\cite`, from `\bibliography{}`/`\addbibresource{}` or
-`thebibliography`), a `.bib` file, a reference list pasted into a `.txt` file (numbered, or one per paragraph), or
-the References section of a PDF (numbered and author–year styles; reading
-references out of a PDF is a heuristic, so the LaTeX source gives the most precise results). Web pages, software and
-`@misc` entries without a DOI or arXiv ID are skipped.
+Inputs: a LaTeX project (only entries you `\cite`, from `\bibliography{}`/`\addbibresource{}` or
+`thebibliography`), a `.bib` file, a reference list in a `.txt` file (numbered, or one per paragraph), or a PDF's
+References section (numbered and author–year styles; a heuristic, so LaTeX source is most precise). Web pages,
+software and `@misc` entries without a DOI or arXiv ID are skipped.
 
-What is sent, and to whom: reference titles, authors and years, to the databases above, with a user agent that
-names this tool and nothing else. The paper is never sent. Answers are cached for 30 days in
-`~/.cache/blindlint/http` (`--no-cache` to skip). Requests are spaced per database (one per second for
-Crossref, one every three seconds for arXiv) and retried politely on HTTP 429, so a 50-reference paper takes about
-a minute the first time and seconds after that.
+What is sent: reference titles, authors and years, to the databases above, with a user agent naming only this
+tool. The paper is never sent. Answers are cached for 30 days in `~/.cache/blindlint/http` (`--no-cache` to skip).
+Requests are spaced per database (one per second for Crossref, one every three seconds for arXiv) and retried
+politely on HTTP 429: a 50-reference paper takes about a minute the first time, seconds after.
 
 Optional settings in `blindlint.toml`:
 
@@ -632,22 +622,21 @@ ignore_refs = ["smith2020book"]  # keys or title fragments that are genuine but 
 citation_sources = ["crossref", "dblp", "semanticscholar", "openalex", "arxiv"]
 ```
 
-`SEMANTIC_SCHOLAR_API_KEY` and `OPENALEX_API_KEY` in the environment are used when set; both services work
-without a key but share a small anonymous quota. "Not found" is a reason to look, not proof: very new preprints,
-books and workshop papers are sometimes missing from every database.
+`SEMANTIC_SCHOLAR_API_KEY` and `OPENALEX_API_KEY` are used when set; without a key both share a small anonymous
+quota. "Not found" is a reason to look, not proof: very new preprints, books and workshop papers are sometimes in
+no database.
 
 In the browser demo, tick "Check my references online" (step 5). The page asks Crossref, dblp, Semantic Scholar,
-OpenAlex and doi.org directly from your browser; arXiv does not allow requests from other websites, and dead links
-are not checked there, so the command line checks a little more.
+OpenAlex and doi.org from your browser; arXiv blocks requests from other websites and dead links are not checked
+there, so the command line checks a little more.
 
 #### Retracted references (CITE006, CITE007)
 
-After the lookups, the DOIs of the references that were found are checked against Crossref, whose metadata
-includes the [Retraction Watch](https://retractionwatch.com/) database since 2023 as well as notices that
-publishers deposit themselves. One request covers 40 references. Retractions, withdrawals and removals are errors
-(CITE006); an expression of concern is a warning (CITE007). The message names the year and links the notice.
-OpenAlex's own retraction flag is also used for references whose DOI Crossref does not hold. arXiv preprints
-carry no retraction notices and are not checked.
+The DOIs of found references are checked against Crossref, whose metadata includes the
+[Retraction Watch](https://retractionwatch.com/) database since 2023 and publishers' own notices (one request per
+40 references). Retractions, withdrawals and removals are errors (CITE006); an expression of concern is a warning
+(CITE007); the message names the year and links the notice. OpenAlex's retraction flag covers DOIs Crossref does
+not hold. arXiv preprints carry no retraction notices and are not checked.
 
 ```text
   error   CITE006  line 1, @article{wakefield1998}  This reference was retracted: a retraction was issued in 2010
@@ -656,48 +645,48 @@ carry no retraction notices and are not checked.
 
 #### Related work you may have missed (CITE008)
 
-From the references that were found, OpenAlex gives two signals: papers that many of your references cite
-(co-citation: the foundations of your topic) and papers that cite many of your references (coupling: often recent
-work on the same problem). The top five that you do not cite yet are listed, each with its reason:
+From the found references, OpenAlex gives two signals: papers many of your references cite (co-citation: the
+foundations of your topic) and papers that cite many of them (coupling: often recent work on the same problem).
+The top five you do not cite yet are listed with their reason:
 
 ```text
   info    CITE008  references  Related work you may have missed: “Visual Prompt Tuning” (Jia et al., 2022),
                    cited by 7 of your 54 references and cites 10 of them
 ```
 
-Only the identifiers of your references are sent, never the paper. Papers that cite nearly all of your references
-are left out (that is usually your own preprint), and so are other versions of papers you cite.
+Only your references' identifiers are sent, never the paper. Papers citing nearly all your references (usually
+your own preprint) and other versions of papers you cite are left out.
 
-How good is it? `eval/related.py` hides each reference of the 59 eval papers in turn and checks whether the
-suggestions made from the others bring it back: 10.4% of hidden references come back in the top 5 and 15.1% in the
-top 10 (co-citation alone: 9.2% and 13.4%). For a paper with 50 references, about 5 of them would have been
-suggested had the authors forgotten them. Details in [eval/related.md](eval/related.md). The suggestions lean
-towards well-known papers; that is the point (reviewers know them too), but read them as suggestions.
+How good is it? `eval/related.py` hides each reference of the 59 eval papers in turn and checks whether the others
+bring it back: 10.4% come back in the top 5 and 15.1% in the top 10 (co-citation alone: 9.2% and 13.4%). For a
+50-reference paper, about 5 would have been suggested had the authors forgotten them
+([eval/related.md](eval/related.md)). Suggestions lean towards well-known papers; that is the point (reviewers know
+them too), but read them as suggestions.
 
 ### Self-citation (CITE009)
 
-Give your names with `--identity` (or `identity` in `blindlint.toml`, or the names field in the web UI) and the
-references that list one of you are counted, matching the forms reference lists use ("Jane Doe", "J. Doe",
-"Doe, J.", "Doe J"). Affiliations and handles in `identity` are ignored here. This check runs offline.
+With your names in `--identity` (or `identity` in `blindlint.toml`, or the web UI's names field), references
+listing one of you are counted, in the forms reference lists use ("Jane Doe", "J. Doe", "Doe, J.", "Doe J").
+Affiliations and handles are ignored here. Runs offline.
 
-The norm comes from `eval/selfcite.py`, which applies the same matching to published papers' reference lists from
-OpenAlex ([eval/selfcite.md](eval/selfcite.md)):
+The norm comes from `eval/selfcite.py`, the same matching on published papers' reference lists from OpenAlex
+([eval/selfcite.md](eval/selfcite.md)):
 
 | sample | median | 90th percentile | 95th percentile |
 |---|---|---|---|
 | 59 ICLR 2025, NeurIPS 2024, ICML 2024 papers | 6.6% | 16.7% | 25.4% |
 | 395 random computer-science papers, 2023-2024 | 3.4% | 18.8% | 26.7% |
 
-Above the 95th percentile of the ML papers (and at least 4 self-citations) is a warning; above the 90th is a note
-with the hint; otherwise a note states your rate next to the median. Common family names matched by initial
-("W. Zhang") can be counted when they are someone else, so the finding lists which references it counted.
+Above the ML papers' 95th percentile (and at least 4 self-citations) is a warning; above the 90th, a note with the
+hint; otherwise a note gives your rate next to the median. Common family names matched by initial ("W. Zhang") may
+be someone else, so the finding lists the references it counted.
 
-Keep `identity` terms in `blindlint.toml` in a private repo rather than in workflow inputs, since logs show them.
+Keep `identity` terms in `blindlint.toml` in a private repo, not in workflow inputs, since logs show them.
 
 ### Readiness score and report
 
-Every check ends with a readiness score from 0 to 100, so you can see at a glance how close the paper is
-to submittable and which fixes matter most. It is plain arithmetic, not a model, and every lost point is listed:
+Every check ends with a readiness score from 0 to 100: how close the paper is to submittable and which fixes
+matter most. Plain arithmetic, not a model, with every lost point listed:
 
 | Each rule that finds problems | Points off |
 |---|---|
@@ -705,44 +694,44 @@ to submittable and which fixes matter most. It is plain arithmetic, not a model,
 | warning | 3, plus 1 for each repeat, at most 6 |
 | note | 0 |
 
-Any error means **Not ready**, because errors are the problems that can get a paper desk-rejected (names on
-page 1, too many pages). With no errors, 90 or more is **Ready to submit** and 75 or more is **Almost ready**.
-Repeats cost less than the first finding, since ten leaked e-mails are one thing to fix.
+Any error means **Not ready**, since errors can get a paper desk-rejected (names on page 1, too many pages). With
+no errors, 90+ is **Ready to submit** and 75+ is **Almost ready**. Repeats cost less, since ten leaked e-mails are
+one thing to fix.
 
-The score only covers what was checked. The report says what was not: page limits when no venue was given,
-notation when you checked a PDF instead of the LaTeX source, the whole-paper name search when you gave no `--identity`.
+The score covers only what was checked, and the report says what was not: page limits without a venue, notation
+for a PDF instead of LaTeX, the whole-paper name search without `--identity`.
 
-The web UI shows the whole report on the page: the score, every rule that cost points, what was and was not
-checked, and every finding with its fix. Three buttons take it elsewhere: **Copy for AI** copies the report as
-Markdown with a short request in front ("help me fix these, biggest first, say if one is a false alarm"), so you
-can paste it into ChatGPT, Claude or Gemini; **Copy as Markdown** copies just the report; **Download .md** saves it.
+The web UI shows the whole report: the score, the rules that cost points, what was and was not checked, and every
+finding with its fix. **Copy for AI** copies it as Markdown with a short request in front ("help me fix these,
+biggest first, say if one is a false alarm") to paste into ChatGPT, Claude or Gemini; **Copy as Markdown** copies
+just the report; **Download .md** saves it.
 
 On the command line, `--format markdown` prints the same report (`--for-ai` adds the request) and
-`--report report.md` writes it to a file next to the normal output. `--format json` adds the score under
-`"readiness"`; `--no-score` hides the score line.
+`--report report.md` also writes it to a file. `--format json` adds the score under `"readiness"`; `--no-score`
+hides the score line.
 
 <img src="docs/img/report.png" alt="Report on the web page for the demo paper: score 41 of 100, Not ready, the rules that lowered it, and copy buttons" width="600">
 
 ## In-browser demo
 
-The demo site is the same Python package running in [Pyodide](https://pyodide.org). Build it yourself with
+The demo is the same Python package running in [Pyodide](https://pyodide.org). Build it with
 
 ```bash
 python -m blindlint.web site/   # writes site/index.html and site/py.zip
 ```
 
-and serve `site/` from any static host. `.github/workflows/pages.yml` publishes it to GitHub Pages on every push
+and serve `site/` from any static host; `.github/workflows/pages.yml` publishes it to GitHub Pages on every push
 to `main`.
 
 ## Roadmap
 
 - **numbers**: next, claims such as "improves by 2.3 points" checked against the two
   numbers they come from, and a mode that writes `\pfnum` around existing table numbers for you.
-- **citations**: next, venue and page checks against DBLP.
+- **citations**: next, page-range checks against dblp (venue checks shipped as CITE012).
 - **accuracy**: results on real OpenReview submissions, and a test set with ACL and CVPR templates.
 
-Design notes and prior art: [docs/DESIGN.md](docs/DESIGN.md). New rules plug in through an entry point, so modules
-can live in separate packages.
+Design notes and prior art: [docs/DESIGN.md](docs/DESIGN.md). New rules plug in through an entry point, so
+modules can live in separate packages.
 
 ## Contributing
 
@@ -751,9 +740,9 @@ pip install -e ".[dev]"
 pytest
 ```
 
-Bug reports with a false positive or a missed leak are the most useful thing you can send. A minimal LaTeX
-snippet or a one-page PDF that reproduces it is perfect. See [CONTRIBUTING.md](CONTRIBUTING.md) for the pull request
-flow, adding a venue and writing a rule.
+The most useful thing to send is a bug report with a false positive or a missed leak, ideally with a minimal
+LaTeX snippet or one-page PDF. [CONTRIBUTING.md](CONTRIBUTING.md) covers pull requests, adding a venue and writing
+a rule.
 
 ## License
 
