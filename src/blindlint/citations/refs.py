@@ -116,7 +116,7 @@ def find_year(text: str) -> int | None:
 
 
 _PLACEHOLDER = re.compile(
-    r"\b(?:arxiv[\s:]*(?:preprint[\s:]*)?(?:arxiv[\s:]*)?\d{4}\.[x?]{4,5}|10\.(?:[x?]{4,}|\d{4,9}/[^\s]*[x?]{4,})"
+    r"\b(?:arxiv[\s:]*(?:preprint[\s:]*)?(?:arxiv[\s:]*)?\d{4}\.\d{0,3}[x?]{2,5}\b|10\.(?:[x?]{4,}|\d{4,9}/[^\s]*[x?]{4,})"
     r"|(?:www\.)?example\.(?:com|org|net)\b|doi\.org/10\.x+)",
     re.IGNORECASE,
 )
@@ -181,7 +181,12 @@ def from_bib_entry(e: BibEntry, file: str) -> Reference:
         kind=e.type,
         author_text=" and ".join(_bib_names(e.get("author") or e.get("editor"))),
         author_names=_bib_names(e.get("author") or e.get("editor")),
-        links=" ".join(e.get(k) for k in ("doi", "eprint", "url", "howpublished", "note") if e.get(k)),
+        links=" ".join(
+            # eprint = {2305.XXXX} with archivePrefix = {arXiv}: written as arXiv:... so a placeholder is recognised
+            (f"arXiv:{e.get(k)}" if k == "eprint" and e.get("archiveprefix", "arxiv").lower() == "arxiv" else e.get(k))
+            for k in ("doi", "eprint", "url", "howpublished", "note")
+            if e.get(k)
+        ),
         et_al=bool(re.search(r"\band\s+others\s*$", (e.get("author") or e.get("editor")).strip(), re.I)),
     )
     ref.raw = ref.describe()

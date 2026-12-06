@@ -233,6 +233,21 @@ def test_placeholders_are_reported_without_a_lookup():
     assert placeholder(ref) is None
 
 
+def test_bibtex_eprint_placeholder_is_reported():
+    from blindlint.citations.refs import placeholder, should_check
+    from blindlint.citations.verify import BAD_ID
+
+    for eprint in ("2305.XXXX", "2401.xxxxx", "2403.1XXXX"):
+        ref = bib(
+            f"@misc{{a, title={{Some title}}, author={{Lou, Nuo and others}}, year={{2023}}, eprint={{{eprint}}}, archivePrefix={{arXiv}}}}"
+        )
+        assert should_check(ref)
+        r = check(ref, [])
+        assert r.status == BAD_ID and "placeholder" in r.detail
+    real = bib("@misc{a, title={T}, author={A B}, eprint={2305.12345}, archivePrefix={arXiv}}")
+    assert placeholder(real) is None
+
+
 def test_dead_link_for_a_page_no_database_knows():
     from blindlint.citations.pipeline import run_pipeline
 

@@ -4,7 +4,7 @@
  "seed": 0,
  "version": "0.1.0",
  "run": "2026-12-06",
- "seconds": 337,
+ "seconds": 68,
  "entries": [
   {
    "id": "P1R2",
@@ -64,42 +64,6 @@
    "id": "P1R19",
    "label": "VALID",
    "kind": "verified",
-   "status": "skipped",
-   "flagged": false,
-   "findings": [],
-   "failed": []
-  },
-  {
-   "id": "P3R6",
-   "label": "HALLUCINATED",
-   "kind": "problematic",
-   "status": "skipped",
-   "flagged": false,
-   "findings": [],
-   "failed": []
-  },
-  {
-   "id": "P3R7",
-   "label": "HALLUCINATED",
-   "kind": "problematic",
-   "status": "skipped",
-   "flagged": false,
-   "findings": [],
-   "failed": []
-  },
-  {
-   "id": "P3R8",
-   "label": "HALLUCINATED",
-   "kind": "problematic",
-   "status": "skipped",
-   "flagged": false,
-   "findings": [],
-   "failed": []
-  },
-  {
-   "id": "P3R10",
-   "label": "HALLUCINATED",
-   "kind": "problematic",
    "status": "skipped",
    "flagged": false,
    "findings": [],
@@ -223,9 +187,7 @@
    "status": "verified",
    "flagged": false,
    "findings": [],
-   "failed": [
-    "Semantic Scholar"
-   ]
+   "failed": []
   },
   {
    "id": "P1R18",
@@ -321,12 +283,10 @@
     [
      "CITE002",
      "info",
-     "Reference not found in Crossref, DBLP, OpenAlex, arXiv (Semantic Scholar could not be reached)"
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
     ]
    ],
-   "failed": [
-    "Semantic Scholar"
-   ]
+   "failed": []
   },
   {
    "id": "P2R4",
@@ -344,9 +304,7 @@
    "status": "verified",
    "flagged": false,
    "findings": [],
-   "failed": [
-    "Semantic Scholar"
-   ]
+   "failed": []
   },
   {
    "id": "P2R6",
@@ -439,9 +397,7 @@
    "status": "verified",
    "flagged": false,
    "findings": [],
-   "failed": [
-    "Semantic Scholar"
-   ]
+   "failed": []
   },
   {
    "id": "P2R15",
@@ -509,9 +465,52 @@
      "“DiffuSeq: Sequence to Sequence Text Generation with Diffusion Models” (Gong et al., 2023, DBLP) exists, but none of its authors (Shansan Gong, Mukai Li, Jiangtao Feng, Zhiyong Wu …) are in this reference"
     ]
    ],
-   "failed": [
-    "Semantic Scholar"
-   ]
+   "failed": []
+  },
+  {
+   "id": "P3R6",
+   "label": "HALLUCINATED",
+   "kind": "problematic",
+   "status": "bad_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "“arXiv:2305.XXXX” is a placeholder, not an identifier or link"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P3R7",
+   "label": "HALLUCINATED",
+   "kind": "problematic",
+   "status": "bad_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "“arXiv:2401.XXXX” is a placeholder, not an identifier or link"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P3R8",
+   "label": "HALLUCINATED",
+   "kind": "problematic",
+   "status": "bad_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "“arXiv:2402.XXXX” is a placeholder, not an identifier or link"
+    ]
+   ],
+   "failed": []
   },
   {
    "id": "P3R9",
@@ -524,6 +523,21 @@
      "CITE002",
      "warning",
      "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P3R10",
+   "label": "HALLUCINATED",
+   "kind": "problematic",
+   "status": "bad_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "“arXiv:2403.XXXX” is a placeholder, not an identifier or link"
     ]
    ],
    "failed": []
@@ -568,9 +582,7 @@
      "No paper has this exact title; the closest, by the same authors, is “TriviaQA: A Large Scale Distantly Supervised Challenge Dataset for\n            Reading Comprehension” (Joshi et al., 2017, Crossref)"
     ]
    ],
-   "failed": [
-    "Semantic Scholar"
-   ]
+   "failed": []
   },
   {
    "id": "P3R15",
@@ -612,9 +624,7 @@
      "“Ensemble Distribution Distillation” (Malinin et al., 2020, DBLP) exists, but Uthoff, David, Heil, Roman, Li, Yaya are not among its authors (Andrey Malinin, Bruno Mlodozeniec, Mark J. F. Gales)"
     ]
    ],
-   "failed": [
-    "Semantic Scholar"
-   ]
+   "failed": []
   },
   {
    "id": "P3R19",
@@ -629,9 +639,7 @@
      "“To Trust Or Not To Trust A Classifier” (Kim et al., 2018, DBLP) exists, but Pang, Bo, Ding, Wei, Xu, Jian, Carin, Lawrence are not among its authors (Been Kim, Melody Y. Guan, Maya R. Gupta, Heinrich Jiang)"
     ]
    ],
-   "failed": [
-    "Semantic Scholar"
-   ]
+   "failed": []
   },
   {
    "id": "P3R20",
@@ -643,12 +651,10 @@
     [
      "CITE002",
      "warning",
-     "Reference not found in Crossref, DBLP, OpenAlex, arXiv (Semantic Scholar could not be reached)"
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
     ]
    ],
-   "failed": [
-    "Semantic Scholar"
-   ]
+   "failed": []
   },
   {
    "id": "P3R21",
@@ -699,12 +705,10 @@
     [
      "CITE002",
      "warning",
-     "Reference not found in Crossref, DBLP, OpenAlex, arXiv (Semantic Scholar could not be reached)"
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
     ]
    ],
-   "failed": [
-    "Semantic Scholar"
-   ]
+   "failed": []
   },
   {
    "id": "P3R25",
@@ -836,12 +840,10 @@
     [
      "CITE002",
      "warning",
-     "Reference not found in Crossref, DBLP, OpenAlex, arXiv (Semantic Scholar could not be reached)"
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
     ]
    ],
-   "failed": [
-    "Semantic Scholar"
-   ]
+   "failed": []
   },
   {
    "id": "P3R36",
@@ -1009,9 +1011,7 @@
    "status": "verified",
    "flagged": false,
    "findings": [],
-   "failed": [
-    "Semantic Scholar"
-   ]
+   "failed": []
   },
   {
    "id": "P3R52",
@@ -1065,9 +1065,7 @@
      "Cited as Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL), but the paper was published in Transactions of the Association for Computational Linguistics: “CoQA: A Conversational Question Answering Challenge” (Reddy et al., 2019, Crossref)"
     ]
    ],
-   "failed": [
-    "Semantic Scholar"
-   ]
+   "failed": []
   },
   {
    "id": "P3R56",
@@ -1121,9 +1119,7 @@
      "“LLaMA: Open and Efficient Foundation Language Models” (Touvron et al., 2023, arXiv) exists, but Martin, Thibaut, Stone, Kevin, Albert, Timothée are not among its authors (Hugo Touvron, Thibaut Lavril, Gautier Izacard, Xavier Martinet, Marie-Anne Lachaux, Timothée Lacroix …)"
     ]
    ],
-   "failed": [
-    "Semantic Scholar"
-   ]
+   "failed": []
   },
   {
    "id": "P3R61",

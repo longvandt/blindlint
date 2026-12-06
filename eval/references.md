@@ -12,6 +12,15 @@ badalova (104 references, run 2026-12-06)
 ```
 
 ```text
+badalova (104 references, run 2026-12-06)
+  invented flagged: 31/33 = 93.9%
+  correct flagged (false alarms): 5/71 = 7.0%
+  precision: 86.1%
+  missed by kind: problematic 2
+  1 references had a database that could not be reached
+```
+
+```text
 gptzero (151 references, run 2026-12-06)
   invented flagged: 143/151 = 94.7%
   16 references had a database that could not be reached
