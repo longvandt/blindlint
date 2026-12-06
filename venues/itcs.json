@@ -1,0 +1,24 @@
+{
+  "$schema": "schema.json",
+  "key": "itcs",
+  "name": "ITCS",
+  "full_name": "Innovations in Theoretical Computer Science",
+  "kind": "conference",
+  "fields": [
+    "theory"
+  ],
+  "rules_year": "",
+  "review": "double-blind",
+  "max_pages": null,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://itcs-conf.org/",
+  "checked": "2026-12-04",
+  "archive": "",
+  "notes": "Lightweight double-blind review. No hard page limit, but the first 10 pages should present the paper's merits clearly."
+}

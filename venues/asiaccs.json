@@ -1,0 +1,29 @@
+{
+  "$schema": "schema.json",
+  "key": "asiaccs",
+  "name": "AsiaCCS",
+  "full_name": "ACM ASIA Conference on Computer and Communications Security",
+  "kind": "conference",
+  "fields": [
+    "security"
+  ],
+  "rules_year": "2027",
+  "review": "double-blind",
+  "max_pages": 12,
+  "max_total_pages": 22,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [
+    "Open Science",
+    "Ethical Considerations"
+  ],
+  "required_sections": [],
+  "aliases": [
+    "asia-ccs"
+  ],
+  "source": "https://asiaccs2027.cityu.edu.mo/call-for-papers/",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "12 pages in ACM sigconf, bibliography and well-marked appendices excluded; up to 10 more pages for them (22 in total). An Open Science appendix is required, and an Ethical Considerations appendix when relevant."
+}

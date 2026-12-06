@@ -1,0 +1,28 @@
+{
+  "$schema": "schema.json",
+  "key": "icwsm",
+  "name": "ICWSM",
+  "full_name": "International AAAI Conference on Web and Social Media",
+  "kind": "conference",
+  "fields": [
+    "society",
+    "ir"
+  ],
+  "rules_year": "2027",
+  "review": "double-blind",
+  "max_pages": 11,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [
+    "Ethics Checklist",
+    "Paper Checklist"
+  ],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://www.icwsm.org/2027/submit/",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "Full papers: up to 11 pages at first submission (8 recommended), references included, AAAI two-column format, double-blind. The mandatory checklist after the references and appendices after it do not count. Posters 5 pages; demos 3 pages and single-blind."
+}

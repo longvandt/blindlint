@@ -1,0 +1,26 @@
+{
+  "$schema": "schema.json",
+  "key": "edbt",
+  "name": "EDBT",
+  "full_name": "International Conference on Extending Database Technology (research papers)",
+  "kind": "conference",
+  "fields": [
+    "databases"
+  ],
+  "rules_year": "2027",
+  "review": "single-blind",
+  "max_pages": 12,
+  "max_total_pages": null,
+  "appendix_counts": true,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [
+    "Artifacts"
+  ],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://edbticdt2027.github.io/contents/EDBT_CFP.html",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "Regular research and experiments and analysis papers: 12 pages, appendices included, plus unlimited references; short and vision papers 6 pages. Single-anonymous: author names and affiliations are required. A section named Artifacts right before the references does not count."
+}

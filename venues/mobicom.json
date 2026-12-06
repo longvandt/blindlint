@@ -1,0 +1,25 @@
+{
+  "$schema": "schema.json",
+  "key": "mobicom",
+  "name": "MobiCom",
+  "full_name": "ACM International Conference on Mobile Computing and Networking",
+  "kind": "conference",
+  "fields": [
+    "networking",
+    "systems"
+  ],
+  "rules_year": "2027",
+  "review": "double-blind",
+  "max_pages": 12,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://www.sigmobile.org/mobicom/2027/cfp.html",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "12 pages of non-bibliographic content; appendices after the references do not count. No embedded hyperlinks in the PDF, as they may reveal the authors."
+}

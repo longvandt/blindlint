@@ -1,0 +1,24 @@
+{
+  "$schema": "schema.json",
+  "key": "tois",
+  "name": "ACM TOIS",
+  "full_name": "ACM Transactions on Information Systems",
+  "kind": "journal",
+  "fields": [
+    "ir"
+  ],
+  "rules_year": "",
+  "review": "single-blind",
+  "max_pages": null,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": 200,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://dl.acm.org/journal/tois/author-guidelines",
+  "checked": "2026-12-05",
+  "archive": "https://web.archive.org/web/20260711104601/https://dl.acm.org/journal/tois/author-guidelines",
+  "notes": "Checked from an archived copy (July 2026). No maximum length; papers are typically 25 to 30 pages without references, at least 20; ask the editor before going past 40. Abstract 150 to 200 words. The guidelines do not ask for anonymous submissions."
+}

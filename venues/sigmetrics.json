@@ -1,0 +1,27 @@
+{
+  "$schema": "schema.json",
+  "key": "sigmetrics",
+  "name": "SIGMETRICS",
+  "full_name": "ACM SIGMETRICS (POMACS)",
+  "kind": "conference",
+  "fields": [
+    "systems",
+    "networking"
+  ],
+  "rules_year": "2027",
+  "review": "double-blind",
+  "max_pages": 20,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [
+    "pomacs"
+  ],
+  "source": "https://sigmetrics.org/sigmetrics2027/pages/cfp.html",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "20 pages of technical content in single-column acmsmall, tables and figures included; references are unlimited, and an appendix of any length may justify technical correctness."
+}

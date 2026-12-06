@@ -1,0 +1,31 @@
+{
+  "$schema": "schema.json",
+  "key": "iclr",
+  "name": "ICLR",
+  "full_name": "International Conference on Learning Representations",
+  "kind": "conference",
+  "fields": [
+    "ml"
+  ],
+  "rules_year": "2027",
+  "review": "double-blind",
+  "max_pages": 9,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [
+    "Ethics Statement",
+    "Reproducibility Statement",
+    "Acknowledgements",
+    "Acknowledgments",
+    "AI Use Statement",
+    "LLM Usage Statement"
+  ],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+  "checked": "2026-12-04",
+  "archive": "",
+  "notes": "9 pages at submission, 10 at rebuttal and camera-ready. Over-length papers are desk rejected."
+}

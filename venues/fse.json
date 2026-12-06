@@ -1,0 +1,26 @@
+{
+  "$schema": "schema.json",
+  "key": "fse",
+  "name": "FSE",
+  "full_name": "ACM International Conference on the Foundations of Software Engineering (research papers)",
+  "kind": "conference",
+  "fields": [
+    "se"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": 18,
+  "max_total_pages": 22,
+  "appendix_counts": true,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [
+    "esec-fse"
+  ],
+  "source": "https://conf.researchr.org/track/fse-2026/fse-2026-research-papers",
+  "checked": "2026-12-04",
+  "archive": "",
+  "notes": "18 pages for all text and figures plus 4 pages for references, in the single-column acmsmall format."
+}

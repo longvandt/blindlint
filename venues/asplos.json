@@ -1,0 +1,27 @@
+{
+  "$schema": "schema.json",
+  "key": "asplos",
+  "name": "ASPLOS",
+  "full_name": "ACM International Conference on Architectural Support for Programming Languages and Operating Systems",
+  "kind": "conference",
+  "fields": [
+    "systems"
+  ],
+  "rules_year": "2027",
+  "review": "double-blind",
+  "max_pages": 11,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [
+    "Acknowledgments",
+    "Acknowledgements"
+  ],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://www.asplos-conference.org/?p=8512",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "11 pages of two-column text; the acknowledgments (for disclosing generative AI use), references and appendices do not count. A rapid review round reads only the first two pages."
+}

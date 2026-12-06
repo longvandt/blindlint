@@ -1,0 +1,35 @@
+{
+  "$schema": "schema.json",
+  "key": "ieee-sps",
+  "name": "IEEE SPS Transactions",
+  "full_name": "IEEE Signal Processing Society Transactions (TSP, TIP, TASLP, TIFS, TMM and other SPS journals)",
+  "kind": "journal",
+  "fields": [
+    "speech",
+    "cv",
+    "security"
+  ],
+  "rules_year": "",
+  "review": "single-blind",
+  "max_pages": 13,
+  "max_total_pages": 13,
+  "appendix_counts": true,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [
+    "tip",
+    "taslp",
+    "tifs",
+    "tsp",
+    "tmm",
+    "ieee-tip",
+    "ieee-taslp",
+    "ieee-tifs"
+  ],
+  "source": "https://signalprocessingsociety.org/publications-resources/information-authors",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "Regular papers: at most 13 double-column pages (10-point font) at submission, including title, authors, abstract, figures, appendices, proofs and references; supplementary material does not count. Pages beyond 10 carry charges at publication. Single-anonymized review."
+}

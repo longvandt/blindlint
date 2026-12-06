@@ -1,0 +1,30 @@
+{
+  "$schema": "schema.json",
+  "key": "sc",
+  "name": "SC",
+  "full_name": "International Conference for High Performance Computing, Networking, Storage and Analysis (Supercomputing)",
+  "kind": "conference",
+  "fields": [
+    "systems"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": 10,
+  "max_total_pages": null,
+  "appendix_counts": true,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [
+    "Artifact Description",
+    "Artifact Evaluation",
+    "Paper Checklist"
+  ],
+  "required_sections": [],
+  "aliases": [
+    "supercomputing"
+  ],
+  "source": "https://sc26.supercomputing.org/program/papers/",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "10 two-column pages in the IEEE template, bibliography excluded. The paper checklist and the artifact description (AD) and evaluation (AE) appendices do not count."
+}

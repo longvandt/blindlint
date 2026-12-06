@@ -1,0 +1,24 @@
+{
+  "$schema": "schema.json",
+  "key": "tse",
+  "name": "IEEE TSE",
+  "full_name": "IEEE Transactions on Software Engineering",
+  "kind": "journal",
+  "fields": [
+    "se"
+  ],
+  "rules_year": "",
+  "review": "single-blind",
+  "max_pages": null,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://computer.org/web/tse/author",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "No hard submission limit is stated; regular papers longer than 12 double-column pages after final layout pay overlength charges. The author page does not mention anonymous review."
+}

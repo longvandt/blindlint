@@ -1,0 +1,24 @@
+{
+  "$schema": "schema.json",
+  "key": "sigmod",
+  "name": "SIGMOD",
+  "full_name": "ACM SIGMOD International Conference on Management of Data (research track)",
+  "kind": "conference",
+  "fields": [
+    "databases"
+  ],
+  "rules_year": "2027",
+  "review": "double-blind",
+  "max_pages": 12,
+  "max_total_pages": null,
+  "appendix_counts": true,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://2027.sigmod.org/calls_papers_sigmod_research.shtml",
+  "checked": "2026-12-04",
+  "archive": "",
+  "notes": "12 pages plus unlimited pages of references. An appendix goes in a separate PDF, so anything else after page 12 counts."
+}

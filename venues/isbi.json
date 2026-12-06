@@ -1,0 +1,24 @@
+{
+  "$schema": "schema.json",
+  "key": "isbi",
+  "name": "ISBI",
+  "full_name": "IEEE International Symposium on Biomedical Imaging",
+  "kind": "conference",
+  "fields": [
+    "medical"
+  ],
+  "rules_year": "2027",
+  "review": "single-blind",
+  "max_pages": 4,
+  "max_total_pages": 5,
+  "appendix_counts": true,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://biomedicalimaging.org/2027/papers/",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "4 pages for all technical content, figures and tables. A paid 5th page may hold only references, the ethics compliance section, or acknowledgements. Single-blind review."
+}

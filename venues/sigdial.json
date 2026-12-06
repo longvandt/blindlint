@@ -1,0 +1,29 @@
+{
+  "$schema": "schema.json",
+  "key": "sigdial",
+  "name": "SIGDIAL",
+  "full_name": "Annual Meeting of the Special Interest Group on Discourse and Dialogue",
+  "kind": "conference",
+  "fields": [
+    "nlp",
+    "speech"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": 8,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [
+    "Limitations",
+    "Ethics Statement",
+    "Ethical Considerations"
+  ],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://2026.sigdial.org/calls/main_conference/",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "Long papers: 8 pages, references and appendices excluded. Demo descriptions (4 pages with references) are not anonymous."
+}

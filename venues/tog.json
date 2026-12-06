@@ -1,0 +1,24 @@
+{
+  "$schema": "schema.json",
+  "key": "tog",
+  "name": "ACM TOG",
+  "full_name": "ACM Transactions on Graphics",
+  "kind": "journal",
+  "fields": [
+    "graphics"
+  ],
+  "rules_year": "",
+  "review": "double-blind",
+  "max_pages": null,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://dl.acm.org/journal/tog/author-guidelines",
+  "checked": "2026-12-05",
+  "archive": "https://web.archive.org/web/20260711104824/https://dl.acm.org/journal/tog/author-guidelines",
+  "notes": "Checked from an archived copy (July 2026); dl.acm.org blocks automated reads. No page limit is stated. Use \\documentclass[acmtog,anonymous,review]{acmart}; submissions may not identify the authors."
+}

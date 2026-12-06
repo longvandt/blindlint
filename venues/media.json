@@ -1,0 +1,27 @@
+{
+  "$schema": "schema.json",
+  "key": "media",
+  "name": "MedIA",
+  "full_name": "Medical Image Analysis (Elsevier)",
+  "kind": "journal",
+  "fields": [
+    "medical",
+    "cv"
+  ],
+  "rules_year": "",
+  "review": "single-blind",
+  "max_pages": null,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [
+    "medical-image-analysis"
+  ],
+  "source": "https://www.sciencedirect.com/journal/medical-image-analysis/publish/guide-for-authors",
+  "checked": "2026-12-05",
+  "archive": "https://web.archive.org/web/20240224213732/https://www.sciencedirect.com/journal/medical-image-analysis/publish/guide-for-authors",
+  "notes": "Checked from an archived copy (February 2024). Single anonymized review; no page limit is stated. Figures, tables and captions go inside the text; vitae at most 100 words per author."
+}

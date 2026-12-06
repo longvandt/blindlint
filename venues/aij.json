@@ -1,0 +1,26 @@
+{
+  "$schema": "schema.json",
+  "key": "aij",
+  "name": "AIJ",
+  "full_name": "Artificial Intelligence (Elsevier)",
+  "kind": "journal",
+  "fields": [
+    "ai"
+  ],
+  "rules_year": "",
+  "review": "single-blind",
+  "max_pages": null,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [
+    "artificial-intelligence"
+  ],
+  "source": "https://www.sciencedirect.com/journal/artificial-intelligence/publish/guide-for-authors",
+  "checked": "2026-12-05",
+  "archive": "https://web.archive.org/web/20240327100337/https://www.sciencedirect.com/journal/artificial-intelligence/publish/guide-for-authors",
+  "notes": "Checked from an archived copy (March 2024); sciencedirect blocks automated reads. No length limit for full papers (over about 40 pages slows review); Research Notes at most 4,500 words. The guide does not ask for anonymous submissions."
+}

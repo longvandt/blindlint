@@ -1,0 +1,26 @@
+{
+  "$schema": "schema.json",
+  "key": "imc",
+  "name": "IMC",
+  "full_name": "ACM Internet Measurement Conference",
+  "kind": "conference",
+  "fields": [
+    "networking"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": 13,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [
+    "Ethics"
+  ],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://conferences.sigcomm.org/imc/2026/submission-instructions",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "Full papers: 13 pages of text and figures; short papers: 6. References and appendices (including the ethics discussion) are unlimited. A paper over 6 pages is reviewed as a full paper."
+}

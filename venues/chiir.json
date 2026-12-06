@@ -1,0 +1,25 @@
+{
+  "$schema": "schema.json",
+  "key": "chiir",
+  "name": "CHIIR",
+  "full_name": "ACM SIGIR Conference on Human Information Interaction and Retrieval (full papers)",
+  "kind": "conference",
+  "fields": [
+    "ir",
+    "hci"
+  ],
+  "rules_year": "2027",
+  "review": "double-blind",
+  "max_pages": 10,
+  "max_total_pages": null,
+  "appendix_counts": true,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://chiir2027.github.io/full-papers.html",
+  "checked": "2026-12-04",
+  "archive": "",
+  "notes": "10 pages including figures, tables, proofs, acknowledgements and appendices; only references may go past page 10."
+}

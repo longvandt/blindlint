@@ -1,0 +1,47 @@
+{
+  "$schema": "schema.json",
+  "key": "acl",
+  "name": "ACL Rolling Review (long)",
+  "full_name": "ACL Rolling Review: ACL, EMNLP, NAACL, EACL, AACL long papers",
+  "kind": "conference",
+  "fields": [
+    "nlp"
+  ],
+  "rules_year": "",
+  "review": "double-blind",
+  "max_pages": 8,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [
+    "Limitations",
+    "Ethics Statement",
+    "Ethical Considerations"
+  ],
+  "required_sections": [
+    {
+      "heading": "Limitations",
+      "severity": "error",
+      "why": "ARR desk rejects papers without a section titled \"Limitations\"."
+    }
+  ],
+  "aliases": [
+    "arr",
+    "acl-long",
+    "arr-long",
+    "emnlp",
+    "emnlp-long",
+    "naacl",
+    "naacl-long",
+    "eacl",
+    "eacl-long",
+    "aacl",
+    "aacl-long",
+    "acl-findings"
+  ],
+  "source": "https://aclrollingreview.org/cfp",
+  "checked": "2026-12-04",
+  "archive": "",
+  "notes": "8 pages of content; Limitations, ethics, references and appendices do not count."
+}

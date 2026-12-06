@@ -1,0 +1,24 @@
+{
+  "$schema": "schema.json",
+  "key": "wacv",
+  "name": "WACV",
+  "full_name": "IEEE/CVF Winter Conference on Applications of Computer Vision",
+  "kind": "conference",
+  "fields": [
+    "cv"
+  ],
+  "rules_year": "2027",
+  "review": "double-blind",
+  "max_pages": 8,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://wacv.thecvf.com/Conferences/2027/AuthorGuides",
+  "checked": "2026-12-04",
+  "archive": "",
+  "notes": "8 pages excluding references."
+}

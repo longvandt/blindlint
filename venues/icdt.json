@@ -1,0 +1,25 @@
+{
+  "$schema": "schema.json",
+  "key": "icdt",
+  "name": "ICDT",
+  "full_name": "International Conference on Database Theory",
+  "kind": "conference",
+  "fields": [
+    "databases",
+    "theory"
+  ],
+  "rules_year": "2027",
+  "review": "double-blind",
+  "max_pages": 15,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://databasetheory.org/node/154",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "Regular papers: 15 pages excluding references, anonymized. Database Theory in Action papers: 4 pages plus references, not anonymized."
+}

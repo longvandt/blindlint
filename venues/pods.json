@@ -1,0 +1,25 @@
+{
+  "$schema": "schema.json",
+  "key": "pods",
+  "name": "PODS",
+  "full_name": "ACM Symposium on Principles of Database Systems",
+  "kind": "conference",
+  "fields": [
+    "databases",
+    "theory"
+  ],
+  "rules_year": "2027",
+  "review": "double-blind",
+  "max_pages": 15,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://2027.sigmod.org/calls_papers_pods_research.shtml",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "15 pages in ACM acmsmall (\\documentclass[acmsmall,review,anonymous]{acmart}), references unlimited. A clearly marked appendix of any length is read at the reviewers' discretion."
+}

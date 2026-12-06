@@ -1,0 +1,28 @@
+{
+  "$schema": "schema.json",
+  "key": "nature",
+  "name": "Nature",
+  "full_name": "Nature (Articles)",
+  "kind": "journal",
+  "fields": [
+    "science"
+  ],
+  "rules_year": "",
+  "review": "single-blind",
+  "max_pages": null,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": 4300,
+  "max_abstract_words": 200,
+  "exempt_headings": [
+    "Methods",
+    "Online content",
+    "Online Methods"
+  ],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://www.nature.com/nature/for-authors/formatting-guide",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "Guideline, not a hard cap: a 6-page Article is about 2,500 words of summary paragraph plus body text with 4 display items, an 8-page Article about 4,300 words with 5 or 6. The summary paragraph should be at most about 200 words. Methods sit after the main text and are not counted here. Review shows author names unless you opt into double-blind."
+}

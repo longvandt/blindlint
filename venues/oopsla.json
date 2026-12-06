@@ -1,0 +1,30 @@
+{
+  "$schema": "schema.json",
+  "key": "oopsla",
+  "name": "OOPSLA",
+  "full_name": "Object-oriented Programming, Systems, Languages, and Applications (SPLASH, PACMPL)",
+  "kind": "conference",
+  "fields": [
+    "pl",
+    "se"
+  ],
+  "rules_year": "2027",
+  "review": "double-blind",
+  "max_pages": 23,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [
+    "Data-Availability Statement",
+    "Data Availability Statement"
+  ],
+  "required_sections": [],
+  "aliases": [
+    "splash"
+  ],
+  "source": "https://2027.splashcon.org/track/splashoopsla2027",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "23 pages in the PACMPL template; required statements, references and appendices do not count. Revisions may grow to 25 pages."
+}

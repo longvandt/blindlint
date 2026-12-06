@@ -1,0 +1,29 @@
+{
+  "$schema": "schema.json",
+  "key": "sp",
+  "name": "IEEE S&P",
+  "full_name": "IEEE Symposium on Security and Privacy (Oakland)",
+  "kind": "conference",
+  "fields": [
+    "security"
+  ],
+  "rules_year": "2027",
+  "review": "double-blind",
+  "max_pages": 13,
+  "max_total_pages": 18,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [
+    "oakland",
+    "ieee-sp",
+    "s-p",
+    "ieee-s-p"
+  ],
+  "source": "https://sp2027.ieee-security.org/cfpapers.html",
+  "checked": "2026-12-04",
+  "archive": "",
+  "notes": "13 pages of text plus up to 5 pages of references and appendices, 18 in total. Do not include full CVE identifiers."
+}

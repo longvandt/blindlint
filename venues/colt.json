@@ -1,0 +1,25 @@
+{
+  "$schema": "schema.json",
+  "key": "colt",
+  "name": "COLT",
+  "full_name": "Conference on Learning Theory",
+  "kind": "conference",
+  "fields": [
+    "ml",
+    "theory"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": 12,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://learningtheory.org/colt2026/cfp.html",
+  "checked": "2026-12-04",
+  "archive": "",
+  "notes": "The main body is limited to 12 PMLR-formatted pages, excluding references. Authors are hidden from reviewers but known to the area chair."
+}

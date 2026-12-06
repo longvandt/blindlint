@@ -1,0 +1,24 @@
+{
+  "$schema": "schema.json",
+  "key": "infocom",
+  "name": "INFOCOM",
+  "full_name": "IEEE International Conference on Computer Communications",
+  "kind": "conference",
+  "fields": [
+    "networking"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": 9,
+  "max_total_pages": 10,
+  "appendix_counts": true,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://lists.mcs.anl.gov/pipermail/hpc-announce/2025-July/011355.html",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "9 pages of main text including figures, tables and appendices; references may run onto a 10th page. Source is the official 2026 call as posted by the organizers; the INFOCOM 2027 site could not be read when this was checked."
+}

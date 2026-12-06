@@ -1,0 +1,25 @@
+{
+  "$schema": "schema.json",
+  "key": "sensys",
+  "name": "SenSys",
+  "full_name": "ACM/IEEE Conference on Embedded Artificial Intelligence and Sensing Systems",
+  "kind": "conference",
+  "fields": [
+    "networking",
+    "systems"
+  ],
+  "rules_year": "2027",
+  "review": "double-blind",
+  "max_pages": 12,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://sensys.acm.org/2027/cfp.html",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "Full papers: 12 pages; short papers: 6. References and optional appendices may use as many extra pages as needed. Artifact links must be anonymous."
+}

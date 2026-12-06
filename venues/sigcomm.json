@@ -1,0 +1,24 @@
+{
+  "$schema": "schema.json",
+  "key": "sigcomm",
+  "name": "SIGCOMM",
+  "full_name": "ACM SIGCOMM Conference",
+  "kind": "conference",
+  "fields": [
+    "networking"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": 12,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://conferences.sigcomm.org/sigcomm/2026/cfp/",
+  "checked": "2026-12-04",
+  "archive": "",
+  "notes": "12 pages, plus as many pages as needed for references and optional appendices."
+}

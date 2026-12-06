@@ -1,0 +1,40 @@
+{
+  "$schema": "schema.json",
+  "key": "acl-short",
+  "name": "ACL Rolling Review (short)",
+  "full_name": "ACL Rolling Review: ACL, EMNLP, NAACL, EACL, AACL short papers",
+  "kind": "conference",
+  "fields": [
+    "nlp"
+  ],
+  "rules_year": "",
+  "review": "double-blind",
+  "max_pages": 4,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [
+    "Limitations",
+    "Ethics Statement",
+    "Ethical Considerations"
+  ],
+  "required_sections": [
+    {
+      "heading": "Limitations",
+      "severity": "error",
+      "why": "ARR desk rejects papers without a section titled \"Limitations\"."
+    }
+  ],
+  "aliases": [
+    "arr-short",
+    "emnlp-short",
+    "naacl-short",
+    "eacl-short",
+    "aacl-short"
+  ],
+  "source": "https://aclrollingreview.org/cfp",
+  "checked": "2026-12-04",
+  "archive": "",
+  "notes": "4 pages of content; Limitations, ethics, references and appendices do not count."
+}

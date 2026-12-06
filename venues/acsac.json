@@ -1,0 +1,24 @@
+{
+  "$schema": "schema.json",
+  "key": "acsac",
+  "name": "ACSAC",
+  "full_name": "Annual Computer Security Applications Conference",
+  "kind": "conference",
+  "fields": [
+    "security"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": 11,
+  "max_total_pages": 16,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://www.acsac.org/2026/submissions/papers/",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "11 double-column pages, excluding well-marked references and appendices (appendices at most 5 pages); the whole PDF at most 16 pages."
+}

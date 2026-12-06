@@ -1,0 +1,26 @@
+{
+  "$schema": "schema.json",
+  "key": "icml-workshop",
+  "name": "ICML workshop",
+  "full_name": "ICML workshops (generic: each workshop sets its own limit)",
+  "kind": "workshop",
+  "fields": [
+    "ml"
+  ],
+  "rules_year": "",
+  "review": "double-blind",
+  "max_pages": null,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [
+    "icml-ws"
+  ],
+  "source": "https://icml.cc/Conferences/2027/CallForWorkshops",
+  "checked": "",
+  "archive": "",
+  "notes": "Unverified and generic: every ICML workshop writes its own call, usually 4 to 8 pages in the ICML style with references and appendices free. Use --max-pages N with your workshop's limit to check pages."
+}

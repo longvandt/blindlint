@@ -1,0 +1,28 @@
+{
+  "$schema": "schema.json",
+  "key": "wsdm",
+  "name": "WSDM",
+  "full_name": "ACM International Conference on Web Search and Data Mining (full papers)",
+  "kind": "conference",
+  "fields": [
+    "ir",
+    "data-mining"
+  ],
+  "rules_year": "2027",
+  "review": "double-blind",
+  "max_pages": 9,
+  "max_total_pages": null,
+  "appendix_counts": true,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [
+    "Ethical Considerations",
+    "Ethics Statement"
+  ],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://wsdm-conference.org/2027/cffp.html",
+  "checked": "2026-12-04",
+  "archive": "",
+  "notes": "9 pages including appendices; references and the ethical considerations section are excluded. Double-blind for reviewers, but associate chairs see author names."
+}

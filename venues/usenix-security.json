@@ -1,0 +1,31 @@
+{
+  "$schema": "schema.json",
+  "key": "usenix-security",
+  "name": "USENIX Security",
+  "full_name": "USENIX Security Symposium",
+  "kind": "conference",
+  "fields": [
+    "security"
+  ],
+  "rules_year": "2027",
+  "review": "double-blind",
+  "max_pages": 13,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [
+    "Ethical Considerations",
+    "Open Science"
+  ],
+  "required_sections": [],
+  "aliases": [
+    "usenix-sec",
+    "usenixsec",
+    "sec"
+  ],
+  "source": "https://www.usenix.org/conference/usenixsecurity27/call-for-papers",
+  "checked": "2026-12-04",
+  "archive": "",
+  "notes": "13 pages of main body, excluding references and appendices. Artifacts must be shared through anonymous links without tracking."
+}

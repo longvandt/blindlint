@@ -1,0 +1,24 @@
+{
+  "$schema": "schema.json",
+  "key": "conext",
+  "name": "CoNEXT",
+  "full_name": "ACM International Conference on emerging Networking EXperiments and Technologies",
+  "kind": "conference",
+  "fields": [
+    "networking"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": 16,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://conferences2.sigcomm.org/co-next/2026/partials/cfp.html",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "Long papers: 16 pages plus unlimited references and up to 4 pages of appendices. Short papers: 10 pages plus up to 2 pages of appendices. Remove acknowledgements at review."
+}

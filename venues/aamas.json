@@ -1,0 +1,24 @@
+{
+  "$schema": "schema.json",
+  "key": "aamas",
+  "name": "AAMAS",
+  "full_name": "International Conference on Autonomous Agents and Multiagent Systems",
+  "kind": "conference",
+  "fields": [
+    "ai"
+  ],
+  "rules_year": "2027",
+  "review": "double-blind",
+  "max_pages": 8,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://warwick.ac.uk/fac/sci/dcs/aamas2027/calls/instructions/",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "Main track: 8 pages plus any number of pages of references, double-blind, LaTeX only with unmodified style files. An abstract of about 100 to 300 words is registered a week before the deadline."
+}

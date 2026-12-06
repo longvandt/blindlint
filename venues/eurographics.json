@@ -1,0 +1,26 @@
+{
+  "$schema": "schema.json",
+  "key": "eurographics",
+  "name": "Eurographics",
+  "full_name": "Annual Conference of the European Association for Computer Graphics (full papers, Computer Graphics Forum)",
+  "kind": "conference",
+  "fields": [
+    "graphics"
+  ],
+  "rules_year": "2027",
+  "review": "double-blind",
+  "max_pages": null,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [
+    "eg"
+  ],
+  "source": "https://srmv2.eg.org/COMFy/Conference/EG_2027/Instruction",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "No strict page limit: research papers are recommended to stay within 10 pages in the CGF style (images included, references excluded), surveys within 20."
+}

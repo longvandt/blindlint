@@ -1,0 +1,33 @@
+{
+  "$schema": "schema.json",
+  "key": "vis",
+  "name": "IEEE VIS",
+  "full_name": "IEEE Visualization and Visual Analytics (VIS, full papers in TVCG)",
+  "kind": "conference",
+  "fields": [
+    "graphics",
+    "hci"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": 9,
+  "max_total_pages": 11,
+  "appendix_counts": true,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [
+    "Acknowledgments",
+    "Acknowledgements",
+    "Figure Credits",
+    "Supplemental Materials"
+  ],
+  "required_sections": [],
+  "aliases": [
+    "ieee-vis",
+    "ieeevis"
+  ],
+  "source": "https://ieeevis.org/year/2026/info/call-participation/paper-submission-guidelines",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "9 pages of content plus up to 2 pages for references, supplemental material links, figure credits and acknowledgements. Anonymizing is optional but strongly recommended; if you submit single-blind, ignore the anonymity checks."
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "schema.json",
+  "key": "neurips",
+  "name": "NeurIPS",
+  "full_name": "Conference on Neural Information Processing Systems",
+  "kind": "conference",
+  "fields": [
+    "ml"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": 9,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [
+    "Acknowledgments",
+    "Acknowledgements",
+    "NeurIPS Paper Checklist"
+  ],
+  "required_sections": [
+    {
+      "heading": "NeurIPS Paper Checklist",
+      "severity": "warning",
+      "why": "NeurIPS requires the paper checklist in the submitted PDF."
+    }
+  ],
+  "aliases": [
+    "nips"
+  ],
+  "source": "https://www.overleaf.com/latex/templates/formatting-instructions-for-neurips-2026/bjdwqfdkyftc.pdf",
+  "checked": "2026-12-04",
+  "archive": "",
+  "notes": "9 content pages; acknowledgments, references, checklist and appendices do not count. NeurIPS 2027 rules were not published when this was checked, so these are the 2026 rules."
+}

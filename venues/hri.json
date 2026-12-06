@@ -1,0 +1,25 @@
+{
+  "$schema": "schema.json",
+  "key": "hri",
+  "name": "HRI",
+  "full_name": "ACM/IEEE International Conference on Human-Robot Interaction (full papers)",
+  "kind": "conference",
+  "fields": [
+    "robotics",
+    "hci"
+  ],
+  "rules_year": "2027",
+  "review": "double-blind",
+  "max_pages": 8,
+  "max_total_pages": null,
+  "appendix_counts": true,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://humanrobotinteraction.org/2027/full-papers/",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "8 pages of content including figures, references excluded; longer submissions are desk rejected. Supplementary material may not extend the page limit and must be anonymized too."
+}

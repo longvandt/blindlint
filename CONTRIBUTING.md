@@ -51,7 +51,14 @@ Not comfortable with a pull request? Open a [venue issue](../../issues/new?templ
 the official page, and someone will add it.
 
 Every venue is one small TOML file in [`src/blindlint/venues/data/`](src/blindlint/venues/data/).
-The file name is the key people type (`--venue iclr` reads `iclr.toml`). No Python is needed.
+The file name is the key people type (`--venue iclr` reads `iclr.toml`). No Python is needed. The JSON copies in
+[`venues/`](venues/) are generated from these files; do not edit them by hand.
+
+**Updating a venue you know, in short:** open the venue's new call, change the numbers and `rules_year` in its
+TOML file, set `checked` to today, then run `blindlint venues --export-json venues/` and
+`blindlint venues --markdown > docs/VENUES.md` and open a pull request with the link. `blindlint venues --stale`
+lists the venues that need this most: unverified ones, ones last checked more than 12 months ago, and ones whose
+`rules_year` is older than the current year.
 
 1. Open the official call for papers or author guide of the latest edition. Do not copy numbers from a deadline
    tracker or an older call.
@@ -97,12 +104,14 @@ The file name is the key people type (`--venue iclr` reads `iclr.toml`). No Pyth
    ```bash
    blindlint venues --validate src/blindlint/venues/data/aaai.toml
    blindlint venues --markdown > docs/VENUES.md
+   blindlint venues --export-json venues/
    pytest tests/test_venues.py
    ```
 
 7. Open a pull request with the link you used. One venue per pull request is easiest to review.
 
-CI runs `blindlint venues --validate` on every file and fails if `docs/VENUES.md` is out of date.
+CI runs `blindlint venues --validate` on every file, checks every JSON file in `venues/` against
+[`venues/schema.json`](venues/schema.json), and fails if `docs/VENUES.md` or `venues/` is out of date.
 
 How a limit is checked: the main text ends at the first heading, alone on its line, that the venue does not count
 (References and Bibliography always; Appendix and Supplementary Material unless `appendix_counts = true`; plus

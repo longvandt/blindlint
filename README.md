@@ -325,8 +325,13 @@ Limitations, the NeurIPS checklist), the edition the numbers come from, a link t
 someone checked it. 182 were checked against the official page (on 2026-12-04 and 2026-12-05; 14 through an
 archived copy); the 5 generic workshop entries are marked **unverified** in every output until someone checks them. Venues are named without a year (`iclr2027` and `"ICLR 2027"` also
 work), and each holds the latest call that was checked. Calls change every year, so read the official page before
-you rely on a number. A venue that is missing or out of date is a small TOML file to add or fix:
+you rely on a number. A venue last checked more than 12 months ago, or whose rules come from an earlier year's
+call, is marked **may be out of date** in the report and the web page; `blindlint venues --stale` lists them. A
+venue that is missing or out of date is a small TOML file to add or fix:
 [CONTRIBUTING.md](CONTRIBUTING.md#adding-or-fixing-a-venue). For anything else, use `--max-pages N`.
+
+The same data is published as JSON for other tools, one file per venue with a JSON Schema:
+[`venues/`](venues/).
 
 Some venues cap the whole PDF (AAAI: 7 pages of content, 9 in total; ICRA: 8 including references) or count
 appendices toward the limit (SIGIR, ICSE); PAGE003 and the per-venue settings handle both. Journals that count

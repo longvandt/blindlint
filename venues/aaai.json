@@ -1,0 +1,25 @@
+{
+  "$schema": "schema.json",
+  "key": "aaai",
+  "name": "AAAI",
+  "full_name": "AAAI Conference on Artificial Intelligence",
+  "kind": "conference",
+  "fields": [
+    "ai",
+    "ml"
+  ],
+  "rules_year": "2027",
+  "review": "double-blind",
+  "max_pages": 7,
+  "max_total_pages": 9,
+  "appendix_counts": true,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://aaai.org/conference/aaai/aaai-27/submission-instructions/",
+  "checked": "2026-12-04",
+  "archive": "",
+  "notes": "7 pages of content and 9 in total; pages 8 and 9 may hold only references. Ethics statements must fit in the 7 pages, and acknowledgements are left out at review. The reproducibility checklist from the author kit is also required."
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "schema.json",
+  "key": "ncomms",
+  "name": "Nature Communications",
+  "full_name": "Nature Communications (Articles)",
+  "kind": "journal",
+  "fields": [
+    "science"
+  ],
+  "rules_year": "",
+  "review": "single-blind",
+  "max_pages": null,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": 5000,
+  "max_abstract_words": 200,
+  "exempt_headings": [
+    "Methods"
+  ],
+  "required_sections": [],
+  "aliases": [
+    "nature-communications"
+  ],
+  "source": "https://www.nature.com/ncomms/submit/article",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "Main text ideally at most 5,000 words, excluding abstract, Methods, references and figure legends; abstract at most 200 words; title at most 15 words; up to 10 display items. Double-blind review is optional."
+}

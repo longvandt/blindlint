@@ -1,0 +1,30 @@
+{
+  "$schema": "schema.json",
+  "key": "nature-methods",
+  "name": "Nature Methods",
+  "full_name": "Nature Methods (Articles)",
+  "kind": "journal",
+  "fields": [
+    "bio",
+    "science"
+  ],
+  "rules_year": "",
+  "review": "single-blind",
+  "max_pages": null,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": 5000,
+  "max_abstract_words": 150,
+  "exempt_headings": [
+    "Methods",
+    "Online Methods"
+  ],
+  "required_sections": [],
+  "aliases": [
+    "nmeth"
+  ],
+  "source": "https://www.nature.com/nmeth/content",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "Articles: main text 3,000 words, up to 5,000 at the editors' discretion, excluding abstract, Methods, references and figure legends; abstract up to 150 words; up to 6 display items."
+}

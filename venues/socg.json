@@ -1,0 +1,24 @@
+{
+  "$schema": "schema.json",
+  "key": "socg",
+  "name": "SoCG",
+  "full_name": "International Symposium on Computational Geometry",
+  "kind": "conference",
+  "fields": [
+    "theory"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": null,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://cgweek26.computational-geometry.org/downloads/SoCG2026_CFP.pdf",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "The limit is 500 lines, not pages: front matter, references and a clearly marked appendix excluded, everything else (abstract, algorithms, tables, captions) counted by the socg-lipics class with the anonymous option. This tool cannot count lines, so check the class file's line count."
+}

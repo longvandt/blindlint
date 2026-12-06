@@ -1,0 +1,24 @@
+{
+  "$schema": "schema.json",
+  "key": "iros",
+  "name": "IROS",
+  "full_name": "IEEE/RSJ International Conference on Intelligent Robots and Systems",
+  "kind": "conference",
+  "fields": [
+    "robotics"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": 8,
+  "max_total_pages": 8,
+  "appendix_counts": true,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://2026.ieee-iros.org/contribute/call-for-papers/",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "Up to 8 US-letter pages including references and appendices; this replaces the old 6+2 model and extra pages cannot be bought. Double-anonymous: redact author names and affiliations from the PDF. Optional 1-minute video up to 10 MB."
+}

@@ -45,6 +45,8 @@ def file_markdown(entry: dict, level: int = 2) -> str:
     vi = entry.get("venue_info")
     if vi and not vi.get("verified", True):
         out.append(f"- The {vi['name']} rules used here are unverified; check them against {vi['source']}")
+    elif vi and vi.get("stale"):
+        out.append(f"- The {vi['name']} rules used here may be out of date ({vi['stale']}); check {vi['source']}")
     out.append(f"- Readiness: **{rd['score']}/100, {rd['label']}**. {rd['summary']}")
     notes = sum(1 for f in entry["findings"] if f["severity"] == "info")
     out.append(f"- Found: {rd['errors']} error(s), {rd['warnings']} warning(s), {notes} note(s)")
