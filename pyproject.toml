@@ -1,12 +1,12 @@
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling", "hatch-fancy-pypi-readme>=22.5"]
 build-backend = "hatchling.build"
 
 [project]
 name = "blindlint"
 version = "0.1.0"
-description = "Lint your paper before submission: anonymity leaks, page limits, required sections."
-readme = "README.md"
+description = "Check a paper before double-blind submission: author leaks, venue page and word limits, numbers vs result files."
+dynamic = ["readme"]
 license = "MIT"
 requires-python = ">=3.10"
 authors = [{ name = "Long Van" }]
@@ -27,6 +27,27 @@ blindlint = "blindlint.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/longvandt/blindlint"
+"Web page" = "https://longvandt.github.io/blindlint/"
+Changelog = "https://github.com/longvandt/blindlint/blob/main/CHANGELOG.md"
+Issues = "https://github.com/longvandt/blindlint/issues"
+
+# PyPI shows README.md as the project page; make its relative links and images point at GitHub.
+[tool.hatch.metadata.hooks.fancy-pypi-readme]
+content-type = "text/markdown"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
+path = "README.md"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '(src|srcset)="(?!https?://)([^"]+)"'
+replacement = '\1="https://raw.githubusercontent.com/longvandt/blindlint/main/\2"'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '\]\((?!https?://|#|mailto:)([^)\s]+)\)'
+replacement = '](https://github.com/longvandt/blindlint/blob/main/\1)'
+
+[tool.hatch.build.targets.sdist]
+include = ["src/", "tests/", "examples/", "README.md", "CHANGELOG.md", "LICENSE", "pyproject.toml"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/blindlint"]

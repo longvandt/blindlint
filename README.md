@@ -83,13 +83,18 @@ self-citation and the readiness score are under [More checks](#more-checks); mos
 ## Install
 
 ```bash
-pip install git+https://github.com/longvandt/blindlint
+pip install blindlint
 blindlint check paper.pdf --venue iclr                 # a PDF
 blindlint check paper/ --venue iclr --identity "Your Name"   # a LaTeX project, also searched for your name
 ```
 
 Python 3.10 or newer; the only required dependency is `pypdf` (plus `tomli` on Python 3.10). Or skip the install and use the
-[web page](https://longvandt.github.io/blindlint/), which runs the same code in your browser.
+[web page](https://longvandt.github.io/blindlint/), which runs the same code in your browser. For the latest code from
+`main`: `pip install git+https://github.com/longvandt/blindlint`. What changed in each release:
+[CHANGELOG.md](CHANGELOG.md).
+
+Found a wrong finding, or a problem it missed? [Open an issue](https://github.com/longvandt/blindlint/issues/new/choose)
+with the rule code and a short quote (replace the names); please never attach your paper.
 
 ## Your paper stays private
 
@@ -360,7 +365,7 @@ results = ["results/"]                                 # result files for \pfnum
 Checks the PDF your build produces on every push, with findings as annotations:
 
 ```yaml
-- uses: longvandt/blindlint@main
+- uses: longvandt/blindlint@v0.1.0
   with:
     paths: build/paper.pdf
     venue: neurips

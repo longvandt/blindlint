@@ -10,7 +10,7 @@ symbol used before it is defined, and more. Everything runs on your computer; no
 1. Install the checker (Python 3.10 or newer):
 
    ```bash
-   pip install git+https://github.com/longvandt/blindlint
+   pip install blindlint
    ```
 
 2. Install this extension and open the folder that holds your paper. Save a `.tex` file, or run

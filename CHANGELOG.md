@@ -1,0 +1,54 @@
+# Changelog
+
+All notable changes to blindlint. Versions follow [semantic versioning](https://semver.org); until 1.0, a minor
+version (0.2, 0.3) may change rule codes, options or the config file.
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-06
+
+First release. 42 rules, 187 venues, a command line tool, a web page that runs in your browser, and plugins for the
+tools papers are written in.
+
+### Main checks
+
+- **Anonymity for double-blind review** (ANON001-ANON008): an author block that is not anonymous, an author name in
+  the PDF metadata, acknowledgements and funding, links to your own GitHub or homepage and to file hosts that log
+  visitors, "in our previous work [12]", emails, a template left in camera-ready mode, and any name or affiliation
+  you list with `--identity`.
+- **Venue rules with a source** (PAGE001-PAGE003, WORD001-WORD002): page limits, total page caps, appendix rules,
+  required sections and word limits for 187 venues. Each venue is a data file with a link to the official call and
+  the date it was checked: 182 checked against the official call (14 of them through an archived copy), 5 generic
+  workshop entries unverified. Venues whose rules come from an older call are flagged as possibly out of date. The
+  data is also published as JSON with a schema in [`venues/`](venues/).
+- **Numbers that match your result files** (NUM001-NUM008): numbers marked with `\pfnum` that drifted from your
+  JSON, JSON Lines, CSV or TensorBoard files, and, with no setup, an abstract and body that disagree or a table
+  value with fewer decimals than its column.
+
+### More checks
+
+- **References** (CITE001-CITE013, opt-in `--online`): references that do not exist, wrong authors, titles, years or
+  venues, DOIs that resolve nowhere, retracted papers, related work you may have missed, and your self-citation rate.
+- **Math notation** (NOT001-NOT008): symbols used before they are defined, one symbol with two meanings, mixed
+  styles; `blindlint notation` writes the notation table.
+- **Readiness score** from 0 to 100 and a Markdown report you can paste into an AI chat
+  (`--format markdown --for-ai`).
+
+### Ways to run it
+
+- Command line: `blindlint check` on PDFs, `.tex` files, LaTeX folders, `.zip` projects, Git repositories and
+  Overleaf links.
+- Web page at <https://longvandt.github.io/blindlint>: runs in the browser with Pyodide, so the PDF never leaves your
+  computer. `blindlint ui` opens the same page locally.
+- GitHub Action (`longvandt/blindlint@v0.1.0`), pre-commit hooks (`blindlint`, `blindlint-pdf`), a VS Code extension
+  in `editors/vscode`, and an Overleaf bookmarklet on the web page.
+
+### Accuracy
+
+Precision measured by hand on 59 ICLR 2025, NeurIPS 2024 and ICML 2024 papers, camera-ready PDFs and the same
+sources rebuilt in review mode, and on public reference-checking sets; see [Accuracy](README.md#accuracy). Rules
+without a measurement are marked experimental in the [checks table](README.md#checks). Not yet measured on real
+anonymous submissions.
+
+[Unreleased]: https://github.com/longvandt/blindlint/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/longvandt/blindlint/releases/tag/v0.1.0

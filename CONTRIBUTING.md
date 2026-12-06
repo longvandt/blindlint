@@ -138,6 +138,15 @@ and `pages.py` for the pattern. Modules with more logic keep it in their own pac
 Larger modules can live in their own package: expose a module under the `blindlint.rules` entry-point group and
 importing it will register its rules. `docs/DESIGN.md` explains the architecture.
 
+## Releasing (maintainers)
+
+1. Set `version` in `pyproject.toml`, move the `Unreleased` notes in `CHANGELOG.md` under the new version and date,
+   and update the `@vX.Y.Z` / `rev: vX.Y.Z` pins in README.md and docs/INTEGRATIONS.md.
+2. Optional dry run: Actions > Release > Run workflow with "testpypi" ticked uploads the build to test.pypi.org.
+3. Publish a GitHub release with tag `vX.Y.Z`. The Release workflow checks that the tag matches the version, builds
+   and tests the wheel, attaches it to the release and, after a maintainer approves the `pypi` environment, uploads
+   it to PyPI through trusted publishing.
+
 ## Licence
 
 By contributing you agree that your contributions are released under the [MIT License](LICENSE).
