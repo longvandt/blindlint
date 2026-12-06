@@ -4,15 +4,15 @@ from __future__ import annotations
 
 import json
 
-from paper_preflight.cli import main
-from paper_preflight.engine import check_document
-from paper_preflight.loaders import load
-from paper_preflight.notation.analyze import build_index
-from paper_preflight.notation.meaning import clearly_different, noun_phrase
-from paper_preflight.notation.symbols import parse_math
-from paper_preflight.notation.table import notation_rows, render_table
-from paper_preflight.notation.tex import collect_macros, expand, math_spans
-from paper_preflight.registry import Context
+from blindlint.cli import main
+from blindlint.engine import check_document
+from blindlint.loaders import load
+from blindlint.notation.analyze import build_index
+from blindlint.notation.meaning import clearly_different, noun_phrase
+from blindlint.notation.symbols import parse_math
+from blindlint.notation.table import notation_rows, render_table
+from blindlint.notation.tex import collect_macros, expand, math_spans
+from blindlint.registry import Context
 
 PRE = "\\documentclass{article}\n\\usepackage{amsmath,bm}\n"
 
@@ -247,8 +247,8 @@ def test_pdf_we_denote_as_does_not_crash():
     # BERT (arXiv 1810.04805): "we denote X as Y" put the meaning in group 1 and crashed fold()
     from pathlib import Path
 
-    from paper_preflight.model import Document
-    from paper_preflight.notation.pdf import pdf_index
+    from blindlint.model import Document
+    from blindlint.notation.pdf import pdf_index
 
     text = (
         "Throughout this work, we denote input embedding asE, the final hidden vector of the special [CLS] token as "
