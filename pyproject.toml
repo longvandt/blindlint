@@ -20,7 +20,7 @@ classifiers = [
 dependencies = ["pypdf>=4.0", "tomli>=2.0; python_version<'3.11'"]
 
 [project.optional-dependencies]
-dev = ["pytest>=7", "reportlab>=4", "ruff", "jsonschema>=4"]
+dev = ["pytest>=7", "reportlab>=4", "ruff", "jsonschema>=4", "mcp>=1.2"]  # mcp: only to test `blindlint mcp` with the reference client
 
 [project.scripts]
 blindlint = "blindlint.cli:main"

@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "blindlint": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "blindlint>=0.2.0",
+        "blindlint",
+        "mcp"
+      ]
+    }
+  }
+}

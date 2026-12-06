@@ -1,0 +1,12 @@
+{
+  "name": "blindlint",
+  "version": "0.1.0",
+  "description": "Check a paper before double-blind submission: author leaks, venue page and word limits, numbers vs result files, references that exist",
+  "mcpServers": {
+    "blindlint": {
+      "command": "uvx",
+      "args": ["--from", "blindlint>=0.2.0", "blindlint", "mcp"]
+    }
+  },
+  "contextFileName": "plugins/blindlint/skills/check-paper/SKILL.md"
+}
