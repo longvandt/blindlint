@@ -501,8 +501,52 @@ not looked at while the rules were written.
 
 Every run, with each reference's outcome, is in [`eval/references_runs/`](eval/references_runs/); the labels for
 the nine papers are in [`eval/references_real_labels.csv`](eval/references_real_labels.csv). To rerun:
-`python eval/references.py fetch`, then `run gptzero`, `run hallmark-test` and `run real` (about 90 minutes,
+`python eval/references.py fetch`, then `run gptzero`, `run hallmark-test`, `run badalova` and `run real` (about 95 minutes,
 answers cached for a month).
+
+### Next to other tools
+
+[Badalova & Mayr (2026)](https://doi.org/10.5281/zenodo.21457492) checked 104 references from three documents by
+hand (71 verified, 33 problematic) and ran five reference checkers on them; their data is public (CC BY 4.0).
+[paper-preflight](https://github.com/amos689/paper-preflight) published its own run on the same references, as
+BibTeX ([`evals/badalova_mayr.bib`](https://github.com/amos689/paper-preflight/blob/e3c490b97fa1088558b91cf414765c69fb34980a/evals/badalova_mayr.bib), MIT).
+blindlint read that same file once, with the code frozen at commit `cea02a5`, on 2026-12-06; it had never seen these
+references before. A reference counts as flagged on a warning or an error, the rule paper-preflight uses.
+
+| Tool | Flagged | Problematic flagged | Verified flagged | Precision [95% CI] | Recall | False flags per 100 verified | Source of the numbers |
+|---|---|---|---|---|---|---|---|
+| CheckIfExist | 65 | 31 | 34 | 47.7% [36.0, 59.6] | 93.9% | 47.9 | the study |
+| HalluCiteChecker | 38 | 18 | 20 | 47.4% [32.5, 62.7] | 54.5% | 28.2 | the study |
+| Hallucinator | 57 | 29 | 28 | 50.9% [38.3, 63.4] | 87.9% | 39.4 | the study |
+| HalRef | 77 | 24 | 53 | 31.2% [21.9, 42.2] | 72.7% | 74.6 | the study |
+| RefChecker | 68 | 32 | 36 | 47.1% [35.7, 58.8] | **97.0%** | 50.7 | the study |
+| paper-preflight 0.1.2 candidate | 40 | 29 | 11 | 72.5% [57.2, 83.9] | 87.9% | 15.5 | [its own run](https://github.com/amos689/paper-preflight/blob/e3c490b97fa1088558b91cf414765c69fb34980a/evals/results/badalova-mayr.md), 2026-10-03 |
+| **blindlint** | 32 | 27 | 5 | **84.4% [68.2, 93.1]** | 81.8% | **7.0** | [`eval/references_runs/badalova.json`](eval/references_runs/badalova.json) |
+
+The study labels a reference verified when the work exists, even if the reference gets it wrong. paper-preflight's
+write-up moves 5 such references with a real error (a wrong author, a dropped title word, a broken DOI) to
+problematic. With that same correction, blindlint flags 29 of 38 problematic and 3 of 66 verified: precision 90.6%
+[75.8, 96.8], recall 76.3%, 4.5 false flags per 100 verified (paper-preflight reports 85.0% and 89.5%).
+
+- **Where others do better.** RefChecker, CheckIfExist and paper-preflight catch more of the problematic references.
+  Four of blindlint's six misses are arXiv IDs written as placeholders (`2305.XXXX`), which blindlint skipped
+  instead of flagging, a bug this set exposed; the other two matched a real paper.
+- **blindlint's 5 flags on verified references:** two are real errors the study counts as verified (a DOI missing
+  its leading "1", "TriviaQA" without "Dataset"), one cites three authors who are not on the paper ("Ensemble
+  Distribution Distillation", ICLR 2020), and two are false alarms (a Zenodo DOI and a NeurIPS workshop paper in PMLR).
+- **Limits.** 104 references, chosen to contain problems, so recall here is not typical. One run from a cloud
+  machine without API keys; Semantic Scholar refused 15 of the requests. The five tools' numbers are the study's,
+  measured earlier with their versions at the time; paper-preflight's are its own. blindlint did not run any of them.
+
+On the sets above, paper-preflight reports [142 of 151 on GPTZero's list](https://github.com/amos689/paper-preflight)
+(blindlint 143) and, on HALLMARK's test split, recall 93.5% with 1.9% false alarms (blindlint 94.0% and 3.5%, of
+which at least 4 are HALLMARK label errors).
+
+**How these numbers stay honest.** GPTZero's list and HALLMARK's test split were each measured once, after the code
+was frozen; since their misses have now been read, later versions rerun them only to catch regressions, reported
+apart from the figures above. New rules are written against new development data, and each release is scored on a
+held-out set gathered after its code is frozen (for example, references from papers posted after that date),
+printed as totals only.
 
 ## More checks
 

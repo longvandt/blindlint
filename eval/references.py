@@ -12,6 +12,10 @@ Sets:
   https://gptzero.me/news/neurips/ and https://gptzero.me/news/iclr-2026/. The tables are not redistributed.
 * ``hallmark-dev`` and ``hallmark-test``: HALLMARK v1.2.3 (MIT, https://github.com/rpatrik96/hallmark), BibTeX
   entries labelled VALID or HALLUCINATED with 14 kinds of invention. It measures false alarms too.
+* ``badalova``: the 104 references of Badalova & Mayr (2026), three documents checked by hand (71 verified, 33
+  problematic), on which the study ran five other checkers (Zenodo 10.5281/zenodo.21457492, CC BY 4.0). The BibTeX
+  is the transcription published with paper-preflight (MIT, pinned below), so both tools read the same entries.
+  Never used while developing blindlint.
 
 Development uses ``hallmark-dev`` only. ``gptzero`` and ``hallmark-test`` are for the final numbers, so that the
 rules are not tuned to the references they are scored on.
@@ -67,6 +71,10 @@ HALLMARK = {  # split: SHA-256 of v1.2.3
     "dev_public": "d04a19f469765345febd5ca1a8c45edbe07c1937734edd695fd87f6184890a27",
     "test_public": "b06821c91398da9aecf35ce4cba0baf8eea6632f384e9984530e10bbd27ce45b",
 }
+BADALOVA = (  # BibTeX transcription of Badalova & Mayr's references, and its SHA-256
+    "https://raw.githubusercontent.com/amos689/paper-preflight/e3c490b97fa1088558b91cf414765c69fb34980a/evals/badalova_mayr.bib",
+    "89bbc129aa9e7158743855cb0fb67f261635ce83d92263c01a837c2aa76e30af",
+)
 FLAG = {"warning", "error"}
 
 
@@ -80,6 +88,7 @@ def fetch(_: argparse.Namespace) -> None:
     DATA.mkdir(parents=True, exist_ok=True)
     targets = [(f"gptzero-{n}.csv", SHEET.format(sid), sha) for n, (sid, sha) in GPTZERO.items()]
     targets += [(f"hallmark-{s}.jsonl", HALLMARK_RAW.format(s), sha) for s, sha in HALLMARK.items()]
+    targets.append(("badalova_mayr.bib", *BADALOVA))
     for name, url, sha in targets:
         body = _get(url)
         (DATA / name).write_bytes(body)
@@ -118,6 +127,24 @@ def _hallmark_rows(split: str) -> list[dict]:
     return rows
 
 
+def _badalova_labels() -> dict[str, dict]:
+    """Bib key -> row; the study's label sits in the comment above each entry: % P1 R1 (manual_label: verified)."""
+    import re
+
+    rows, label = {}, None
+    for line in (DATA / "badalova_mayr.bib").read_text(encoding="utf-8").splitlines():
+        m = re.match(r"% (P\d+) (R\d+) \(manual_label: (\w+)\)", line)
+        if m:
+            label = (m[1] + m[2], m[3])
+            continue
+        m = re.match(r"@\w+\{(\w+),", line)
+        if m and label:
+            rows[m[1]] = {"id": label[0], "label": "HALLUCINATED" if label[1] == "problematic" else "VALID",
+                          "kind": label[1]}  # fmt: skip
+            label = None
+    return rows
+
+
 def _bib_value(v: str) -> str:
     """The value as HALLMARK gives it, kept as LaTeX when its braces balance (accents such as {\\v{Z}})."""
     v = str(v)
@@ -138,6 +165,8 @@ def build(set_name: str, sample: int | None, seed: int) -> tuple[Path, dict[str,
         path = work / "gptzero.txt"
         path.write_text("\n".join(f"[{i}] {r['text']}" for i, r in enumerate(rows, 1)) + "\n", encoding="utf-8")
         return path, {f"[{i}]": r for i, r in enumerate(rows, 1)}
+    if set_name == "badalova":
+        return DATA / "badalova_mayr.bib", _badalova_labels()
     split = {"hallmark-dev": "dev_public", "hallmark-test": "test_public"}[set_name]
     rows = _hallmark_rows(split)
     if sample and sample < len(rows):  # stratified: the same share of VALID and of each kind of invention
@@ -267,7 +296,7 @@ def main() -> None:
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("fetch").set_defaults(func=fetch)
     r = sub.add_parser("run")
-    r.add_argument("set", choices=["gptzero", "hallmark-dev", "hallmark-test", "real"])
+    r.add_argument("set", choices=["gptzero", "hallmark-dev", "hallmark-test", "badalova", "real"])
     r.add_argument("--sample", type=int, default=None, help="check a stratified sample of this many entries")
     r.add_argument("--seed", type=int, default=0)
     r.set_defaults(func=run)
