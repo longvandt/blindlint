@@ -19,6 +19,9 @@ _ACCENTS = {
     "v": {"c": "č", "s": "š", "z": "ž", "r": "ř", "e": "ě", "C": "Č", "S": "Š", "Z": "Ž"},
 }
 _SYMBOLS = {"ss": "ß", "o": "ø", "O": "Ø", "ae": "æ", "AE": "Æ", "aa": "å", "AA": "Å", "l": "ł", "L": "Ł", "i": "ı"}
+_GREEK = ("alpha", "beta", "gamma", "delta", "epsilon", "varepsilon", "zeta", "eta", "theta", "kappa", "lambda", "mu",
+          "nu", "xi", "pi", "rho", "sigma", "tau", "phi", "varphi", "chi", "psi", "omega", "Gamma", "Delta", "Theta",
+          "Lambda", "Pi", "Sigma", "Phi", "Psi", "Omega")  # fmt: skip
 _MONTHS = {m: m for m in ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec")}
 
 
@@ -35,9 +38,13 @@ class BibEntry:
 
 def latex_to_text(s: str) -> str:
     """Strip common LaTeX markup from a field value: accents, braces, \\emph{}, ~, --."""
+    s = re.sub(
+        r"\\([\"'`^~])\s*\{?\s*\\[ij](?![A-Za-z])\s*\}?", lambda m: _ACCENTS.get(m.group(1), {}).get("i", "i"), s
+    )  # \'{\i}
     s = re.sub(r"\\([\"'`^~])\s*\{?\s*([A-Za-z])\s*\}?", lambda m: _ACCENTS.get(m.group(1), {}).get(m.group(2), m.group(2)), s)
     s = re.sub(r"\\([cv])\s*\{\s*([A-Za-z])\s*\}", lambda m: _ACCENTS[m.group(1)].get(m.group(2), m.group(2)), s)
     s = re.sub(r"\\(ss|ae|AE|aa|AA|o|O|l|L|i)(?![A-Za-z])\s*", lambda m: _SYMBOLS[m.group(1)], s)
+    s = re.sub(r"\\(" + "|".join(_GREEK) + r")(?![A-Za-z])", lambda m: m.group(1), s)  # $\beta$-VAE -> beta-VAE
     s = re.sub(r"\\(?:emph|textit|textbf|textsc|texttt|mathrm|mathcal|mathbf|url|text)\s*\{", "{", s)
     s = re.sub(r"\\&", "&", s)
     s = re.sub(r"\\[%$#_]", lambda m: m.group(0)[1], s)

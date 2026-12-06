@@ -128,8 +128,13 @@ Layout, in `blindlint/citations/`:
   split into entries by `[n]`, `n.` or, for author–year styles, by "previous line ends a sentence and contains a
   year, this line starts with a name and not with In/Proceedings/arXiv…". Title, year, DOI and arXiv ID are
   pulled out with regexes; the title is a best guess and matching also searches the raw text for it.
-- `sources.py`: Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv and the doi.org handle API. Each source only
-  builds request URLs and parses bodies; none does I/O.
+- `sources.py`: Crossref, dblp, Semantic Scholar, OpenAlex, arXiv and the doi.org handle API. Each source only
+  builds request URLs and parses bodies; none does I/O. dblp is asked through `sparql.dblp.org` (a prefix range
+  on the lower-cased title, which QLever's case-insensitive collation turns into a case-insensitive prefix search),
+  because `dblp.org/search` answers scripts with an Anubis bot wall. Records carry the venue where the source has one.
+- `venue_names.py`: maps venue strings (full names, acronyms, IEEE abbreviations) to keys such as `neurips` or
+  `preprint`, and returns None for anything else, so the venue check only speaks when it recognises both sides or
+  when the cited venue shares no distinctive word with any venue the paper appeared at.
 - `verify.py`: `lookup(ref)` is a generator that yields `Request`s and receives `Response`s. The command line
   drives it with urllib (`http.py`: per-source spacing, Retry-After on 429/5xx, 30-day disk cache keyed by URL,
   bot-wall HTML treated as a failure). The browser demo drives the same generator from JavaScript through
@@ -139,16 +144,24 @@ Layout, in `blindlint/citations/`:
   about the title's length), author overlap on family names (either order, so swapped Chinese names still match),
   year within ±1.
 
-Decisions per reference: `verified` (some record matches title, an author and the year), `bad_id`/`wrong_id`
-(CITE001), `not_found` (CITE002, downgraded to a note for books, theses, reports), `authors` (CITE003: the title
-exists, the authors do not), `year` (CITE004), `unchecked` when no source answered (counted in the CITE005
-summary, which becomes a warning). A failed source never produces a "not found" on its own: at least one source
-must have answered.
+Decisions per reference: `verified`, `bad_id`/`wrong_id` (CITE001, including placeholders such as
+`arXiv:2401.xxxxx` and DOI prefixes no agency holds), `not_found` (CITE002, downgraded to a note for books, theses,
+reports), `authors` (CITE003: the title exists, none of the authors are on it), `authors_partial` (CITE003: some
+cited authors are on no version), `authors_short` (CITE010), `title` (CITE011), `year` (CITE004; `future` is the
+error form), `venue` and `preprint_only` (CITE012), `dead_link` (CITE013, from `pipeline.py`), and `unchecked`
+when no source answered (counted in the CITE005 summary, which becomes a warning). A failed source never produces
+a "not found" on its own: at least one source must have answered.
+
+Lookups stop at the first record that agrees on everything (title, all cited authors, year, venue). Otherwise every
+source is asked, and the decision uses every version found: an author is "not on the paper" only if no version
+lists them, the year must be within one of some version, and the venue must be one of the versions' venues. That
+keeps registry gaps (an author list cut short in one database, a preprint year in another) from becoming false
+alarms. `eval/references.py` measures all of this on GPTZero's and HALLMARK's public sets.
 
 Sources and limits as observed on 2026-12-04: Crossref's public pool advertised 1 request/s in its headers (the
 docs say 5; a `contact` email moves you to the polite pool), OpenAlex works without a key but meters searches
 against a small daily budget, Semantic Scholar's keyless pool often answers 429, DBLP served a bot check to a
-cloud IP, and arXiv asks for one request every 3 s. Hence the order Crossref → DBLP → Semantic Scholar →
+cloud IP (the SPARQL endpoint does not), and arXiv asks for one request every 3 s. Hence the order Crossref → DBLP → Semantic Scholar →
 OpenAlex → arXiv, stopping at the first agreeing record.
 
 After the lookups (`pipeline.py`, one generator for the whole online run, driven the same way):

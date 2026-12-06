@@ -70,7 +70,7 @@ class Crossref:
     name = "Crossref"
     key = "crossref"
     cors = True
-    _select = "DOI,title,author,issued,type"
+    _select = "DOI,title,author,issued,type,container-title"
 
     def __init__(self, s: Settings):
         self.s = s
@@ -119,7 +119,11 @@ class Crossref:
             if parts and parts[0]:
                 year = _year(parts[0][0])
             doi = (it.get("DOI") or "").lower() or None
-            out.append(Record(self.name, titles[0], authors, year, doi, f"https://doi.org/{doi}" if doi else None))
+            venue = (it.get("container-title") or [None])[0]
+            if it.get("type") == "posted-content" and not venue:
+                venue = "preprint"
+            url = f"https://doi.org/{doi}" if doi else None
+            out.append(Record(self.name, titles[0], authors, year, doi, url, venue))
         return out
 
 
@@ -142,39 +146,74 @@ class DoiRegistry:
 
 
 class Dblp:
+    """dblp through its public SPARQL endpoint. The search API at dblp.org sits behind a bot wall (Anubis) that
+    answers scripts with a web page, so it is never used. The SPARQL endpoint answers JSON and allows browsers."""
+
     name = "DBLP"
     key = "dblp"
-    cors = False  # no CORS headers seen from a browser in December 2026
+    cors = True  # sparql.dblp.org sends Access-Control-Allow-Origin: * (December 2026)
     interval = 1.0
+    endpoint = "https://sparql.dblp.org/sparql"
 
     def __init__(self, s: Settings):
         self.s = s
 
+    @staticmethod
+    def _prefix(title: str) -> str | None:
+        t = re.sub(r"\s+", " ", title.strip(" \"'“”‘’.,")).lower()
+        if len(t) < 12:
+            return None
+        if len(t) > 36:  # cut at a word boundary: dblp may write the rest differently ("-" vs " ", "&" vs "and")
+            t = t[:36].rsplit(" ", 1)[0]
+        return t
+
     def search(self, ref) -> Request | None:
         if not ref.title:
             return None
-        q = re.sub(r"[^\w\s\-]", " ", ref.title)
+        lo = self._prefix(ref.title)
+        if not lo:
+            return None
+        hi = lo[:-1] + chr(ord(lo[-1]) + 1)
+        esc = lambda v: v.replace("\\", "\\\\").replace('"', '\\"')  # noqa: E731
+        # dblp's index sorts titles without regard to case, so this range finds every casing of the prefix
+        query = (
+            "PREFIX dblp: <https://dblp.org/rdf/schema#> "
+            'SELECT ?pub ?title ?year ?venue ?doi (GROUP_CONCAT(?name; separator="|") AS ?names) WHERE { '
+            f'?pub dblp:title ?title . FILTER(?title >= "{esc(lo)}" && ?title < "{esc(hi)}") '
+            "OPTIONAL { ?pub dblp:yearOfPublication ?year } OPTIONAL { ?pub dblp:publishedIn ?venue } "
+            "OPTIONAL { ?pub dblp:doi ?doi } "
+            "OPTIONAL { ?pub dblp:hasSignature ?sig . ?sig dblp:signatureDblpName ?name } "
+            "} GROUP BY ?pub ?title ?year ?venue ?doi LIMIT 25"
+        )
         return Request(
-            self.name, "https://dblp.org/search/publ/api?" + urlencode({"q": q, "format": "json", "h": 5}), self.interval
+            self.name,
+            f"{self.endpoint}?" + urlencode({"query": query}),
+            self.interval,
+            {"Accept": "application/sparql-results+json"},
         )
 
     def parse(self, resp: Response) -> list[Record]:
         data = _get_json(resp.body)
         if not isinstance(data, dict):
             return []
-        hits = ((data.get("result") or {}).get("hits") or {}).get("hit") or []
-        out = []
-        for h in hits:
-            info = h.get("info") or {}
-            authors = (info.get("authors") or {}).get("author") or []
-            if isinstance(authors, dict):
-                authors = [authors]
-            names = [a.get("text", "") if isinstance(a, dict) else str(a) for a in authors]
-            title = re.sub(r"\.$", "", info.get("title") or "")
-            if title:
-                doi = (info.get("doi") or "").lower() or None
-                out.append(Record(self.name, title, names, _year(info.get("year")), doi, info.get("url")))
-        return out
+        out: dict[str, Record] = {}
+        for b in (data.get("results") or {}).get("bindings") or []:
+
+            def val(k: str, b: dict = b) -> str:
+                return (b.get(k) or {}).get("value") or ""
+
+            title = re.sub(r"\.$", "", val("title"))
+            if not title:
+                continue
+            names = [re.sub(r"\s\d{4}$", "", n) for n in val("names").split("|") if n]
+            doi = val("doi").replace("https://doi.org/", "").lower() or None
+            pub = val("pub")
+            rec = out.get(pub)
+            if rec is None:
+                out[pub] = Record(self.name, title, names, _year(val("year")), doi, pub, val("venue") or None)
+            else:  # one row per DOI or venue: keep the first, add what it lacks
+                rec.doi = rec.doi or doi
+        return list(out.values())
 
 
 # --------------------------------------------------------------------------- Semantic Scholar
@@ -184,7 +223,7 @@ class SemanticScholar:
     name = "Semantic Scholar"
     key = "semanticscholar"
     cors = True
-    _fields = "title,authors,year,externalIds"
+    _fields = "title,authors,year,externalIds,venue"
 
     def __init__(self, s: Settings):
         self.s = s
@@ -223,7 +262,7 @@ class SemanticScholar:
             doi = (ext.get("DOI") or "").lower() or None
             names = [a.get("name", "") for a in it.get("authors") or []]
             url = f"https://www.semanticscholar.org/paper/{it['paperId']}" if it.get("paperId") else None
-            out.append(Record(self.name, it["title"], names, _year(it.get("year")), doi, url))
+            out.append(Record(self.name, it["title"], names, _year(it.get("year")), doi, url, it.get("venue") or None))
         return out
 
 
@@ -243,7 +282,11 @@ class OpenAlex:
         if not ref.title:
             return None
         title = re.sub(r"[,:|()\[\]!\"]", " ", ref.title)
-        params = {"filter": f"title.search:{title}", "per_page": 3, "select": "id,doi,display_name,publication_year,authorships"}
+        params = {
+            "filter": f"title.search:{title}",
+            "per_page": 3,
+            "select": "id,doi,display_name,publication_year,authorships,primary_location",
+        }
         if self.s.openalex_api_key:
             params["api_key"] = self.s.openalex_api_key
         elif self.s.contact:
@@ -260,7 +303,9 @@ class OpenAlex:
                 continue
             names = [((a.get("author") or {}).get("display_name") or "") for a in it.get("authorships") or []]
             doi = (it.get("doi") or "").replace("https://doi.org/", "").lower() or None
-            out.append(Record(self.name, it["display_name"], names, _year(it.get("publication_year")), doi, it.get("id")))
+            source = ((it.get("primary_location") or {}).get("source") or {}).get("display_name")
+            year = _year(it.get("publication_year"))
+            out.append(Record(self.name, it["display_name"], names, year, doi, it.get("id"), source or None))
         return out
 
 
@@ -304,7 +349,8 @@ class Arxiv:
             if not title or title == "Error" or "/api/errors" in link:
                 continue
             names = [a.findtext(f"{_ATOM}name") or "" for a in e.findall(f"{_ATOM}author")]
-            out.append(Record(self.name, title, names, _year(e.findtext(f"{_ATOM}published")), None, link))
+            published, updated = _year(e.findtext(f"{_ATOM}published")), _year(e.findtext(f"{_ATOM}updated"))
+            out.append(Record(self.name, title, names, published, None, link, "arXiv", updated))
         return out
 
 

@@ -86,6 +86,8 @@ class FakeWeb:
             return Response(404, '{"error":"Title match not found"}')
         if "openalex" in url:
             return Response(200, json.dumps({"results": []}))
+        if url.startswith("https://pytorch.org"):
+            return Response(200, "<!doctype html><title>PyTorch</title>")
         return Response(404, "")
 
 

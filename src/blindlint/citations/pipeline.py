@@ -12,11 +12,26 @@ from dataclasses import dataclass, field
 
 from . import related as rel
 from . import retractions
-from .refs import Reference, should_check
+from .refs import Reference, should_check, web_link
 from .related import RelatedReport
 from .retractions import Notice
 from .sources import Request, Response, Settings
-from .verify import BAD_ID, SKIPPED, VERIFIED, WRONG_ID, YEAR, Result, lookup
+from .verify import (
+    AUTHORS_PARTIAL,
+    AUTHORS_SHORT,
+    BAD_ID,
+    DEAD_LINK,
+    NOT_FOUND,
+    PREPRINT_ONLY,
+    SKIPPED,
+    TITLE,
+    VENUE,
+    VERIFIED,
+    WRONG_ID,
+    YEAR,
+    Result,
+    lookup,
+)
 
 
 @dataclass
@@ -38,7 +53,7 @@ class CitationReport:
 
 def _found_ids(r: Result) -> tuple[str | None, str | None]:
     """(DOI, OpenAlex id) of the paper a reference turned out to be; (None, None) if it was not found."""
-    if r.status in (VERIFIED, YEAR) and r.match:
+    if r.status in (VERIFIED, YEAR, AUTHORS_PARTIAL, AUTHORS_SHORT, TITLE, VENUE, PREPRINT_ONLY) and r.match:
         return rel.identifiers(r.ref, r.match.record.doi, r.match.record.url)
     if r.status not in (BAD_ID, WRONG_ID, SKIPPED) and (r.ref.doi or r.ref.arxiv):
         return rel.identifiers(r.ref, None, None)
@@ -63,6 +78,19 @@ def pipeline(
                 resp = yield req
         except StopIteration as stop:
             rep.results.append(stop.value)
+
+    # A reference to a web page that no database knows: does the page exist? (not from a browser: CORS)
+    if not s.browser:
+        for k, r in enumerate(rep.results):
+            if r.status not in (NOT_FOUND, SKIPPED):
+                continue
+            url = web_link(r.ref)
+            if not url:
+                continue
+            p.step, p.label = "links", r.ref.label
+            resp = yield Request("web", url, 1.0)
+            if resp.status in (404, 410):
+                rep.results[k] = Result(r.ref, DEAD_LINK, None, f"{url} answers {resp.status}", r.reached, r.failed)
 
     found = [(r.ref, *_found_ids(r)) for r in rep.results]
     found = [(ref, doi, oa) for ref, doi, oa in found if doi or oa]

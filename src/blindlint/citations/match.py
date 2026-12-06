@@ -21,6 +21,8 @@ class Record:
     year: int | None = None
     doi: str | None = None
     url: str | None = None
+    venue: str | None = None
+    year_last: int | None = None  # the latest version's year, when the source has versions (arXiv)
 
 
 @dataclass
@@ -39,10 +41,17 @@ class Match:
         return self.title_ok and self.authors_ok is not False and self.year_ok is not False
 
 
+_GREEK_NAMES = {"α": "alpha", "β": "beta", "γ": "gamma", "δ": "delta", "ε": "epsilon", "ζ": "zeta", "η": "eta",
+                "θ": "theta", "κ": "kappa", "λ": "lambda", "μ": "mu", "ν": "nu", "ξ": "xi", "π": "pi", "ρ": "rho",
+                "σ": "sigma", "τ": "tau", "φ": "phi", "χ": "chi", "ψ": "psi", "ω": "omega"}  # fmt: skip
+
+
 def norm(s: str) -> str:
+    s = re.sub(r"</?[a-zA-Z][^>]{0,40}>", "", s)  # Crossref titles carry HTML: "The <i>n</i>th Power"
     s = unicodedata.normalize("NFKD", s)
     s = "".join(c for c in s if not unicodedata.combining(c))
-    s = s.lower().replace("ß", "ss").replace("ø", "o").replace("ł", "l")
+    s = s.lower().replace("ß", "ss").replace("ø", "o").replace("ł", "l").replace("ı", "i")
+    s = "".join(f" {_GREEK_NAMES[c]} " if c in _GREEK_NAMES else c for c in s)
     s = re.sub(r"[^a-z0-9]+", " ", s)
     return s.strip()
 
@@ -59,8 +68,18 @@ def title_similarity(candidate: str, ref: Reference) -> float:
         short, long_ = sorted((a, b), key=len)
         if len(short.split()) >= 4 and long_.startswith(short):
             best = max(best, 0.95)
+        if len(short.split()) >= 3:  # one of them leaves out a title before or after a colon
+            long_raw = candidate if len(a) >= len(b) else ref.title
+            if short in {norm(x) for x in re.split(r"\s*[:?!.]\s+|\s+[-–—]+\s+", long_raw)}:
+                best = max(best, 0.95)
     if best < TITLE_MATCH and ref.raw:
-        best = max(best, _best_window(a, norm(ref.raw)))
+        window = _best_window(a, norm(ref.raw))
+        # A short record title ("Delta Hedging") is found inside many longer titles; only trust the window when the
+        # record title has four words or more, or is about as long as the title read from the reference.
+        words = len(a.split())
+        guessed = len(norm(ref.title).split()) if ref.title else 0
+        if words >= 4 or (guessed and words >= 0.75 * guessed):
+            best = max(best, window)
     return best
 
 
@@ -100,8 +119,58 @@ def authors_agree(record_authors: list[str], ref: Reference) -> bool | None:
     return any(c[-1] in words or (len(c) > 1 and c[0] in words and len(c[0]) > 2) for c in cands)
 
 
+def _plain(t: str) -> str:
+    """German transliteration undone: Raetsch and Rätsch (normalised to ratsch) compare equal."""
+    return t.replace("ae", "a").replace("oe", "o").replace("ue", "u")
+
+
+def name_tokens(names: list[str]) -> set[str]:
+    """Every word of every name, normalised, also without ae/oe/ue: what a cited author is looked for in."""
+    tokens = {t for n in names for t in _name_tokens(re.sub(r"\s\d{4}$", "", n))}
+    return tokens | {_plain(t) for t in tokens}
+
+
+_SUFFIX = {"jr", "sr", "ii", "iii", "iv"}
+
+
+def _family(name: str) -> list[str]:
+    """The family name of an author as written: the part before a comma ("Last, First"), else the last word."""
+    if "," in name:
+        words = [t for t in _name_tokens(name.split(",")[0]) if t not in _SUFFIX]
+        return words[-1:] if words else []
+    words = [t for t in _name_tokens(name) if t not in _SUFFIX]
+    return words[-1:]
+
+
+def authors_not_on(ref: Reference, record_tokens: set[str]) -> list[str]:
+    """The reference's authors that none of the record's author names contain."""
+    missing = []
+    for name in ref.author_names:
+        words = _family(name)
+        if words and not any(w in record_tokens or _plain(w) in record_tokens for w in words):
+            missing.append(name)
+    return missing
+
+
+def same_title(ref: Reference, record: Record) -> bool:
+    """The titles are the same apart from case, punctuation, spacing, or a subtitle one of them leaves out."""
+    if not ref.title:
+        return False
+    a, b = norm(ref.title), norm(record.title)
+    if a.replace(" ", "") == b.replace(" ", ""):
+        return True
+    if [w.rstrip("s") for w in a.split()] == [w.rstrip("s") for w in b.split()]:  # "Action" and "Actions"
+        return True
+    # one of them leaves out a subtitle: "BERT: Pre-training of ..." against "Pre-training of ..." or "BERT"
+    short, long_raw = (a, record.title) if len(b) >= len(a) else (b, ref.title)
+    if len(short.split()) < 2:
+        return False
+    parts = [norm(x) for x in re.split(r"\s*[:?!.]\s+|\s+[-–—]+\s+", long_raw) if norm(x)]
+    return short.replace(" ", "") in {p.replace(" ", "") for p in parts}
+
+
 def compare(ref: Reference, record: Record) -> Match:
     year_ok = None
     if ref.year and record.year:
-        year_ok = abs(ref.year - record.year) <= 1
+        year_ok = record.year - 1 <= ref.year <= max(record.year, record.year_last or 0) + 1
     return Match(record, title_similarity(record.title, ref), authors_agree(record.authors, ref), year_ok)

@@ -138,6 +138,7 @@ blindlint check https://github.com/me/paper/tree/main/tex   # a Git repository (
 blindlint check paper.pdf --venue iclr --format markdown --for-ai   # the full report, ready to paste into an AI chat
 blindlint check paper/ --online            # also look every cited reference up (ghost citations)
 blindlint check refs.bib --online          # or just a .bib file
+blindlint check refs.txt --online          # or a reference list pasted as plain text
 blindlint notation paper/                  # the notation table: every symbol, its meaning, where it is defined
 blindlint venues robotics                  # search the built-in venues (name, alias, full name or field)
 blindlint rules                            # every check, with its ID
@@ -409,15 +410,19 @@ papers is unknown.
 | NOT006 | warning | Transpose written two ways (`^\top` and `^T`); `\epsilon` and `\varepsilon` both used (note) | 5/5 correct |
 | NOT007 | warning | A notation macro redefined in the middle of the document, e.g. chapters of a thesis with their own `\renewcommand{\vx}` | experimental (0 findings) |
 | NOT008 | warning | `\mathbf{\theta}`, which prints a normal θ: `\mathbf` does nothing to lowercase Greek letters | 4/4 correct |
-| CITE001 | error | A DOI or arXiv ID that does not exist, or that belongs to a different paper (`--online`) | experimental |
-| CITE002 | warning | A reference no database knows (`--online`; a note only for books, theses and reports) | experimental |
-| CITE003 | warning | A real title cited with none of its real authors (`--online`) | experimental |
-| CITE004 | note | Title and authors match, but the year is off by more than one (`--online`) | experimental |
+| CITE001 | error | A DOI or arXiv ID that does not exist, belongs to a different paper, or is a placeholder (`arXiv:2401.xxxxx`, `example.com`) (`--online`) | measured |
+| CITE002 | warning | A reference no database knows (`--online`; a note only for books, theses and reports) | measured |
+| CITE003 | warning | A real title cited with authors who are not on it: all of them, or invented co-authors next to real ones (`--online`) | measured, see [Accuracy](#reference-checks) |
+| CITE004 | warning | Title and authors match, but the year is off by more than one from every version; an error for a year after next year (`--online`) | measured |
 | CITE005 | note | Summary: how many references were checked and verified (`--online`) | experimental |
 | CITE006 | error | A cited paper was retracted, withdrawn or removed (Crossref and Retraction Watch; `--online`) | experimental |
 | CITE007 | warning | A cited paper carries an expression of concern (`--online`) | experimental |
 | CITE008 | note | Related work you may have missed: papers that many of your references cite, or that cite many of them (OpenAlex; `--online`; shown without `--show-info`) | experimental (recall measured) |
 | CITE009 | warning | Self-citation well above published papers (names from `identity`; a note when within the usual range) | experimental |
+| CITE010 | warning | A BibTeX entry that leaves out some of the paper's authors without `and others` (`--online`) | measured |
+| CITE011 | warning | A BibTeX title that no version of the paper has, while the authors match (`--online`) | measured |
+| CITE012 | warning | A venue the paper did not appear at, or a venue for a paper only found as a preprint (`--online`) | measured |
+| CITE013 | warning | A web page, repository or dataset no database knows, whose link answers 404 (`--online`, command line only) | measured |
 
 NUM006 and NUM007 need no setup and also work on PDFs (NUM006) or LaTeX tables (NUM007). The others are opt-in:
 see [Numbers that match your results](#numbers-that-match-your-results).
@@ -503,12 +508,19 @@ checker the LaTeX source when you have it.
 A reference to a paper that was never written, for example one invented by a language model, is easy to miss
 in a long reference list. `--online` checks each reference:
 
-1. A DOI must be registered (asked at doi.org, so DataCite DOIs such as arXiv's count too) and Crossref's record
-   for it must have the same title.
-2. An arXiv ID must exist on arXiv and be the same paper.
-3. Otherwise the title is searched in Crossref (with the whole citation), DBLP, Semantic Scholar, OpenAlex and
-   arXiv, stopping at the first record whose title matches (fuzzy, 88% similarity) and that shares at least one
-   author and the year (±1, since preprints and proceedings differ).
+1. An identifier that was never filled in (`arXiv:2401.xxxxx`, `10.xxxx/…`, `example.com`) is reported at once.
+2. A DOI must be registered (asked at doi.org, so DataCite DOIs such as arXiv's count too; a version suffix such as
+   `…v1` on an arXiv DOI is dropped) and Crossref's record for it must have the same title.
+3. An arXiv ID must exist on arXiv and be the same paper, in the version cited (titles change between versions).
+4. Otherwise the title is searched in Crossref (with the whole citation), dblp (through its SPARQL endpoint, since
+   its search API answers scripts with a bot wall), Semantic Scholar, OpenAlex and arXiv. A record matches when the
+   title is at least 88% similar.
+5. Every version found (preprint, proceedings, journal, in every database) is then compared with the reference:
+   each cited author must be on one of them (CITE003), a BibTeX entry must not leave authors out without
+   `and others` (CITE010), its title must be one a version has, apart from case, punctuation or a subtitle
+   (CITE011), the year must be within one of a version's (CITE004), and the venue must be one the paper appeared at
+   (CITE012). The check stops early only when the first record agrees on all of these.
+6. A web page, repository or dataset that no database knows is fetched: a 404 or 410 is reported (CITE013).
 
 ```text
 $ blindlint check refs.bib --online
@@ -520,7 +532,8 @@ refs.bib
 ```
 
 Inputs: a LaTeX project (only entries you actually `\cite`, from `\bibliography{}`/`\addbibresource{}` or
-`thebibliography`), a `.bib` file, or the References section of a PDF (numbered and author–year styles; reading
+`thebibliography`), a `.bib` file, a reference list pasted into a `.txt` file (numbered, or one per paragraph), or
+the References section of a PDF (numbered and author–year styles; reading
 references out of a PDF is a heuristic, so the LaTeX source gives the most precise results). Web pages, software and
 `@misc` entries without a DOI or arXiv ID are skipped.
 
@@ -543,9 +556,9 @@ citation_sources = ["crossref", "dblp", "semanticscholar", "openalex", "arxiv"]
 without a key but share a small anonymous quota. "Not found" is a reason to look, not proof: very new preprints,
 books and workshop papers are sometimes missing from every database.
 
-In the browser demo, tick "Check my references online" (step 5). The page asks Crossref, Semantic Scholar,
-OpenAlex and doi.org directly from your browser; DBLP and arXiv do not allow requests from other websites, so
-the command line checks more sources.
+In the browser demo, tick "Check my references online" (step 5). The page asks Crossref, dblp, Semantic Scholar,
+OpenAlex and doi.org directly from your browser; arXiv does not allow requests from other websites, and dead links
+are not checked there, so the command line checks a little more.
 
 #### Retracted references (CITE006, CITE007)
 
