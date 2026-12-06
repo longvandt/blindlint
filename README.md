@@ -30,7 +30,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/img/demo.gif" alt="Demo: drop a paper, pick a venue, get a readiness score and a fix for every problem" width="820">
+  <img src="docs/img/demo.gif" alt="Demo: drop a paper, pick a venue, see what reveals the authors, and get a fix for every problem" width="820">
 </p>
 
 ## What it does
