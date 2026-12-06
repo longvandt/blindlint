@@ -1,0 +1,33 @@
+{
+  "$schema": "schema.json",
+  "key": "acl-workshop",
+  "name": "*ACL workshop",
+  "full_name": "ACL, EMNLP, NAACL and EACL workshops (generic: most follow the ARR format)",
+  "kind": "workshop",
+  "fields": [
+    "nlp"
+  ],
+  "rules_year": "",
+  "review": "double-blind",
+  "max_pages": 8,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [
+    "Limitations",
+    "Ethics Statement",
+    "Ethical Considerations"
+  ],
+  "required_sections": [],
+  "aliases": [
+    "acl-ws",
+    "emnlp-workshop",
+    "naacl-workshop",
+    "eacl-workshop"
+  ],
+  "source": "https://www.aclweb.org/adminwiki/index.php/ACL_Author_Guidelines",
+  "checked": "",
+  "archive": "",
+  "notes": "Unverified and generic: most *ACL workshops use the ACL template with 8 pages for long and 4 for short papers, references and appendices free. Many, but not all, require a Limitations section. Check your workshop's call."
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "schema.json",
+  "key": "nsdi",
+  "name": "NSDI",
+  "full_name": "USENIX Symposium on Networked Systems Design and Implementation",
+  "kind": "conference",
+  "fields": [
+    "networking",
+    "systems"
+  ],
+  "rules_year": "2027",
+  "review": "double-blind",
+  "max_pages": 12,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://www.usenix.org/conference/nsdi27/call-for-papers",
+  "checked": "2026-12-04",
+  "archive": "",
+  "notes": "12 pages including footnotes, figures and tables, plus references. Operational-systems track papers have different anonymity rules."
+}

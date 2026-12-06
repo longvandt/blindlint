@@ -1,0 +1,36 @@
+{
+  "$schema": "schema.json",
+  "key": "coling",
+  "name": "COLING",
+  "full_name": "International Conference on Computational Linguistics",
+  "kind": "conference",
+  "fields": [
+    "nlp"
+  ],
+  "rules_year": "2027",
+  "review": "double-blind",
+  "max_pages": 8,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [
+    "Limitations",
+    "Ethics Statement",
+    "Ethical Considerations"
+  ],
+  "required_sections": [
+    {
+      "heading": "Limitations",
+      "severity": "error",
+      "why": "COLING 2027 requires a limitations section after the conclusion."
+    }
+  ],
+  "aliases": [
+    "coling-long"
+  ],
+  "source": "https://www.aclweb.org/portal/content/32nd-international-conference-computational-linguistics-0",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "Long papers: 8 pages of main body; short: 4. A Limitations section after the conclusion and before the references is mandatory; references and appendices are unlimited. COLING 2027 reviews through ARR alongside ACL and NAACL 2027."
+}

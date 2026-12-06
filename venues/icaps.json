@@ -1,0 +1,24 @@
+{
+  "$schema": "schema.json",
+  "key": "icaps",
+  "name": "ICAPS",
+  "full_name": "International Conference on Automated Planning and Scheduling",
+  "kind": "conference",
+  "fields": [
+    "ai"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": 8,
+  "max_total_pages": null,
+  "appendix_counts": true,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://icaps26.icaps-conference.org/calls/cfp",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "Long papers: 8 pages plus pages for references only. An appendix in the paper must fit in the 8 pages; otherwise use supplementary material. ICAPS 2027 rules were not published when this was checked."
+}

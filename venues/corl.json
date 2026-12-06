@@ -1,0 +1,31 @@
+{
+  "$schema": "schema.json",
+  "key": "corl",
+  "name": "CoRL",
+  "full_name": "Conference on Robot Learning",
+  "kind": "conference",
+  "fields": [
+    "robotics",
+    "ml"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": 8,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [
+    {
+      "heading": "Limitations",
+      "severity": "error",
+      "why": "CoRL requires a Limitations section, and it counts toward the 8 pages."
+    }
+  ],
+  "aliases": [],
+  "source": "https://www.corl.org/contributions/instruction-for-authors",
+  "checked": "2026-12-04",
+  "archive": "",
+  "notes": "8 pages for the main paper, Limitations section included; references and appendices come after."
+}

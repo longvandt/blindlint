@@ -1,0 +1,26 @@
+{
+  "$schema": "schema.json",
+  "key": "cvpr",
+  "name": "CVPR",
+  "full_name": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+  "kind": "conference",
+  "fields": [
+    "cv"
+  ],
+  "rules_year": "2027",
+  "review": "double-blind",
+  "max_pages": 8,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [
+    "LLM Usage Statement"
+  ],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://cvpr.thecvf.com/Conferences/2027/AuthorGuidelines",
+  "checked": "2026-12-04",
+  "archive": "",
+  "notes": "8 pages including figures and tables; extra pages may hold only references and the LLM usage statement."
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "schema.json",
+  "key": "asiacrypt",
+  "name": "ASIACRYPT",
+  "full_name": "International Conference on the Theory and Application of Cryptology and Information Security",
+  "kind": "conference",
+  "fields": [
+    "security",
+    "theory"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": 28,
+  "max_total_pages": null,
+  "appendix_counts": true,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://asiacrypt.iacr.org/2026/papersubmission.php",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "At most 28 pages in unmodified Springer LNCS format, excluding references and separate supplementary material; everything before the references, appendices included, counts. Anonymous: no author names, affiliations or acknowledgments. Pages must be numbered."
+}

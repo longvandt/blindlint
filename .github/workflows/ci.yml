@@ -18,10 +18,12 @@ jobs:
       - run: ruff check src tests examples
       - run: ruff format --check src tests examples
       - run: pytest -q
-      - name: Venue files match the schema and docs/VENUES.md is up to date
+      - name: Venue files match the schema; docs/VENUES.md and venues/*.json are up to date
         run: |
           blindlint venues --validate
           blindlint venues --markdown | diff -u docs/VENUES.md - || (echo "Run: blindlint venues --markdown > docs/VENUES.md" && exit 1)
+          blindlint venues --export-json "$RUNNER_TEMP/venues"
+          diff -ru --exclude=README.md venues "$RUNNER_TEMP/venues" || (echo "Run: blindlint venues --export-json venues/" && exit 1)
   action:
     # Run the GitHub Action on the demo paper; it is expected to find problems.
     runs-on: ubuntu-latest

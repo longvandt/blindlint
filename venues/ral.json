@@ -1,0 +1,27 @@
+{
+  "$schema": "schema.json",
+  "key": "ral",
+  "name": "RA-L",
+  "full_name": "IEEE Robotics and Automation Letters",
+  "kind": "journal",
+  "fields": [
+    "robotics"
+  ],
+  "rules_year": "",
+  "review": "double-blind",
+  "max_pages": 8,
+  "max_total_pages": 8,
+  "appendix_counts": true,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [
+    "ra-l",
+    "ieee-ral"
+  ],
+  "source": "https://ieee-ras.org/publications/ra-l/information-for-authors-ra-l",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "6 pages including figures and references, plus up to 2 extra pages at 175 USD each (8 at most). Appendices cannot go beyond the 8 pages. Double-anonymous review."
+}

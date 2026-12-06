@@ -1,0 +1,25 @@
+{
+  "$schema": "schema.json",
+  "key": "disc",
+  "name": "DISC",
+  "full_name": "International Symposium on Distributed Computing",
+  "kind": "conference",
+  "fields": [
+    "theory",
+    "systems"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": null,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://www.disc-conference.org/wp/disc2026/call-for-papers/",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "LIPIcs format with the anonymous option. No page limit, but only the first 15 pages (after the title page and table of contents) are sure to be read; 5 pages for brief announcements. Relaxed double-blind: cite your own work in the third person."
+}

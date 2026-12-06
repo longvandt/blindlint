@@ -1,0 +1,28 @@
+{
+  "$schema": "schema.json",
+  "key": "ijcai",
+  "name": "IJCAI",
+  "full_name": "International Joint Conference on Artificial Intelligence",
+  "kind": "conference",
+  "fields": [
+    "ai",
+    "ml"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": 7,
+  "max_total_pages": 9,
+  "appendix_counts": true,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [
+    "ijcai-ecai",
+    "ecai"
+  ],
+  "source": "https://2026.ijcai.org/ijcai-ecai-2026-call-for-papers-main-track/",
+  "checked": "2026-12-04",
+  "archive": "",
+  "notes": "IJCAI-ECAI 2026: 7 pages for the body (figures and tables included) plus up to 2 pages of references, 9 in total."
+}

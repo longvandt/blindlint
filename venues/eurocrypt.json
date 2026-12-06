@@ -1,0 +1,25 @@
+{
+  "$schema": "schema.json",
+  "key": "eurocrypt",
+  "name": "EUROCRYPT",
+  "full_name": "Annual International Conference on the Theory and Applications of Cryptographic Techniques (IACR)",
+  "kind": "conference",
+  "fields": [
+    "security",
+    "theory"
+  ],
+  "rules_year": "2027",
+  "review": "double-blind",
+  "max_pages": 27,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://eurocrypt.iacr.org/2027/papersubmission.php",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "At most 27 pages excluding references, in LaTeX2e with \\documentclass{llncs} and no packages that change fonts or layout. Anonymous: no names, affiliations or obvious self-references."
+}

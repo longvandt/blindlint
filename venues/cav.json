@@ -1,0 +1,28 @@
+{
+  "$schema": "schema.json",
+  "key": "cav",
+  "name": "CAV",
+  "full_name": "International Conference on Computer Aided Verification",
+  "kind": "conference",
+  "fields": [
+    "pl",
+    "theory"
+  ],
+  "rules_year": "2027",
+  "review": "double-blind",
+  "max_pages": 18,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [
+    "Data Availability Statement",
+    "Data-Availability Statement"
+  ],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://conferences.i-cav.org/2027/cfp/",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "Regular papers: 18 pages in Springer LNCS format, references and appendices excluded, anonymized. Tool papers (18 pages) and application papers (10 pages) are single-blind and need not be anonymized."
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "schema.json",
+  "key": "assets",
+  "name": "ASSETS",
+  "full_name": "ACM SIGACCESS Conference on Computers and Accessibility (technical papers)",
+  "kind": "conference",
+  "fields": [
+    "hci"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": null,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://assets26.sigaccess.org/technical_papers.html",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "No hard limit: most accepted papers are 7,500 to 10,000 words (short papers 4,000 to 5,000), references excluded. Anonymize the paper, supplements and videos, but do not anonymize references to your own prior work."
+}

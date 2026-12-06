@@ -1,0 +1,27 @@
+{
+  "$schema": "schema.json",
+  "key": "plos-cb",
+  "name": "PLOS Computational Biology",
+  "full_name": "PLOS Computational Biology",
+  "kind": "journal",
+  "fields": [
+    "bio"
+  ],
+  "rules_year": "",
+  "review": "single-blind",
+  "max_pages": null,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": 300,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [
+    "ploscompbiol",
+    "plos-comp-bio"
+  ],
+  "source": "https://journals.plos.org/ploscompbiol/s/submission-guidelines",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "No length limit for research articles. Abstract at most 300 words, followed by a 150 to 200 word non-technical author summary. Software articles: under 3,500 words."
+}

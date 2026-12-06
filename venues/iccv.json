@@ -1,0 +1,24 @@
+{
+  "$schema": "schema.json",
+  "key": "iccv",
+  "name": "ICCV",
+  "full_name": "IEEE/CVF International Conference on Computer Vision",
+  "kind": "conference",
+  "fields": [
+    "cv"
+  ],
+  "rules_year": "2025",
+  "review": "double-blind",
+  "max_pages": 8,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://iccv.thecvf.com/Conferences/2025/AuthorGuidelines",
+  "checked": "2026-12-04",
+  "archive": "",
+  "notes": "8 pages excluding references. ICCV runs in odd years; the 2027 guidelines were not out when this was checked, so these are the 2025 rules."
+}

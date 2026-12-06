@@ -1,0 +1,24 @@
+{
+  "$schema": "schema.json",
+  "key": "icse",
+  "name": "ICSE",
+  "full_name": "IEEE/ACM International Conference on Software Engineering (research track)",
+  "kind": "conference",
+  "fields": [
+    "se"
+  ],
+  "rules_year": "2027",
+  "review": "double-blind",
+  "max_pages": 10,
+  "max_total_pages": 12,
+  "appendix_counts": true,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://conf.researchr.org/track/icse-2027/icse-2027-research-track",
+  "checked": "2026-12-04",
+  "archive": "",
+  "notes": "10 pages of main text including figures, tables and appendices, plus 2 pages of references only. IEEE format this year."
+}

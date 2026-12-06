@@ -1,0 +1,30 @@
+{
+  "$schema": "schema.json",
+  "key": "facct",
+  "name": "FAccT",
+  "full_name": "ACM Conference on Fairness, Accountability, and Transparency",
+  "kind": "conference",
+  "fields": [
+    "society"
+  ],
+  "rules_year": "2027",
+  "review": "double-blind",
+  "max_pages": 14,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [
+    "Endmatter",
+    "Generative AI Usage Statement",
+    "Ethical Considerations Statement",
+    "Positionality Statement",
+    "Adverse Impact Statement"
+  ],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://facctconference.org/2027/authorguide.html",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "14 single-column pages (acmart manuscript, anonymous), figures and tables included; references are unlimited, and one extra page may hold only endmatter statements. Endmatter that identifies authors waits until acceptance."
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "schema.json",
+  "key": "cikm",
+  "name": "CIKM",
+  "full_name": "ACM International Conference on Information and Knowledge Management (full papers)",
+  "kind": "conference",
+  "fields": [
+    "ir",
+    "data-mining",
+    "databases"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": 10,
+  "max_total_pages": 12,
+  "appendix_counts": true,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://cikm2026.diag.uniroma1.it/full-research-papers/",
+  "checked": "2026-12-04",
+  "archive": "",
+  "notes": "10 pages including figures, tables and appendices, plus up to 2 pages for references only."
+}

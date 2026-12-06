@@ -1,0 +1,27 @@
+{
+  "$schema": "schema.json",
+  "key": "ndss",
+  "name": "NDSS",
+  "full_name": "Network and Distributed System Security Symposium",
+  "kind": "conference",
+  "fields": [
+    "security"
+  ],
+  "rules_year": "2027",
+  "review": "double-blind",
+  "max_pages": 13,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [
+    "Ethics Considerations",
+    "Ethical Considerations"
+  ],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://www.ndss-symposium.org/ndss2027/submissions/call-for-papers/",
+  "checked": "2026-12-04",
+  "archive": "",
+  "notes": "13 pages, excluding the Ethics Considerations section, references and appendices."
+}

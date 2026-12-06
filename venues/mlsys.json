@@ -1,0 +1,25 @@
+{
+  "$schema": "schema.json",
+  "key": "mlsys",
+  "name": "MLSys",
+  "full_name": "Conference on Machine Learning and Systems",
+  "kind": "conference",
+  "fields": [
+    "ml",
+    "systems"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": 10,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://mlsys.org/Conferences/2026/CallForPapers",
+  "checked": "2026-12-04",
+  "archive": "",
+  "notes": "Up to 10 pages in 2-column format, not including references. Research-track papers must anonymize authors and institutions; the industrial track only hides author names."
+}

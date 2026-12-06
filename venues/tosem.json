@@ -1,0 +1,24 @@
+{
+  "$schema": "schema.json",
+  "key": "tosem",
+  "name": "ACM TOSEM",
+  "full_name": "ACM Transactions on Software Engineering and Methodology",
+  "kind": "journal",
+  "fields": [
+    "se"
+  ],
+  "rules_year": "",
+  "review": "single-blind",
+  "max_pages": null,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://dl.acm.org/journal/tosem/author-guidelines",
+  "checked": "2026-12-05",
+  "archive": "https://web.archive.org/web/20250726022147/https://dl.acm.org/journal/tosem/author-guidelines",
+  "notes": "Checked from an archived copy (July 2025). No page limit is stated; appendices over one page are published online only. The guidelines do not ask for anonymous submissions."
+}

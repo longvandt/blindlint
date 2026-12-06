@@ -1,0 +1,30 @@
+{
+  "$schema": "schema.json",
+  "key": "colm",
+  "name": "COLM",
+  "full_name": "Conference on Language Modeling",
+  "kind": "conference",
+  "fields": [
+    "nlp",
+    "ml"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": 9,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [
+    "Ethics Statement",
+    "Reproducibility Statement",
+    "Acknowledgments",
+    "Acknowledgements"
+  ],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://colm.cc/Conferences/2026/CallForPapers",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "9 pages of main text; citations and appendices after the bibliography are unlimited. Optional ethics and reproducibility statements and acknowledgements (up to 1 page each) do not count. COLM 2027 rules were not published when this was checked."
+}

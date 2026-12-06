@@ -1,0 +1,4723 @@
+[
+  {
+    "key": "3dv",
+    "name": "3DV",
+    "full_name": "International Conference on 3D Vision",
+    "kind": "conference",
+    "fields": [
+      "cv"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 8,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://3dvconf.github.io/2027/author-guidelines",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "8 pages excluding references, in the 3DV template. No links to anonymous GitHub repositories or project pages; code must be anonymized in the supplementary material."
+  },
+  {
+    "key": "aaai",
+    "name": "AAAI",
+    "full_name": "AAAI Conference on Artificial Intelligence",
+    "kind": "conference",
+    "fields": [
+      "ai",
+      "ml"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 7,
+    "max_total_pages": 9,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://aaai.org/conference/aaai/aaai-27/submission-instructions/",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "7 pages of content and 9 in total; pages 8 and 9 may hold only references. Ethics statements must fit in the 7 pages, and acknowledgements are left out at review. The reproducibility checklist from the author kit is also required."
+  },
+  {
+    "key": "aamas",
+    "name": "AAMAS",
+    "full_name": "International Conference on Autonomous Agents and Multiagent Systems",
+    "kind": "conference",
+    "fields": [
+      "ai"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 8,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://warwick.ac.uk/fac/sci/dcs/aamas2027/calls/instructions/",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Main track: 8 pages plus any number of pages of references, double-blind, LaTeX only with unmodified style files. An abstract of about 100 to 300 words is registered a week before the deadline."
+  },
+  {
+    "key": "accv",
+    "name": "ACCV",
+    "full_name": "Asian Conference on Computer Vision",
+    "kind": "conference",
+    "fields": [
+      "cv"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 14,
+    "max_total_pages": null,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://groups.google.com/g/ibisml/c/EcacUME7IP0",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "14 pages in the ACCV (Springer LNCS) template, figures and tables included; extra pages may hold only references. Source is the official call for papers as posted by the organizers; the ACCV site blocks automated reads."
+  },
+  {
+    "key": "acl",
+    "name": "ACL Rolling Review (long)",
+    "full_name": "ACL Rolling Review: ACL, EMNLP, NAACL, EACL, AACL long papers",
+    "kind": "conference",
+    "fields": [
+      "nlp"
+    ],
+    "rules_year": "",
+    "review": "double-blind",
+    "max_pages": 8,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Limitations",
+      "Ethics Statement",
+      "Ethical Considerations"
+    ],
+    "required_sections": [
+      {
+        "heading": "Limitations",
+        "severity": "error",
+        "why": "ARR desk rejects papers without a section titled \"Limitations\"."
+      }
+    ],
+    "aliases": [
+      "arr",
+      "acl-long",
+      "arr-long",
+      "emnlp",
+      "emnlp-long",
+      "naacl",
+      "naacl-long",
+      "eacl",
+      "eacl-long",
+      "aacl",
+      "aacl-long",
+      "acl-findings"
+    ],
+    "source": "https://aclrollingreview.org/cfp",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "8 pages of content; Limitations, ethics, references and appendices do not count."
+  },
+  {
+    "key": "acl-short",
+    "name": "ACL Rolling Review (short)",
+    "full_name": "ACL Rolling Review: ACL, EMNLP, NAACL, EACL, AACL short papers",
+    "kind": "conference",
+    "fields": [
+      "nlp"
+    ],
+    "rules_year": "",
+    "review": "double-blind",
+    "max_pages": 4,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Limitations",
+      "Ethics Statement",
+      "Ethical Considerations"
+    ],
+    "required_sections": [
+      {
+        "heading": "Limitations",
+        "severity": "error",
+        "why": "ARR desk rejects papers without a section titled \"Limitations\"."
+      }
+    ],
+    "aliases": [
+      "arr-short",
+      "emnlp-short",
+      "naacl-short",
+      "eacl-short",
+      "aacl-short"
+    ],
+    "source": "https://aclrollingreview.org/cfp",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "4 pages of content; Limitations, ethics, references and appendices do not count."
+  },
+  {
+    "key": "acl-workshop",
+    "name": "*ACL workshop",
+    "full_name": "ACL, EMNLP, NAACL and EACL workshops (generic: most follow the ARR format)",
+    "kind": "workshop",
+    "fields": [
+      "nlp"
+    ],
+    "rules_year": "",
+    "review": "double-blind",
+    "max_pages": 8,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Limitations",
+      "Ethics Statement",
+      "Ethical Considerations"
+    ],
+    "required_sections": [],
+    "aliases": [
+      "acl-ws",
+      "emnlp-workshop",
+      "naacl-workshop",
+      "eacl-workshop"
+    ],
+    "source": "https://www.aclweb.org/adminwiki/index.php/ACL_Author_Guidelines",
+    "checked": "",
+    "archive": "",
+    "notes": "Unverified and generic: most *ACL workshops use the ACL template with 8 pages for long and 4 for short papers, references and appendices free. Many, but not all, require a Limitations section. Check your workshop's call."
+  },
+  {
+    "key": "acm-mm",
+    "name": "ACM MM",
+    "full_name": "ACM International Conference on Multimedia",
+    "kind": "conference",
+    "fields": [
+      "multimedia",
+      "cv"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 8,
+    "max_total_pages": 10,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [
+      "acmmm",
+      "mm"
+    ],
+    "source": "https://2026.acmmm.org/site/cfp-guidelines.html",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "6 to 8 pages in the ACM sigconf format, plus up to 2 pages that hold only references. No appendix in the paper: extra content goes in the supplementary material."
+  },
+  {
+    "key": "acsac",
+    "name": "ACSAC",
+    "full_name": "Annual Computer Security Applications Conference",
+    "kind": "conference",
+    "fields": [
+      "security"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 11,
+    "max_total_pages": 16,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://www.acsac.org/2026/submissions/papers/",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "11 double-column pages, excluding well-marked references and appendices (appendices at most 5 pages); the whole PDF at most 16 pages."
+  },
+  {
+    "key": "aies",
+    "name": "AIES",
+    "full_name": "AAAI/ACM Conference on AI, Ethics, and Society",
+    "kind": "conference",
+    "fields": [
+      "society",
+      "ai"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 10,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://www.aies-conference.com/2026/call-for-papers/",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "10 pages in the two-column AAAI author kit, figures and tables included; references are unlimited. Ethical considerations and positionality statements are optional. Do not cite your own preprint of the paper."
+  },
+  {
+    "key": "aij",
+    "name": "AIJ",
+    "full_name": "Artificial Intelligence (Elsevier)",
+    "kind": "journal",
+    "fields": [
+      "ai"
+    ],
+    "rules_year": "",
+    "review": "single-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [
+      "artificial-intelligence"
+    ],
+    "source": "https://www.sciencedirect.com/journal/artificial-intelligence/publish/guide-for-authors",
+    "checked": "2026-12-05",
+    "archive": "https://web.archive.org/web/20240327100337/https://www.sciencedirect.com/journal/artificial-intelligence/publish/guide-for-authors",
+    "notes": "Checked from an archived copy (March 2024); sciencedirect blocks automated reads. No length limit for full papers (over about 40 pages slows review); Research Notes at most 4,500 words. The guide does not ask for anonymous submissions."
+  },
+  {
+    "key": "aistats",
+    "name": "AISTATS",
+    "full_name": "International Conference on Artificial Intelligence and Statistics",
+    "kind": "conference",
+    "fields": [
+      "ml"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 8,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "AI Use Statement",
+      "Reproducibility Checklist",
+      "Checklist"
+    ],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://virtual.aistats.org/Conferences/2027/CallForPapers",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "8 pages excluding references, the AI Use Statement, the reproducibility checklist and appendices; 9 at camera-ready. Acknowledgements must be removed for review."
+  },
+  {
+    "key": "alt",
+    "name": "ALT",
+    "full_name": "International Conference on Algorithmic Learning Theory",
+    "kind": "conference",
+    "fields": [
+      "theory",
+      "ml"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://algorithmiclearningtheory.org/alt2027/submission-instructions/",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "No page limit, but reviewers may not read past the first 12 pages (references excluded). JMLR format with the ALT template. Names and affiliations are left out; only the senior PC member sees them."
+  },
+  {
+    "key": "ase",
+    "name": "ASE",
+    "full_name": "IEEE/ACM International Conference on Automated Software Engineering",
+    "kind": "conference",
+    "fields": [
+      "se"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 10,
+    "max_total_pages": 12,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://conf.researchr.org/track/ase-2026/ase-2026-research-track",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "10 pages in ACM sigconf (review, anonymous), plus 2 pages that hold only references. The mandatory Data Availability statement goes after the conclusions and inside the 10 pages."
+  },
+  {
+    "key": "asiaccs",
+    "name": "AsiaCCS",
+    "full_name": "ACM ASIA Conference on Computer and Communications Security",
+    "kind": "conference",
+    "fields": [
+      "security"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 12,
+    "max_total_pages": 22,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Open Science",
+      "Ethical Considerations"
+    ],
+    "required_sections": [],
+    "aliases": [
+      "asia-ccs"
+    ],
+    "source": "https://asiaccs2027.cityu.edu.mo/call-for-papers/",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "12 pages in ACM sigconf, bibliography and well-marked appendices excluded; up to 10 more pages for them (22 in total). An Open Science appendix is required, and an Ethical Considerations appendix when relevant."
+  },
+  {
+    "key": "asiacrypt",
+    "name": "ASIACRYPT",
+    "full_name": "International Conference on the Theory and Application of Cryptology and Information Security",
+    "kind": "conference",
+    "fields": [
+      "security",
+      "theory"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 28,
+    "max_total_pages": null,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://asiacrypt.iacr.org/2026/papersubmission.php",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "At most 28 pages in unmodified Springer LNCS format, excluding references and separate supplementary material; everything before the references, appendices included, counts. Anonymous: no author names, affiliations or acknowledgments. Pages must be numbered."
+  },
+  {
+    "key": "asplos",
+    "name": "ASPLOS",
+    "full_name": "ACM International Conference on Architectural Support for Programming Languages and Operating Systems",
+    "kind": "conference",
+    "fields": [
+      "systems"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 11,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Acknowledgments",
+      "Acknowledgements"
+    ],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://www.asplos-conference.org/?p=8512",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "11 pages of two-column text; the acknowledgments (for disclosing generative AI use), references and appendices do not count. A rapid review round reads only the first two pages."
+  },
+  {
+    "key": "assets",
+    "name": "ASSETS",
+    "full_name": "ACM SIGACCESS Conference on Computers and Accessibility (technical papers)",
+    "kind": "conference",
+    "fields": [
+      "hci"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://assets26.sigaccess.org/technical_papers.html",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "No hard limit: most accepted papers are 7,500 to 10,000 words (short papers 4,000 to 5,000), references excluded. Anonymize the paper, supplements and videos, but do not anonymize references to your own prior work."
+  },
+  {
+    "key": "atc",
+    "name": "ATC",
+    "full_name": "USENIX/SIGOPS Annual Technical Conference",
+    "kind": "conference",
+    "fields": [
+      "systems"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 12,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [
+      "usenix-atc"
+    ],
+    "source": "https://atc.sigops.org/2026/cfp.html",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Long papers: 12 pages; short papers: 6. References and appendices do not count. A separate 2-page extended abstract is also required. Systems already known by name must be renamed for review."
+  },
+  {
+    "key": "bmvc",
+    "name": "BMVC",
+    "full_name": "British Machine Vision Conference",
+    "kind": "conference",
+    "fields": [
+      "cv"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 14,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://bmvc2026.bmva.org/authors/author-guidelines/",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "14 pages in the BMVC style, figures and tables included; extra pages may hold only references."
+  },
+  {
+    "key": "cav",
+    "name": "CAV",
+    "full_name": "International Conference on Computer Aided Verification",
+    "kind": "conference",
+    "fields": [
+      "pl",
+      "theory"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 18,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Data Availability Statement",
+      "Data-Availability Statement"
+    ],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://conferences.i-cav.org/2027/cfp/",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Regular papers: 18 pages in Springer LNCS format, references and appendices excluded, anonymized. Tool papers (18 pages) and application papers (10 pages) are single-blind and need not be anonymized."
+  },
+  {
+    "key": "ccc",
+    "name": "CCC",
+    "full_name": "Computational Complexity Conference",
+    "kind": "conference",
+    "fields": [
+      "theory"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://computationalcomplexity.org/Archive/2026/cfp.html",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "No length limit, but anything beyond the abstract, the references and the first 10 pages is supplementary and read at the committee's discretion. Lightweight double-blind review."
+  },
+  {
+    "key": "ccs",
+    "name": "ACM CCS",
+    "full_name": "ACM Conference on Computer and Communications Security",
+    "kind": "conference",
+    "fields": [
+      "security"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 12,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Ethical Considerations",
+      "Open Science"
+    ],
+    "required_sections": [
+      {
+        "heading": "Open Science",
+        "severity": "warning",
+        "why": "CCS asks for an \"Open Science\" appendix listing where the artifacts are."
+      },
+      {
+        "heading": "Ethical Considerations",
+        "severity": "warning",
+        "why": "CCS asks for an \"Ethical Considerations\" appendix after the bibliography."
+      }
+    ],
+    "aliases": [],
+    "source": "https://www.sigsac.org/ccs/CCS2026/call-for/call-for-papers.html",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "12 pages in ACM sigconf format, excluding the bibliography and well-marked appendices."
+  },
+  {
+    "key": "chi",
+    "name": "CHI",
+    "full_name": "ACM CHI Conference on Human Factors in Computing Systems (papers)",
+    "kind": "conference",
+    "fields": [
+      "hci"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": 12000,
+    "max_abstract_words": 150,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://chi2027.acm.org/for-authors/papers/",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "No page limit; length is counted in words. 5,000 to 8,000 words is encouraged; over 12,000 words (excluding references, captions and appendices) is desk rejected without a strong justification. Abstracts are at most 150 words."
+  },
+  {
+    "key": "chiir",
+    "name": "CHIIR",
+    "full_name": "ACM SIGIR Conference on Human Information Interaction and Retrieval (full papers)",
+    "kind": "conference",
+    "fields": [
+      "ir",
+      "hci"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 10,
+    "max_total_pages": null,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://chiir2027.github.io/full-papers.html",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "10 pages including figures, tables, proofs, acknowledgements and appendices; only references may go past page 10."
+  },
+  {
+    "key": "cikm",
+    "name": "CIKM",
+    "full_name": "ACM International Conference on Information and Knowledge Management (full papers)",
+    "kind": "conference",
+    "fields": [
+      "ir",
+      "data-mining",
+      "databases"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 10,
+    "max_total_pages": 12,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://cikm2026.diag.uniroma1.it/full-research-papers/",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "10 pages including figures, tables and appendices, plus up to 2 pages for references only."
+  },
+  {
+    "key": "cl",
+    "name": "Computational Linguistics",
+    "full_name": "Computational Linguistics (MIT Press journal)",
+    "kind": "journal",
+    "fields": [
+      "nlp"
+    ],
+    "rules_year": "",
+    "review": "single-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": 250,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [
+      "coli"
+    ],
+    "source": "https://cljournal.org/submissions.html",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Long papers are typically 30 to 40 journal pages, short papers 15 to 25, not counting acknowledgements, references and appendices. Abstract of about 150 to 250 words. Not double-blind: names and affiliations go on the first page."
+  },
+  {
+    "key": "coling",
+    "name": "COLING",
+    "full_name": "International Conference on Computational Linguistics",
+    "kind": "conference",
+    "fields": [
+      "nlp"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 8,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Limitations",
+      "Ethics Statement",
+      "Ethical Considerations"
+    ],
+    "required_sections": [
+      {
+        "heading": "Limitations",
+        "severity": "error",
+        "why": "COLING 2027 requires a limitations section after the conclusion."
+      }
+    ],
+    "aliases": [
+      "coling-long"
+    ],
+    "source": "https://www.aclweb.org/portal/content/32nd-international-conference-computational-linguistics-0",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Long papers: 8 pages of main body; short: 4. A Limitations section after the conclusion and before the references is mandatory; references and appendices are unlimited. COLING 2027 reviews through ARR alongside ACL and NAACL 2027."
+  },
+  {
+    "key": "colm",
+    "name": "COLM",
+    "full_name": "Conference on Language Modeling",
+    "kind": "conference",
+    "fields": [
+      "nlp",
+      "ml"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 9,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Ethics Statement",
+      "Reproducibility Statement",
+      "Acknowledgments",
+      "Acknowledgements"
+    ],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://colm.cc/Conferences/2026/CallForPapers",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "9 pages of main text; citations and appendices after the bibliography are unlimited. Optional ethics and reproducibility statements and acknowledgements (up to 1 page each) do not count. COLM 2027 rules were not published when this was checked."
+  },
+  {
+    "key": "colt",
+    "name": "COLT",
+    "full_name": "Conference on Learning Theory",
+    "kind": "conference",
+    "fields": [
+      "ml",
+      "theory"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 12,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://learningtheory.org/colt2026/cfp.html",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "The main body is limited to 12 PMLR-formatted pages, excluding references. Authors are hidden from reviewers but known to the area chair."
+  },
+  {
+    "key": "conext",
+    "name": "CoNEXT",
+    "full_name": "ACM International Conference on emerging Networking EXperiments and Technologies",
+    "kind": "conference",
+    "fields": [
+      "networking"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 16,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://conferences2.sigcomm.org/co-next/2026/partials/cfp.html",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Long papers: 16 pages plus unlimited references and up to 4 pages of appendices. Short papers: 10 pages plus up to 2 pages of appendices. Remove acknowledgements at review."
+  },
+  {
+    "key": "conll",
+    "name": "CoNLL",
+    "full_name": "Conference on Computational Natural Language Learning",
+    "kind": "conference",
+    "fields": [
+      "nlp"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 8,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Limitations",
+      "Ethics Statement",
+      "Ethical Considerations"
+    ],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://www.conll.org/2026",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Archival papers: 8 pages of content in the ACL template, references unlimited; an appendix is allowed. Non-archival submissions are not anonymous."
+  },
+  {
+    "key": "corl",
+    "name": "CoRL",
+    "full_name": "Conference on Robot Learning",
+    "kind": "conference",
+    "fields": [
+      "robotics",
+      "ml"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 8,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [
+      {
+        "heading": "Limitations",
+        "severity": "error",
+        "why": "CoRL requires a Limitations section, and it counts toward the 8 pages."
+      }
+    ],
+    "aliases": [],
+    "source": "https://www.corl.org/contributions/instruction-for-authors",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "8 pages for the main paper, Limitations section included; references and appendices come after."
+  },
+  {
+    "key": "crypto",
+    "name": "CRYPTO",
+    "full_name": "International Cryptology Conference (IACR)",
+    "kind": "conference",
+    "fields": [
+      "security",
+      "theory"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 30,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://crypto.iacr.org/2026/papersubmission.php",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Main body at most 30 pages in unmodified Springer LNCS format, bibliography excluded; clearly marked supplementary material may follow as an appendix, read at the reviewers' discretion. Anonymous: no names, affiliations or obvious self-references."
+  },
+  {
+    "key": "cscw",
+    "name": "CSCW",
+    "full_name": "ACM Conference on Computer-Supported Cooperative Work and Social Computing (PACM HCI)",
+    "kind": "conference",
+    "fields": [
+      "hci"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://cscw.acm.org/2026/papers.html",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "No page limit. Papers shorter than 5,000 or longer than 12,000 words get extra scrutiny, and length out of proportion to the contribution can be desk rejected. Names, affiliations, cities and identifying grants must be removed."
+  },
+  {
+    "key": "cvpr",
+    "name": "CVPR",
+    "full_name": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+    "kind": "conference",
+    "fields": [
+      "cv"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 8,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "LLM Usage Statement"
+    ],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://cvpr.thecvf.com/Conferences/2027/AuthorGuidelines",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "8 pages including figures and tables; extra pages may hold only references and the LLM usage statement."
+  },
+  {
+    "key": "cvpr-workshop",
+    "name": "CVPR workshop",
+    "full_name": "CVPR workshops (generic: most use the main CVPR template)",
+    "kind": "workshop",
+    "fields": [
+      "cv"
+    ],
+    "rules_year": "",
+    "review": "double-blind",
+    "max_pages": 8,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [
+      "cvpr-ws",
+      "cvprw"
+    ],
+    "source": "https://cvpr.thecvf.com/Conferences/2027/CallForWorkshops",
+    "checked": "",
+    "archive": "",
+    "notes": "Unverified and generic: most CVPR workshops use the CVPR template and its 8-page limit with references free, but some take 4-page extended abstracts. Check your workshop's call and use --max-pages N if it differs."
+  },
+  {
+    "key": "dac",
+    "name": "DAC",
+    "full_name": "Design Automation Conference (research manuscripts)",
+    "kind": "conference",
+    "fields": [
+      "systems"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 6,
+    "max_total_pages": 7,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://dac.com/2026/research-manuscript-submissions",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "6 double-column pages in the ACM template plus 1 page for references only; leave room for the author block and acknowledgements of the final version. Do not write 'omitted for blind review' in the bibliography."
+  },
+  {
+    "key": "dis",
+    "name": "DIS",
+    "full_name": "ACM Designing Interactive Systems Conference",
+    "kind": "conference",
+    "fields": [
+      "hci"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": 12000,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://dis.acm.org/2027/call-for-papers/",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "No page limit. Typical papers are 7,000 to 8,000 words; over 12,000 or under 4,000 words (excluding references, captions and appendices) may be desk rejected. Citations to your own work stay unanonymized."
+  },
+  {
+    "key": "disc",
+    "name": "DISC",
+    "full_name": "International Symposium on Distributed Computing",
+    "kind": "conference",
+    "fields": [
+      "theory",
+      "systems"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://www.disc-conference.org/wp/disc2026/call-for-papers/",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "LIPIcs format with the anonymous option. No page limit, but only the first 15 pages (after the title page and table of contents) are sure to be read; 5 pages for brief announcements. Relaxed double-blind: cite your own work in the third person."
+  },
+  {
+    "key": "ec",
+    "name": "EC",
+    "full_name": "ACM Conference on Economics and Computation",
+    "kind": "conference",
+    "fields": [
+      "econ",
+      "theory"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 18,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://ec27.sigecom.org/call-for-contributions-acm/papers/",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "18 pages of body in the EC'27 style, title page and bibliography excluded; an appendix of any length is read at the reviewers' discretion. A 2-page summary is also required."
+  },
+  {
+    "key": "eccv",
+    "name": "ECCV",
+    "full_name": "European Conference on Computer Vision",
+    "kind": "conference",
+    "fields": [
+      "cv"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 14,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://eccv.ecva.net/Conferences/2026/SubmissionPolicies",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "14 pages in Springer LNCS format including figures and tables, excluding references."
+  },
+  {
+    "key": "ecir",
+    "name": "ECIR",
+    "full_name": "European Conference on Information Retrieval",
+    "kind": "conference",
+    "fields": [
+      "ir"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 12,
+    "max_total_pages": null,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://ecir2026.dryfta.com/calls/call-for-full-papers",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Full papers: 12 pages in Springer LNCS format plus unlimited pages of references; appendices count toward the 12. Short papers have their own call. ECIR 2027 rules were not found when this was checked."
+  },
+  {
+    "key": "ecml-pkdd",
+    "name": "ECML PKDD",
+    "full_name": "European Conference on Machine Learning and Principles and Practice of Knowledge Discovery in Databases",
+    "kind": "conference",
+    "fields": [
+      "ml",
+      "data-mining"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 16,
+    "max_total_pages": 16,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [
+      "ecml",
+      "pkdd",
+      "ecmlpkdd"
+    ],
+    "source": "https://ecmlpkdd.org/2026/submissions-research-track/",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Research track: 16 pages in Springer LNCS format, references included. An appendix goes in a separate file; reviewers may judge the paper on the 16 pages alone."
+  },
+  {
+    "key": "ecoop",
+    "name": "ECOOP",
+    "full_name": "European Conference on Object-Oriented Programming",
+    "kind": "conference",
+    "fields": [
+      "pl",
+      "se"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://2027.ecoop.org/track/ecoop-2027-technical-papers",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "No page limit on submissions, but the camera-ready version must fit in 25 LIPIcs pages, references excluded. Double-anonymous, following the POPL guidelines; PACMPL and TOPLAS formats are accepted for resubmissions."
+  },
+  {
+    "key": "edbt",
+    "name": "EDBT",
+    "full_name": "International Conference on Extending Database Technology (research papers)",
+    "kind": "conference",
+    "fields": [
+      "databases"
+    ],
+    "rules_year": "2027",
+    "review": "single-blind",
+    "max_pages": 12,
+    "max_total_pages": null,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Artifacts"
+    ],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://edbticdt2027.github.io/contents/EDBT_CFP.html",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Regular research and experiments and analysis papers: 12 pages, appendices included, plus unlimited references; short and vision papers 6 pages. Single-anonymous: author names and affiliations are required. A section named Artifacts right before the references does not count."
+  },
+  {
+    "key": "esa",
+    "name": "ESA",
+    "full_name": "European Symposium on Algorithms",
+    "kind": "conference",
+    "fields": [
+      "theory"
+    ],
+    "rules_year": "2026",
+    "review": "single-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://algo-conference.org/2026/esa/",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "LIPIcs format (socg-lipics class) with a line limit rather than a page limit; proofs that do not fit go in an appendix, which may hold the full version. Submissions are not anonymous."
+  },
+  {
+    "key": "euro-sp",
+    "name": "Euro S&P",
+    "full_name": "IEEE European Symposium on Security and Privacy",
+    "kind": "conference",
+    "fields": [
+      "security"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 13,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [
+      "eurosp",
+      "euro-s-p",
+      "eurosnp"
+    ],
+    "source": "https://eurosp2026.ieee-security.org/cfp.html",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "13 pages of body text in the IEEE conference format on A4 paper; references and appendices are unlimited, and reviewers need not read appendices. Euro S&P 2027 rules were not published when this was checked."
+  },
+  {
+    "key": "eurocrypt",
+    "name": "EUROCRYPT",
+    "full_name": "Annual International Conference on the Theory and Applications of Cryptographic Techniques (IACR)",
+    "kind": "conference",
+    "fields": [
+      "security",
+      "theory"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 27,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://eurocrypt.iacr.org/2027/papersubmission.php",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "At most 27 pages excluding references, in LaTeX2e with \\documentclass{llncs} and no packages that change fonts or layout. Anonymous: no names, affiliations or obvious self-references."
+  },
+  {
+    "key": "eurographics",
+    "name": "Eurographics",
+    "full_name": "Annual Conference of the European Association for Computer Graphics (full papers, Computer Graphics Forum)",
+    "kind": "conference",
+    "fields": [
+      "graphics"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [
+      "eg"
+    ],
+    "source": "https://srmv2.eg.org/COMFy/Conference/EG_2027/Instruction",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "No strict page limit: research papers are recommended to stay within 10 pages in the CGF style (images included, references excluded), surveys within 20."
+  },
+  {
+    "key": "eurosys",
+    "name": "EuroSys",
+    "full_name": "European Conference on Computer Systems",
+    "kind": "conference",
+    "fields": [
+      "systems"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 12,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://2027.eurosys.org/cfp.html",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "12 pages of technical content plus as many pages as needed for references."
+  },
+  {
+    "key": "facct",
+    "name": "FAccT",
+    "full_name": "ACM Conference on Fairness, Accountability, and Transparency",
+    "kind": "conference",
+    "fields": [
+      "society"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 14,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Endmatter",
+      "Generative AI Usage Statement",
+      "Ethical Considerations Statement",
+      "Positionality Statement",
+      "Adverse Impact Statement"
+    ],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://facctconference.org/2027/authorguide.html",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "14 single-column pages (acmart manuscript, anonymous), figures and tables included; references are unlimited, and one extra page may hold only endmatter statements. Endmatter that identifies authors waits until acceptance."
+  },
+  {
+    "key": "fast",
+    "name": "FAST",
+    "full_name": "USENIX Conference on File and Storage Technologies",
+    "kind": "conference",
+    "fields": [
+      "systems"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 12,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://www.usenix.org/conference/fast27/call-for-papers",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Long papers: 12 pages excluding references; short papers: 6. Supplemental material goes in a separate anonymized PDF."
+  },
+  {
+    "key": "focs",
+    "name": "FOCS",
+    "full_name": "IEEE Symposium on Foundations of Computer Science",
+    "kind": "conference",
+    "fields": [
+      "theory"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://focs.computer.org/2026/call-for-papers/",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "Lightweight double-blind review: hide author names, but do not omit or anonymize important references. Check the call for the submission format."
+  },
+  {
+    "key": "fse",
+    "name": "FSE",
+    "full_name": "ACM International Conference on the Foundations of Software Engineering (research papers)",
+    "kind": "conference",
+    "fields": [
+      "se"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 18,
+    "max_total_pages": 22,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [
+      "esec-fse"
+    ],
+    "source": "https://conf.researchr.org/track/fse-2026/fse-2026-research-papers",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "18 pages for all text and figures plus 4 pages for references, in the single-column acmsmall format."
+  },
+  {
+    "key": "hpca",
+    "name": "HPCA",
+    "full_name": "IEEE International Symposium on High-Performance Computer Architecture",
+    "kind": "conference",
+    "fields": [
+      "systems"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 11,
+    "max_total_pages": null,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://conf.researchr.org/track/hpca-2027/hpca-2027-main-conference",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "11 pages of two-column text, references excluded and unlimited. Do not omit or anonymize references to your own work; cite them in the third person."
+  },
+  {
+    "key": "hri",
+    "name": "HRI",
+    "full_name": "ACM/IEEE International Conference on Human-Robot Interaction (full papers)",
+    "kind": "conference",
+    "fields": [
+      "robotics",
+      "hci"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 8,
+    "max_total_pages": null,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://humanrobotinteraction.org/2027/full-papers/",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "8 pages of content including figures, references excluded; longer submissions are desk rejected. Supplementary material may not extend the page limit and must be anonymized too."
+  },
+  {
+    "key": "icalp",
+    "name": "ICALP",
+    "full_name": "EATCS International Colloquium on Automata, Languages and Programming",
+    "kind": "conference",
+    "fields": [
+      "theory"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://icalp.uj.edu.pl/track-b/",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "No page limit; the full version of the paper is encouraged. Lightweight double-blind review: anonymize, but do not weaken the paper to do so."
+  },
+  {
+    "key": "icaps",
+    "name": "ICAPS",
+    "full_name": "International Conference on Automated Planning and Scheduling",
+    "kind": "conference",
+    "fields": [
+      "ai"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 8,
+    "max_total_pages": null,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://icaps26.icaps-conference.org/calls/cfp",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Long papers: 8 pages plus pages for references only. An appendix in the paper must fit in the 8 pages; otherwise use supplementary material. ICAPS 2027 rules were not published when this was checked."
+  },
+  {
+    "key": "icaps-short",
+    "name": "ICAPS (short)",
+    "full_name": "International Conference on Automated Planning and Scheduling, short papers",
+    "kind": "conference",
+    "fields": [
+      "ai"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 4,
+    "max_total_pages": null,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://icaps26.icaps-conference.org/calls/cfp",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Short papers: 4 pages plus pages for references only."
+  },
+  {
+    "key": "icassp",
+    "name": "ICASSP",
+    "full_name": "IEEE International Conference on Acoustics, Speech and Signal Processing",
+    "kind": "conference",
+    "fields": [
+      "speech"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 4,
+    "max_total_pages": 5,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://2027.ieeeicassp.org/?p=3714",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "4 pages; an optional 5th page may contain only references. The review type was not stated on the page that was checked."
+  },
+  {
+    "key": "iccad",
+    "name": "ICCAD",
+    "full_name": "IEEE/ACM International Conference on Computer-Aided Design",
+    "kind": "conference",
+    "fields": [
+      "systems"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 8,
+    "max_total_pages": 9,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://confcats-siteplex.s3.amazonaws.com/iccad/files/iccad26-cfp_web-17.pdf",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "At most 8 double-column pages (abstract, figures and tables included), 9 or 10pt, plus 1 page of references. Double-blind; cite your own work in the third person and do not link non-anonymous code. Source is the official 2026 call PDF."
+  },
+  {
+    "key": "iccv",
+    "name": "ICCV",
+    "full_name": "IEEE/CVF International Conference on Computer Vision",
+    "kind": "conference",
+    "fields": [
+      "cv"
+    ],
+    "rules_year": "2025",
+    "review": "double-blind",
+    "max_pages": 8,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://iccv.thecvf.com/Conferences/2025/AuthorGuidelines",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "8 pages excluding references. ICCV runs in odd years; the 2027 guidelines were not out when this was checked, so these are the 2025 rules."
+  },
+  {
+    "key": "icdcs",
+    "name": "ICDCS",
+    "full_name": "IEEE International Conference on Distributed Computing Systems",
+    "kind": "conference",
+    "fields": [
+      "systems",
+      "networking"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 11,
+    "max_total_pages": 11,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://icdcs2026.icdcs.org/calls/call-for-papers/",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Up to 11 pages including figures, tables, appendices and references; IEEE two-column conference format, 10pt. Over-length papers are desk-rejected. Double-blind."
+  },
+  {
+    "key": "icde",
+    "name": "ICDE",
+    "full_name": "IEEE International Conference on Data Engineering",
+    "kind": "conference",
+    "fields": [
+      "databases"
+    ],
+    "rules_year": "2027",
+    "review": "single-blind",
+    "max_pages": 12,
+    "max_total_pages": null,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "AI-Generated Content Acknowledgement",
+      "AI-Generated Content Declaration"
+    ],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://icde2027.github.io/cf-research-papers.html",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Research papers: 12 pages in the IEEE format, references and the AI-generated content declaration excluded. Review is single-blind, so author names stay on the paper."
+  },
+  {
+    "key": "icdm",
+    "name": "ICDM",
+    "full_name": "IEEE International Conference on Data Mining",
+    "kind": "conference",
+    "fields": [
+      "data-mining"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 10,
+    "max_total_pages": 10,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://www3.cs.stonybrook.edu/~icdm2026/calls/list.htm",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "10 pages in the IEEE two-column format, references and appendices included. Triple-blind: references to your own work must be anonymized too."
+  },
+  {
+    "key": "icdt",
+    "name": "ICDT",
+    "full_name": "International Conference on Database Theory",
+    "kind": "conference",
+    "fields": [
+      "databases",
+      "theory"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 15,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://databasetheory.org/node/154",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Regular papers: 15 pages excluding references, anonymized. Database Theory in Action papers: 4 pages plus references, not anonymized."
+  },
+  {
+    "key": "icfp",
+    "name": "ICFP",
+    "full_name": "ACM SIGPLAN International Conference on Functional Programming",
+    "kind": "conference",
+    "fields": [
+      "pl"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 25,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://icfp27.sigplan.org/track/icfp-2027-icfp-papers",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Full papers and functional pearls: 25 pages in the PACMPL format; experience reports: 12. The bibliography and a clearly marked appendix do not count."
+  },
+  {
+    "key": "icip",
+    "name": "ICIP",
+    "full_name": "IEEE International Conference on Image Processing",
+    "kind": "conference",
+    "fields": [
+      "cv",
+      "multimedia"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 5,
+    "max_total_pages": 6,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://2027.ieeeicip.org/?p=1547",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "5 pages of technical content, figures and references included; an optional 6th page may hold only references. Review was double-blind in 2026 (anonymized PDF without names, funding or acknowledgements, at most two self-citations); the 2027 page does not restate it."
+  },
+  {
+    "key": "iclr",
+    "name": "ICLR",
+    "full_name": "International Conference on Learning Representations",
+    "kind": "conference",
+    "fields": [
+      "ml"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 9,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Ethics Statement",
+      "Reproducibility Statement",
+      "Acknowledgements",
+      "Acknowledgments",
+      "AI Use Statement",
+      "LLM Usage Statement"
+    ],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "9 pages at submission, 10 at rebuttal and camera-ready. Over-length papers are desk rejected."
+  },
+  {
+    "key": "iclr-workshop",
+    "name": "ICLR workshop",
+    "full_name": "ICLR workshops (generic: each workshop sets its own limit)",
+    "kind": "workshop",
+    "fields": [
+      "ml"
+    ],
+    "rules_year": "",
+    "review": "double-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [
+      "iclr-ws"
+    ],
+    "source": "https://iclr.cc/Conferences/2027/CallForWorkshops",
+    "checked": "",
+    "archive": "",
+    "notes": "Unverified and generic: every ICLR workshop writes its own call, often 4 to 9 pages in the ICLR style. Use --max-pages N with your workshop's limit to check pages."
+  },
+  {
+    "key": "icme",
+    "name": "ICME",
+    "full_name": "IEEE International Conference on Multimedia and Expo",
+    "kind": "conference",
+    "fields": [
+      "multimedia",
+      "cv"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 6,
+    "max_total_pages": 6,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": 150,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://2027.ieeeicme.org/authors/initial-author-instructions",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Regular papers at most 6 pages including all text, figures and references; abstract about 100 to 150 words. Double-blind: author block replaced by \"Anonymous ICME Submission\". Appendices may go in anonymized supplementary material. Demo papers: 2 pages."
+  },
+  {
+    "key": "icmi",
+    "name": "ICMI",
+    "full_name": "ACM International Conference on Multimodal Interaction",
+    "kind": "conference",
+    "fields": [
+      "hci",
+      "multimedia"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 8,
+    "max_total_pages": null,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://icmi.acm.org/2026/guidelines/",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Long papers: 8 pages in ACM sigconf, references extra; short and blue-sky papers: 4 pages. A Safe and Responsible Innovation Statement (about 100 words) is required inside the limit."
+  },
+  {
+    "key": "icml",
+    "name": "ICML",
+    "full_name": "International Conference on Machine Learning",
+    "kind": "conference",
+    "fields": [
+      "ml"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 8,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Impact Statement",
+      "AI Disclosure Statement"
+    ],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://icml.cc/Conferences/2027/CallForPapers",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "8 pages; references, impact statement and appendices are unlimited. One extra page at camera-ready."
+  },
+  {
+    "key": "icml-workshop",
+    "name": "ICML workshop",
+    "full_name": "ICML workshops (generic: each workshop sets its own limit)",
+    "kind": "workshop",
+    "fields": [
+      "ml"
+    ],
+    "rules_year": "",
+    "review": "double-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [
+      "icml-ws"
+    ],
+    "source": "https://icml.cc/Conferences/2027/CallForWorkshops",
+    "checked": "",
+    "archive": "",
+    "notes": "Unverified and generic: every ICML workshop writes its own call, usually 4 to 8 pages in the ICML style with references and appendices free. Use --max-pages N with your workshop's limit to check pages."
+  },
+  {
+    "key": "iconip",
+    "name": "ICONIP",
+    "full_name": "International Conference on Neural Information Processing",
+    "kind": "conference",
+    "fields": [
+      "ml"
+    ],
+    "rules_year": "2026",
+    "review": "single-blind",
+    "max_pages": 15,
+    "max_total_pages": 15,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://easychair.org/cfp/iconip2026",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Pages checked against the official ICONIP 2026 submission guidelines (copied from the conference site by a maintainer, since the site blocks automated reads): 12 to 15 pages in Springer LNCS format, figures and references included; there is also a 12-page minimum. The guidelines do not say whether review is anonymous, so the anonymity checks are off for this venue."
+  },
+  {
+    "key": "icpr",
+    "name": "ICPR",
+    "full_name": "International Conference on Pattern Recognition",
+    "kind": "conference",
+    "fields": [
+      "cv",
+      "ml"
+    ],
+    "rules_year": "2026",
+    "review": "single-blind",
+    "max_pages": 15,
+    "max_total_pages": 15,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://icpr2026.org/authors.html",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Springer LNCS, at most 15 pages including references, figures and tables. Single-blind review (icpr2026.org/instructions.html)."
+  },
+  {
+    "key": "icra",
+    "name": "ICRA",
+    "full_name": "IEEE International Conference on Robotics and Automation",
+    "kind": "conference",
+    "fields": [
+      "robotics"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 8,
+    "max_total_pages": 8,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://2027.ieee-icra.org/?p=1964",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "8 pages for the complete paper: text, figures, acknowledgement and references. Review is double-anonymous under the RAS rules."
+  },
+  {
+    "key": "icse",
+    "name": "ICSE",
+    "full_name": "IEEE/ACM International Conference on Software Engineering (research track)",
+    "kind": "conference",
+    "fields": [
+      "se"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 10,
+    "max_total_pages": 12,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://conf.researchr.org/track/icse-2027/icse-2027-research-track",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "10 pages of main text including figures, tables and appendices, plus 2 pages of references only. IEEE format this year."
+  },
+  {
+    "key": "icwsm",
+    "name": "ICWSM",
+    "full_name": "International AAAI Conference on Web and Social Media",
+    "kind": "conference",
+    "fields": [
+      "society",
+      "ir"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 11,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Ethics Checklist",
+      "Paper Checklist"
+    ],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://www.icwsm.org/2027/submit/",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Full papers: up to 11 pages at first submission (8 recommended), references included, AAAI two-column format, double-blind. The mandatory checklist after the references and appendices after it do not count. Posters 5 pages; demos 3 pages and single-blind."
+  },
+  {
+    "key": "ieee-sps",
+    "name": "IEEE SPS Transactions",
+    "full_name": "IEEE Signal Processing Society Transactions (TSP, TIP, TASLP, TIFS, TMM and other SPS journals)",
+    "kind": "journal",
+    "fields": [
+      "speech",
+      "cv",
+      "security"
+    ],
+    "rules_year": "",
+    "review": "single-blind",
+    "max_pages": 13,
+    "max_total_pages": 13,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [
+      "tip",
+      "taslp",
+      "tifs",
+      "tsp",
+      "tmm",
+      "ieee-tip",
+      "ieee-taslp",
+      "ieee-tifs"
+    ],
+    "source": "https://signalprocessingsociety.org/publications-resources/information-authors",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Regular papers: at most 13 double-column pages (10-point font) at submission, including title, authors, abstract, figures, appendices, proofs and references; supplementary material does not count. Pages beyond 10 carry charges at publication. Single-anonymized review."
+  },
+  {
+    "key": "ieee-vr",
+    "name": "IEEE VR",
+    "full_name": "IEEE Conference on Virtual Reality and 3D User Interfaces (conference and TVCG papers)",
+    "kind": "conference",
+    "fields": [
+      "graphics",
+      "hci"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 9,
+    "max_total_pages": 11,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [
+      "ieeevr",
+      "vr"
+    ],
+    "source": "https://listserv.uni-tuebingen.de/pipermail/ieee_vis/2026/003316.html",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "From the official 2027 call as posted to the IEEE VIS mailing list (ieeevr.org could not be read). 4 to 9 pages of main content, appendices included; references at most 2 more pages. IEEE Computer Society VGTC conference format; anonymized for double-blind review. One shared review for TVCG journal papers and conference papers."
+  },
+  {
+    "key": "ijcai",
+    "name": "IJCAI",
+    "full_name": "International Joint Conference on Artificial Intelligence",
+    "kind": "conference",
+    "fields": [
+      "ai",
+      "ml"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 7,
+    "max_total_pages": 9,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [
+      "ijcai-ecai",
+      "ecai"
+    ],
+    "source": "https://2026.ijcai.org/ijcai-ecai-2026-call-for-papers-main-track/",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "IJCAI-ECAI 2026: 7 pages for the body (figures and tables included) plus up to 2 pages of references, 9 in total."
+  },
+  {
+    "key": "ijcnn",
+    "name": "IJCNN",
+    "full_name": "International Joint Conference on Neural Networks",
+    "kind": "conference",
+    "fields": [
+      "ml"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 10,
+    "max_total_pages": 10,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://ijcnn.org/2027/authors/initial-author-instructions",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "6 pages in IEEE two-column format, figures, references and appendices included. Up to 4 extra pages (10 in total) are allowed at 100 USD per page."
+  },
+  {
+    "key": "ijcv",
+    "name": "IJCV",
+    "full_name": "International Journal of Computer Vision",
+    "kind": "journal",
+    "fields": [
+      "cv"
+    ],
+    "rules_year": "",
+    "review": "single-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": 250,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://link.springer.com/journal/11263/submission-guidelines",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "No page or word limit is stated. Abstract of 150 to 250 words. The guidelines do not say the review is anonymized, so this assumes author names stay on the paper."
+  },
+  {
+    "key": "imc",
+    "name": "IMC",
+    "full_name": "ACM Internet Measurement Conference",
+    "kind": "conference",
+    "fields": [
+      "networking"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 13,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Ethics"
+    ],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://conferences.sigcomm.org/imc/2026/submission-instructions",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Full papers: 13 pages of text and figures; short papers: 6. References and appendices (including the ethics discussion) are unlimited. A paper over 6 pages is reviewed as a full paper."
+  },
+  {
+    "key": "imwut",
+    "name": "IMWUT",
+    "full_name": "Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies (UbiComp)",
+    "kind": "journal",
+    "fields": [
+      "hci",
+      "systems"
+    ],
+    "rules_year": "",
+    "review": "double-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": 200,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [
+      "ubicomp"
+    ],
+    "source": "https://dl.acm.org/journal/imwut/author-guidelines",
+    "checked": "2026-12-05",
+    "archive": "https://web.archive.org/web/20250809154430/https://dl.acm.org/journal/imwut/author-guidelines",
+    "notes": "Checked from an archived copy (August 2025). No page or word limit; about 8,000 to 10,000 words (13 to 16 pages) without references or figures is typical. Abstract 150 to 200 words. Anonymized submissions; papers that break the anonymization policy may be desk-rejected."
+  },
+  {
+    "key": "infocom",
+    "name": "INFOCOM",
+    "full_name": "IEEE International Conference on Computer Communications",
+    "kind": "conference",
+    "fields": [
+      "networking"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 9,
+    "max_total_pages": 10,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://lists.mcs.anl.gov/pipermail/hpc-announce/2025-July/011355.html",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "9 pages of main text including figures, tables and appendices; references may run onto a 10th page. Source is the official 2026 call as posted by the organizers; the INFOCOM 2027 site could not be read when this was checked."
+  },
+  {
+    "key": "inlg",
+    "name": "INLG",
+    "full_name": "International Natural Language Generation Conference",
+    "kind": "conference",
+    "fields": [
+      "nlp"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 8,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Limitations",
+      "Ethics Statement",
+      "Ethical Considerations",
+      "Supplementary Materials"
+    ],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://www.aclweb.org/portal/content/inlg-2026-call-papers",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Long papers: 8 pages of content in the ACL format; ethical considerations, the supplementary material statement and references are unlimited."
+  },
+  {
+    "key": "inlg-short",
+    "name": "INLG (short)",
+    "full_name": "International Natural Language Generation Conference, short papers",
+    "kind": "conference",
+    "fields": [
+      "nlp"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 4,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Limitations",
+      "Ethics Statement",
+      "Ethical Considerations",
+      "Supplementary Materials"
+    ],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://www.aclweb.org/portal/content/inlg-2026-call-papers",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Short papers: 4 pages of content (5 in the final version); references unlimited."
+  },
+  {
+    "key": "interspeech",
+    "name": "Interspeech",
+    "full_name": "Interspeech (regular paper)",
+    "kind": "conference",
+    "fields": [
+      "speech",
+      "nlp"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 4,
+    "max_total_pages": 6,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Generative AI Use Disclosure",
+      "Acknowledgements",
+      "Acknowledgments"
+    ],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://www.overleaf.com/latex/templates/interspeech-paper-kit/svqkgcpdbxfg",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "Official paper kit: 4 pages of content (appendices included); pages 5 and 6 may hold only the generative-AI disclosure, acknowledgments and references."
+  },
+  {
+    "key": "interspeech-long",
+    "name": "Interspeech (long)",
+    "full_name": "Interspeech (long paper)",
+    "kind": "conference",
+    "fields": [
+      "speech",
+      "nlp"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 8,
+    "max_total_pages": 10,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Generative AI Use Disclosure",
+      "Acknowledgements",
+      "Acknowledgments"
+    ],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://www.overleaf.com/latex/templates/interspeech-paper-kit/svqkgcpdbxfg",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "Official paper kit: 8 pages of content (appendices included); pages 9 and 10 may hold only the generative-AI disclosure, acknowledgments and references."
+  },
+  {
+    "key": "ipdps",
+    "name": "IPDPS",
+    "full_name": "IEEE International Parallel and Distributed Processing Symposium",
+    "kind": "conference",
+    "fields": [
+      "systems"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 10,
+    "max_total_pages": null,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://www.ipdps.org/ipdps2026/2026-call-for-papers.html",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "10 single-spaced double-column pages (IEEE style, 10pt), figures and tables included; references are unlimited and must list every author. No appendices beyond the 10 pages. IPDPS 2027 rules were not found when this was checked."
+  },
+  {
+    "key": "iros",
+    "name": "IROS",
+    "full_name": "IEEE/RSJ International Conference on Intelligent Robots and Systems",
+    "kind": "conference",
+    "fields": [
+      "robotics"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 8,
+    "max_total_pages": 8,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://2026.ieee-iros.org/contribute/call-for-papers/",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Up to 8 US-letter pages including references and appendices; this replaces the old 6+2 model and extra pages cannot be bought. Double-anonymous: redact author names and affiliations from the PDF. Optional 1-minute video up to 10 MB."
+  },
+  {
+    "key": "isbi",
+    "name": "ISBI",
+    "full_name": "IEEE International Symposium on Biomedical Imaging",
+    "kind": "conference",
+    "fields": [
+      "medical"
+    ],
+    "rules_year": "2027",
+    "review": "single-blind",
+    "max_pages": 4,
+    "max_total_pages": 5,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://biomedicalimaging.org/2027/papers/",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "4 pages for all technical content, figures and tables. A paid 5th page may hold only references, the ethics compliance section, or acknowledgements. Single-blind review."
+  },
+  {
+    "key": "isca",
+    "name": "ISCA",
+    "full_name": "International Symposium on Computer Architecture",
+    "kind": "conference",
+    "fields": [
+      "systems"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 11,
+    "max_total_pages": null,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://www.iscaconf.org/isca2026/submit/guidelines.php",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "11 pages of two-column text including appendices; references are unlimited and must list every author. Do not omit or anonymize references to your own work. ISCA 2027 rules were not published when this was checked."
+  },
+  {
+    "key": "ismar",
+    "name": "ISMAR",
+    "full_name": "IEEE International Symposium on Mixed and Augmented Reality",
+    "kind": "conference",
+    "fields": [
+      "graphics",
+      "hci"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 9,
+    "max_total_pages": 11,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://listserv.uni-tuebingen.de/pipermail/ieee_vis/2026/003227.html",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "From the official 2026 final call as posted to the IEEE VIS mailing list. Main body 4 to 9 pages; at most 11 pages with references (review papers may ask for one more page of references). VGTC conference template, not the TVCG journal template; anonymous submissions. One shared review for TVCG and conference papers."
+  },
+  {
+    "key": "ismb",
+    "name": "ISMB",
+    "full_name": "Intelligent Systems for Molecular Biology (proceedings track, Bioinformatics)",
+    "kind": "conference",
+    "fields": [
+      "bio"
+    ],
+    "rules_year": "2026",
+    "review": "single-blind",
+    "max_pages": 9,
+    "max_total_pages": 9,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": 250,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://www.iscb.org/ismb2026/call-for-submissions/proceedings",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "9 pages in the OUP Bioinformatics template, including author information, abstract, figures, tables and bibliography. Structured abstract (Motivation, Results, Availability and Implementation, Contact) of at most 250 words. Not double-blind."
+  },
+  {
+    "key": "issta",
+    "name": "ISSTA",
+    "full_name": "ACM SIGSOFT International Symposium on Software Testing and Analysis",
+    "kind": "conference",
+    "fields": [
+      "se"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 18,
+    "max_total_pages": null,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Data Availability"
+    ],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://conf.researchr.org/track/issta-2026/issta-2026-research-papers",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "18 pages of text and figures in ACM acmsmall, references unlimited. A Data Availability section before the references is required and does not count. ISSTA 2027 rules were not published when this was checked."
+  },
+  {
+    "key": "itcs",
+    "name": "ITCS",
+    "full_name": "Innovations in Theoretical Computer Science",
+    "kind": "conference",
+    "fields": [
+      "theory"
+    ],
+    "rules_year": "",
+    "review": "double-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://itcs-conf.org/",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "Lightweight double-blind review. No hard page limit, but the first 10 pages should present the paper's merits clearly."
+  },
+  {
+    "key": "iui",
+    "name": "IUI",
+    "full_name": "ACM Conference on Intelligent User Interfaces",
+    "kind": "conference",
+    "fields": [
+      "hci",
+      "ai"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://iui.acm.org/2027/call-for-papers/",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "No page limit; stay within about 8,000 words, and explain the length in a note if the paper is over 10,000. Acknowledgements must be removed or anonymized for review."
+  },
+  {
+    "key": "jacm",
+    "name": "JACM",
+    "full_name": "Journal of the ACM",
+    "kind": "journal",
+    "fields": [
+      "theory"
+    ],
+    "rules_year": "",
+    "review": "single-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://dl.acm.org/journal/jacm/author-guidelines",
+    "checked": "2026-12-05",
+    "archive": "https://web.archive.org/web/20250217121250/https://dl.acm.org/journal/jacm/author-guidelines",
+    "notes": "Checked from an archived copy (February 2025). No page limit is stated; LaTeX or Word. The guidelines do not ask for anonymous submissions."
+  },
+  {
+    "key": "jair",
+    "name": "JAIR",
+    "full_name": "Journal of Artificial Intelligence Research",
+    "kind": "journal",
+    "fields": [
+      "ai"
+    ],
+    "rules_year": "",
+    "review": "single-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://www.jair.org/index.php/jair/about/submissions",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "No page limit; authors are asked to be concise. Reviewers are anonymous, authors are not. The submission form asks for a statement of up to 150 words on why the work matters."
+  },
+  {
+    "key": "jmlr",
+    "name": "JMLR",
+    "full_name": "Journal of Machine Learning Research",
+    "kind": "journal",
+    "fields": [
+      "ml"
+    ],
+    "rules_year": "",
+    "review": "single-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": 200,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://www.jmlr.org/author-info.html",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "No hard page limit, but papers over 35 pages take longer to review and papers over 50 pages need a justification in the cover letter. The title page carries the corresponding author's name and address; abstract at most 200 words."
+  },
+  {
+    "key": "kdd",
+    "name": "KDD",
+    "full_name": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (research track)",
+    "kind": "conference",
+    "fields": [
+      "data-mining",
+      "ml"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 8,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://kdd2027.kdd.org/research-track-call-for-papers/",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "8 content pages, then references and an optional appendix with no page limit. Reviewers are not required to read past page 8."
+  },
+  {
+    "key": "kr",
+    "name": "KR",
+    "full_name": "International Conference on Principles of Knowledge Representation and Reasoning",
+    "kind": "conference",
+    "fields": [
+      "ai"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 9,
+    "max_total_pages": null,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Acknowledgments",
+      "Acknowledgements"
+    ],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://kr.org/KR2026/call_main_track.html",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Regular papers: 9 pages including abstract, figures and appendices; references and acknowledgements do not count. Extra material goes in a separate file."
+  },
+  {
+    "key": "kr-short",
+    "name": "KR (short)",
+    "full_name": "International Conference on Principles of Knowledge Representation and Reasoning, short papers",
+    "kind": "conference",
+    "fields": [
+      "ai"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 4,
+    "max_total_pages": null,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Acknowledgments",
+      "Acknowledgements"
+    ],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://kr.org/KR2026/call_main_track.html",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Short papers: 4 pages including appendices; references and acknowledgements do not count."
+  },
+  {
+    "key": "lics",
+    "name": "LICS",
+    "full_name": "ACM/IEEE Symposium on Logic in Computer Science",
+    "kind": "conference",
+    "fields": [
+      "theory",
+      "pl"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 12,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://lics.siglog.org/lics26/cfp.php",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "12 pages in ACM sigconf two-column format, references excluded. Lightweight double-blind: do not omit or anonymize important references to your own work."
+  },
+  {
+    "key": "lrec",
+    "name": "LREC",
+    "full_name": "Language Resources and Evaluation Conference",
+    "kind": "conference",
+    "fields": [
+      "nlp"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 8,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://lrec2026.info/calls/",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "Papers are 4 to 8 pages, excluding references. The review type was not stated on the call page when this was checked."
+  },
+  {
+    "key": "media",
+    "name": "MedIA",
+    "full_name": "Medical Image Analysis (Elsevier)",
+    "kind": "journal",
+    "fields": [
+      "medical",
+      "cv"
+    ],
+    "rules_year": "",
+    "review": "single-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [
+      "medical-image-analysis"
+    ],
+    "source": "https://www.sciencedirect.com/journal/medical-image-analysis/publish/guide-for-authors",
+    "checked": "2026-12-05",
+    "archive": "https://web.archive.org/web/20240224213732/https://www.sciencedirect.com/journal/medical-image-analysis/publish/guide-for-authors",
+    "notes": "Checked from an archived copy (February 2024). Single anonymized review; no page limit is stated. Figures, tables and captions go inside the text; vitae at most 100 words per author."
+  },
+  {
+    "key": "miccai",
+    "name": "MICCAI",
+    "full_name": "Medical Image Computing and Computer Assisted Intervention",
+    "kind": "conference",
+    "fields": [
+      "medical",
+      "cv"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 8,
+    "max_total_pages": 10,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://conferences.miccai.org/2026/en/PAPER-SUBMISSION-GUIDELINES.html",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "8 pages of text, figures, tables, conclusion and acknowledgements, plus up to 2 pages of references, in the unmodified MICCAI 2026 template. Double-blind."
+  },
+  {
+    "key": "micro",
+    "name": "MICRO",
+    "full_name": "IEEE/ACM International Symposium on Microarchitecture",
+    "kind": "conference",
+    "fields": [
+      "systems"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 11,
+    "max_total_pages": null,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://www.microarch.org/micro59/submit/guidelines.php",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "MICRO-59: 11 pages of two-column text (9pt minimum), references excluded and unlimited; no appendix is allowed. References must list every author."
+  },
+  {
+    "key": "midl",
+    "name": "MIDL",
+    "full_name": "Medical Imaging with Deep Learning",
+    "kind": "conference",
+    "fields": [
+      "medical",
+      "ml"
+    ],
+    "rules_year": "2026",
+    "review": "single-blind",
+    "max_pages": 10,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Acknowledgments",
+      "Acknowledgements"
+    ],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://2026.midl.io/call-for-papers",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Main track: 10 pages excluding references, acknowledgements and appendices (validation-studies track: 14; short papers: 3). Single-blind review. MIDL 2027 rules were not published when this was checked."
+  },
+  {
+    "key": "mlhc",
+    "name": "MLHC",
+    "full_name": "Machine Learning for Healthcare Conference (research track)",
+    "kind": "conference",
+    "fields": [
+      "medical",
+      "ml"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 15,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://www.mlforhc.org/paper-submission",
+    "checked": "2026-12-05",
+    "archive": "https://web.archive.org/web/20260417101432/https://www.mlforhc.org/paper-submission",
+    "notes": "Checked from an archived copy of the 2026 submission page (the live page is gone until the 2027 call). Research track papers are 10 to 15 pages excluding references and appendix; 15 is a hard limit. Double-blind, fully anonymized. Clinical abstracts are 2 pages."
+  },
+  {
+    "key": "mlsys",
+    "name": "MLSys",
+    "full_name": "Conference on Machine Learning and Systems",
+    "kind": "conference",
+    "fields": [
+      "ml",
+      "systems"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 10,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://mlsys.org/Conferences/2026/CallForPapers",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "Up to 10 pages in 2-column format, not including references. Research-track papers must anonymize authors and institutions; the industrial track only hides author names."
+  },
+  {
+    "key": "mobicom",
+    "name": "MobiCom",
+    "full_name": "ACM International Conference on Mobile Computing and Networking",
+    "kind": "conference",
+    "fields": [
+      "networking",
+      "systems"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 12,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://www.sigmobile.org/mobicom/2027/cfp.html",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "12 pages of non-bibliographic content; appendices after the references do not count. No embedded hyperlinks in the PDF, as they may reveal the authors."
+  },
+  {
+    "key": "mobisys",
+    "name": "MobiSys",
+    "full_name": "ACM International Conference on Mobile Systems, Applications, and Services",
+    "kind": "conference",
+    "fields": [
+      "systems",
+      "networking"
+    ],
+    "rules_year": "2027",
+    "review": "single-blind",
+    "max_pages": 12,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://www.sigmobile.org/mobisys/2027/call_for_papers/",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "12 pages of main content; references and appendix do not count. MobiSys returned to single-blind review in 2026, so author names are expected."
+  },
+  {
+    "key": "msr",
+    "name": "MSR",
+    "full_name": "International Conference on Mining Software Repositories (technical papers)",
+    "kind": "conference",
+    "fields": [
+      "se"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 10,
+    "max_total_pages": 12,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://2027.msrconf.org/track/msr-2027-technical-papers",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Full papers: 10 pages of main text including figures, tables and appendices, plus 2 pages of references. Work-in-progress papers: 4 pages plus 1 page of references."
+  },
+  {
+    "key": "nature",
+    "name": "Nature",
+    "full_name": "Nature (Articles)",
+    "kind": "journal",
+    "fields": [
+      "science"
+    ],
+    "rules_year": "",
+    "review": "single-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": 4300,
+    "max_abstract_words": 200,
+    "exempt_headings": [
+      "Methods",
+      "Online content",
+      "Online Methods"
+    ],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://www.nature.com/nature/for-authors/formatting-guide",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Guideline, not a hard cap: a 6-page Article is about 2,500 words of summary paragraph plus body text with 4 display items, an 8-page Article about 4,300 words with 5 or 6. The summary paragraph should be at most about 200 words. Methods sit after the main text and are not counted here. Review shows author names unless you opt into double-blind."
+  },
+  {
+    "key": "nature-cs",
+    "name": "Nature Computational Science",
+    "full_name": "Nature Computational Science (Articles)",
+    "kind": "journal",
+    "fields": [
+      "science",
+      "ml"
+    ],
+    "rules_year": "",
+    "review": "single-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": 3500,
+    "max_abstract_words": 150,
+    "exempt_headings": [
+      "Methods"
+    ],
+    "required_sections": [],
+    "aliases": [
+      "natcomputsci"
+    ],
+    "source": "https://www.nature.com/natcomputsci/content",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Articles: main text up to 3,500 words, excluding abstract, Methods, references and figure legends; abstract up to 150 words; up to 6 display items. Double-blind review is optional."
+  },
+  {
+    "key": "nature-methods",
+    "name": "Nature Methods",
+    "full_name": "Nature Methods (Articles)",
+    "kind": "journal",
+    "fields": [
+      "bio",
+      "science"
+    ],
+    "rules_year": "",
+    "review": "single-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": 5000,
+    "max_abstract_words": 150,
+    "exempt_headings": [
+      "Methods",
+      "Online Methods"
+    ],
+    "required_sections": [],
+    "aliases": [
+      "nmeth"
+    ],
+    "source": "https://www.nature.com/nmeth/content",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Articles: main text 3,000 words, up to 5,000 at the editors' discretion, excluding abstract, Methods, references and figure legends; abstract up to 150 words; up to 6 display items."
+  },
+  {
+    "key": "nature-mi",
+    "name": "Nature Machine Intelligence",
+    "full_name": "Nature Machine Intelligence (Articles)",
+    "kind": "journal",
+    "fields": [
+      "ml",
+      "ai"
+    ],
+    "rules_year": "",
+    "review": "single-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": 3500,
+    "max_abstract_words": 150,
+    "exempt_headings": [
+      "Methods"
+    ],
+    "required_sections": [],
+    "aliases": [
+      "nmi",
+      "natmachintell"
+    ],
+    "source": "https://www.nature.com/natmachintell/content",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Articles: main text up to 3,500 words, excluding abstract, Methods, references and figure legends; abstract up to 150 words, unreferenced; up to 6 display items. Double-blind review is optional."
+  },
+  {
+    "key": "ncomms",
+    "name": "Nature Communications",
+    "full_name": "Nature Communications (Articles)",
+    "kind": "journal",
+    "fields": [
+      "science"
+    ],
+    "rules_year": "",
+    "review": "single-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": 5000,
+    "max_abstract_words": 200,
+    "exempt_headings": [
+      "Methods"
+    ],
+    "required_sections": [],
+    "aliases": [
+      "nature-communications"
+    ],
+    "source": "https://www.nature.com/ncomms/submit/article",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Main text ideally at most 5,000 words, excluding abstract, Methods, references and figure legends; abstract at most 200 words; title at most 15 words; up to 10 display items. Double-blind review is optional."
+  },
+  {
+    "key": "ndss",
+    "name": "NDSS",
+    "full_name": "Network and Distributed System Security Symposium",
+    "kind": "conference",
+    "fields": [
+      "security"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 13,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Ethics Considerations",
+      "Ethical Considerations"
+    ],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://www.ndss-symposium.org/ndss2027/submissions/call-for-papers/",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "13 pages, excluding the Ethics Considerations section, references and appendices."
+  },
+  {
+    "key": "neural-networks",
+    "name": "Neural Networks",
+    "full_name": "Neural Networks (Elsevier)",
+    "kind": "journal",
+    "fields": [
+      "ml"
+    ],
+    "rules_year": "",
+    "review": "single-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": 250,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://www.sciencedirect.com/journal/neural-networks/publish/guide-for-authors",
+    "checked": "2026-12-05",
+    "archive": "https://web.archive.org/web/20240225080128/https://www.sciencedirect.com/journal/neural-networks/publish/guide-for-authors",
+    "notes": "Checked from an archived copy (February 2024). Full-length articles have no stated length limit; abstract at most 250 words. Letters: up to 2,500 words, 2 formatted pages, 100-word abstract. Single anonymized review."
+  },
+  {
+    "key": "neurips",
+    "name": "NeurIPS",
+    "full_name": "Conference on Neural Information Processing Systems",
+    "kind": "conference",
+    "fields": [
+      "ml"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 9,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Acknowledgments",
+      "Acknowledgements",
+      "NeurIPS Paper Checklist"
+    ],
+    "required_sections": [
+      {
+        "heading": "NeurIPS Paper Checklist",
+        "severity": "warning",
+        "why": "NeurIPS requires the paper checklist in the submitted PDF."
+      }
+    ],
+    "aliases": [
+      "nips"
+    ],
+    "source": "https://www.overleaf.com/latex/templates/formatting-instructions-for-neurips-2026/bjdwqfdkyftc.pdf",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "9 content pages; acknowledgments, references, checklist and appendices do not count. NeurIPS 2027 rules were not published when this was checked, so these are the 2026 rules."
+  },
+  {
+    "key": "neurips-ed",
+    "name": "NeurIPS E&D",
+    "full_name": "NeurIPS Evaluations and Datasets Track (formerly Datasets and Benchmarks)",
+    "kind": "conference",
+    "fields": [
+      "ml"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 9,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Acknowledgments",
+      "Acknowledgements",
+      "NeurIPS Paper Checklist"
+    ],
+    "required_sections": [
+      {
+        "heading": "NeurIPS Paper Checklist",
+        "severity": "warning",
+        "why": "NeurIPS requires the paper checklist in the submitted PDF."
+      }
+    ],
+    "aliases": [
+      "neurips-db",
+      "neurips-datasets",
+      "neurips-datasets-benchmarks",
+      "neurips-evaluations-datasets"
+    ],
+    "source": "https://neurips.cc/Conferences/2026/CallForEvaluationsDatasets",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Uses the main-track NeurIPS format and limits (9 content pages). Double-blind by default since 2026; datasets that cannot be anonymized may choose single-blind in the submission form."
+  },
+  {
+    "key": "neurips-workshop",
+    "name": "NeurIPS workshop",
+    "full_name": "NeurIPS workshops (generic: each workshop sets its own limit)",
+    "kind": "workshop",
+    "fields": [
+      "ml"
+    ],
+    "rules_year": "",
+    "review": "double-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [
+      "neurips-ws"
+    ],
+    "source": "https://neurips.cc/Conferences/2026/CallForWorkshops",
+    "checked": "",
+    "archive": "",
+    "notes": "Unverified and generic: every NeurIPS workshop writes its own call, usually 4 to 9 pages with references and appendices free. Use --max-pages N with your workshop's limit to check pages."
+  },
+  {
+    "key": "nsdi",
+    "name": "NSDI",
+    "full_name": "USENIX Symposium on Networked Systems Design and Implementation",
+    "kind": "conference",
+    "fields": [
+      "networking",
+      "systems"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 12,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://www.usenix.org/conference/nsdi27/call-for-papers",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "12 pages including footnotes, figures and tables, plus references. Operational-systems track papers have different anonymity rules."
+  },
+  {
+    "key": "oopsla",
+    "name": "OOPSLA",
+    "full_name": "Object-oriented Programming, Systems, Languages, and Applications (SPLASH, PACMPL)",
+    "kind": "conference",
+    "fields": [
+      "pl",
+      "se"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 23,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Data-Availability Statement",
+      "Data Availability Statement"
+    ],
+    "required_sections": [],
+    "aliases": [
+      "splash"
+    ],
+    "source": "https://2027.splashcon.org/track/splashoopsla2027",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "23 pages in the PACMPL template; required statements, references and appendices do not count. Revisions may grow to 25 pages."
+  },
+  {
+    "key": "osdi",
+    "name": "OSDI",
+    "full_name": "USENIX Symposium on Operating Systems Design and Implementation",
+    "kind": "conference",
+    "fields": [
+      "systems"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 12,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://www.usenix.org/conference/osdi26/call-for-papers",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "12 pages including figures and tables, plus references. Research-track papers must also anonymize institutions and system names used elsewhere."
+  },
+  {
+    "key": "pakdd",
+    "name": "PAKDD",
+    "full_name": "Pacific-Asia Conference on Knowledge Discovery and Data Mining",
+    "kind": "conference",
+    "fields": [
+      "data-mining",
+      "ml"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 12,
+    "max_total_pages": 12,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": 200,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://pakdd2027.org/pages/calls/authors-kit",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Research, applied data science and LLM tracks: 12 pages in Springer LNCS/LNAI format, references and appendices included. Abstract up to 200 words. Survey track: 18 pages (15 body + 3 references). No supplementary material."
+  },
+  {
+    "key": "pattern-recognition",
+    "name": "Pattern Recognition",
+    "full_name": "Pattern Recognition (Elsevier)",
+    "kind": "journal",
+    "fields": [
+      "cv",
+      "ml"
+    ],
+    "rules_year": "",
+    "review": "single-blind",
+    "max_pages": 35,
+    "max_total_pages": 35,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": 150,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [
+      "pr"
+    ],
+    "source": "https://www.sciencedirect.com/journal/pattern-recognition/publish/guide-for-authors",
+    "checked": "2026-12-05",
+    "archive": "https://web.archive.org/web/20240318080304/https://www.sciencedirect.com/journal/pattern-recognition/publish/guide-for-authors",
+    "notes": "Checked from an archived copy (March 2024). 20 to 35 pages, double-spaced single column with figures and tables included (surveys up to 40); under 10 pages belongs in Pattern Recognition Letters. Abstract at most 150 words; author biographies at most 50 words. Single anonymized review."
+  },
+  {
+    "key": "percom",
+    "name": "PerCom",
+    "full_name": "IEEE International Conference on Pervasive Computing and Communications",
+    "kind": "conference",
+    "fields": [
+      "networking",
+      "systems"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 9,
+    "max_total_pages": 10,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://percom.org/call-for-papers/",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "At most 9 pages of technical content (10pt, 2 columns), appendices included, plus up to 1 page for references only. IEEE template. Double-blind: cite your own work in the third person; arXiv posting is allowed."
+  },
+  {
+    "key": "pets",
+    "name": "PETS",
+    "full_name": "Privacy Enhancing Technologies Symposium (PoPETs)",
+    "kind": "conference",
+    "fields": [
+      "security"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 12,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Ethical Considerations",
+      "Open Science",
+      "AI Use",
+      "Use of AI",
+      "Acknowledgments",
+      "Acknowledgements"
+    ],
+    "required_sections": [],
+    "aliases": [
+      "popets"
+    ],
+    "source": "https://www.petsymposium.org/authors-2027.php",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "12 pages of main body at submission (13 camera-ready) in the PoPETs 2027 template; the mandatory ethical considerations, open science and AI use sections, acknowledgements, references and appendices do not count."
+  },
+  {
+    "key": "pldi",
+    "name": "PLDI",
+    "full_name": "ACM SIGPLAN Conference on Programming Language Design and Implementation",
+    "kind": "conference",
+    "fields": [
+      "pl"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 20,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Data Availability Statement",
+      "Data-Availability Statement"
+    ],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://pldi27.sigplan.org/track/pldi-2027-papers",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "20 pages of text in the ACM format (the AI-use paragraph counts); the data availability statement, references and appendices do not. Supplementary material must be anonymized."
+  },
+  {
+    "key": "plos-cb",
+    "name": "PLOS Computational Biology",
+    "full_name": "PLOS Computational Biology",
+    "kind": "journal",
+    "fields": [
+      "bio"
+    ],
+    "rules_year": "",
+    "review": "single-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": 300,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [
+      "ploscompbiol",
+      "plos-comp-bio"
+    ],
+    "source": "https://journals.plos.org/ploscompbiol/s/submission-guidelines",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "No length limit for research articles. Abstract at most 300 words, followed by a 150 to 200 word non-technical author summary. Software articles: under 3,500 words."
+  },
+  {
+    "key": "pnas",
+    "name": "PNAS",
+    "full_name": "Proceedings of the National Academy of Sciences (research reports)",
+    "kind": "journal",
+    "fields": [
+      "science"
+    ],
+    "rules_year": "",
+    "review": "single-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": 4000,
+    "max_abstract_words": 250,
+    "exempt_headings": [
+      "Materials and Methods",
+      "Data, Materials, and Software Availability"
+    ],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://www.pnas.org/author-center/submitting-your-manuscript",
+    "checked": "2026-12-05",
+    "archive": "https://web.archive.org/web/20260617040225/https://www.pnas.org/author-center/submitting-your-manuscript",
+    "notes": "Checked from an archived copy (June 2026); pnas.org blocks automated reads. Research Reports: 6 pages preferred, 12 at most; a 6-page article is about 4,000 words, 50 references and 4 medium figures. Abstract at most 250 words, plus a significance statement of 50 to 120 words. Brief Reports are 3 pages, about 1,600 words."
+  },
+  {
+    "key": "podc",
+    "name": "PODC",
+    "full_name": "ACM Symposium on Principles of Distributed Computing",
+    "kind": "conference",
+    "fields": [
+      "theory",
+      "systems"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://dmatheorynet.blogspot.com/2026/01/dmanet-podc-2026-second-call-for-papers.html",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "No page limit; the full version is encouraged, but only the abstract and the first 10 pages after the title page are sure to be read. The title page carries no author information. Brief announcements: 5 pages including references. Source is the official 2026 call as posted to DMANET."
+  },
+  {
+    "key": "pods",
+    "name": "PODS",
+    "full_name": "ACM Symposium on Principles of Database Systems",
+    "kind": "conference",
+    "fields": [
+      "databases",
+      "theory"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 15,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://2027.sigmod.org/calls_papers_pods_research.shtml",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "15 pages in ACM acmsmall (\\documentclass[acmsmall,review,anonymous]{acmart}), references unlimited. A clearly marked appendix of any length is read at the reviewers' discretion."
+  },
+  {
+    "key": "popl",
+    "name": "POPL",
+    "full_name": "ACM SIGPLAN Symposium on Principles of Programming Languages",
+    "kind": "conference",
+    "fields": [
+      "pl"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 25,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://popl27.sigplan.org/track/POPL-2027-popl-research-papers",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "25 pages of text in the PACMPL format (acmart, acmsmall), bibliography excluded. Full double-blind: supplementary material must be anonymized too."
+  },
+  {
+    "key": "ppopp",
+    "name": "PPoPP",
+    "full_name": "ACM SIGPLAN Symposium on Principles and Practice of Parallel Programming",
+    "kind": "conference",
+    "fields": [
+      "systems",
+      "pl"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 10,
+    "max_total_pages": null,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://ppopp27.sigplan.org/track/PPoPP-2027-papers",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "10 pages of text and figures; references are unlimited and must list every author. Abstract of 100 to 400 words in the submission form. Do not omit important references for anonymity."
+  },
+  {
+    "key": "pricai",
+    "name": "PRICAI",
+    "full_name": "Pacific Rim International Conference on Artificial Intelligence",
+    "kind": "conference",
+    "fields": [
+      "ai",
+      "ml"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 16,
+    "max_total_pages": 16,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://2026.pricai.org/submission",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Up to 16 pages in Springer LNAI format, references included. Accepted regular papers get 12-16 pages, short papers 6-11. The first page holds the title and abstract only: no names, affiliations or acknowledgements. PRICAI 2027 rules were not published when this was checked."
+  },
+  {
+    "key": "ral",
+    "name": "RA-L",
+    "full_name": "IEEE Robotics and Automation Letters",
+    "kind": "journal",
+    "fields": [
+      "robotics"
+    ],
+    "rules_year": "",
+    "review": "double-blind",
+    "max_pages": 8,
+    "max_total_pages": 8,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [
+      "ra-l",
+      "ieee-ral"
+    ],
+    "source": "https://ieee-ras.org/publications/ra-l/information-for-authors-ra-l",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "6 pages including figures and references, plus up to 2 extra pages at 175 USD each (8 at most). Appendices cannot go beyond the 8 pages. Double-anonymous review."
+  },
+  {
+    "key": "recomb",
+    "name": "RECOMB",
+    "full_name": "International Conference on Research in Computational Molecular Biology",
+    "kind": "conference",
+    "fields": [
+      "bio"
+    ],
+    "rules_year": "2027",
+    "review": "single-blind",
+    "max_pages": 10,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://easychair.org/cfp/RECOMB2027",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "10 Letter pages with figures, tables and captions, at least 10pt and 1-inch margins; the bibliography does not count and the appendix is unlimited (read at the reviewers' discretion). Single-blind: no need to anonymize."
+  },
+  {
+    "key": "recsys",
+    "name": "RecSys",
+    "full_name": "ACM Conference on Recommender Systems (long papers)",
+    "kind": "conference",
+    "fields": [
+      "ir",
+      "ml"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 8,
+    "max_total_pages": null,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://recsys.acm.org/recsys26/call/",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "8 pages including figures, tables, appendices and acknowledgements; references do not count."
+  },
+  {
+    "key": "recsys-short",
+    "name": "RecSys (short)",
+    "full_name": "ACM Conference on Recommender Systems (short papers)",
+    "kind": "conference",
+    "fields": [
+      "ir",
+      "ml"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 4,
+    "max_total_pages": null,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://recsys.acm.org/recsys26/call/",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "4 pages of technical content; references do not count."
+  },
+  {
+    "key": "rss",
+    "name": "RSS",
+    "full_name": "Robotics: Science and Systems",
+    "kind": "conference",
+    "fields": [
+      "robotics"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 5,
+    "max_total_pages": 6,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://roboticsconference.org/information/cfp/",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "Stage 1: 5 pages of content plus 1 page of references. Papers that go on to stage 2 may have 8 pages excluding references (use --max-pages 8)."
+  },
+  {
+    "key": "rtss",
+    "name": "RTSS",
+    "full_name": "IEEE Real-Time Systems Symposium",
+    "kind": "conference",
+    "fields": [
+      "systems"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 11,
+    "max_total_pages": null,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Acknowledgments",
+      "Acknowledgements"
+    ],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://2026.rtss.org/submissions/submission/",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "11 pages of technical content; extra pages only for acknowledgements and bibliography. Optional supplementary material is not a way around the limit. Follows the IEEE TCRTS double-anonymous rules."
+  },
+  {
+    "key": "sc",
+    "name": "SC",
+    "full_name": "International Conference for High Performance Computing, Networking, Storage and Analysis (Supercomputing)",
+    "kind": "conference",
+    "fields": [
+      "systems"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 10,
+    "max_total_pages": null,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Artifact Description",
+      "Artifact Evaluation",
+      "Paper Checklist"
+    ],
+    "required_sections": [],
+    "aliases": [
+      "supercomputing"
+    ],
+    "source": "https://sc26.supercomputing.org/program/papers/",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "10 two-column pages in the IEEE template, bibliography excluded. The paper checklist and the artifact description (AD) and evaluation (AE) appendices do not count."
+  },
+  {
+    "key": "science",
+    "name": "Science",
+    "full_name": "Science (Research Articles)",
+    "kind": "journal",
+    "fields": [
+      "science"
+    ],
+    "rules_year": "",
+    "review": "single-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": 3000,
+    "max_abstract_words": 125,
+    "exempt_headings": [
+      "References and Notes",
+      "Materials and Methods"
+    ],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://www.science.org/content/page/science-information-authors",
+    "checked": "2026-12-05",
+    "archive": "https://web.archive.org/web/20250808075821/https://www.science.org/content/page/science-information-authors",
+    "notes": "Checked from archived copies (August 2025); science.org blocks automated reads. Research Articles: at most 3,000 words of main text, plus abstract, 3 to 5 display items and about 50 references (the extended online format allows up to 6,000 words). Abstract at most 125 words (instructions-preparing-initial-manuscript, archived 2025-08-10)."
+  },
+  {
+    "key": "sdm",
+    "name": "SDM",
+    "full_name": "SIAM International Conference on Data Mining",
+    "kind": "conference",
+    "fields": [
+      "data-mining"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 8,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://groups.google.com/g/ml-news/c/K0gI_9aldQg",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "8 pages of text and figures on US Letter paper, LaTeX2e in the SIAM format; references and appendices are unlimited and may not be reviewed. Triple-blind. Source is the official 2026 call as posted by the program chairs; siam.org blocks automated reads."
+  },
+  {
+    "key": "sensys",
+    "name": "SenSys",
+    "full_name": "ACM/IEEE Conference on Embedded Artificial Intelligence and Sensing Systems",
+    "kind": "conference",
+    "fields": [
+      "networking",
+      "systems"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 12,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://sensys.acm.org/2027/cfp.html",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Full papers: 12 pages; short papers: 6. References and optional appendices may use as many extra pages as needed. Artifact links must be anonymous."
+  },
+  {
+    "key": "sigcomm",
+    "name": "SIGCOMM",
+    "full_name": "ACM SIGCOMM Conference",
+    "kind": "conference",
+    "fields": [
+      "networking"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 12,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://conferences.sigcomm.org/sigcomm/2026/cfp/",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "12 pages, plus as many pages as needed for references and optional appendices."
+  },
+  {
+    "key": "sigdial",
+    "name": "SIGDIAL",
+    "full_name": "Annual Meeting of the Special Interest Group on Discourse and Dialogue",
+    "kind": "conference",
+    "fields": [
+      "nlp",
+      "speech"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 8,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Limitations",
+      "Ethics Statement",
+      "Ethical Considerations"
+    ],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://2026.sigdial.org/calls/main_conference/",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Long papers: 8 pages, references and appendices excluded. Demo descriptions (4 pages with references) are not anonymous."
+  },
+  {
+    "key": "sigdial-short",
+    "name": "SIGDIAL (short)",
+    "full_name": "Annual Meeting of the Special Interest Group on Discourse and Dialogue, short papers",
+    "kind": "conference",
+    "fields": [
+      "nlp",
+      "speech"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 4,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Limitations",
+      "Ethics Statement",
+      "Ethical Considerations"
+    ],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://2026.sigdial.org/calls/main_conference/",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Short papers: 4 pages, references and appendices excluded."
+  },
+  {
+    "key": "siggraph",
+    "name": "SIGGRAPH",
+    "full_name": "ACM SIGGRAPH Technical Papers (conference track)",
+    "kind": "conference",
+    "fields": [
+      "graphics",
+      "cv"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 7,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [
+      "siggraph-conference"
+    ],
+    "source": "https://s2026.siggraph.org/program/technical-papers/",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "Conference-track papers: 7 pages excluding references and figure-only pages (this tool cannot tell a figure-only page apart, so check by hand). Journal-track papers have no fixed limit."
+  },
+  {
+    "key": "siggraph-asia",
+    "name": "SIGGRAPH Asia",
+    "full_name": "ACM SIGGRAPH Asia Technical Papers (conference track)",
+    "kind": "conference",
+    "fields": [
+      "graphics",
+      "cv"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 7,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [
+      "sa"
+    ],
+    "source": "https://asia.siggraph.org/2026/submissions/technical-papers/",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "7 pages excluding references and figure-only pages (this tool cannot tell a figure-only page apart, so check by hand). Journal-track papers (ACM TOG) have no fixed limit."
+  },
+  {
+    "key": "sigir",
+    "name": "SIGIR",
+    "full_name": "ACM SIGIR Conference on Research and Development in Information Retrieval (full papers)",
+    "kind": "conference",
+    "fields": [
+      "ir"
+    ],
+    "rules_year": "2025",
+    "review": "double-blind",
+    "max_pages": 9,
+    "max_total_pages": null,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://sigir2025.dei.unipd.it/call-full-papers.html",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "9 pages including appendices and acknowledgments; only references may go past page 9. These are the 2025 rules; check the current call."
+  },
+  {
+    "key": "sigmetrics",
+    "name": "SIGMETRICS",
+    "full_name": "ACM SIGMETRICS (POMACS)",
+    "kind": "conference",
+    "fields": [
+      "systems",
+      "networking"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 20,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [
+      "pomacs"
+    ],
+    "source": "https://sigmetrics.org/sigmetrics2027/pages/cfp.html",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "20 pages of technical content in single-column acmsmall, tables and figures included; references are unlimited, and an appendix of any length may justify technical correctness."
+  },
+  {
+    "key": "sigmod",
+    "name": "SIGMOD",
+    "full_name": "ACM SIGMOD International Conference on Management of Data (research track)",
+    "kind": "conference",
+    "fields": [
+      "databases"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 12,
+    "max_total_pages": null,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://2027.sigmod.org/calls_papers_sigmod_research.shtml",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "12 pages plus unlimited pages of references. An appendix goes in a separate PDF, so anything else after page 12 counts."
+  },
+  {
+    "key": "socg",
+    "name": "SoCG",
+    "full_name": "International Symposium on Computational Geometry",
+    "kind": "conference",
+    "fields": [
+      "theory"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://cgweek26.computational-geometry.org/downloads/SoCG2026_CFP.pdf",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "The limit is 500 lines, not pages: front matter, references and a clearly marked appendix excluded, everything else (abstract, algorithms, tables, captions) counted by the socg-lipics class with the anonymous option. This tool cannot count lines, so check the class file's line count."
+  },
+  {
+    "key": "soda",
+    "name": "SODA",
+    "full_name": "ACM-SIAM Symposium on Discrete Algorithms",
+    "kind": "conference",
+    "fields": [
+      "theory"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://www.siam.org/conferences-events/siam-conferences/soda27/submissions/",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Checked against the official 2027 submission page (copied by a maintainer, since siam.org blocks automated reads). No page limit and the full version is encouraged, but only the abstract, references and the first 10 pages after the title page are sure to be read. Single column, 11pt or larger, 1-inch margins, US letter; title page with a 1 to 2 paragraph abstract. Lightweight double-blind: no names, affiliations or emails; cite your own work in the third person; arXiv drafts are allowed. Disclose AI use beyond language editing in the Acknowledgements."
+  },
+  {
+    "key": "sosp",
+    "name": "SOSP",
+    "full_name": "ACM Symposium on Operating Systems Principles",
+    "kind": "conference",
+    "fields": [
+      "systems"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 12,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://sigops.org/s/conferences/sosp/2026/cfp.html",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "12 pages of technical content including all text, figures and tables; bibliographic references do not count. Systems already known by name must be renamed for review."
+  },
+  {
+    "key": "sp",
+    "name": "IEEE S&P",
+    "full_name": "IEEE Symposium on Security and Privacy (Oakland)",
+    "kind": "conference",
+    "fields": [
+      "security"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 13,
+    "max_total_pages": 18,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [
+      "oakland",
+      "ieee-sp",
+      "s-p",
+      "ieee-s-p"
+    ],
+    "source": "https://sp2027.ieee-security.org/cfpapers.html",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "13 pages of text plus up to 5 pages of references and appendices, 18 in total. Do not include full CVE identifiers."
+  },
+  {
+    "key": "spaa",
+    "name": "SPAA",
+    "full_name": "ACM Symposium on Parallelism in Algorithms and Architectures",
+    "kind": "conference",
+    "fields": [
+      "theory",
+      "systems"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 11,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://spaa.acm.org/?p=1541",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Regular papers: 10 pages in ACM sigconf, plus a designated title page that does not count (so 11 PDF pages before the references here); bibliography and appendix are free. Brief announcements: 3 pages."
+  },
+  {
+    "key": "stoc",
+    "name": "STOC",
+    "full_name": "ACM Symposium on Theory of Computing",
+    "kind": "conference",
+    "fields": [
+      "theory"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://acm-stoc.org/stoc2026/stoc2026-cfp.html",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "Lightweight double-blind review: hide author names, but do not omit or anonymize important references. Accepted papers get 12 pages in the proceedings; check the call for the submission format."
+  },
+  {
+    "key": "tacl",
+    "name": "TACL",
+    "full_name": "Transactions of the Association for Computational Linguistics",
+    "kind": "journal",
+    "fields": [
+      "nlp"
+    ],
+    "rules_year": "",
+    "review": "double-blind",
+    "max_pages": 10,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://transacl.org/index.php/tacl/about/submissions",
+    "checked": "2026-12-05",
+    "archive": "https://web.archive.org/web/20251206221504/https://transacl.org/index.php/tacl/about/submissions",
+    "notes": "Checked from an archived copy (December 2025). 10 pages of content plus unlimited references; submissions must be fully anonymized."
+  },
+  {
+    "key": "tkde",
+    "name": "IEEE TKDE",
+    "full_name": "IEEE Transactions on Knowledge and Data Engineering",
+    "kind": "journal",
+    "fields": [
+      "data-mining",
+      "databases"
+    ],
+    "rules_year": "",
+    "review": "single-blind",
+    "max_pages": 14,
+    "max_total_pages": 14,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://www.computer.org/csdl/journal/tk/write-for-us/15073",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Checked against the official author page text (copied from computer.org by a maintainer, since the page is a JavaScript app). Regular papers: 12 double-column pages, up to 14 with overlength charges, up to 18 only with the editor-in-chief's approval; references and author biographies count. Concise papers 6 pages, comments 2, surveys 20. Supplementary material goes in separate files, not in the main PDF. Review type not stated; IEEE Computer Society journals review with author names shown."
+  },
+  {
+    "key": "tmi",
+    "name": "IEEE TMI",
+    "full_name": "IEEE Transactions on Medical Imaging",
+    "kind": "journal",
+    "fields": [
+      "medical"
+    ],
+    "rules_year": "",
+    "review": "single-blind",
+    "max_pages": 10,
+    "max_total_pages": 10,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": 250,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://www.embs.org/tmi/authors-instructions/",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Initial submissions over 10 pages, references included, are returned without review. Abstract at most 250 words. Author names and affiliations go on the first page."
+  },
+  {
+    "key": "tmlr",
+    "name": "TMLR",
+    "full_name": "Transactions on Machine Learning Research",
+    "kind": "journal",
+    "fields": [
+      "ml"
+    ],
+    "rules_year": "",
+    "review": "double-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://jmlr.org/tmlr/author-guide.html",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "No fixed page limit. Review is double-blind: the submission and supplementary material must be anonymized, and must not link to a non-anonymous version."
+  },
+  {
+    "key": "tnnls",
+    "name": "TNNLS",
+    "full_name": "IEEE Transactions on Neural Networks and Learning Systems",
+    "kind": "journal",
+    "fields": [
+      "ml"
+    ],
+    "rules_year": "",
+    "review": "single-blind",
+    "max_pages": 14,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://cis.ieee.org/publications/t-neural-networks-and-learning-systems/tnnls-information-for-authors",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Full papers must be under 15 pages (brief papers under 9); pages beyond 10 (brief: 6) carry overlength charges. Supplementary material does not count. Single-blind review."
+  },
+  {
+    "key": "tochi",
+    "name": "ACM TOCHI",
+    "full_name": "ACM Transactions on Computer-Human Interaction",
+    "kind": "journal",
+    "fields": [
+      "hci"
+    ],
+    "rules_year": "",
+    "review": "single-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://dl.acm.org/journal/tochi/author-guidelines",
+    "checked": "2026-12-05",
+    "archive": "https://web.archive.org/web/20250221103053/https://dl.acm.org/journal/tochi/author-guidelines",
+    "notes": "Checked from an archived copy (February 2025). No hard page limit; submissions are usually 25 to 35 pages, and past about 70 to 75 pages with references you should shorten. The guidelines do not ask for anonymous submissions."
+  },
+  {
+    "key": "tog",
+    "name": "ACM TOG",
+    "full_name": "ACM Transactions on Graphics",
+    "kind": "journal",
+    "fields": [
+      "graphics"
+    ],
+    "rules_year": "",
+    "review": "double-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://dl.acm.org/journal/tog/author-guidelines",
+    "checked": "2026-12-05",
+    "archive": "https://web.archive.org/web/20260711104824/https://dl.acm.org/journal/tog/author-guidelines",
+    "notes": "Checked from an archived copy (July 2026); dl.acm.org blocks automated reads. No page limit is stated. Use \\documentclass[acmtog,anonymous,review]{acmart}; submissions may not identify the authors."
+  },
+  {
+    "key": "tois",
+    "name": "ACM TOIS",
+    "full_name": "ACM Transactions on Information Systems",
+    "kind": "journal",
+    "fields": [
+      "ir"
+    ],
+    "rules_year": "",
+    "review": "single-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": 200,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://dl.acm.org/journal/tois/author-guidelines",
+    "checked": "2026-12-05",
+    "archive": "https://web.archive.org/web/20260711104601/https://dl.acm.org/journal/tois/author-guidelines",
+    "notes": "Checked from an archived copy (July 2026). No maximum length; papers are typically 25 to 30 pages without references, at least 20; ask the editor before going past 40. Abstract 150 to 200 words. The guidelines do not ask for anonymous submissions."
+  },
+  {
+    "key": "tosem",
+    "name": "ACM TOSEM",
+    "full_name": "ACM Transactions on Software Engineering and Methodology",
+    "kind": "journal",
+    "fields": [
+      "se"
+    ],
+    "rules_year": "",
+    "review": "single-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://dl.acm.org/journal/tosem/author-guidelines",
+    "checked": "2026-12-05",
+    "archive": "https://web.archive.org/web/20250726022147/https://dl.acm.org/journal/tosem/author-guidelines",
+    "notes": "Checked from an archived copy (July 2025). No page limit is stated; appendices over one page are published online only. The guidelines do not ask for anonymous submissions."
+  },
+  {
+    "key": "tpami",
+    "name": "TPAMI",
+    "full_name": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+    "kind": "journal",
+    "fields": [
+      "cv",
+      "ml"
+    ],
+    "rules_year": "",
+    "review": "single-blind",
+    "max_pages": 18,
+    "max_total_pages": 18,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://computer.org/web/tpami/author",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "Regular papers: 18 double-column pages at most; pages beyond 12 carry overlength charges after acceptance; references and author biographies count. The author page does not state the review type; IEEE Computer Society journals review with author names shown."
+  },
+  {
+    "key": "tse",
+    "name": "IEEE TSE",
+    "full_name": "IEEE Transactions on Software Engineering",
+    "kind": "journal",
+    "fields": [
+      "se"
+    ],
+    "rules_year": "",
+    "review": "single-blind",
+    "max_pages": null,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://computer.org/web/tse/author",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "No hard submission limit is stated; regular papers longer than 12 double-column pages after final layout pay overlength charges. The author page does not mention anonymous review."
+  },
+  {
+    "key": "uai",
+    "name": "UAI",
+    "full_name": "Conference on Uncertainty in Artificial Intelligence",
+    "kind": "conference",
+    "fields": [
+      "ml",
+      "ai"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 8,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://auai.org/uai2026/submission_instructions",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "The main part of the paper must not exceed 8 pages; references and appendices come after it."
+  },
+  {
+    "key": "uist",
+    "name": "UIST",
+    "full_name": "ACM Symposium on User Interface Software and Technology",
+    "kind": "conference",
+    "fields": [
+      "hci"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 10,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://uist.acm.org/2026/cfp/",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "Standard papers 10 pages, short papers 5 (use --max-pages 5). Cite your own earlier work in the third person, with full names."
+  },
+  {
+    "key": "usenix-security",
+    "name": "USENIX Security",
+    "full_name": "USENIX Security Symposium",
+    "kind": "conference",
+    "fields": [
+      "security"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 13,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Ethical Considerations",
+      "Open Science"
+    ],
+    "required_sections": [],
+    "aliases": [
+      "usenix-sec",
+      "usenixsec",
+      "sec"
+    ],
+    "source": "https://www.usenix.org/conference/usenixsecurity27/call-for-papers",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "13 pages of main body, excluding references and appendices. Artifacts must be shared through anonymous links without tracking."
+  },
+  {
+    "key": "vis",
+    "name": "IEEE VIS",
+    "full_name": "IEEE Visualization and Visual Analytics (VIS, full papers in TVCG)",
+    "kind": "conference",
+    "fields": [
+      "graphics",
+      "hci"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 9,
+    "max_total_pages": 11,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Acknowledgments",
+      "Acknowledgements",
+      "Figure Credits",
+      "Supplemental Materials"
+    ],
+    "required_sections": [],
+    "aliases": [
+      "ieee-vis",
+      "ieeevis"
+    ],
+    "source": "https://ieeevis.org/year/2026/info/call-participation/paper-submission-guidelines",
+    "checked": "2026-12-05",
+    "archive": "",
+    "notes": "9 pages of content plus up to 2 pages for references, supplemental material links, figure credits and acknowledgements. Anonymizing is optional but strongly recommended; if you submit single-blind, ignore the anonymity checks."
+  },
+  {
+    "key": "vldb",
+    "name": "VLDB",
+    "full_name": "Proceedings of the VLDB Endowment (PVLDB), research track",
+    "kind": "conference",
+    "fields": [
+      "databases"
+    ],
+    "rules_year": "2027",
+    "review": "single-blind",
+    "max_pages": 12,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [
+      "pvldb"
+    ],
+    "source": "https://www.vldb.org/pvldb/volumes/20/submission/",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "PVLDB volume 20: regular research papers up to 12 pages excluding references. VLDB is single-blind, so author names are expected."
+  },
+  {
+    "key": "wacv",
+    "name": "WACV",
+    "full_name": "IEEE/CVF Winter Conference on Applications of Computer Vision",
+    "kind": "conference",
+    "fields": [
+      "cv"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 8,
+    "max_total_pages": null,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://wacv.thecvf.com/Conferences/2027/AuthorGuides",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "8 pages excluding references."
+  },
+  {
+    "key": "wsdm",
+    "name": "WSDM",
+    "full_name": "ACM International Conference on Web Search and Data Mining (full papers)",
+    "kind": "conference",
+    "fields": [
+      "ir",
+      "data-mining"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 9,
+    "max_total_pages": null,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Ethical Considerations",
+      "Ethics Statement"
+    ],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://wsdm-conference.org/2027/cffp.html",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "9 pages including appendices; references and the ethical considerations section are excluded. Double-blind for reviewers, but associate chairs see author names."
+  },
+  {
+    "key": "wsdm-short",
+    "name": "WSDM (short)",
+    "full_name": "ACM International Conference on Web Search and Data Mining (short papers)",
+    "kind": "conference",
+    "fields": [
+      "ir",
+      "data-mining"
+    ],
+    "rules_year": "2027",
+    "review": "double-blind",
+    "max_pages": 4,
+    "max_total_pages": null,
+    "appendix_counts": true,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [
+      "Ethical Considerations",
+      "Ethics Statement"
+    ],
+    "required_sections": [],
+    "aliases": [],
+    "source": "https://wsdm-conference.org/2027/cfsp.html",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "4 pages including appendices; references and the ethical considerations section are excluded."
+  },
+  {
+    "key": "www",
+    "name": "The Web Conference",
+    "full_name": "The ACM Web Conference (WWW), research tracks",
+    "kind": "conference",
+    "fields": [
+      "ir",
+      "data-mining"
+    ],
+    "rules_year": "2026",
+    "review": "double-blind",
+    "max_pages": 8,
+    "max_total_pages": 12,
+    "appendix_counts": false,
+    "max_words": null,
+    "max_abstract_words": null,
+    "exempt_headings": [],
+    "required_sections": [],
+    "aliases": [
+      "thewebconf",
+      "webconf",
+      "the-web-conference"
+    ],
+    "source": "https://www2026.thewebconf.org/calls/research-tracks.html",
+    "checked": "2026-12-04",
+    "archive": "",
+    "notes": "8 pages of main paper, then references and an optional appendix, up to 12 pages in total."
+  }
+]

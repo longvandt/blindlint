@@ -1,0 +1,24 @@
+{
+  "$schema": "schema.json",
+  "key": "ase",
+  "name": "ASE",
+  "full_name": "IEEE/ACM International Conference on Automated Software Engineering",
+  "kind": "conference",
+  "fields": [
+    "se"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": 10,
+  "max_total_pages": 12,
+  "appendix_counts": true,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://conf.researchr.org/track/ase-2026/ase-2026-research-track",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "10 pages in ACM sigconf (review, anonymous), plus 2 pages that hold only references. The mandatory Data Availability statement goes after the conclusions and inside the 10 pages."
+}

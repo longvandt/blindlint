@@ -1,0 +1,29 @@
+{
+  "$schema": "schema.json",
+  "key": "nature-cs",
+  "name": "Nature Computational Science",
+  "full_name": "Nature Computational Science (Articles)",
+  "kind": "journal",
+  "fields": [
+    "science",
+    "ml"
+  ],
+  "rules_year": "",
+  "review": "single-blind",
+  "max_pages": null,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": 3500,
+  "max_abstract_words": 150,
+  "exempt_headings": [
+    "Methods"
+  ],
+  "required_sections": [],
+  "aliases": [
+    "natcomputsci"
+  ],
+  "source": "https://www.nature.com/natcomputsci/content",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "Articles: main text up to 3,500 words, excluding abstract, Methods, references and figure legends; abstract up to 150 words; up to 6 display items. Double-blind review is optional."
+}

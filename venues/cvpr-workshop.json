@@ -1,0 +1,27 @@
+{
+  "$schema": "schema.json",
+  "key": "cvpr-workshop",
+  "name": "CVPR workshop",
+  "full_name": "CVPR workshops (generic: most use the main CVPR template)",
+  "kind": "workshop",
+  "fields": [
+    "cv"
+  ],
+  "rules_year": "",
+  "review": "double-blind",
+  "max_pages": 8,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [
+    "cvpr-ws",
+    "cvprw"
+  ],
+  "source": "https://cvpr.thecvf.com/Conferences/2027/CallForWorkshops",
+  "checked": "",
+  "archive": "",
+  "notes": "Unverified and generic: most CVPR workshops use the CVPR template and its 8-page limit with references free, but some take 4-page extended abstracts. Check your workshop's call and use --max-pages N if it differs."
+}

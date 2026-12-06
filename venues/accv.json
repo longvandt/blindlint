@@ -1,0 +1,24 @@
+{
+  "$schema": "schema.json",
+  "key": "accv",
+  "name": "ACCV",
+  "full_name": "Asian Conference on Computer Vision",
+  "kind": "conference",
+  "fields": [
+    "cv"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": 14,
+  "max_total_pages": null,
+  "appendix_counts": true,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://groups.google.com/g/ibisml/c/EcacUME7IP0",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "14 pages in the ACCV (Springer LNCS) template, figures and tables included; extra pages may hold only references. Source is the official call for papers as posted by the organizers; the ACCV site blocks automated reads."
+}

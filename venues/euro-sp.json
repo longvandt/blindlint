@@ -1,0 +1,28 @@
+{
+  "$schema": "schema.json",
+  "key": "euro-sp",
+  "name": "Euro S&P",
+  "full_name": "IEEE European Symposium on Security and Privacy",
+  "kind": "conference",
+  "fields": [
+    "security"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": 13,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [
+    "eurosp",
+    "euro-s-p",
+    "eurosnp"
+  ],
+  "source": "https://eurosp2026.ieee-security.org/cfp.html",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "13 pages of body text in the IEEE conference format on A4 paper; references and appendices are unlimited, and reviewers need not read appendices. Euro S&P 2027 rules were not published when this was checked."
+}

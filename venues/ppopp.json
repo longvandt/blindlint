@@ -1,0 +1,25 @@
+{
+  "$schema": "schema.json",
+  "key": "ppopp",
+  "name": "PPoPP",
+  "full_name": "ACM SIGPLAN Symposium on Principles and Practice of Parallel Programming",
+  "kind": "conference",
+  "fields": [
+    "systems",
+    "pl"
+  ],
+  "rules_year": "2027",
+  "review": "double-blind",
+  "max_pages": 10,
+  "max_total_pages": null,
+  "appendix_counts": true,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://ppopp27.sigplan.org/track/PPoPP-2027-papers",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "10 pages of text and figures; references are unlimited and must list every author. Abstract of 100 to 400 words in the submission form. Do not omit important references for anonymity."
+}

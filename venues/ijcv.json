@@ -1,0 +1,24 @@
+{
+  "$schema": "schema.json",
+  "key": "ijcv",
+  "name": "IJCV",
+  "full_name": "International Journal of Computer Vision",
+  "kind": "journal",
+  "fields": [
+    "cv"
+  ],
+  "rules_year": "",
+  "review": "single-blind",
+  "max_pages": null,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": 250,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://link.springer.com/journal/11263/submission-guidelines",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "No page or word limit is stated. Abstract of 150 to 250 words. The guidelines do not say the review is anonymized, so this assumes author names stay on the paper."
+}

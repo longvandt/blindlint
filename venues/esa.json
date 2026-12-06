@@ -1,0 +1,24 @@
+{
+  "$schema": "schema.json",
+  "key": "esa",
+  "name": "ESA",
+  "full_name": "European Symposium on Algorithms",
+  "kind": "conference",
+  "fields": [
+    "theory"
+  ],
+  "rules_year": "2026",
+  "review": "single-blind",
+  "max_pages": null,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://algo-conference.org/2026/esa/",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "LIPIcs format (socg-lipics class) with a line limit rather than a page limit; proofs that do not fit go in an appendix, which may hold the full version. Submissions are not anonymous."
+}

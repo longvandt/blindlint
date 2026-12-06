@@ -1,0 +1,25 @@
+{
+  "$schema": "schema.json",
+  "key": "uai",
+  "name": "UAI",
+  "full_name": "Conference on Uncertainty in Artificial Intelligence",
+  "kind": "conference",
+  "fields": [
+    "ml",
+    "ai"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": 8,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://auai.org/uai2026/submission_instructions",
+  "checked": "2026-12-04",
+  "archive": "",
+  "notes": "The main part of the paper must not exceed 8 pages; references and appendices come after it."
+}

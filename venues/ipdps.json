@@ -1,0 +1,24 @@
+{
+  "$schema": "schema.json",
+  "key": "ipdps",
+  "name": "IPDPS",
+  "full_name": "IEEE International Parallel and Distributed Processing Symposium",
+  "kind": "conference",
+  "fields": [
+    "systems"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": 10,
+  "max_total_pages": null,
+  "appendix_counts": true,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://www.ipdps.org/ipdps2026/2026-call-for-papers.html",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "10 single-spaced double-column pages (IEEE style, 10pt), figures and tables included; references are unlimited and must list every author. No appendices beyond the 10 pages. IPDPS 2027 rules were not found when this was checked."
+}

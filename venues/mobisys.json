@@ -1,0 +1,25 @@
+{
+  "$schema": "schema.json",
+  "key": "mobisys",
+  "name": "MobiSys",
+  "full_name": "ACM International Conference on Mobile Systems, Applications, and Services",
+  "kind": "conference",
+  "fields": [
+    "systems",
+    "networking"
+  ],
+  "rules_year": "2027",
+  "review": "single-blind",
+  "max_pages": 12,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://www.sigmobile.org/mobisys/2027/call_for_papers/",
+  "checked": "2026-12-04",
+  "archive": "",
+  "notes": "12 pages of main content; references and appendix do not count. MobiSys returned to single-blind review in 2026, so author names are expected."
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "schema.json",
+  "key": "iclr-workshop",
+  "name": "ICLR workshop",
+  "full_name": "ICLR workshops (generic: each workshop sets its own limit)",
+  "kind": "workshop",
+  "fields": [
+    "ml"
+  ],
+  "rules_year": "",
+  "review": "double-blind",
+  "max_pages": null,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [
+    "iclr-ws"
+  ],
+  "source": "https://iclr.cc/Conferences/2027/CallForWorkshops",
+  "checked": "",
+  "archive": "",
+  "notes": "Unverified and generic: every ICLR workshop writes its own call, often 4 to 9 pages in the ICLR style. Use --max-pages N with your workshop's limit to check pages."
+}

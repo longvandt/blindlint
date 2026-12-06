@@ -1,0 +1,38 @@
+{
+  "$schema": "schema.json",
+  "key": "ccs",
+  "name": "ACM CCS",
+  "full_name": "ACM Conference on Computer and Communications Security",
+  "kind": "conference",
+  "fields": [
+    "security"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": 12,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [
+    "Ethical Considerations",
+    "Open Science"
+  ],
+  "required_sections": [
+    {
+      "heading": "Open Science",
+      "severity": "warning",
+      "why": "CCS asks for an \"Open Science\" appendix listing where the artifacts are."
+    },
+    {
+      "heading": "Ethical Considerations",
+      "severity": "warning",
+      "why": "CCS asks for an \"Ethical Considerations\" appendix after the bibliography."
+    }
+  ],
+  "aliases": [],
+  "source": "https://www.sigsac.org/ccs/CCS2026/call-for/call-for-papers.html",
+  "checked": "2026-12-04",
+  "archive": "",
+  "notes": "12 pages in ACM sigconf format, excluding the bibliography and well-marked appendices."
+}

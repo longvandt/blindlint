@@ -1,0 +1,28 @@
+{
+  "$schema": "schema.json",
+  "key": "midl",
+  "name": "MIDL",
+  "full_name": "Medical Imaging with Deep Learning",
+  "kind": "conference",
+  "fields": [
+    "medical",
+    "ml"
+  ],
+  "rules_year": "2026",
+  "review": "single-blind",
+  "max_pages": 10,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [
+    "Acknowledgments",
+    "Acknowledgements"
+  ],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://2026.midl.io/call-for-papers",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "Main track: 10 pages excluding references, acknowledgements and appendices (validation-studies track: 14; short papers: 3). Single-blind review. MIDL 2027 rules were not published when this was checked."
+}

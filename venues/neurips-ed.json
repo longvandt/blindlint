@@ -1,0 +1,39 @@
+{
+  "$schema": "schema.json",
+  "key": "neurips-ed",
+  "name": "NeurIPS E&D",
+  "full_name": "NeurIPS Evaluations and Datasets Track (formerly Datasets and Benchmarks)",
+  "kind": "conference",
+  "fields": [
+    "ml"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": 9,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [
+    "Acknowledgments",
+    "Acknowledgements",
+    "NeurIPS Paper Checklist"
+  ],
+  "required_sections": [
+    {
+      "heading": "NeurIPS Paper Checklist",
+      "severity": "warning",
+      "why": "NeurIPS requires the paper checklist in the submitted PDF."
+    }
+  ],
+  "aliases": [
+    "neurips-db",
+    "neurips-datasets",
+    "neurips-datasets-benchmarks",
+    "neurips-evaluations-datasets"
+  ],
+  "source": "https://neurips.cc/Conferences/2026/CallForEvaluationsDatasets",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "Uses the main-track NeurIPS format and limits (9 content pages). Double-blind by default since 2026; datasets that cannot be anonymized may choose single-blind in the submission form."
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "schema.json",
+  "key": "popl",
+  "name": "POPL",
+  "full_name": "ACM SIGPLAN Symposium on Principles of Programming Languages",
+  "kind": "conference",
+  "fields": [
+    "pl"
+  ],
+  "rules_year": "2027",
+  "review": "double-blind",
+  "max_pages": 25,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://popl27.sigplan.org/track/POPL-2027-popl-research-papers",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "25 pages of text in the PACMPL format (acmart, acmsmall), bibliography excluded. Full double-blind: supplementary material must be anonymized too."
+}

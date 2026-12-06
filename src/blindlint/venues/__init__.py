@@ -12,6 +12,7 @@ import difflib
 import re
 import sys
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
 
 if sys.version_info >= (3, 11):
@@ -20,6 +21,9 @@ else:  # pragma: no cover
     import tomli as tomllib
 
 DATA_DIR = Path(__file__).parent / "data"
+SCHEMA_PATH = Path(__file__).parent / "venue.schema.json"
+# Data checked longer ago than this is shown as possibly out of date.
+STALE_AFTER_DAYS = 365
 
 # Headings after which text never counts toward a page limit, at any venue.
 REFERENCE_HEADINGS = ("References", "Bibliography")
@@ -91,6 +95,18 @@ class Venue:
     def verified(self) -> bool:
         return bool(self.checked)
 
+    def stale_reason(self, today: date | None = None) -> str:
+        """Why these rules may be out of date, or "" if they look current. Unverified venues are flagged separately."""
+        if not self.checked:
+            return ""
+        today = today or date.today()
+        age = (today - date.fromisoformat(self.checked)).days
+        if age > STALE_AFTER_DAYS:
+            return f"last checked on {self.checked}, more than {STALE_AFTER_DAYS // 30} months ago"
+        if self.rules_year and int(self.rules_year) < today.year:
+            return f"the rules come from the {self.rules_year} call; check whether a newer call is out"
+        return ""
+
     @property
     def label(self) -> str:
         if self.max_pages is None:
@@ -132,8 +148,33 @@ class Venue:
             "source": self.source,
             "checked": self.checked,
             "verified": self.verified,
+            "stale": self.stale_reason(),
             "notes": self.notes,
             "archive": self.archive,
+        }
+
+    def to_data(self) -> dict:
+        """The venue's data as stored, with every field present, for the JSON export (no derived or dated values)."""
+        return {
+            "key": self.key,
+            "name": self.name,
+            "full_name": self.full_name,
+            "kind": self.kind,
+            "fields": list(self.fields),
+            "rules_year": self.rules_year,
+            "review": self.review,
+            "max_pages": self.max_pages,
+            "max_total_pages": self.max_total_pages,
+            "appendix_counts": self.appendix_counts,
+            "max_words": self.max_words,
+            "max_abstract_words": self.max_abstract_words,
+            "exempt_headings": list(self.exempt_headings),
+            "required_sections": [{"heading": h, "severity": s, "why": w} for h, s, w in self.required_sections],
+            "aliases": list(self.aliases),
+            "source": self.source,
+            "checked": self.checked,
+            "archive": self.archive,
+            "notes": self.notes,
         }
 
 

@@ -1,0 +1,24 @@
+{
+  "$schema": "schema.json",
+  "key": "soda",
+  "name": "SODA",
+  "full_name": "ACM-SIAM Symposium on Discrete Algorithms",
+  "kind": "conference",
+  "fields": [
+    "theory"
+  ],
+  "rules_year": "2027",
+  "review": "double-blind",
+  "max_pages": null,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://www.siam.org/conferences-events/siam-conferences/soda27/submissions/",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "Checked against the official 2027 submission page (copied by a maintainer, since siam.org blocks automated reads). No page limit and the full version is encouraged, but only the abstract, references and the first 10 pages after the title page are sure to be read. Single column, 11pt or larger, 1-inch margins, US letter; title page with a 1 to 2 paragraph abstract. Lightweight double-blind: no names, affiliations or emails; cite your own work in the third person; arXiv drafts are allowed. Disclose AI use beyond language editing in the Acknowledgements."
+}

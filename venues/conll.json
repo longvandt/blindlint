@@ -1,0 +1,28 @@
+{
+  "$schema": "schema.json",
+  "key": "conll",
+  "name": "CoNLL",
+  "full_name": "Conference on Computational Natural Language Learning",
+  "kind": "conference",
+  "fields": [
+    "nlp"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": 8,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [
+    "Limitations",
+    "Ethics Statement",
+    "Ethical Considerations"
+  ],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://www.conll.org/2026",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "Archival papers: 8 pages of content in the ACL template, references unlimited; an appendix is allowed. Non-archival submissions are not anonymous."
+}

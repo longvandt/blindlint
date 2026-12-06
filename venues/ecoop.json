@@ -1,0 +1,25 @@
+{
+  "$schema": "schema.json",
+  "key": "ecoop",
+  "name": "ECOOP",
+  "full_name": "European Conference on Object-Oriented Programming",
+  "kind": "conference",
+  "fields": [
+    "pl",
+    "se"
+  ],
+  "rules_year": "2027",
+  "review": "double-blind",
+  "max_pages": null,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://2027.ecoop.org/track/ecoop-2027-technical-papers",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "No page limit on submissions, but the camera-ready version must fit in 25 LIPIcs pages, references excluded. Double-anonymous, following the POPL guidelines; PACMPL and TOPLAS formats are accepted for resubmissions."
+}

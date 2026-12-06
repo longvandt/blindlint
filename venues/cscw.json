@@ -1,0 +1,24 @@
+{
+  "$schema": "schema.json",
+  "key": "cscw",
+  "name": "CSCW",
+  "full_name": "ACM Conference on Computer-Supported Cooperative Work and Social Computing (PACM HCI)",
+  "kind": "conference",
+  "fields": [
+    "hci"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": null,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://cscw.acm.org/2026/papers.html",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "No page limit. Papers shorter than 5,000 or longer than 12,000 words get extra scrutiny, and length out of proportion to the contribution can be desk rejected. Names, affiliations, cities and identifying grants must be removed."
+}

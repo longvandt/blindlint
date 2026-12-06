@@ -435,7 +435,7 @@ function highlight(text, query) {
   return t.replace(new RegExp('(' + terms.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi'), '<mark>$1</mark>');
 }
 function venueRow(v, i, q) {
-  const tags = (v.verified ? '' : '<span class="tag warning">unverified</span>') + (v.review === 'double-blind' ? '' : `<span class="tag info">${esc(v.review)}</span>`);
+  const tags = (v.verified ? (v.stale ? '<span class="tag warning">may be outdated</span>' : '') : '<span class="tag warning">unverified</span>') + (v.review === 'double-blind' ? '' : `<span class="tag info">${esc(v.review)}</span>`);
   return `<li role="option" id="vopt${i}" data-i="${i}" aria-selected="${i === active}">${highlight(v.label, q)}${tags}
     <span class="meta">${highlight(v.full_name, q)}${v.aliases.length ? ' · also ' + highlight(v.aliases.join(', '), q) : ''}</span></li>`;
 }
@@ -479,7 +479,8 @@ function showVenueInfo(v) {
   if (!v) { box.innerHTML = ''; return; }
   const review = v.review === 'single-blind' ? 'Names allowed (single-blind)' : v.review === 'double-blind' ? 'Anonymous review' : esc(v.review);
   const call = `<a href="${esc(v.source)}" target="_blank" rel="noopener">official call</a>`;
-  box.innerHTML = `${review} · ${v.verified ? `rules from the ${call}, checked ${esc(v.checked)}${v.archive ? ' (from an archived copy)' : ''}` : `<strong>unverified</strong>, check the ${call}`}`;
+  box.innerHTML = `${review} · ${v.verified ? `rules from the ${call}, checked ${esc(v.checked)}${v.archive ? ' (from an archived copy)' : ''}` : `<strong>unverified</strong>, check the ${call}`}` +
+    (v.verified && v.stale ? ` · <strong>may be out of date</strong>: ${esc(v.stale)}` : '');
   if (v.notes) box.title = v.notes; else box.removeAttribute('title');
 }
 const venueInput = $('#venue');
@@ -603,6 +604,7 @@ function render(data) {
   if (!data.venue) html += `<p class="loc">Pick a venue to also check the page limit.</p>`;
   if ((data.skipped || []).includes('anonymity')) html += `<p class="loc">${esc(data.venue_info.name)} is single-blind, so anonymity checks were skipped.</p>`;
   if (data.venue_info && !data.venue_info.verified) html += `<p class="loc">The ${esc(data.venue_info.name)} rules here are unverified. Check them against <a href="${esc(data.venue_info.source)}" target="_blank" rel="noopener">the official call</a>.</p>`;
+  else if (data.venue_info && data.venue_info.stale) html += `<p class="loc">The ${esc(data.venue_info.name)} rules here may be out of date (${esc(data.venue_info.stale)}). Check them against <a href="${esc(data.venue_info.source)}" target="_blank" rel="noopener">the official call</a>.</p>`;
   html += `</div>`;
   html += renderNotation(data.notation);
   $('#results').innerHTML = html;

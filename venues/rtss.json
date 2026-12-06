@@ -1,0 +1,27 @@
+{
+  "$schema": "schema.json",
+  "key": "rtss",
+  "name": "RTSS",
+  "full_name": "IEEE Real-Time Systems Symposium",
+  "kind": "conference",
+  "fields": [
+    "systems"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": 11,
+  "max_total_pages": null,
+  "appendix_counts": true,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [
+    "Acknowledgments",
+    "Acknowledgements"
+  ],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://2026.rtss.org/submissions/submission/",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "11 pages of technical content; extra pages only for acknowledgements and bibliography. Optional supplementary material is not a way around the limit. Follows the IEEE TCRTS double-anonymous rules."
+}

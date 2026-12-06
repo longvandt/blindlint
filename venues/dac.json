@@ -1,0 +1,24 @@
+{
+  "$schema": "schema.json",
+  "key": "dac",
+  "name": "DAC",
+  "full_name": "Design Automation Conference (research manuscripts)",
+  "kind": "conference",
+  "fields": [
+    "systems"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": 6,
+  "max_total_pages": 7,
+  "appendix_counts": true,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://dac.com/2026/research-manuscript-submissions",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "6 double-column pages in the ACM template plus 1 page for references only; leave room for the author block and acknowledgements of the final version. Do not write 'omitted for blind review' in the bibliography."
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "schema.json",
+  "key": "uist",
+  "name": "UIST",
+  "full_name": "ACM Symposium on User Interface Software and Technology",
+  "kind": "conference",
+  "fields": [
+    "hci"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": 10,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://uist.acm.org/2026/cfp/",
+  "checked": "2026-12-04",
+  "archive": "",
+  "notes": "Standard papers 10 pages, short papers 5 (use --max-pages 5). Cite your own earlier work in the third person, with full names."
+}

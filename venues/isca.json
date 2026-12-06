@@ -1,0 +1,24 @@
+{
+  "$schema": "schema.json",
+  "key": "isca",
+  "name": "ISCA",
+  "full_name": "International Symposium on Computer Architecture",
+  "kind": "conference",
+  "fields": [
+    "systems"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": 11,
+  "max_total_pages": null,
+  "appendix_counts": true,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://www.iscaconf.org/isca2026/submit/guidelines.php",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "11 pages of two-column text including appendices; references are unlimited and must list every author. Do not omit or anonymize references to your own work. ISCA 2027 rules were not published when this was checked."
+}

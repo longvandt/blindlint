@@ -119,6 +119,12 @@ def build_parser() -> argparse.ArgumentParser:
     v.add_argument("--field", choices=sorted(FIELDS), help="only venues in this field")
     v.add_argument("--json", action="store_true", help="print the matching venues as JSON")
     v.add_argument("--markdown", action="store_true", help="print a Markdown table of the venues (used for docs/VENUES.md)")
+    v.add_argument("--stale", action="store_true", help="list venues whose rules are unverified or may be out of date")
+    v.add_argument(
+        "--export-json",
+        metavar="DIR",
+        help="write one JSON file per venue, all.json and schema.json to DIR (used for the venues/ folder)",
+    )
     v.add_argument(
         "--validate",
         nargs="*",
@@ -169,8 +175,17 @@ def run_venues(args: argparse.Namespace) -> int:
         print(f"{n} venue file{'s' if n != 1 else ''} OK")
         return 0
 
+    if args.export_json:
+        return export_venues_json(Path(args.export_json))
+
     query = args.search or args.query or ""
     found = search_venues(query, field=args.field)
+    if args.stale:
+        found = [v for v in found if not v.verified or v.stale_reason()]
+        for v in found:
+            print(f"{v.key:<16} {v.stale_reason() or 'unverified'}  {v.source}")
+        print(f"{len(found)} venue(s) to check.")
+        return 0
     if args.json:
         import json
 
@@ -186,6 +201,29 @@ def run_venues(args: argparse.Namespace) -> int:
         print(_venue_block(v))
     if not query and not args.field:
         print(f"{len(found)} venues. Search with `blindlint venues WORD`, e.g. `blindlint venues robotics`.")
+    return 0
+
+
+def export_venues_json(out: Path) -> int:
+    """Write the venue data as JSON for other tools: <key>.json per venue, all.json, and the JSON Schema."""
+    import json
+
+    from .venues import SCHEMA_PATH
+
+    out.mkdir(parents=True, exist_ok=True)
+    keep = {"schema.json", "all.json"}
+    (out / "schema.json").write_text(SCHEMA_PATH.read_text(encoding="utf-8"), encoding="utf-8")
+    everything = []
+    for v in sorted(VENUES.values(), key=lambda v: v.key):
+        data = {"$schema": "schema.json", **v.to_data()}
+        (out / f"{v.key}.json").write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        keep.add(f"{v.key}.json")
+        everything.append(v.to_data())
+    (out / "all.json").write_text(json.dumps(everything, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    for old in out.glob("*.json"):
+        if old.name not in keep:
+            old.unlink()
+    print(f"wrote {len(everything)} venues to {out}")
     return 0
 
 
@@ -227,6 +265,8 @@ def _venue_block(v: Venue) -> str:
     status = f"checked {v.checked}" if v.verified else "UNVERIFIED, check the official call"
     if v.archive:
         status += " from an archived copy"
+    if v.stale_reason():
+        status += "; MAY BE OUT OF DATE"
     aliases = f"  also: {', '.join(v.aliases)}" if v.aliases else ""
     lines = [
         f"{v.key:<16} {v.label}  [{v.review}; {status}]{aliases}",
@@ -293,6 +333,8 @@ def run_check(args: argparse.Namespace) -> int:
         if venue is not None and args.format == "text":
             if not venue.verified:
                 print(f"note: the {venue.name} rules here are unverified; check them against {venue.source}")
+            elif venue.stale_reason():
+                print(f"note: the {venue.name} rules here may be out of date ({venue.stale_reason()}); check {venue.source}")
             if venue.review == "single-blind":
                 print(f"note: {venue.name} is single-blind, so anonymity checks were skipped.")
         if venue is None and args.format == "text":

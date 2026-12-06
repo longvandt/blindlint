@@ -1,0 +1,27 @@
+{
+  "$schema": "schema.json",
+  "key": "kr-short",
+  "name": "KR (short)",
+  "full_name": "International Conference on Principles of Knowledge Representation and Reasoning, short papers",
+  "kind": "conference",
+  "fields": [
+    "ai"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": 4,
+  "max_total_pages": null,
+  "appendix_counts": true,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [
+    "Acknowledgments",
+    "Acknowledgements"
+  ],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://kr.org/KR2026/call_main_track.html",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "Short papers: 4 pages including appendices; references and acknowledgements do not count."
+}

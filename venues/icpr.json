@@ -1,0 +1,25 @@
+{
+  "$schema": "schema.json",
+  "key": "icpr",
+  "name": "ICPR",
+  "full_name": "International Conference on Pattern Recognition",
+  "kind": "conference",
+  "fields": [
+    "cv",
+    "ml"
+  ],
+  "rules_year": "2026",
+  "review": "single-blind",
+  "max_pages": 15,
+  "max_total_pages": 15,
+  "appendix_counts": true,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://icpr2026.org/authors.html",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "Springer LNCS, at most 15 pages including references, figures and tables. Single-blind review (icpr2026.org/instructions.html)."
+}

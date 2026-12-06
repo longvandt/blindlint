@@ -1,0 +1,28 @@
+{
+  "$schema": "schema.json",
+  "key": "acm-mm",
+  "name": "ACM MM",
+  "full_name": "ACM International Conference on Multimedia",
+  "kind": "conference",
+  "fields": [
+    "multimedia",
+    "cv"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": 8,
+  "max_total_pages": 10,
+  "appendix_counts": true,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [
+    "acmmm",
+    "mm"
+  ],
+  "source": "https://2026.acmmm.org/site/cfp-guidelines.html",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "6 to 8 pages in the ACM sigconf format, plus up to 2 pages that hold only references. No appendix in the paper: extra content goes in the supplementary material."
+}

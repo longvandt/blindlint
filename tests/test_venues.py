@@ -132,3 +132,61 @@ def test_cli_venues_search_json_and_validate(capsys, tmp_path):
     bad.write_text('name = "Bad"\n')
     assert main(["venues", "--validate", str(bad)]) == 1
     assert "missing required field" in capsys.readouterr().err
+
+
+def test_stale_reason_by_age_and_year():
+    from datetime import date
+
+    v = parse_venue(
+        "x",
+        {
+            "name": "X",
+            "full_name": "X Conf",
+            "fields": ["ml"],
+            "review": "double-blind",
+            "source": "https://x.org",
+            "checked": "2026-03-01",
+            "rules_year": "2026",
+        },
+    )
+    assert v.stale_reason(date(2026, 12, 6)) == ""
+    assert "newer call" in v.stale_reason(date(2027, 1, 2))
+    assert "more than 12 months" in v.stale_reason(date(2027, 3, 5))
+    unverified = parse_venue("y", {"name": "Y", "full_name": "Y", "fields": ["ml"], "review": "open", "source": "https://y.org"})
+    assert unverified.stale_reason(date(2030, 1, 1)) == ""  # flagged as unverified instead
+    assert "stale" in v.to_dict()
+
+
+def test_json_export_matches_schema_and_is_reproducible(tmp_path):
+    jsonschema = pytest.importorskip("jsonschema")
+    assert main(["venues", "--export-json", str(tmp_path)]) == 0
+    schema = json.loads((tmp_path / "schema.json").read_text())
+    jsonschema.Draft202012Validator.check_schema(schema)
+    validator = jsonschema.Draft202012Validator(schema)
+    files = sorted(p for p in tmp_path.glob("*.json") if p.name not in ("schema.json", "all.json"))
+    assert len(files) == len(VENUES)
+    for p in files:
+        data = json.loads(p.read_text())
+        errors = list(validator.iter_errors(data))
+        assert not errors, (p.name, errors[0].message)
+        assert data["key"] == p.stem
+    assert [d["key"] for d in json.loads((tmp_path / "all.json").read_text())] == sorted(p.stem for p in files)
+    before = {p.name: p.read_text() for p in tmp_path.glob("*.json")}
+    (tmp_path / "gone.json").write_text("{}")  # a venue that was removed
+    main(["venues", "--export-json", str(tmp_path)])
+    assert {p.name: p.read_text() for p in tmp_path.glob("*.json")} == before
+
+
+def test_committed_json_export_is_up_to_date(tmp_path):
+    from pathlib import Path
+
+    committed = Path(__file__).parents[1] / "venues"
+    main(["venues", "--export-json", str(tmp_path)])
+    fresh = {p.name: p.read_text() for p in tmp_path.glob("*.json")}
+    assert fresh == {p.name: p.read_text() for p in committed.glob("*.json")}, "run: blindlint venues --export-json venues/"
+
+
+def test_stale_listing(capsys):
+    assert main(["venues", "--stale"]) == 0
+    out = capsys.readouterr().out
+    assert "acl-workshop" in out and "unverified" in out and "to check" in out

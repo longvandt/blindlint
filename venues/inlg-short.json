@@ -1,0 +1,29 @@
+{
+  "$schema": "schema.json",
+  "key": "inlg-short",
+  "name": "INLG (short)",
+  "full_name": "International Natural Language Generation Conference, short papers",
+  "kind": "conference",
+  "fields": [
+    "nlp"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": 4,
+  "max_total_pages": null,
+  "appendix_counts": false,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [
+    "Limitations",
+    "Ethics Statement",
+    "Ethical Considerations",
+    "Supplementary Materials"
+  ],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://www.aclweb.org/portal/content/inlg-2026-call-papers",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "Short papers: 4 pages of content (5 in the final version); references unlimited."
+}

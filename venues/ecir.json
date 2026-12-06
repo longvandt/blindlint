@@ -1,0 +1,24 @@
+{
+  "$schema": "schema.json",
+  "key": "ecir",
+  "name": "ECIR",
+  "full_name": "European Conference on Information Retrieval",
+  "kind": "conference",
+  "fields": [
+    "ir"
+  ],
+  "rules_year": "2026",
+  "review": "double-blind",
+  "max_pages": 12,
+  "max_total_pages": null,
+  "appendix_counts": true,
+  "max_words": null,
+  "max_abstract_words": null,
+  "exempt_headings": [],
+  "required_sections": [],
+  "aliases": [],
+  "source": "https://ecir2026.dryfta.com/calls/call-for-full-papers",
+  "checked": "2026-12-05",
+  "archive": "",
+  "notes": "Full papers: 12 pages in Springer LNCS format plus unlimited pages of references; appendices count toward the 12. Short papers have their own call. ECIR 2027 rules were not found when this was checked."
+}
