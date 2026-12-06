@@ -1,0 +1,67 @@
+# conda-forge recipe for blindlint (CEP 13 / rattler-build format).
+# First release: copy this file to recipes/blindlint/recipe.yaml in a fork of conda-forge/staged-recipes and open a PR.
+# After that, conda-forge creates blindlint-feedstock and its bot opens version-bump PRs on each PyPI release;
+# this copy is only kept as a reference. Update version and sha256 together (sha256 of the sdist on PyPI).
+context:
+  name: blindlint
+  version: "0.1.0"
+  python_min: "3.10"
+
+package:
+  name: ${{ name }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 8fdf3010f9deaad4c8f220f61a34e345337d5d0edb3f13f75298a0c6682257db
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - blindlint = blindlint.cli:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+    - hatch-fancy-pypi-readme >=22.5
+  run:
+    - python >=${{ python_min }}
+    - pypdf >=4.0
+    # only needed on Python 3.10 (tomllib is in the standard library from 3.11); a noarch package cannot select by
+    # Python version, so it is always installed
+    - tomli >=2.0
+
+tests:
+  - python:
+      imports:
+        - blindlint
+      pip_check: true
+      python_version: ${{ python_min }}.*
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+    script:
+      - blindlint --version
+      - blindlint --help
+      - blindlint venues
+
+about:
+  homepage: https://github.com/longvandt/blindlint
+  summary: Check a paper before double-blind submission, for author leaks, venue page and word limits, and numbers vs result files.
+  description: |
+    blindlint checks a paper (PDF or LaTeX project) before double-blind submission: text and metadata that reveal
+    the authors, the venue's page and word limits with a link to the official call, numbers against result files,
+    and references against bibliographic databases.
+  license: MIT
+  license_file: LICENSE
+  repository: https://github.com/longvandt/blindlint
+  documentation: https://github.com/longvandt/blindlint#readme
+
+extra:
+  recipe-maintainers:
+    - longvandt

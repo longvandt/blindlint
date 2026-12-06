@@ -22,6 +22,7 @@
 </p>
 
 <p align="center">
+  <a href="https://pypi.org/project/blindlint/"><img alt="PyPI version" src="https://img.shields.io/pypi/v/blindlint?color=111111"></a>
   <a href="https://github.com/longvandt/blindlint/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/longvandt/blindlint/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-111111">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-111111"></a>
@@ -742,6 +743,11 @@ pytest
 The most useful thing to send is a bug report with a false positive or a missed leak, ideally with a minimal
 LaTeX snippet or one-page PDF. [CONTRIBUTING.md](CONTRIBUTING.md) covers pull requests, adding a venue and writing
 a rule.
+
+## Citing
+
+If blindlint helped your research, please cite it: GitHub's "Cite this repository" button gives APA and BibTeX
+from [CITATION.cff](CITATION.cff).
 
 ## License
 

@@ -1,0 +1,27 @@
+{
+  "title": "blindlint: check a paper before double-blind submission",
+  "description": "blindlint checks a paper before double-blind submission: text and metadata that reveal the authors, the venue's page and word limits (with a link to the official call), numbers against result files, and references against bibliographic databases.",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Van, Long"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "double-blind review",
+    "anonymity",
+    "peer review",
+    "linter",
+    "LaTeX",
+    "PDF",
+    "academic writing"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/longvandt/blindlint",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
