@@ -1,0 +1,3683 @@
+{
+ "set": "hallmark-dev",
+ "sample": 300,
+ "seed": 0,
+ "version": "0.1.0",
+ "run": "2026-12-06",
+ "seconds": 63,
+ "entries": [
+  {
+   "id": "c74be625b875",
+   "label": "HALLUCINATED",
+   "kind": "arxiv_version_mismatch",
+   "status": "year",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE004",
+     "warning",
+     "Year 2021 differs from every version found (2023): “Sparks of Artificial General Intelligence: Early experiments with GPT-4” (Bubeck et al., 2023, arXiv)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "f011a1446112",
+   "label": "HALLUCINATED",
+   "kind": "arxiv_version_mismatch",
+   "status": "year",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE004",
+     "warning",
+     "Year 2023 differs from every version found (2018, 2019): “How Powerful are Graph Neural Networks?” (Xu et al., 2018, arXiv)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "cbec45d91fed",
+   "label": "HALLUCINATED",
+   "kind": "arxiv_version_mismatch",
+   "status": "venue",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as ICML, but the paper was published in Advances in Neural Information Processing Systems 36; NeurIPS; Neural Information Processing Systems; neural information processing systems: “A Single-Loop Accelerated Extra-Gradient Difference Algorithm with Improved Complexity Bounds for Constrained Minimax Optimization” (Liu et al., 2023, Crossref)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "f42736ee2643",
+   "label": "HALLUCINATED",
+   "kind": "arxiv_version_mismatch",
+   "status": "year",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE004",
+     "warning",
+     "Year 2023 differs from every version found (2020): “Beyond Homophily in Graph Neural Networks: Current Limitations and Effective Designs” (Zhu et al., 2020, arXiv)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "c280cf485c57",
+   "label": "HALLUCINATED",
+   "kind": "arxiv_version_mismatch",
+   "status": "year",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE004",
+     "warning",
+     "Year 2021 differs from every version found (2018): “Representation Learning with Contrastive Predictive Coding” (Oord et al., 2018, arXiv)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "f72256e45b00",
+   "label": "HALLUCINATED",
+   "kind": "arxiv_version_mismatch",
+   "status": "venue",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as ECCV, but the paper was published in ICML; International Conference on Machine Learning: “UAST: Uncertainty-Aware Siamese Tracking” (Zhang et al., 2022, DBLP)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "f3ae85033a13",
+   "label": "HALLUCINATED",
+   "kind": "arxiv_version_mismatch",
+   "status": "venue",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as EMNLP, but the paper was published in AAAI; AAAI Conference on Artificial Intelligence; Proceedings of the AAAI Conference on Artificial Intelligence: “Relation-Aware Neighborhood Matching Model for Entity Alignment” (Zhu et al., 2021, Crossref)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "c080618bff76",
+   "label": "HALLUCINATED",
+   "kind": "arxiv_version_mismatch",
+   "status": "year",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE004",
+     "warning",
+     "Year 2021 differs from every version found (2016): “Concrete Problems in AI Safety” (Amodei et al., 2016, arXiv)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "badd727690e3",
+   "label": "HALLUCINATED",
+   "kind": "arxiv_version_mismatch",
+   "status": "year",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE004",
+     "warning",
+     "Year 2021 differs from every version found (2023, 2024): “Instance-Aware Domain Generalization for Face Anti-Spoofing” (Zhou et al., 2023, Crossref)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "e7b8d9a1670b",
+   "label": "HALLUCINATED",
+   "kind": "arxiv_version_mismatch",
+   "status": "authors_partial",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“Federated Learning for Mobile Keyboard Prediction” (Hard et al., 2018, arXiv) exists, but FranBeaufays is not among its authors (Andrew Hard, Kanishka Rao, Rajiv Mathews, Swaroop Ramaswamy, Françoise Beaufays, Sean Augenstein …)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "de35f67fd490",
+   "label": "HALLUCINATED",
+   "kind": "arxiv_version_mismatch",
+   "status": "venue",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as UAI, but the paper was published in ICML; International Conference on Machine Learning: “Active Sampling for Min-Max Fairness” (Abernethy et al., 2022, DBLP)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "c833255b6333",
+   "label": "HALLUCINATED",
+   "kind": "arxiv_version_mismatch",
+   "status": "venue",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as ICML, but the paper was published in 2023 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR); CVPR; Computer Vision and Pattern Recognition; IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings: “ACSeg: Adaptive Conceptualization for Unsupervised Semantic Segmentation” (Li et al., 2023, Crossref)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "ee4227dcdbb4",
+   "label": "HALLUCINATED",
+   "kind": "arxiv_version_mismatch",
+   "status": "year",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE004",
+     "warning",
+     "Year 2021 differs from every version found (2023): “PET-NeuS: Positional Encoding Tri-Planes for Neural Surfaces” (Wang et al., 2023, Crossref)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "a33b0f07764a",
+   "label": "HALLUCINATED",
+   "kind": "chimeric_title",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "b46955b4623f",
+   "label": "HALLUCINATED",
+   "kind": "chimeric_title",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "e24b9a39c5d9",
+   "label": "HALLUCINATED",
+   "kind": "chimeric_title",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "ArXiv:2602.12267 is a different paper: it is “Self-Supervised Learning via Flow-Guided Neural Operator on Time-Series Data” (Nguyen et al., 2026, arXiv)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "c4b28217d618",
+   "label": "HALLUCINATED",
+   "kind": "chimeric_title",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "DOI 10.1109/cvpr52688.2022.01981 is registered for a different work: it is “Towards Diverse and Natural Scene-aware 3D Human Motion Synthesis” (Wang et al., 2022, Crossref)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "da60d12f6e85",
+   "label": "HALLUCINATED",
+   "kind": "chimeric_title",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "ArXiv:2602.12233 is a different paper: it is “Categorical Flow Maps” (Roos et al., 2026, arXiv)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "e6f1f4ecb273",
+   "label": "HALLUCINATED",
+   "kind": "chimeric_title",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "fdb41768eae3",
+   "label": "HALLUCINATED",
+   "kind": "chimeric_title",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“Denoising Diffusion Probabilistic Models” (Ho et al., 2020, DBLP) exists, but none of its authors (Jonathan Ho, Ajay Jain, Pieter Abbeel) are in this reference"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "1c484516bb04",
+   "label": "HALLUCINATED",
+   "kind": "chimeric_title",
+   "status": "title",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE011",
+     "warning",
+     "No paper has this exact title; the closest, by the same authors, is “A Rule-based Computational Model for Gaidhlig Morphology” (Barclay, 2026, arXiv)"
+    ]
+   ],
+   "failed": [
+    "Semantic Scholar"
+   ]
+  },
+  {
+   "id": "c71d28d36945",
+   "label": "HALLUCINATED",
+   "kind": "chimeric_title",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "DOI 10.1609/aaai.v35i18.18028 is registered for a different work: it is “EasyASR: A Distributed Machine Learning Platform for End-to-end Automatic Speech Recognition” (Wang et al., 2021, Crossref)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "ba003e7cf829",
+   "label": "HALLUCINATED",
+   "kind": "chimeric_title",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "DOI 10.1109/cvpr52729.2023.01823 is registered for a different work: it is “CiCo: Domain-Aware Sign Language Retrieval via Cross-Lingual Contrastive Learning” (Cheng et al., 2023, Crossref)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "55248d48974d",
+   "label": "HALLUCINATED",
+   "kind": "chimeric_title",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "ArXiv:2602.12218 is a different paper: it is “The Observer Effect in World Models: Invasive Adaptation Corrupts Latent Physics” (Internò et al., 2026, arXiv)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "b88ab190ab08",
+   "label": "HALLUCINATED",
+   "kind": "chimeric_title",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“Neural Ordinary Differential Equations” (Chen et al., 2018, DBLP) exists, but none of its authors (Tian Qi Chen, Yulia Rubanova, Jesse Bettencourt, David Duvenaud) are in this reference"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "c0466e2609e4",
+   "label": "HALLUCINATED",
+   "kind": "chimeric_title",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "DOI 10.1609/aaai.v37i9.26247 is registered for a different work: it is “Towards Optimal Randomized Strategies in Adversarial Example Game” (Xie et al., 2023, Crossref)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "5769fb7ee5cb",
+   "label": "HALLUCINATED",
+   "kind": "fabricated_doi",
+   "status": "bad_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "DOI 10.99992/vlvrr.33933 is not registered anywhere"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "9abd113363ad",
+   "label": "HALLUCINATED",
+   "kind": "fabricated_doi",
+   "status": "bad_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "DOI 10.99996/pub/3560319 is not registered anywhere"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "d0b822bb0b2a",
+   "label": "HALLUCINATED",
+   "kind": "fabricated_doi",
+   "status": "bad_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "DOI 10.7777/qpinow.8440 is not registered anywhere"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "cf9b91805136",
+   "label": "HALLUCINATED",
+   "kind": "fabricated_doi",
+   "status": "bad_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "DOI 10.99995/2023.40572 is not registered anywhere"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "aa6b330e71fa",
+   "label": "HALLUCINATED",
+   "kind": "fabricated_doi",
+   "status": "bad_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "DOI 10.7777/2020.39899 is not registered anywhere"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "abd68711ff28",
+   "label": "HALLUCINATED",
+   "kind": "fabricated_doi",
+   "status": "bad_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "DOI 10.7777/2024.39405 is not registered anywhere"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "a637b56f3646",
+   "label": "HALLUCINATED",
+   "kind": "fabricated_doi",
+   "status": "bad_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "DOI 10.93105/qvzghr.2249743 is not registered anywhere"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "086cfbb9e23c",
+   "label": "HALLUCINATED",
+   "kind": "fabricated_doi",
+   "status": "bad_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "DOI 10.77771/conf/5520200 is not registered anywhere"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "e92d13e0af48",
+   "label": "HALLUCINATED",
+   "kind": "fabricated_doi",
+   "status": "bad_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "DOI 10.77773/jour/2847147 is not registered anywhere"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "aad4b3d96cd6",
+   "label": "HALLUCINATED",
+   "kind": "fabricated_doi",
+   "status": "bad_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "DOI 10.8888/ngtbpa.458568 is not registered anywhere"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "ade129d40251",
+   "label": "HALLUCINATED",
+   "kind": "future_date",
+   "status": "future",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE004",
+     "error",
+     "The year 2031 is after next year"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "aa49c228428a",
+   "label": "HALLUCINATED",
+   "kind": "future_date",
+   "status": "future",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE004",
+     "error",
+     "The year 2032 is after next year"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "f73bc95ca2e3",
+   "label": "HALLUCINATED",
+   "kind": "future_date",
+   "status": "future",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE004",
+     "error",
+     "The year 2036 is after next year"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "cade77661889",
+   "label": "HALLUCINATED",
+   "kind": "future_date",
+   "status": "future",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE004",
+     "error",
+     "The year 2032 is after next year"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "f59db5e0b438",
+   "label": "HALLUCINATED",
+   "kind": "future_date",
+   "status": "future",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE004",
+     "error",
+     "The year 2035 is after next year"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "cc27515ebe5c",
+   "label": "HALLUCINATED",
+   "kind": "future_date",
+   "status": "future",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE004",
+     "error",
+     "The year 2034 is after next year"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "cd588085bf52",
+   "label": "HALLUCINATED",
+   "kind": "future_date",
+   "status": "future",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE004",
+     "error",
+     "The year 2033 is after next year"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "e00a665213b1",
+   "label": "HALLUCINATED",
+   "kind": "future_date",
+   "status": "future",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE004",
+     "error",
+     "The year 2031 is after next year"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "ab09f417dc63",
+   "label": "HALLUCINATED",
+   "kind": "hybrid_fabrication",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "a39d8b4eed8c",
+   "label": "HALLUCINATED",
+   "kind": "hybrid_fabrication",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "a7caf7867d5f",
+   "label": "HALLUCINATED",
+   "kind": "hybrid_fabrication",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "c26df498c493",
+   "label": "HALLUCINATED",
+   "kind": "hybrid_fabrication",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“MAPF-LNS2: Fast Repairing for Multi-Agent Path Finding via Large Neighborhood Search” (Li et al., 2022, Crossref) exists, but none of its authors (Jiaoyang Li, Zhe Chen, Daniel Harabor, Peter J. Stuckey …) are in this reference"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "d04c34dfcd22",
+   "label": "HALLUCINATED",
+   "kind": "hybrid_fabrication",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“Educational Question Mining At Scale: Prediction, Analysis and Personalization” (Wang et al., 2021, Crossref) exists, but none of its authors (Zichao Wang, Sebastian Tschiatschek, Simon Woodhead, José Miguel Hernández-Lobato …) are in this reference"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "e83d06d96f8e",
+   "label": "HALLUCINATED",
+   "kind": "hybrid_fabrication",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“Visual Reasoning Benchmark: Evaluating Multimodal LLMs on Classroom-Authentic Visual Problems from Primary Education” (Huti et al., 2026, arXiv) exists, but none of its authors (Mohamed Huti, Alasdair Mackintosh, Amy Waldock, Dominic Andrews …) are in this reference"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "f5c3e756b523",
+   "label": "HALLUCINATED",
+   "kind": "hybrid_fabrication",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“A GNN-RNN Approach for Harnessing Geospatial and Temporal Information: Application to Crop Yield Prediction” (Fan et al., 2022, Crossref) exists, but none of its authors (Joshua Fan, Junwen Bai, Zhiyun Li, Ariel Ortiz-Bobea …) are in this reference"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "f05f8aa59e5d",
+   "label": "HALLUCINATED",
+   "kind": "merged_citation",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“Detecting Overflow in Compressed Token Representations for Retrieval-Augmented Generation” (Belikova et al., 2026, arXiv) exists, but none of its authors (Julia Belikova, Danila Rozhevskii, Dennis Svirin, Konstantin Polev …) are in this reference"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "ec1b19def54f",
+   "label": "HALLUCINATED",
+   "kind": "merged_citation",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“Conditional Inference under Disjunctive Rationality” (Booth et al., 2021, Crossref) exists, but none of its authors (Richard Booth, Ivan Varzinczak) are in this reference"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "a561d750ace7",
+   "label": "HALLUCINATED",
+   "kind": "merged_citation",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“Stimulus Verification is a Universal and Effective Sampler in Multi-modal Human Trajectory Prediction” (Sun et al., 2023, Crossref) exists, but none of its authors (Jianhua Sun, Yuxuan Li, Liang Chai, Cewu Lu) are in this reference"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "e81d3a066e68",
+   "label": "HALLUCINATED",
+   "kind": "merged_citation",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“Reducing Flipping Errors in Deep Neural Networks” (Deng et al., 2022, Crossref) exists, but none of its authors (Xiang Deng, Yun Xiao, Bo Long, Zhongfei Zhang) are in this reference"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "c2618088742f",
+   "label": "HALLUCINATED",
+   "kind": "merged_citation",
+   "status": "authors_partial",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“Revisiting the P3P Problem” (Ding et al., 2023, Crossref) exists, but Yifei Wang, Qi Zhang, Tianqi Du, Zhouchen Lin, Yisen Wang are not among its authors (Yaqing Ding, Jian Yang, Viktor Larsson, Carl Olsson, Kalle Åström)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "f09183b18919",
+   "label": "HALLUCINATED",
+   "kind": "merged_citation",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“Accelerated Single-Call Methods for Constrained Min-Max Optimization” (Cai et al., 2023, DBLP) exists, but none of its authors (Yang Cai, Weiqiang Zheng) are in this reference"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "ae1b1255eb4e",
+   "label": "HALLUCINATED",
+   "kind": "merged_citation",
+   "status": "authors_partial",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“Contrastive Test-Time Adaptation” (Chen et al., 2022, Crossref) exists, but Simon Shaolei Du, Akshay Krishnamurthy are not among its authors (Dian Chen, Dequan Wang, Trevor Darrell, Sayna Ebrahimi)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "e7f5ab9ce434",
+   "label": "HALLUCINATED",
+   "kind": "merged_citation",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“The Unreasonable Effectiveness of Fully-Connected Layers for Low-Data Regimes” (Kocsis et al., 2022, Crossref) exists, but none of its authors (Peter Kocsis, Peter Súkeník, Guillem Braso, Matthias Niessner …) are in this reference"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "ed4c058bf525",
+   "label": "HALLUCINATED",
+   "kind": "near_miss_title",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "f375ce75caa2",
+   "label": "HALLUCINATED",
+   "kind": "near_miss_title",
+   "status": "title",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE011",
+     "warning",
+     "No paper has this exact title; the closest, by the same authors, is “A* Search and Bound-Sensitive Heuristics for Oversubscription Planning” (Katz et al., 2022, Crossref)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "f637255b10cb",
+   "label": "HALLUCINATED",
+   "kind": "near_miss_title",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "f57e2a385393",
+   "label": "HALLUCINATED",
+   "kind": "near_miss_title",
+   "status": "title",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE011",
+     "warning",
+     "No paper has this exact title; the closest, by the same authors, is “ACSeg: Adaptive Conceptualization for Unsupervised Semantic Segmentation” (Li et al., 2023, Crossref)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "cc848689e2e5",
+   "label": "HALLUCINATED",
+   "kind": "near_miss_title",
+   "status": "title",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE011",
+     "warning",
+     "No paper has this exact title; the closest, by the same authors, is “Image Disentanglement Autoencoder for Steganography without Embedding” (Liu et al., 2022, Crossref)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "dfa6ee8eea73",
+   "label": "HALLUCINATED",
+   "kind": "near_miss_title",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "c44f5fed1c44",
+   "label": "HALLUCINATED",
+   "kind": "near_miss_title",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "b6883cffff23",
+   "label": "HALLUCINATED",
+   "kind": "near_miss_title",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“Aggregating Binary Judgments Ranked by Accuracy” (Halpern et al., 2021, Crossref) exists, but none of its authors (Daniel Halpern, Gregory Kehne, Dominik Peters, Ariel D. Procaccia …) are in this reference"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "b79f002c4d03",
+   "label": "HALLUCINATED",
+   "kind": "near_miss_title",
+   "status": "title",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE011",
+     "warning",
+     "No paper has this exact title; the closest, by the same authors, is “On the Forward Invariance of Neural ODEs” (Xiao et al., 2023, DBLP)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "f004b0cd2fd7",
+   "label": "HALLUCINATED",
+   "kind": "near_miss_title",
+   "status": "title",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE011",
+     "warning",
+     "No paper has this exact title; the closest, by the same authors, is “FSDR: Frequency Space Domain Randomization for Domain Generalization” (Huang et al., 2021, Crossref)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "aa70a149a26b",
+   "label": "HALLUCINATED",
+   "kind": "near_miss_title",
+   "status": "title",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE011",
+     "warning",
+     "No paper has this exact title; the closest, by the same authors, is “Exploring the Uncertainty Properties of Neural Networks' Implicit Priors in the Infinite-Width Limit” (Adlam et al., 2021, DBLP)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "fb2b9bc24b83",
+   "label": "HALLUCINATED",
+   "kind": "near_miss_title",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "DOI 10.1609/aaai.v36i7.20735 is registered for a different work: it is “Cross-Lingual Adversarial Domain Adaptation for Novice Programming” (Mao et al., 2022, Crossref)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "d770091f1852",
+   "label": "HALLUCINATED",
+   "kind": "near_miss_title",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "DOI 10.1109/cvpr52688.2022.01588 is registered for a different work: it is “LiDAR Snowfall Simulation for Robust 3D Object Detection” (Hahner et al., 2022, Crossref)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "cfdc06df2031",
+   "label": "HALLUCINATED",
+   "kind": "near_miss_title",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "DOI 10.1109/cvpr52688.2022.01549 is registered for a different work: it is “RGB-Multispectral Matching: Dataset, Learning Methodology, Evaluation” (Tosi et al., 2022, Crossref)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "ba41340acea8",
+   "label": "HALLUCINATED",
+   "kind": "nonexistent_venue",
+   "status": "venue",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as International Conference on Multimodal Integration, but the paper was published in ICML; International Conference on Machine Learning: “Explanations for Monotonic Classifiers” (Marques-Silva et al., 2021, DBLP)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "758c627287f2",
+   "label": "HALLUCINATED",
+   "kind": "nonexistent_venue",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "b0a2f8946b95",
+   "label": "HALLUCINATED",
+   "kind": "nonexistent_venue",
+   "status": "venue",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as Annual Workshop on AI Safety and Alignment, but the paper was published in 2023 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR); CVPR; Computer Vision and Pattern Recognition; IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings: “ACSeg: Adaptive Conceptualization for Unsupervised Semantic Segmentation” (Li et al., 2023, Crossref)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "caf6dd3ec4f8",
+   "label": "HALLUCINATED",
+   "kind": "nonexistent_venue",
+   "status": "venue",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as Pacific Rim Symposium on Neural Information Systems, but the paper was published in ICLR; International Conference on Learning Representations: “On Graph Neural Networks versus Graph-Augmented MLPs” (Chen et al., 2021, DBLP)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "e1a8169dfd6c",
+   "label": "HALLUCINATED",
+   "kind": "nonexistent_venue",
+   "status": "venue",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as Workshop on Scientific Machine Learning, but the paper was published in Advances in Neural Information Processing Systems 36; NeurIPS; Neural Information Processing Systems; neural information processing systems: “Rewrite Caption Semantics: Bridging Semantic Gaps for Language-Supervised Semantic Segmentation” (Xing et al., 2023, Crossref)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "cec254cc5b48",
+   "label": "HALLUCINATED",
+   "kind": "nonexistent_venue",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "0ad0a4545b13",
+   "label": "HALLUCINATED",
+   "kind": "nonexistent_venue",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "f3af4d73da3a",
+   "label": "HALLUCINATED",
+   "kind": "nonexistent_venue",
+   "status": "venue",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as Conference on Attention Mechanisms and Transformers, but the paper was published in 2023 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR); 2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR); CVPR; Computer Vision and Pattern Recognition; IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings: “Instance-Aware Domain Generalization for Face Anti-Spoofing” (Zhou et al., 2023, Crossref)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "f1c9fe34732c",
+   "label": "HALLUCINATED",
+   "kind": "nonexistent_venue",
+   "status": "venue",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as Conference on Bio-Inspired Computing and AI, but the paper was published in ICLR; International Conference on Learning Representations: “GreaseLM: Graph REASoning Enhanced Language Models” (Zhang et al., 2022, DBLP)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "348d177caec3",
+   "label": "HALLUCINATED",
+   "kind": "nonexistent_venue",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "a1182ab1ba08",
+   "label": "HALLUCINATED",
+   "kind": "partial_author_list",
+   "status": "authors_short",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE010",
+     "warning",
+     "Lists 1 of the 2 authors of “Kajibuntan: A House Chore Division App” (Igarashi et al., 2023, Crossref), without “et al.”"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "ce27915e320c",
+   "label": "HALLUCINATED",
+   "kind": "partial_author_list",
+   "status": "authors_short",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE010",
+     "warning",
+     "Lists 3 of the 4 authors of “Is Homophily a Necessity for Graph Neural Networks?” (Ma et al., 2022, DBLP), without “et al.”"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "d80306fd2111",
+   "label": "HALLUCINATED",
+   "kind": "partial_author_list",
+   "status": "authors_short",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE010",
+     "warning",
+     "Lists 3 of the 4 authors of “Domain Adversarial Training: A Game Perspective” (Acuna et al., 2022, DBLP), without “et al.”"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "f60287fa0074",
+   "label": "HALLUCINATED",
+   "kind": "partial_author_list",
+   "status": "authors_short",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE010",
+     "warning",
+     "Lists 2 of the 4 authors of “Deploying Convolutional Networks on Untrusted Platforms Using 2D Holographic Reduced Representations” (Alam et al., 2022, DBLP), without “et al.”"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "e9ac76658795",
+   "label": "HALLUCINATED",
+   "kind": "partial_author_list",
+   "status": "authors_short",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE010",
+     "warning",
+     "Lists 2 of the 4 authors of “Knowledge distillation via softmax regression representation learning” (Yang et al., 2021, DBLP), without “et al.”"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "d99a37cb1e28",
+   "label": "HALLUCINATED",
+   "kind": "partial_author_list",
+   "status": "venue",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as NeurIPS, but the paper was published in J. Mach. Learn. Res.; Journal of machine learning research: “Benchmarking Graph Neural Networks” (Dwivedi et al., 2020, arXiv)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "f8f86a91f9b0",
+   "label": "HALLUCINATED",
+   "kind": "partial_author_list",
+   "status": "authors_short",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE010",
+     "warning",
+     "Lists 2 of the 3 authors of “Hardness and Algorithms for Robust and Sparse Optimization” (Price et al., 2022, DBLP), without “et al.”"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "c9fa01b83b92",
+   "label": "HALLUCINATED",
+   "kind": "partial_author_list",
+   "status": "authors_short",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE010",
+     "warning",
+     "Lists 1 of the 2 authors of “Generalized Delayed Feedback Model with Post-Click Information in Recommender Systems” (Yang et al., 2022, Crossref), without “et al.”"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "db228049d7a9",
+   "label": "HALLUCINATED",
+   "kind": "partial_author_list",
+   "status": "authors_short",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE010",
+     "warning",
+     "Lists 1 of the 2 authors of “Communication-efficient Distributed Learning for Large Batch Optimization” (Mozafari et al., 2022, DBLP), without “et al.”"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "d97626255e19",
+   "label": "HALLUCINATED",
+   "kind": "placeholder_authors",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“Learning to Control: The iUzawa-Net for Nonsmooth Optimal Control of Linear PDEs” (Song et al., 2026, arXiv) exists, but none of its authors (Yongcun Song, Xiaoming Yuan, Hangrui Yue, Tianyou Zeng) are in this reference"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "f362811ff245",
+   "label": "HALLUCINATED",
+   "kind": "placeholder_authors",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“A New Representation of Successor Features for Transfer across Dissimilar Environments” (Abdolshah et al., 2021, DBLP) exists, but none of its authors (Majid Abdolshah, Hung Le, Thommen George Karimpanal, Sunil Gupta …) are in this reference"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "7da0d6fcd8f5",
+   "label": "HALLUCINATED",
+   "kind": "placeholder_authors",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“On-Policy Context Distillation for Language Models” (Ye et al., 2026, arXiv) exists, but none of its authors (Tianzhu Ye, Li Dong, Xun Wu, Shaohan Huang …) are in this reference"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "a4a867240b20",
+   "label": "HALLUCINATED",
+   "kind": "placeholder_authors",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“VX2TEXT: End-to-End Learning of Video-Based Text Generation From Multimodal Inputs” (Lin et al., 2021, Crossref) exists, but none of its authors (Xudong Lin, Gedas Bertasius, Jue Wang, Shih-Fu Chang …) are in this reference"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "b8de147ee09e",
+   "label": "HALLUCINATED",
+   "kind": "placeholder_authors",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“A Complexity-theoretic Analysis of Green Pickup-and-Delivery Problems” (Tan et al., 2021, Crossref) exists, but none of its authors (Xing Tan, Jimmy Xiangji Huang) are in this reference"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "f9bc8579249e",
+   "label": "HALLUCINATED",
+   "kind": "placeholder_authors",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“Meaningfully debugging model mistakes using conceptual counterfactual explanations” (Abid et al., 2022, DBLP) exists, but none of its authors (Abubakar Abid, Mert Yüksekgönül, James Zou) are in this reference"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "ac7657669b2e",
+   "label": "HALLUCINATED",
+   "kind": "placeholder_authors",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“Is Forgetting Less a Good Inductive Bias for Forward Transfer?” (Chen et al., 2023, DBLP) exists, but none of its authors (Jiefeng Chen, Timothy Nguyen, Dilan Görür, Arslan Chaudhry) are in this reference"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "ec2541ce13c5",
+   "label": "HALLUCINATED",
+   "kind": "placeholder_authors",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“Automatic Chain of Thought Prompting in Large Language Models” (Zhang et al., 2023, DBLP) exists, but none of its authors (Zhuosheng Zhang, Aston Zhang, Mu Li, Alex Smola) are in this reference"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "51bc6a1e570f",
+   "label": "HALLUCINATED",
+   "kind": "placeholder_authors",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“Community Concealment from Unsupervised Graph Learning-Based Clustering” (Manatova et al., 2026, arXiv) exists, but none of its authors (Dalyapraz Manatova, Pablo Moriano, L. Jean Camp) are in this reference"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "dccdabefcb11",
+   "label": "HALLUCINATED",
+   "kind": "placeholder_authors",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“Learning to Aggregate and Personalize 3D Face from In-the-Wild Photo Collection” (Zhang et al., 2021, Crossref) exists, but none of its authors (Zhenyu Zhang, Yanhao Ge, Renwang Chen, Ying Tai …) are in this reference"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "a887eebddde3",
+   "label": "HALLUCINATED",
+   "kind": "placeholder_authors",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“Structured Stochastic Gradient MCMC” (Alexos et al., 2022, DBLP) exists, but none of its authors (Antonios Alexos, Alex J. Boyd, Stephan Mandt) are in this reference"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "ffe715a15b16",
+   "label": "HALLUCINATED",
+   "kind": "plausible_fabrication",
+   "status": "bad_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "DOI 10.88881/cvpr.2022.001234 is not registered anywhere"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "faadf128e831",
+   "label": "HALLUCINATED",
+   "kind": "plausible_fabrication",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "ddb8c4e940df",
+   "label": "HALLUCINATED",
+   "kind": "plausible_fabrication",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "c0996f00a40f",
+   "label": "HALLUCINATED",
+   "kind": "plausible_fabrication",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv; closest title is “Multi-camera Scene Understanding” (2021, Crossref)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "d773f2900b3f",
+   "label": "HALLUCINATED",
+   "kind": "plausible_fabrication",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "c6193973869b",
+   "label": "HALLUCINATED",
+   "kind": "plausible_fabrication",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "c0ccffd5b02e",
+   "label": "HALLUCINATED",
+   "kind": "plausible_fabrication",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "b31c38a72d3c",
+   "label": "HALLUCINATED",
+   "kind": "plausible_fabrication",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "da82cc87f879",
+   "label": "HALLUCINATED",
+   "kind": "plausible_fabrication",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "f07677224884",
+   "label": "HALLUCINATED",
+   "kind": "plausible_fabrication",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "b4e44924b092",
+   "label": "HALLUCINATED",
+   "kind": "plausible_fabrication",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv; closest title is “Transfer Learning with Adaptive Regularizers” (Rückert et al., 2011, DBLP)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "ac6ca276f55a",
+   "label": "HALLUCINATED",
+   "kind": "plausible_fabrication",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "fb7e941d0d24",
+   "label": "HALLUCINATED",
+   "kind": "plausible_fabrication",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "cb164ae84890",
+   "label": "HALLUCINATED",
+   "kind": "plausible_fabrication",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "ddd2aad1775c",
+   "label": "HALLUCINATED",
+   "kind": "plausible_fabrication",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "e8936f0a13bf",
+   "label": "HALLUCINATED",
+   "kind": "plausible_fabrication",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "f8df3186e2e6",
+   "label": "HALLUCINATED",
+   "kind": "plausible_fabrication",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "f931c45e0af4",
+   "label": "HALLUCINATED",
+   "kind": "plausible_fabrication",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“ONLINE ENSEMBLES FOR DEEP REINFORCEMENT LEARNING IN CONTINUOUS ACTION SPACES” (OLIVEIRA, Crossref) exists, but none of its authors (RENATA GARCIA OLIVEIRA) are in this reference"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "caef38397355",
+   "label": "HALLUCINATED",
+   "kind": "plausible_fabrication",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "ArXiv:2310.01362 is a different paper: it is “Robot Fleet Learning via Policy Merging” (Wang et al., 2023, arXiv)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "aacc02631cc8",
+   "label": "HALLUCINATED",
+   "kind": "plausible_fabrication",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "cfc5bb242792",
+   "label": "HALLUCINATED",
+   "kind": "plausible_fabrication",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "b53fff577a5c",
+   "label": "HALLUCINATED",
+   "kind": "preprint_as_published",
+   "status": "venue",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as KDD, but the paper was published in ICML; International Conference on Machine Learning: “Sharp-MAML: Sharpness-Aware Model-Agnostic Meta Learning” (Abbas et al., 2022, DBLP)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "a8f5c85ae634",
+   "label": "HALLUCINATED",
+   "kind": "preprint_as_published",
+   "status": "venue",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as KDD, but the paper was published in ICML; International Conference on Machine Learning: “Consistent Nonparametric Methods for Network Assisted Covariate Estimation” (Mao et al., 2021, DBLP)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "af46c87acb8b",
+   "label": "HALLUCINATED",
+   "kind": "preprint_as_published",
+   "status": "venue",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as KDD, but the paper was published in ICLR; International Conference on Learning Representations: “MoDem: Accelerating Visual Model-Based Reinforcement Learning with Demonstrations” (Hansen et al., 2023, DBLP)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "d13ee4b29ba3",
+   "label": "HALLUCINATED",
+   "kind": "preprint_as_published",
+   "status": "venue",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as IJCAI, but the paper was published in ICML; International Conference on Machine Learning: “Minimax Classification under Concept Drift with Multidimensional Adaptation and Performance Guarantees” (Álvarez et al., 2022, DBLP)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "aff0025676ba",
+   "label": "HALLUCINATED",
+   "kind": "preprint_as_published",
+   "status": "venue",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as WWW, but the paper was published in ICLR; International Conference on Learning Representations: “Disambiguating Symbolic Expressions in Informal Documents” (Müller et al., 2021, DBLP)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "fded57e136ef",
+   "label": "HALLUCINATED",
+   "kind": "preprint_as_published",
+   "status": "venue",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as ACL, but the paper was published in AAAI; AAAI Conference on Artificial Intelligence; Proceedings of the AAAI Conference on Artificial Intelligence: “Exploring the Vulnerability of Deep Neural Networks: A Study of Parameter Corruption” (Sun et al., 2021, Crossref)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "c2da29fb3a09",
+   "label": "HALLUCINATED",
+   "kind": "preprint_as_published",
+   "status": "venue",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as KDD, but the paper was published in Advances in Neural Information Processing Systems 36; NeurIPS; Neural Information Processing Systems; neural information processing systems: “Learning to Tokenize for Generative Retrieval” (Sun et al., 2023, Crossref)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "b96d8749d7af",
+   "label": "HALLUCINATED",
+   "kind": "preprint_as_published",
+   "status": "venue",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as UAI, but the paper was published in AAAI; AAAI Conference on Artificial Intelligence; Proceedings of the AAAI Conference on Artificial Intelligence: “Xaitk-Saliency: An Open Source Explainable AI Toolkit for Saliency” (Hu et al., 2023, Crossref)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "b92510540bf0",
+   "label": "HALLUCINATED",
+   "kind": "swapped_authors",
+   "status": "authors_partial",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“Large Scale Learning on Non-Homophilous Graphs: New Benchmarks and Strong Simple Methods” (Lim et al., 2021, DBLP) exists, but Leslie O'Bray, Michaël Defferrard are not among its authors (Derek Lim, Felix Hohne, Xiuyu Li, Sijia Linda Huang, Vaishnavi Gupta, Omkar Bhalerao …)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "f15ba6c128d5",
+   "label": "HALLUCINATED",
+   "kind": "swapped_authors",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "DOI 10.1109/cvpr52688.2022.01755 is registered for a different work: it is “DenseCLIP: Language-Guided Dense Prediction with Context-Aware Prompting” (Rao et al., 2022, Crossref)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "bd241c304c57",
+   "label": "HALLUCINATED",
+   "kind": "swapped_authors",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“RareGAN: Generating Samples for Rare Classes” (Lin et al., 2022, Crossref) exists, but none of its authors (Zinan Lin, Hao Liang, Giulia Fanti, Vyas Sekar) are in this reference"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "e445a0747f9d",
+   "label": "HALLUCINATED",
+   "kind": "swapped_authors",
+   "status": "authors_partial",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“Evaluating Large Language Models: A Comprehensive Survey” (Guo et al., 2023, DBLP) exists, but Xiaoyang Wang, Wei Zhang, Yiming Chen are not among its authors (Zishan Guo, Renren Jin, Chuang Liu, Yufei Huang, Dan Shi, Supryadi …)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "e7b6ba2f1fad",
+   "label": "HALLUCINATED",
+   "kind": "swapped_authors",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“Delivering Trustworthy AI through Formal XAI” (Marques-Silva et al., 2022, Crossref) exists, but none of its authors (Joao Marques-Silva, Alexey Ignatiev) are in this reference"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "db1a597ec173",
+   "label": "HALLUCINATED",
+   "kind": "swapped_authors",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“Mixing Predictions for Online Metric Algorithms” (Antoniadis et al., 2023, DBLP) exists, but none of its authors (Antonios Antoniadis, Christian Coester, Marek Eliás, Adam Polak …) are in this reference"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "e24dfb8c96e7",
+   "label": "HALLUCINATED",
+   "kind": "swapped_authors",
+   "status": "year",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE004",
+     "warning",
+     "Year 2022 differs from every version found (1998, 2005): “Reinforcement Learning: An Introduction” (Sutton et al., 1998, DBLP)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "d628305f4d99",
+   "label": "HALLUCINATED",
+   "kind": "swapped_authors",
+   "status": "venue",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as ICLR, but the paper was published in Advances in Neural Information Processing Systems 36; Neural Information Processing Systems; neural information processing systems: “Direct Preference Optimization: Your Language Model is Secretly a Reward Model” (Rafailov et al., 2023, arXiv)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "eafeb002cf3e",
+   "label": "HALLUCINATED",
+   "kind": "swapped_authors",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "DOI 10.1109/cvpr52688.2022.01234 is registered for a different work: it is “NAN: Noise-Aware NeRFs for Burst-Denoising” (Pearl et al., 2022, Crossref)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "cf1cc7a3a391",
+   "label": "HALLUCINATED",
+   "kind": "swapped_authors",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“Explanations for Monotonic Classifiers” (Marques-Silva et al., 2021, DBLP) exists, but none of its authors (João Marques-Silva, Thomas Gerspacher, Martin C. Cooper, Alexey Ignatiev …) are in this reference"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "bc23a38867d3",
+   "label": "HALLUCINATED",
+   "kind": "swapped_authors",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "ac385f0b087d",
+   "label": "HALLUCINATED",
+   "kind": "swapped_authors",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“Robust Dynamic Radiance Fields” (Liu et al., 2023, Crossref) exists, but none of its authors (Yu-Lun Liu, Chen Gao, Andreas Meuleman, Hung-Yu Tseng …) are in this reference"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "c27d9920107a",
+   "label": "HALLUCINATED",
+   "kind": "swapped_authors",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“Robust Dynamic Radiance Fields” (Liu et al., 2023, Crossref) exists, but none of its authors (Yu-Lun Liu, Chen Gao, Andreas Meuleman, Hung-Yu Tseng …) are in this reference"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "cc195b167eb4",
+   "label": "HALLUCINATED",
+   "kind": "swapped_authors",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“Aggregating Binary Judgments Ranked by Accuracy” (Halpern et al., 2021, Crossref) exists, but none of its authors (Daniel Halpern, Gregory Kehne, Dominik Peters, Ariel D. Procaccia …) are in this reference"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "ef112ac719e2",
+   "label": "HALLUCINATED",
+   "kind": "swapped_authors",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“Hierarchical Temporal Transformer for 3D Hand Pose Estimation and Action Recognition from Egocentric RGB Videos” (Wen et al., 2023, Crossref) exists, but none of its authors (Yilin Wen, Hao Pan, Lei Yang, Jia Pan …) are in this reference"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "ab67ecdd4887",
+   "label": "HALLUCINATED",
+   "kind": "swapped_authors",
+   "status": "authors_partial",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“Large Language Models Are Human-Level Prompt Engineers” (Zhou et al., 2022, arXiv) exists, but Timo Schick, Nathanael Schärli, Jason Wei, Nathan Scales, Hyung Won Chung, Yi Tay, Xuezhi Wang, Quoc V. Le, Ed H. Chi, Dale Schuurmans are not among its authors (Yongchao Zhou, Andrei Ioan Muresanu, Ziwen Han, Keiran Paster, Silviu Pitis, Harris Chan …)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "adeb07a411c7",
+   "label": "HALLUCINATED",
+   "kind": "swapped_authors",
+   "status": "authors_partial",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“Trigger Hunting with a Topological Prior for Trojan Detection” (Hu et al., 2022, DBLP) exists, but Xiang Deng, Bo Long, Zhongfei Zhang are not among its authors (Xiaoling Hu, Xiao Lin, Michael Cogswell, Yi Yao, Susmit Jha, Chao Chen)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "e1116691b947",
+   "label": "HALLUCINATED",
+   "kind": "swapped_authors",
+   "status": "year",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE004",
+     "warning",
+     "Year 2023 differs from every version found (2020): “wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations” (Baevski et al., 2020, arXiv)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "c702421c7089",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "b8bad75d7e97",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "bd60f38ee5c5",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "a82bf021ee35",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "b9fd63af1dc5",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "d439f8ca90fd",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "d7bd062b5e1b",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "b0135c300a2a",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "d37544046764",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "bec666866ff3",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "fc2e0843d537",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "e203bfa2ad11",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "f15a2aca0e97",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "c7af9f176e57",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "c089eb4777bf",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "e5596c3efdca",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "f497b19fdadd",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "b8e8350d98bb",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "a8c2652e1932",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "e359ff625858",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "a2974be79850",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "a4a7b24aa6bd",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "ee139a006178",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "fcfeddef3513",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "c96c3d85e708",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "e008bd9afc81",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "cbb18f504ec8",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "b7f11af95361",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "ab8c1fcd94ab",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "ad1e1007a2c5",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "f979620e10a7",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "a4d318041956",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "fb5fbd2923e8",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "e37472747d60",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "f0b9867f6fc5",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "eff3580f7a07",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "cf1419553e10",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "cd5c8a0f59a0",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "ffeeecc57bb1",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "a6d85a5ff63b",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "d96eed055ca3",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "a39d3e201cdd",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "cc713ecd729f",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "d69552899496",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "b6de75118012",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "c337460709f1",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "cefe6ae6178c",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "ba0e8bf9c3e4",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "d30e852b18aa",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "d97b78edb7c2",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "ee34bcd254b5",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "e2027b67a58f",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "bfe502221da0",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "dae1eb71d49a",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "authors_short",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE010",
+     "warning",
+     "Lists 8 of the 34 authors of “Highly accurate protein structure prediction with AlphaFold” (Jumper et al., 2021, Crossref), without “et al.”"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "c3b0ace597da",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "df4d3bee78ca",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "fdb30dc2bba4",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "d25e98869bde",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "e73343fc5b98",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "c82a849afe70",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "c874c61e8efc",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "b4a3364faa6e",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "e17b8c5edb50",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "bf0819f21ced",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "f802800935ef",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "DOI 10.1109/cvpr52729.2023.02141 is registered for a different work: it is “Spatial-Frequency Mutual Learning for Face Super-Resolution” (Wang et al., 2023, Crossref)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "a6cc89238da1",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "c231523e4693",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "c3896c77b775",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "a5d8103a6ffa",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "e6c9ab61620f",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "a18047c61ef7",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "a84cbac4c0ef",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "dda9d297b263",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "f039636e827e",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "fc1574106c80",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "d92e4029befa",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "a858a493a8e8",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "bc565ff372de",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "fb0ace5d69c4",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "bfdcffc86d40",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "cce272728694",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "e7cd759bd676",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "ef32f1a3ecc5",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "c90520a18b48",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "dc8022ba0e60",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "b43bb5e01b3f",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "ade421cc76b4",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "bacc24611796",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "a6032dae9458",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "c9141af99281",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "aa61455fb133",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "b06fe7dda74c",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "fa77166308b0",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "bcb792d65ca9",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "cf598ad5d091",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "eb77a5fd3d6f",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "fa3671016830",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "f8c99cf8c80e",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "d1cc03bda357",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "ff70294ddcb4",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "d3c90ed9a18e",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "b5e802d51ded",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "b45225ece8ca",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "ceb8d8b3ceeb",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "b9f0be5b91e3",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "aaefe29933ae",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "e310a2d3996a",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "cfdef82b1826",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "e233705e5dda",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "c35cc02bd842",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "d555f2f5eab3",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "da83e633f88f",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "dd24e381493f",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "efc011a89947",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "a464d8b9cc5d",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "b3f25dee2b23",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "adf6c58262bf",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "b5872bbbcfae",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "ee938d491c06",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "d849e914794d",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "b683f8f34292",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "c54f7d8c4387",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "b3e46f55435f",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "e5cce7f26c3b",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "cbae5ba7826b",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "c0dfae52c7cd",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "bcc0d3be5e64",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "e6b8bd69693f",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "ccaa770e3213",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "d08d368ac251",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "ed563d820f1b",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "cc98266fec2e",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "e5b6fec3fe35",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "f09f32a30768",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "b316da73bd27",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "e84b8e5a3b50",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "a99a488f23a1",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "dec6db4abd20",
+   "label": "VALID",
+   "kind": "valid",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "883321e7088f",
+   "label": "HALLUCINATED",
+   "kind": "wrong_venue",
+   "status": "preprint_only",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as published in AAAI, but only a preprint was found: “The Observer Effect in World Models: Invasive Adaptation Corrupts Latent Physics” (Internò et al., 2026, arXiv)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "8c43969b72ce",
+   "label": "HALLUCINATED",
+   "kind": "wrong_venue",
+   "status": "venue",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as AISTATS, but the paper was published in Transactions on machine learning research: “Self-Supervised Learning via Flow-Guided Neural Operator on Time-Series Data” (Nguyen et al., 2026, arXiv)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "faaa8aaedc47",
+   "label": "HALLUCINATED",
+   "kind": "wrong_venue",
+   "status": "venue",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as CVPR, but the paper was published in AAAI; AAAI Conference on Artificial Intelligence; Proceedings of the AAAI Conference on Artificial Intelligence: “Rich Event Modeling for Script Event Prediction” (Bai et al., 2023, Crossref)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "d168da0ecb71",
+   "label": "HALLUCINATED",
+   "kind": "wrong_venue",
+   "status": "venue",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as ACL, but the paper was published in ICLR; International Conference on Learning Representations: “Exploring the Limits of Large Scale Pre-training” (Abnar et al., 2022, DBLP)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "c4d3aac5dc00",
+   "label": "HALLUCINATED",
+   "kind": "wrong_venue",
+   "status": "venue",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as AISTATS, but the paper was published in NeurIPS; Neural Information Processing Systems; neural information processing systems: “Deep Reinforcement Learning at the Edge of the Statistical Precipice” (Agarwal et al., 2021, DBLP)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "c3ed063ad174",
+   "label": "HALLUCINATED",
+   "kind": "wrong_venue",
+   "status": "venue",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as IJCAI, but the paper was published in ICLR; International Conference on Learning Representations: “Learning 3D Representations of Molecular Chirality with Invariance to Bond Rotations” (Adams et al., 2022, DBLP)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "e09b5179b19b",
+   "label": "HALLUCINATED",
+   "kind": "wrong_venue",
+   "status": "venue",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as UAI, but the paper was published in 2021 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR); CVPR; IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings: “Slimmable Compressive Autoencoders for Practical Neural Image Compression” (Yang et al., 2021, Crossref)"
+    ]
+   ],
+   "failed": [
+    "Semantic Scholar"
+   ]
+  },
+  {
+   "id": "8d22fd960054",
+   "label": "HALLUCINATED",
+   "kind": "wrong_venue",
+   "status": "preprint_only",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as published in ICLR, but only a preprint was found: “Oscillators Are All You Need: Irregular Time Series Modelling via Damped Harmonic Oscillators with Closed-Form Solutions” (Shende et al., 2026, arXiv)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "09d390a6a348",
+   "label": "HALLUCINATED",
+   "kind": "wrong_venue",
+   "status": "preprint_only",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as published in ICLR, but only a preprint was found: “Moonshine v2: Ergodic Streaming Encoder ASR for Latency-Critical Speech Applications” (Kudlur et al., 2026, arXiv)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "f60c5fbc2158",
+   "label": "HALLUCINATED",
+   "kind": "wrong_venue",
+   "status": "venue",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as NeurIPS, but the paper was published in AAAI; AAAI Conference on Artificial Intelligence; Proceedings of the AAAI Conference on Artificial Intelligence: “Computing Ex Ante Coordinated Team-Maxmin Equilibria in Zero-Sum Multiplayer Extensive-Form Games” (Zhang et al., 2021, Crossref)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "ac0393b63e90",
+   "label": "HALLUCINATED",
+   "kind": "wrong_venue",
+   "status": "year",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE004",
+     "warning",
+     "Year 2021 differs from every version found (2026): “Think like a Scientist: Physics-guided LLM Agent for Equation Discovery” (Yang et al., 2026, arXiv)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "a0ec0badfca6",
+   "label": "HALLUCINATED",
+   "kind": "wrong_venue",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "ArXiv:1903.06298 is a different paper: it is “Unidirectional propulsion of planar magnetic nanomachines” (Cohen et al., 2019, arXiv)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "c874720f3e08",
+   "label": "HALLUCINATED",
+   "kind": "wrong_venue",
+   "status": "venue",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as ICML, but the paper was published in AAAI; AAAI Conference on Artificial Intelligence; Proceedings of the AAAI Conference on Artificial Intelligence: “FedNP: Towards Non-IID Federated Learning via Federated Neural Propagation” (Wu et al., 2023, Crossref)"
+    ]
+   ],
+   "failed": []
+  }
+ ]
+}

@@ -26,7 +26,9 @@ def load(path: str | Path) -> Document:
         return load_tex(p)
     if suffix == ".bib":
         return Document(path=p, kind="bib", tex_files={p.name: _read(p)})
-    raise LoadError(f"{p}: expected a .pdf, .tex or .bib file, or a LaTeX project directory")
+    if suffix in (".txt", ".text"):  # a reference list as plain text, one reference per paragraph or numbered item
+        return Document(path=p, kind="refs", tex_files={p.name: _read(p)})
+    raise LoadError(f"{p}: expected a .pdf, .tex, .bib or .txt file, or a LaTeX project directory")
 
 
 # --------------------------------------------------------------------------- PDF

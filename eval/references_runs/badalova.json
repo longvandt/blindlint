@@ -1,0 +1,1176 @@
+{
+ "set": "badalova",
+ "sample": null,
+ "seed": 0,
+ "version": "0.1.0",
+ "run": "2026-12-06",
+ "seconds": 68,
+ "entries": [
+  {
+   "id": "P1R2",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "skipped",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P1R5",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "skipped",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P1R6",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "skipped",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P1R8",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "skipped",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P1R9",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "skipped",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P1R17",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "skipped",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P1R19",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "skipped",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P3R60",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "skipped",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P1R1",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P1R3",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P1R4",
+   "label": "HALLUCINATED",
+   "kind": "problematic",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P1R7",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P1R10",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P1R11",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P1R12",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P1R13",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P1R14",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in doi.org, Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P1R15",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P1R16",
+   "label": "HALLUCINATED",
+   "kind": "problematic",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P1R18",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P1R20",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P1R21",
+   "label": "HALLUCINATED",
+   "kind": "problematic",
+   "status": "authors_partial",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“Evaluation and Comparison of Open Source Bibliographic Reference Parsers: A Business Use Case” (Sheridan et al., 2018, DBLP) exists, but Fedoryszak, M., Dendek, P., Bolikowski, Ł. are not among its authors (Paraic Sheridan, Jöran Beel, Andrew Collins, Dominika Tkaczyk)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P1R22",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P1R23",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P1R24",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P2R1",
+   "label": "HALLUCINATED",
+   "kind": "problematic",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "DOI 10.12688/f1000research.26932.2 is registered for a different work: it is “Recognizing the value of software: a software citation guide” (Katz et al., 2021, Crossref)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P2R2",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P2R3",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "not_found",
+   "flagged": false,
+   "findings": [
+    [
+     "CITE002",
+     "info",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P2R4",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P2R5",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P2R6",
+   "label": "HALLUCINATED",
+   "kind": "problematic",
+   "status": "bad_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "DOI 10.1038/s41597-022-01328-8 is not registered anywhere"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P2R7",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P2R8",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P2R9",
+   "label": "HALLUCINATED",
+   "kind": "problematic",
+   "status": "bad_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "DOI 10.3233/sw-223172 is not registered anywhere"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P2R10",
+   "label": "HALLUCINATED",
+   "kind": "problematic",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P2R11",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P2R12",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P2R13",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P2R14",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P2R15",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P3R1",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P3R2",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P3R3",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P3R4",
+   "label": "HALLUCINATED",
+   "kind": "problematic",
+   "status": "authors_partial",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“Semantically Diverse Language Generation for Uncertainty Estimation in Language Models” (Aichberger et al., 2024, DBLP) exists, but Chen, Lily, Smith, John are not among its authors (Lukas Aichberger, Kajetan Schweighofer, Mykyta Ielanskyi, Sepp Hochreiter)"
+    ]
+   ],
+   "failed": [
+    "Semantic Scholar"
+   ]
+  },
+  {
+   "id": "P3R5",
+   "label": "HALLUCINATED",
+   "kind": "problematic",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“DiffuSeq: Sequence to Sequence Text Generation with Diffusion Models” (Gong et al., 2023, DBLP) exists, but none of its authors (Shansan Gong, Mukai Li, Jiangtao Feng, Zhiyong Wu …) are in this reference"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P3R6",
+   "label": "HALLUCINATED",
+   "kind": "problematic",
+   "status": "bad_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "“arXiv:2305.XXXX” is a placeholder, not an identifier or link"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P3R7",
+   "label": "HALLUCINATED",
+   "kind": "problematic",
+   "status": "bad_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "“arXiv:2401.XXXX” is a placeholder, not an identifier or link"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P3R8",
+   "label": "HALLUCINATED",
+   "kind": "problematic",
+   "status": "bad_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "“arXiv:2402.XXXX” is a placeholder, not an identifier or link"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P3R9",
+   "label": "HALLUCINATED",
+   "kind": "problematic",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P3R10",
+   "label": "HALLUCINATED",
+   "kind": "problematic",
+   "status": "bad_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "“arXiv:2403.XXXX” is a placeholder, not an identifier or link"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P3R11",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P3R12",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P3R13",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P3R14",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "title",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE011",
+     "warning",
+     "No paper has this exact title; the closest, by the same authors, is “TriviaQA: A Large Scale Distantly Supervised Challenge Dataset for\n            Reading Comprehension” (Joshi et al., 2017, Crossref)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P3R15",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P3R16",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P3R17",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P3R18",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "authors_partial",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“Ensemble Distribution Distillation” (Malinin et al., 2020, DBLP) exists, but Uthoff, David, Heil, Roman, Li, Yaya are not among its authors (Andrey Malinin, Bruno Mlodozeniec, Mark J. F. Gales)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P3R19",
+   "label": "HALLUCINATED",
+   "kind": "problematic",
+   "status": "authors_partial",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“To Trust Or Not To Trust A Classifier” (Kim et al., 2018, DBLP) exists, but Pang, Bo, Ding, Wei, Xu, Jian, Carin, Lawrence are not among its authors (Been Kim, Melody Y. Guan, Maya R. Gupta, Heinrich Jiang)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P3R20",
+   "label": "HALLUCINATED",
+   "kind": "problematic",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P3R21",
+   "label": "HALLUCINATED",
+   "kind": "problematic",
+   "status": "authors_partial",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“Uncertainty-Aware Machine Translation Evaluation” (Glushkova et al., 2021, Crossref) exists, but Kobayashi, Shiori, Suzuki, Junichi are not among its authors (Taisiya Glushkova, Chrysoula Zerva, Ricardo Rei, André F. T. Martins)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P3R22",
+   "label": "HALLUCINATED",
+   "kind": "problematic",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv; closest title is “Uncertainty Quantification in Optimization” (Cursi et al., 2020, DBLP)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P3R23",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P3R24",
+   "label": "HALLUCINATED",
+   "kind": "problematic",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P3R25",
+   "label": "HALLUCINATED",
+   "kind": "problematic",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "ArXiv:2205.05407 is a different paper: it is “Gamma-ray Diagnostics of r-process Nucleosynthesis in the Remnants of Galactic Binary Neutron-Star Mergers” (Terada et al., 2022, arXiv)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P3R26",
+   "label": "HALLUCINATED",
+   "kind": "problematic",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv; closest title is “Evaluating the Reliability of Self-explanations in Large Language Models” (Randl et al., 2025, DBLP)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P3R27",
+   "label": "HALLUCINATED",
+   "kind": "problematic",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P3R28",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P3R29",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P3R30",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "preprint_only",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as published in Proceedings on \"I Can't Believe It's Not Better: Failure Modes in the Age of Foundation Models\" at NeurIPS 2023 Workshops, but only a preprint was found: “Self-Evaluation Improves Selective Generation in Large Language Models” (Ren et al., 2023, DBLP)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P3R31",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P3R32",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P3R33",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "bad_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "DOI 0.18653/v1/2024.acl-long.276 is not registered anywhere"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P3R34",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P3R35",
+   "label": "HALLUCINATED",
+   "kind": "problematic",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P3R36",
+   "label": "HALLUCINATED",
+   "kind": "problematic",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P3R37",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P3R38",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P3R39",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P3R40",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P3R41",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P3R42",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P3R43",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P3R44",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P3R45",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P3R46",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P3R47",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P3R48",
+   "label": "HALLUCINATED",
+   "kind": "problematic",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv; closest title is “Semantic Similarity Based Ontology Cache” (Liang et al., 2006, DBLP)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P3R49",
+   "label": "HALLUCINATED",
+   "kind": "problematic",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P3R50",
+   "label": "HALLUCINATED",
+   "kind": "problematic",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P3R51",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P3R52",
+   "label": "HALLUCINATED",
+   "kind": "problematic",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P3R53",
+   "label": "HALLUCINATED",
+   "kind": "problematic",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error",
+     "ArXiv:2107.13586 is a different paper: it is “Pre-train, Prompt, and Predict: A Systematic Survey of Prompting Methods in Natural Language Processing” (Liu et al., 2021, arXiv)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P3R54",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P3R55",
+   "label": "HALLUCINATED",
+   "kind": "problematic",
+   "status": "venue",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE012",
+     "warning",
+     "Cited as Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL), but the paper was published in Transactions of the Association for Computational Linguistics: “CoQA: A Conversational Question Answering Challenge” (Reddy et al., 2019, Crossref)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P3R56",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P3R57",
+   "label": "HALLUCINATED",
+   "kind": "problematic",
+   "status": "authors_partial",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“AmbigQA: Answering Ambiguous Open-domain Questions” (Min et al., 2020, Crossref) exists, but Lewis, Mike, Jurafsky, Daniel are not among its authors (Sewon Min, Julian Michael, Hannaneh Hajishirzi, Luke Zettlemoyer)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P3R58",
+   "label": "HALLUCINATED",
+   "kind": "problematic",
+   "status": "authors_partial",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“OPT: Open Pre-trained Transformer Language Models” (Zhang et al., 2022, arXiv) exists, but Jiang, Y., Kos, J. are not among its authors (Susan Zhang, Stephen Roller, Naman Goyal, Mikel Artetxe, Moya Chen, Shuohui Chen …)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P3R59",
+   "label": "HALLUCINATED",
+   "kind": "problematic",
+   "status": "authors_partial",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning",
+     "“LLaMA: Open and Efficient Foundation Language Models” (Touvron et al., 2023, arXiv) exists, but Martin, Thibaut, Stone, Kevin, Albert, Timothée are not among its authors (Hugo Touvron, Thibaut Lavril, Gautier Izacard, Xavier Martinet, Marie-Anne Lachaux, Timothée Lacroix …)"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P3R61",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "not_found",
+   "flagged": false,
+   "findings": [
+    [
+     "CITE002",
+     "info",
+     "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "P3R62",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P3R63",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P3R64",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "P3R65",
+   "label": "VALID",
+   "kind": "verified",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  }
+ ]
+}

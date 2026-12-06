@@ -10,12 +10,29 @@ from __future__ import annotations
 from ..citations.pipeline import CitationReport
 from ..citations.refs import Reference, references_for
 from ..citations.selfcite import MIN_SELF, NORM_MEDIAN, NORM_P90, NORM_P95, NORM_SAMPLE, names_from_identity, self_citations
-from ..citations.verify import AUTHORS, BAD_ID, NOT_FOUND, SKIPPED, UNCHECKED, VERIFIED, WRONG_ID, YEAR, Result
+from ..citations.verify import (
+    AUTHORS,
+    AUTHORS_PARTIAL,
+    AUTHORS_SHORT,
+    BAD_ID,
+    DEAD_LINK,
+    FUTURE,
+    NOT_FOUND,
+    PREPRINT_ONLY,
+    SKIPPED,
+    TITLE,
+    UNCHECKED,
+    VENUE,
+    VERIFIED,
+    WRONG_ID,
+    YEAR,
+    Result,
+)
 from ..model import Document, Finding, Location, Severity
 from ..registry import Context, rule
 
 MODULE = "citations"
-KINDS = ("pdf", "tex", "bib")
+KINDS = ("pdf", "tex", "bib", "refs")
 
 
 def _ignored(ref: Reference, patterns: list[str]) -> bool:
@@ -72,30 +89,75 @@ HINT_AUTHORS = "Check the author list against the paper itself. A real title wit
 def findings_from_results(results: list[Result], file: str) -> list[Finding]:
     out: list[Finding] = []
     for r in results:
-        ref = r.ref
-        if r.status in (BAD_ID, WRONG_ID):
-            msg = f"{r.detail[:1].upper()}{r.detail[1:]}"
-            if r.status == WRONG_ID and r.match:
-                msg += f": it is {_found(r.match)}"
-            out.append(Finding("CITE001", Severity.ERROR, msg, ref.location, _snippet(ref), HINT_ID))
-        elif r.status == NOT_FOUND:
-            where = ", ".join(r.reached) or "any database"
-            msg = f"Reference not found in {where}"
-            if r.match and r.match.title >= 0.8:
-                msg += f"; closest title is {_found(r.match)}"
-            if r.failed:
-                msg += f" ({', '.join(r.failed)} could not be reached)"
-            sev = Severity.INFO if ref.weak else Severity.WARNING
-            out.append(Finding("CITE002", sev, msg, ref.location, _snippet(ref), HINT_MISSING))
-        elif r.status == AUTHORS and r.match:
-            names = ", ".join(r.match.record.authors[:4]) + (" …" if len(r.match.record.authors) > 4 else "")
-            msg = f"{_found(r.match)} exists, but none of its authors ({names}) are in this reference"
-            out.append(Finding("CITE003", Severity.WARNING, msg, ref.location, _snippet(ref), HINT_AUTHORS))
-        elif r.status == YEAR and r.match:
-            msg = f"Year {ref.year} differs from {_found(r.match)}"
-            out.append(
-                Finding("CITE004", Severity.INFO, msg, ref.location, _snippet(ref), "Use the year of the version you cite.")
-            )
+        start = len(out)
+        _add_findings(r, out)
+        if r.weak:  # thin evidence: keep the finding, as a note
+            for i in range(start, len(out)):
+                if out[i].rule_id in ("CITE002", "CITE003", "CITE004", "CITE010", "CITE011", "CITE012"):
+                    out[i].severity = Severity.INFO
+    _add_summary(results, file, out)
+    return out
+
+
+def _add_findings(r: Result, out: list[Finding]) -> None:
+    ref = r.ref
+    if r.status in (BAD_ID, WRONG_ID):
+        msg = f"{r.detail[:1].upper()}{r.detail[1:]}"
+        if r.status == WRONG_ID and r.match:
+            msg += f": it is {_found(r.match)}"
+        out.append(Finding("CITE001", Severity.ERROR, msg, ref.location, _snippet(ref), HINT_ID))
+    elif r.status == NOT_FOUND:
+        where = ", ".join(r.reached) or "any database"
+        msg = f"Reference not found in {where}"
+        if r.match and r.match.title >= 0.8:
+            msg += f"; closest title is {_found(r.match)}"
+        if r.failed:
+            msg += f" ({', '.join(r.failed)} could not be reached)"
+        sev = Severity.INFO if ref.weak else Severity.WARNING
+        out.append(Finding("CITE002", sev, msg, ref.location, _snippet(ref), HINT_MISSING))
+    elif r.status == AUTHORS and r.match:
+        names = ", ".join(r.match.record.authors[:4]) + (" …" if len(r.match.record.authors) > 4 else "")
+        msg = f"{_found(r.match)} exists, but none of its authors ({names}) are in this reference"
+        out.append(Finding("CITE003", Severity.WARNING, msg, ref.location, _snippet(ref), HINT_AUTHORS))
+    elif r.status == AUTHORS_PARTIAL and r.match:
+        names = ", ".join(r.match.record.authors[:6]) + (" …" if len(r.match.record.authors) > 6 else "")
+        who = r.detail.replace("; ", ", ")
+        verb = "are" if "; " in r.detail else "is"
+        msg = f"{_found(r.match)} exists, but {who} {verb} not among its authors ({names})"
+        out.append(Finding("CITE003", Severity.WARNING, msg, ref.location, _snippet(ref), HINT_AUTHORS))
+    elif r.status == AUTHORS_SHORT and r.match:
+        shown, total = r.detail.split(" of ")
+        msg = f"Lists {shown} of the {total} authors of {_found(r.match)}, without “et al.”"
+        hint = "List every author, or end the list with “and others” in BibTeX so it prints “et al.”."
+        out.append(Finding("CITE010", Severity.WARNING, msg, ref.location, _snippet(ref), hint))
+    elif r.status == TITLE and r.match:
+        msg = f"No paper has this exact title; the closest, by the same authors, is {_found(r.match)}"
+        hint = "Copy the title from the paper itself. A title that is almost right is a common sign of a reference written from memory."
+        out.append(Finding("CITE011", Severity.WARNING, msg, ref.location, _snippet(ref), hint))
+    elif r.status == VENUE and r.match:
+        msg = f"Cited as {ref.venue}, but the paper was published in {r.detail}: {_found(r.match)}"
+        hint = "Cite the venue where the paper appeared. If it appeared in several, cite the version you read."
+        out.append(Finding("CITE012", Severity.WARNING, msg, ref.location, _snippet(ref), hint))
+    elif r.status == PREPRINT_ONLY and r.match:
+        msg = f"Cited as published in {ref.venue}, but only a preprint was found: {_found(r.match)}"
+        hint = "If it was accepted, check the venue and year; otherwise cite it as a preprint (arXiv)."
+        out.append(Finding("CITE012", Severity.WARNING, msg, ref.location, _snippet(ref), hint))
+    elif r.status == DEAD_LINK:
+        msg = f"No database knows this reference, and its link is dead: {r.detail}"
+        hint = "Check the link. A page that never existed is a sign of an invented reference; a page that moved can be cited from the Internet Archive."
+        out.append(Finding("CITE013", Severity.WARNING, msg, ref.location, _snippet(ref), hint))
+    elif r.status == FUTURE:
+        msg = f"The year {ref.year} is after next year"
+        hint = "A typo, or a reference that was invented. Check the year on the paper itself."
+        out.append(Finding("CITE004", Severity.ERROR, msg, ref.location, _snippet(ref), hint))
+    elif r.status == YEAR and r.match:
+        msg = f"Year {ref.year} differs from every version found ({r.detail or r.match.record.year}): {_found(r.match)}"
+        out.append(
+            Finding("CITE004", Severity.WARNING, msg, ref.location, _snippet(ref), "Use the year of the version you cite.")
+        )
+
+
+def _add_summary(results: list[Result], file: str, out: list[Finding]) -> None:
     checked = [r for r in results if r.status != SKIPPED]
     if checked:
         n = {s: sum(1 for r in checked if r.status == s) for s in (VERIFIED, UNCHECKED)}
@@ -169,14 +231,76 @@ def not_found(doc: Document, ctx: Context):
     return _rule_findings("CITE002", doc, ctx)
 
 
-@rule("CITE003", "Wrong authors", MODULE, "warning", "The title exists, but with none of the cited authors (online)", KINDS)
+@rule(
+    "CITE003",
+    "Wrong authors",
+    MODULE,
+    "warning",
+    "The title exists, but some or all of the cited authors are not on it (online)",
+    KINDS,
+)
 def wrong_authors(doc: Document, ctx: Context):
     return _rule_findings("CITE003", doc, ctx)
 
 
-@rule("CITE004", "Wrong year", MODULE, "info", "Title and authors match, the year is off by more than one (online)", KINDS)
+@rule(
+    "CITE004",
+    "Wrong year",
+    MODULE,
+    "warning",
+    "Title and authors match, but the year is off by more than one from every version, or is in the future (online)",
+    KINDS,
+)
 def wrong_year(doc: Document, ctx: Context):
     return _rule_findings("CITE004", doc, ctx)
+
+
+@rule(
+    "CITE010",
+    "Incomplete author list",
+    MODULE,
+    "warning",
+    'A BibTeX entry lists half of the paper\'s authors or fewer, without "and others" (online)',
+    KINDS,
+)
+def short_authors(doc: Document, ctx: Context):
+    return _rule_findings("CITE010", doc, ctx)
+
+
+@rule(
+    "CITE011",
+    "Title worded differently",
+    MODULE,
+    "warning",
+    "A BibTeX title that no version of the paper has, while the authors match (online)",
+    KINDS,
+)
+def title_differs(doc: Document, ctx: Context):
+    return _rule_findings("CITE011", doc, ctx)
+
+
+@rule(
+    "CITE012",
+    "Wrong venue",
+    MODULE,
+    "warning",
+    "A BibTeX entry names a venue the paper did not appear at, or a venue for a paper only found as a preprint (online)",
+    KINDS,
+)
+def wrong_venue(doc: Document, ctx: Context):
+    return _rule_findings("CITE012", doc, ctx)
+
+
+@rule(
+    "CITE013",
+    "Dead link",
+    MODULE,
+    "warning",
+    "A web page, repository or dataset no database knows, whose link answers 404 or 410 (online, not in the browser)",
+    KINDS,
+)
+def dead_link(doc: Document, ctx: Context):
+    return _rule_findings("CITE013", doc, ctx)
 
 
 @rule("CITE005", "Citation check summary", MODULE, "info", "How many references were checked and verified (online)", KINDS)

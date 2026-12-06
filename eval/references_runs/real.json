@@ -1,0 +1,56 @@
+{
+ "set": "real",
+ "checked": 494,
+ "run": "2026-12-06",
+ "flags": [
+  {
+   "paper": "2410.04070v7",
+   "where": "@article{huang2024deal}",
+   "rule": "CITE003",
+   "message": "“DeAL: Decoding-time Alignment for Large Language Models” (Huang et al., 2024, arXiv) exists, but Kirchoff, Katrin is not among its authors (James Y. Huang, Sailik Sengupta, Daniele Bonadiman, Yi-An Lai, Arshit Gupta, Nikolaos Pappas …)",
+   "snippet": "Huang et al. (2024): Deal: Decoding-time alignment for large language models"
+  },
+  {
+   "paper": "2410.04070v7",
+   "where": "@article{zhong2024panacea}",
+   "rule": "CITE010",
+   "message": "Lists 7 of the 8 authors of “Panacea: Pareto Alignment via Preference Adaptation for LLMs” (Zhong et al., 2024, arXiv), without “et al.”",
+   "snippet": "Zhong et al. (2024): Panacea: Pareto Alignment via Preference Adaptation for LLMs"
+  },
+  {
+   "paper": "2410.04070v7",
+   "where": "@article{park2024principled}",
+   "rule": "CITE010",
+   "message": "Lists 4 of the 5 authors of “RLHF from Heterogeneous Feedback via Personalization and Preference Aggregation” (Park et al., 2024, arXiv), without “et al.”",
+   "snippet": "Park et al. (2024): Principled rlhf from heterogeneous feedback via personalization and preference aggregation"
+  },
+  {
+   "paper": "2410.04070v7",
+   "where": "@article{llama3modelcard}",
+   "rule": "CITE002",
+   "message": "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv",
+   "snippet": "AI@Meta (2024): Llama 3 Model Card"
+  },
+  {
+   "paper": "2410.15430v2",
+   "where": "@article{soomro2012dataset}",
+   "rule": "CITE011",
+   "message": "No paper has this exact title; the closest, by the same authors, is “UCF101: A Dataset of 101 Human Actions Classes From Videos in The Wild” (Soomro et al., 2012, Semantic Scholar)",
+   "snippet": "Soomro et al. (2012): A Dataset of 101 Human Action Classes from Videos in the Wild"
+  },
+  {
+   "paper": "2410.21042v1",
+   "where": "@inproceedings{wang2019dynamic}",
+   "rule": "CITE012",
+   "message": "Cited as CVPR, but the paper was published in 2019 IEEE/CVF International Conference on Computer Vision (ICCV); ICCV; IEEE International Conference on Computer Vision; IEEE/CVF International Conference on Computer Vision (ICCV): “Dynamic Curriculum Learning for Imbalanced Data Classification” (Wang et al., 2019, Crossref)",
+   "snippet": "Wang et al. (2019): Dynamic curriculum learning for imbalanced data classification"
+  },
+  {
+   "paper": "2502.01084v2",
+   "where": "@article{vaswani2017attention}",
+   "rule": "CITE010",
+   "message": "Lists 1 of the 8 authors of “Attention is All you Need” (Shazeer et al., 2017, DBLP), without “et al.”",
+   "snippet": "Vaswani (2017): Attention is all you need"
+  }
+ ]
+}

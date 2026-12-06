@@ -47,6 +47,17 @@ class Reference:
     venue: str | None = None
     kind: str = "pdf"  # BibTeX entry type, or "pdf"/"bibitem"
     author_text: str = ""  # the author list as written (BibTeX), for self-citation matching
+    author_names: list[str] = field(default_factory=list)  # each author as written, for naming the ones not on the paper
+    et_al: bool = False  # the author list ends with "et al." or "and others"
+    links: str = ""  # the DOI, eprint and URL fields as written (BibTeX), to spot placeholders like arXiv:2401.xxxxx
+
+    @property
+    def arxiv_version(self) -> str | None:
+        """The arXiv version cited ("v1"), if the reference names one: a paper can be retitled between versions."""
+        if not self.arxiv:
+            return None
+        m = re.search(re.escape(self.arxiv) + r"(v\d+)\b", f"{self.links} {self.raw}", re.IGNORECASE)
+        return m.group(1).lower() if m else None
 
     @property
     def weak(self) -> bool:
@@ -74,12 +85,21 @@ class Reference:
 # ------------------------------------------------------------------ identifiers
 
 
+def clean_doi(doi: str) -> str:
+    """Lower-case, without a resolver prefix or trailing punctuation. arXiv DOIs are registered without a version
+    ("10.48550/arXiv.2602.12204", not "...v1"), so a version suffix is dropped instead of reported as a fake DOI."""
+    doi = re.sub(r"^https?://(dx\.)?doi\.org/", "", doi.strip(), flags=re.I).rstrip(".,;:)]}'\"").lower()
+    doi = doi.replace("\\_", "_")
+    if doi.startswith("10.48550/arxiv."):
+        doi = re.sub(r"v\d+$", "", doi)
+    return doi
+
+
 def find_doi(text: str) -> str | None:
     m = DOI_RE.search(text)
     if not m:
         return None
-    doi = m.group(1).rstrip(".,;:)]}'\"")
-    return doi.lower()
+    return clean_doi(m.group(1))
 
 
 def find_arxiv(text: str) -> str | None:
@@ -95,6 +115,33 @@ def find_year(text: str) -> int | None:
     return int(m.group(1)) if m else None
 
 
+_PLACEHOLDER = re.compile(
+    r"\b(?:arxiv[\s:]*(?:preprint[\s:]*)?(?:arxiv[\s:]*)?\d{4}\.\d{0,3}[x?]{2,5}\b|10\.(?:[x?]{4,}|\d{4,9}/[^\s]*[x?]{4,})"
+    r"|(?:www\.)?example\.(?:com|org|net)\b|doi\.org/10\.x+)",
+    re.IGNORECASE,
+)
+
+
+def placeholder(ref: Reference) -> str | None:
+    """An identifier or link that was never filled in: arXiv:2401.xxxxx, 10.xxxx/..., https://example.com/..."""
+    m = _PLACEHOLDER.search(f"{ref.raw} {ref.links}")
+    return m.group(0) if m else None
+
+
+_URL = re.compile(r"https?://[^\s<>\"{}|\\^`]+", re.IGNORECASE)
+
+
+def web_link(ref: Reference) -> str | None:
+    """The first link of a reference that is not a DOI or arXiv link, for checking that the page exists."""
+    for m in _URL.finditer(f"{ref.links} {ref.raw}"):
+        url = m.group(0).rstrip(".,;:)]}'")
+        host = url.split("/")[2].lower() if url.count("/") >= 2 else ""
+        if not host or any(h in host for h in ("doi.org", "arxiv.org", "example.")):
+            continue
+        return url
+    return None
+
+
 # ------------------------------------------------------------------ BibTeX
 
 
@@ -102,22 +149,24 @@ def from_bib_entry(e: BibEntry, file: str) -> Reference:
     blob = " ".join(e.fields.values())
     doi = e.get("doi") or None
     if doi:
-        doi = re.sub(r"^https?://(dx\.)?doi\.org/", "", doi.strip(), flags=re.I).lower()
+        doi = clean_doi(doi)
     else:
         doi = find_doi(e.get("url"))
     arxiv = None
     eprint = e.get("eprint")
     if eprint and (e.get("archiveprefix", "arxiv").lower() == "arxiv" or re.fullmatch(r"\d{4}\.\d{4,5}(v\d+)?", eprint)):
-        arxiv = re.sub(r"v\d+$", "", eprint.strip())
+        # "1312.6114", "1312.6114v10", "arXiv:1312.6114" or "http://arxiv.org/abs/1312.6114v10"
+        m = re.search(r"(\d{4}\.\d{4,5}|[a-z\-]+(?:\.[A-Z]{2})?/\d{7})(?:v\d+)?", eprint.strip())
+        arxiv = m.group(1) if m else None
     arxiv = arxiv or find_arxiv(blob)
     if doi and doi.startswith("10.48550/arxiv."):
         arxiv = arxiv or doi.split("arxiv.", 1)[1]
     year = None
-    ym = YEAR_RE.search(e.get("year") or e.get("date"))
+    ym = re.search(r"(?<!\d)(1[5-9]\d{2}|20\d{2})(?!\d)", e.get("year") or e.get("date"))  # a year field: any era
     if ym:
         year = int(ym.group(1))
     authors = split_authors(e.get("author") or e.get("editor"))
-    title = e.get("title") or None
+    title = re.sub(r",\s*(19|20)\d{2}\s*$", "", e.get("title")) or None  # "Title, 2023" in some exported entries
     venue = e.get("journal") or e.get("booktitle") or None
     ref = Reference(
         raw="",
@@ -131,6 +180,14 @@ def from_bib_entry(e: BibEntry, file: str) -> Reference:
         venue=venue,
         kind=e.type,
         author_text=" and ".join(_bib_names(e.get("author") or e.get("editor"))),
+        author_names=_bib_names(e.get("author") or e.get("editor")),
+        links=" ".join(
+            # eprint = {2305.XXXX} with archivePrefix = {arXiv}: written as arXiv:... so a placeholder is recognised
+            (f"arXiv:{e.get(k)}" if k == "eprint" and e.get("archiveprefix", "arxiv").lower() == "arxiv" else e.get(k))
+            for k in ("doi", "eprint", "url", "howpublished", "note")
+            if e.get(k)
+        ),
+        et_al=bool(re.search(r"\band\s+others\s*$", (e.get("author") or e.get("editor")).strip(), re.I)),
     )
     ref.raw = ref.describe()
     return ref
@@ -138,11 +195,13 @@ def from_bib_entry(e: BibEntry, file: str) -> Reference:
 
 def _bib_names(field_value: str) -> list[str]:
     """Full names from a BibTeX author field, in "First Last" or "Last, First" form as written."""
-    return [n.strip() for n in re.split(r"\s+and\s+", latex_to_text(field_value)) if n.strip() and n.strip() != "others"]
+    names = re.split(r"\s+and\s+", latex_to_text(field_value).strip())
+    names = [re.sub(r"\s+and$", "", n.strip()) for n in names]
+    return [n for n in names if n and n.lower() != "others"]
 
 
 def should_check(ref: Reference) -> bool:
-    if ref.doi or ref.arxiv:
+    if ref.doi or ref.arxiv or placeholder(ref):
         return True
     if ref.kind in ("pdf", "bibitem"):
         return ref.year is not None and len(ref.raw) >= 25
@@ -323,15 +382,45 @@ _SENT_SPLIT = re.compile(r"(?<=[a-z0-9\)\]\?!”\"])\.\s+(?=[A-Z0-9“\"(])")
 
 def _from_text(text: str, location: Location, label: str) -> Reference:
     body = re.sub(r"^\s*(\[\d{1,3}\]|\d{1,3}\.)\s*", "", text)
+    title = guess_title(body)
+    names, et_al = guess_authors(body, title)
     return Reference(
         raw=text,
         location=location,
         label=label,
-        title=guess_title(body),
+        title=title,
         year=find_year(body),
         doi=find_doi(body),
         arxiv=find_arxiv(body),
+        author_names=names,
+        et_al=et_al,
     )
+
+
+_NOT_A_NAME = {"and", "et", "al", "others", "in", "eds", "ed", "editors", "jr", "sr"}
+
+
+def guess_authors(body: str, title: str | None) -> tuple[list[str], bool]:
+    """The authors of a formatted reference: the text before its title, split at commas, semicolons and "and".
+    Initials on their own ("R.", "S.C.R.") are dropped, so "Uher, R., Goodman, R." gives Uher and Goodman."""
+    if not title:
+        return [], False
+    i = body.find(title)
+    if i <= 0:
+        return [], False
+    head = body[:i]
+    head = re.sub(r"\(?\b(19|20)\d{2}[a-z]?\b\)?", " ", head)  # "(2020)." between authors and title
+    head = head.strip(" .,:;“\"'")
+    et_al = bool(re.search(r"\bet\.?\s*al\b|\band\s+others\b", head, re.I))
+    head = re.sub(r"\bet\.?\s*al\b\.?|\band\s+others\b", " ", head, flags=re.I)
+    names = []
+    for part in re.split(r"\s*(?:,|;|&|\band\b)\s*", head):
+        part = part.strip(" .:")
+        words = [w for w in re.findall(r"[^\W\d_][\w'’\-]*", part) if len(w.strip(".")) > 1]
+        words = [w for w in words if w.lower() not in _NOT_A_NAME]
+        if words and len(words) <= 5:
+            names.append(part)
+    return names, et_al
 
 
 def guess_title(body: str) -> str | None:
@@ -339,6 +428,10 @@ def guess_title(body: str) -> str | None:
     q = re.search(r"[“\"]([^”\"]{12,300}?)[,.]?[”\"]", body)
     if q and len(q.group(1).split()) >= 2:
         return q.group(1).strip(" ,.")
+    # Springer and LNCS style: "Uher, R., Goodman, R.: Title of the paper. Journal ..."
+    sp = re.match(r"^(?:[^:]{3,400}?\b[A-Z]\.|[^:]{3,400}?\bet al\.?)\s*:\s+(.{8,300}?)\.(?:\s|$)", body)
+    if sp and 2 <= len(sp.group(1).split()) <= 40:
+        return sp.group(1).strip(" ,.")
     segs = [s.strip() for s in _SENT_SPLIT.split(body) if s.strip()]
     if len(segs) < 2:
         return None
@@ -355,11 +448,37 @@ def guess_title(body: str) -> str | None:
     return None
 
 
+def text_references(doc: Document) -> list[Reference]:
+    """A reference list pasted as plain text: numbered items ("[3] ...", "3. ..."), or one per paragraph or line."""
+    refs: list[Reference] = []
+    for rel, src in doc.tex_files.items():
+        lines = [ln.strip() for ln in src.splitlines()]
+        numbered = sum(1 for ln in lines if re.match(r"^(\[\d{1,3}\]|\d{1,3}\.)\s", ln))
+        if numbered >= 2:
+            items: list[str] = []
+            for ln in lines:
+                if re.match(r"^(\[\d{1,3}\]|\d{1,3}\.)\s", ln) or not items:
+                    items.append(ln)
+                elif ln:
+                    items[-1] += "\n" + ln
+        else:
+            paragraphs = [p for p in re.split(r"\n\s*\n", src) if p.strip()]
+            items = paragraphs if len(paragraphs) > 1 else [ln for ln in lines if ln]
+        for i, item in enumerate(items, start=1):
+            text = _join_lines([ln.strip() for ln in item.splitlines() if ln.strip()])
+            m = re.match(r"^\[(\d{1,3})\]|^(\d{1,3})\.\s", text)
+            label = f"[{m.group(1) or m.group(2)}]" if m else f"reference {i}"
+            refs.append(_from_text(text, Location(rel, where=f"reference {label.strip('[]')}"), label))
+    return refs
+
+
 def references_for(doc: Document) -> list[Reference]:
     if doc.kind == "pdf":
         return pdf_references(doc)
     if doc.kind == "bib":
         return bib_references(doc)
+    if doc.kind == "refs":
+        return text_references(doc)
     return tex_references(doc)
 
 
