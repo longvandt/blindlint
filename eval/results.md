@@ -15,7 +15,7 @@ ANON001 reads the PDF's Author field. It only fires on camera-ready PDFs whose s
 
 ## Content checks (hand-labelled)
 
-Every finding on the anonymous builds was read and labelled in `labels.csv`: `tp` if it is a real leak the authors would have had to remove before submitting, `fp` if it is harmless.
+Every finding on the anonymous builds was read and labelled in `labels.csv`: `tp` if it is a correct detection (the section, link or email is there and would identify the authors in a submission), `fp` if it is harmless. This measures precision. It does not measure how often real submissions leak: the builds come from camera-ready sources, and acknowledgements, code links and emails are often added after acceptance.
 
 | Rule | Findings | Papers | True | False | Precision |
 |---|---|---|---|---|---|
@@ -24,7 +24,7 @@ Every finding on the anonymous builds was read and labelled in `labels.csv`: `tp
 | ANON004 | 0 | 0 | 0 | 0 | n/a |
 | ANON005 | 1 | 1 | 1 | 0 | 100% |
 
-Switching the template to review mode is not enough: 52/59 (88%) of the anonymous builds still contain at least one real leak (an acknowledgements section, a link to the authors' GitHub, an email).
+52/59 (88%) of the review-mode builds still contain at least one such item (an acknowledgements section, a link to the authors' GitHub, an email). This shows that switching the template to review mode does not remove them. It does not show that the authors' actual submissions leaked: these items are often added for the camera-ready version. `eval/openreview_scan.py` measures real anonymous submissions instead.
 
 ## Page limits
 
