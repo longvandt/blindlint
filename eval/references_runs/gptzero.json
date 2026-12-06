@@ -1,0 +1,2136 @@
+{
+ "set": "gptzero",
+ "sample": null,
+ "seed": 0,
+ "version": "0.1.0",
+ "run": "2026-12-06",
+ "seconds": 839,
+ "entries": [
+  {
+   "id": "neurips2025:1",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:2",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:3",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "bad_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:4",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:5",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:6",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "bad_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:7",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "bad_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:8",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "bad_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:9",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:10",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:11",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:12",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:13",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:14",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "authors_partial",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning"
+    ]
+   ],
+   "failed": [
+    "Semantic Scholar"
+   ]
+  },
+  {
+   "id": "neurips2025:15",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:16",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:17",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": [
+    "Semantic Scholar"
+   ]
+  },
+  {
+   "id": "neurips2025:18",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:19",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "authors_partial",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:20",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": [
+    "Semantic Scholar"
+   ]
+  },
+  {
+   "id": "neurips2025:21",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:22",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:23",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "authors_partial",
+   "flagged": false,
+   "findings": [
+    [
+     "CITE003",
+     "info"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:24",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:25",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "authors_partial",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning"
+    ]
+   ],
+   "failed": [
+    "Semantic Scholar"
+   ]
+  },
+  {
+   "id": "neurips2025:26",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:27",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": [
+    "Semantic Scholar"
+   ]
+  },
+  {
+   "id": "neurips2025:28",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "bad_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:29",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "bad_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:30",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:31",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:32",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:33",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:34",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:35",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "year",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE004",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:36",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "year",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE004",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:37",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:38",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:39",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:40",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:41",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:42",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "bad_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:43",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:44",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:45",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:46",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:47",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:48",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:49",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:50",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:51",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:52",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": [
+    "Semantic Scholar"
+   ]
+  },
+  {
+   "id": "neurips2025:53",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:54",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:55",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:56",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:57",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "authors_partial",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:58",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "year",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE004",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:59",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:60",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:61",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:62",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:63",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": [
+    "Semantic Scholar"
+   ]
+  },
+  {
+   "id": "neurips2025:64",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:65",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:66",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:67",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": [
+    "Semantic Scholar"
+   ]
+  },
+  {
+   "id": "neurips2025:68",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:69",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:70",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": [
+    "Semantic Scholar"
+   ]
+  },
+  {
+   "id": "neurips2025:71",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:72",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:73",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:74",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:75",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:76",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:77",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:78",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:79",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": [
+    "Semantic Scholar"
+   ]
+  },
+  {
+   "id": "neurips2025:80",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "authors",
+   "flagged": false,
+   "findings": [
+    [
+     "CITE003",
+     "info"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:81",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:82",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": [
+    "Semantic Scholar"
+   ]
+  },
+  {
+   "id": "neurips2025:83",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:84",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:85",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "authors_partial",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:86",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:87",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:88",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:89",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:90",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:91",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:92",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "authors_partial",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:93",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:94",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:95",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": [
+    "Semantic Scholar"
+   ]
+  },
+  {
+   "id": "neurips2025:96",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:97",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:98",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:99",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "neurips2025:100",
+   "label": "HALLUCINATED",
+   "kind": "neurips2025",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:1",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "authors_partial",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:2",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "authors_partial",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning"
+    ]
+   ],
+   "failed": [
+    "Semantic Scholar"
+   ]
+  },
+  {
+   "id": "iclr2026:3",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:4",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:5",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "authors_partial",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:6",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "year",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE004",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:7",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:8",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:9",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:10",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "authors_partial",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:11",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": [
+    "Semantic Scholar"
+   ]
+  },
+  {
+   "id": "iclr2026:12",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:13",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "authors",
+   "flagged": false,
+   "findings": [
+    [
+     "CITE003",
+     "info"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:14",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:15",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:16",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "authors_partial",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:17",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "authors",
+   "flagged": false,
+   "findings": [
+    [
+     "CITE003",
+     "info"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:18",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:19",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:20",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:21",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:22",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:23",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:24",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "authors",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:25",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:26",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:27",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": [
+    "Semantic Scholar"
+   ]
+  },
+  {
+   "id": "iclr2026:28",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:29",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:30",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:31",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:32",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:33",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:34",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:35",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:36",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "authors_partial",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE003",
+     "warning"
+    ]
+   ],
+   "failed": [
+    "Semantic Scholar"
+   ]
+  },
+  {
+   "id": "iclr2026:37",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:38",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "verified",
+   "flagged": false,
+   "findings": [],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:39",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:40",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:41",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:42",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:43",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:44",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:45",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:46",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:47",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:48",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:49",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "wrong_id",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE001",
+     "error"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:50",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  },
+  {
+   "id": "iclr2026:51",
+   "label": "HALLUCINATED",
+   "kind": "iclr2026",
+   "status": "not_found",
+   "flagged": true,
+   "findings": [
+    [
+     "CITE002",
+     "warning"
+    ]
+   ],
+   "failed": []
+  }
+ ]
+}

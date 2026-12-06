@@ -4,13 +4,6 @@
  "run": "2026-12-06",
  "flags": [
   {
-   "paper": "2410.03016v2",
-   "where": "@inproceedings{kooi2023interpretable}",
-   "rule": "CITE002",
-   "message": "Reference not found in Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv; closest title is “Disentangled (Un)Controllable Features” (Kooi et al., 2023, Crossref)",
-   "snippet": "Kooi et al. (2023): Interpretable (Un)Controllable Features in MDP's"
-  },
-  {
    "paper": "2410.04070v7",
    "where": "@article{huang2024deal}",
    "rule": "CITE003",

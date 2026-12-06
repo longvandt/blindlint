@@ -1,0 +1,8 @@
+paper,entry,rule,label,reason
+2410.04070v7,@article{huang2024deal},CITE003,real,"The entry spells the author Katrin Kirchhoff as ""Kirchoff"""
+2410.04070v7,@article{zhong2024panacea},CITE010,real,"The paper has 8 authors; the entry lists 7 and no ""and others"""
+2410.04070v7,@article{park2024principled},CITE010,real,"Dingwen Kong is missing from the entry (arXiv 2405.00254 lists 5 authors)"
+2410.21042v1,@inproceedings{wang2019dynamic},CITE012,real,"Dynamic Curriculum Learning for Imbalanced Data Classification appeared at ICCV 2019, not CVPR"
+2502.01084v2,@article{vaswani2017attention},CITE010,real,"The entry lists only Vaswani, without ""and others"""
+2410.04070v7,@article{llama3modelcard},CITE002,false,"A model card on GitHub, which no bibliographic database indexes"
+2410.15430v2,@article{soomro2012dataset},CITE011,false,"Counted as a false alarm: the entry drops ""UCF101:"" and writes Action for Actions; harmless"

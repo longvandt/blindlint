@@ -471,6 +471,39 @@ Details: [eval/notation_results.md](eval/notation_results.md).
 Method, per-paper results and the labels: [eval/](eval/results.md). To rerun it: `python eval/evaluate.py collect`,
 `build`, then `run` (needs TeX Live; downloads about 2 GB of PDFs and sources from arXiv, which is not committed).
 
+### Reference checks
+
+Measured with [`eval/references.py`](eval/references.py) on the public sets that other reference checkers report,
+with blindlint frozen before the final runs (one run each, 2026-12-06, from a cloud machine without API keys).
+Development used only HALLMARK's dev split and the nine papers below; GPTZero's list and HALLMARK's test split were
+not looked at while the rules were written.
+
+| Set | Invented references flagged | Correct references flagged |
+|---|---|---|
+| [GPTZero's list](https://gptzero.me/news/neurips/): 151 invented references found in NeurIPS 2025 papers and [ICLR 2026](https://gptzero.me/news/iclr-2026/) submissions, as printed | 143 (94.7%) | (all invented) |
+| [HALLMARK](https://github.com/rpatrik96/hallmark) v1.2.3 test split: 831 BibTeX entries, 14 kinds of invention | 488 of 519 (94.0%) | 11 of 312 (3.5%), as HALLMARK labels them |
+| Bibliographies of 9 papers accepted at ICLR, NeurIPS and ICML (494 references checked, every flag read by hand) | (none invented) | 7 flags: 5 real errors in the papers, 2 false alarms |
+
+- **HALLMARK's "correct" entries are not all correct.** At least 4 of the 11 are errors blindlint was right to flag,
+  each checkable with one lookup: two DOIs that belong to other papers (Mip-NeRF, ICCV 2021; Masked Autoencoders, CVPR 2022), LLaMA cited as an
+  ICLR paper, and MiniGPT-4 cited as CVPR (it appeared at ICLR 2024). The figure above counts them as false alarms.
+- **The real errors in published papers:** an author's name misspelt, two entries that drop an author without
+  "and others", "Attention Is All You Need" credited to Vaswani alone, and an ICCV paper cited as CVPR. The two
+  false alarms: a model card no database indexes, and a title with "Action" for "Actions". These nine papers were
+  also used to find the false alarms fixed during development, so this row is optimistic.
+- **Misses** on HALLMARK are mostly venues that do not exist, cited for real papers whose venue the databases do
+  not list (15), and titles changed by a word or two that still pass as the same paper (7). On GPTZero's list, 4
+  misses were matched to a real paper and 4 rest on author lists from Semantic Scholar or OpenAlex alone, which
+  blindlint reports as notes because those two databases sometimes drop authors.
+- **Not measured:** non-English references, books, and how often databases being down changes the answer (61 of
+  the 831 test references had at least one database that did not answer; Semantic Scholar without a key often
+  refuses).
+
+Every run, with each reference's outcome, is in [`eval/references_runs/`](eval/references_runs/); the labels for
+the nine papers are in [`eval/references_real_labels.csv`](eval/references_real_labels.csv). To rerun:
+`python eval/references.py fetch`, then `run gptzero`, `run hallmark-test` and `run real` (about 90 minutes,
+answers cached for a month).
+
 ## More checks
 
 These run too, but they are further from the main job, and most of them are experimental (see the
