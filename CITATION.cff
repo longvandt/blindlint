@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use blindlint in your research, please cite it as below."
+type: software
+title: "blindlint: check a paper before double-blind submission"
+abstract: >-
+  blindlint checks a paper before double-blind submission: text and metadata that reveal the authors,
+  the venue's page and word limits (with a link to the official call), numbers against result files,
+  and references against bibliographic databases.
+authors:
+  - family-names: Van
+    given-names: Duy-Thanh-Long
+version: 0.1.0
+date-released: 2026-12-06
+license: MIT
+repository-code: "https://github.com/longvandt/blindlint"
+url: "https://longvandt.github.io/blindlint/"
+keywords:
+  - double-blind review
+  - anonymity
+  - peer review
+  - linter
+  - LaTeX
+  - PDF
+  - academic writing
