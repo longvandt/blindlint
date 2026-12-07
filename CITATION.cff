@@ -8,9 +8,9 @@ abstract: >-
   and references against bibliographic databases.
 authors:
   - family-names: Van
-    given-names: Long
+    given-names: Duy-Thanh-Long
 version: 0.2.0
-date-released: 2026-12-06
+date-released: 2026-12-07
 license: MIT
 repository-code: "https://github.com/longvandt/blindlint"
 url: "https://longvandt.github.io/blindlint/"

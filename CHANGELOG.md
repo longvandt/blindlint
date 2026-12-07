@@ -5,7 +5,7 @@ version (0.2, 0.3) may change rule codes, options or the config file.
 
 ## [Unreleased]
 
-## [0.2.0] - 2026-12-06
+## [0.2.0] - 2026-12-07
 
 AI assistants can now run blindlint, and the project can be cited.
 
