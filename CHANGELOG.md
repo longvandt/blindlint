@@ -5,6 +5,10 @@ version (0.2, 0.3) may change rule codes, options or the config file.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-07
+
+AI assistants can now run blindlint, and the project can be cited.
+
 ### Added
 
 - `blindlint mcp`: an MCP server over stdio with five tools (`check_paper`, `check_latex`, `find_venue`,
@@ -12,6 +16,9 @@ version (0.2, 0.3) may change rule codes, options or the config file.
   dependencies.
 - A Claude Code plugin (`/plugin marketplace add longvandt/blindlint`) with the MCP server and a `check-paper` skill,
   and a Gemini CLI extension (`gemini-extension.json`). Setup for each client: [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md#ai-assistants-mcp).
+- `CITATION.cff` (GitHub's "Cite this repository" button) and `.zenodo.json`, so each release gets a DOI on Zenodo.
+- A conda-forge recipe in [`packaging/conda-forge/`](packaging/conda-forge/), not yet submitted.
+- PyPI version badge and a "Citing" section in the README.
 
 ## [0.1.0] - 2026-12-06
 
@@ -58,5 +65,6 @@ sources rebuilt in review mode, and on public reference-checking sets; see [Accu
 without a measurement are marked experimental in the [checks table](README.md#checks). Not yet measured on real
 anonymous submissions.
 
-[Unreleased]: https://github.com/longvandt/blindlint/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/longvandt/blindlint/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/longvandt/blindlint/releases/tag/v0.2.0
 [0.1.0]: https://github.com/longvandt/blindlint/releases/tag/v0.1.0
