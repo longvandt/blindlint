@@ -22,3 +22,13 @@ keywords:
   - LaTeX
   - PDF
   - academic writing
+# GitHub's "Cite this repository" box is built from preferred-citation. Its APA style takes initials only from
+# space-separated given names (ruby-cff 1.3.0), so "Duy-Thanh-Long" would come out as "Van, D."; the initials are
+# written out here to get "Van, D.-T.-L.". The full name stays in `authors` above and in .zenodo.json.
+preferred-citation:
+  type: software
+  title: "blindlint: check a paper before double-blind submission"
+  authors:
+    - family-names: "Van, D.-T.-L."
+  year: 2026
+  url: "https://github.com/longvandt/blindlint"
