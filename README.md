@@ -23,12 +23,14 @@
 
 <p align="center">
   <a href="https://pypi.org/project/blindlint/"><img alt="PyPI version" src="https://img.shields.io/pypi/v/blindlint?color=111111"></a>
+  <a href="https://pypistats.org/packages/blindlint"><img alt="PyPI downloads per month" src="https://img.shields.io/pypi/dm/blindlint?color=111111"></a>
   <a href="https://doi.org/10.5281/zenodo.24971019"><img alt="DOI" src="https://zenodo.org/badge/DOI/10.5281/zenodo.24971019.svg"></a>
   <a href="https://github.com/longvandt/blindlint/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/longvandt/blindlint/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-111111">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-111111"></a>
   <img alt="187 venues" src="https://img.shields.io/badge/venues-187-E63312">
-  <img alt="Runs offline" src="https://img.shields.io/badge/your%20PDF-never%20uploaded-E63312">
+  <a href="https://github.com/longvandt/blindlint/blob/main/docs/INTEGRATIONS.md#ai-assistants-mcp"><img alt="MCP server for AI assistants" src="https://img.shields.io/badge/MCP-AI%20assistants-111111"></a>
+  <img alt="Your paper is never uploaded" src="https://img.shields.io/badge/your%20paper-never%20uploaded-E63312">
 </p>
 
 <p align="center">
