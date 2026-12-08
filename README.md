@@ -31,7 +31,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/img/demo.gif" alt="Demo: drop a paper, pick a venue, see what reveals the authors, and get a fix for every problem" width="820">
+  <img src="docs/img/demo.gif" alt="Demo: drop a paper, references are checked by default, pick a venue, press Check and read while references load, see what reveals the authors, and copy the report" width="820">
 </p>
 
 ## What it does
@@ -175,9 +175,13 @@ blindlint ui
 opens the same page as the [online demo](https://longvandt.github.io/blindlint/) on `http://127.0.0.1:8765`, served
 only to your own computer ([privacy](#your-paper-stays-private)).
 
-One screen: five short steps on the left (only the paper is required), and the nine checks on the right, each
-showing whether it will run with what you filled in. Click **?** next to a step, or a check, for a plain-words
-side panel.
+One screen: five short steps on the left (only the paper is required; reference checking is on by default), and
+the nine checks on the right, each showing whether it will run with what you filled in. Click **?** next to a step,
+or a check, for a plain-words side panel.
+
+Nothing runs until you press **Check my paper**. The quick checks show first; while references are looked up, a
+loading card at the end of the report and a small bar at the bottom of the screen show how many are done, and
+**Share the report** appears once everything is finished.
 
 <p align="center">
   <img src="docs/img/ui.png" alt="The web page: five short steps on the left, and on the right a grid of the nine checks with their status" width="820">
@@ -186,7 +190,7 @@ side panel.
   <img src="docs/img/ui-guide.png" alt="After clicking ? next to 'About you': a side panel explains what to type, gives an example, and lists the checks it turns on" width="820">
 </p>
 
-Prefer a video? [Watch the 30-second walkthrough with sound (MP4)](docs/img/demo.mp4).
+Prefer a video? [Watch the 35-second walkthrough with sound (MP4)](docs/img/demo.mp4).
 
 ### Example
 
@@ -706,7 +710,8 @@ The score covers only what was checked, and the report says what was not: page l
 for a PDF instead of LaTeX, the whole-paper name search without `--identity`.
 
 The web UI shows the whole report: the score, the rules that cost points, what was and was not checked, and every
-finding with its fix. **Copy for AI** copies it as Markdown with a short request in front ("help me fix these,
+finding with its fix. When every check is done, a **Share the report** card at the end offers three buttons:
+**Copy for AI** copies it as Markdown with a short request in front ("help me fix these,
 biggest first, say if one is a false alarm") to paste into ChatGPT, Claude or Gemini; **Copy as Markdown** copies
 just the report; **Download .md** saves it.
 
@@ -714,7 +719,7 @@ On the command line, `--format markdown` prints the same report (`--for-ai` adds
 `--report report.md` also writes it to a file. `--format json` adds the score under `"readiness"`; `--no-score`
 hides the score line.
 
-<img src="docs/img/report.png" alt="Report on the web page for the demo paper: score 41 of 100, Not ready, the rules that lowered it, and copy buttons" width="600">
+<img src="docs/img/report.png" alt="Report on the web page for the demo paper: score 37 of 100, Not ready, the rules that lowered it, and what was and was not checked" width="600">
 
 ## In-browser demo
 
