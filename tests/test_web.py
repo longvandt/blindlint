@@ -41,8 +41,8 @@ def test_guide_explains_every_step():
     for mode in ("server", "pyodide"):
         page = render_page(mode)
         steps = re.findall(r'data-step="([^"]+)"', page)
-        assert steps == ["paper", "venue", "you", "results", "online"]
-        for step in steps:
-            assert re.search(rf"\b{step}: \{{step: \d", page), f"no help text for step {step}"
+        assert steps == ["paper", "online", "venue", "you", "results"]
+        for n, step in enumerate(steps, 1):
+            assert re.search(rf"\b{step}: \{{step: {n},", page), f"no help text for step {step}"
             assert f'data-help="{step}"' in page
         assert 'id="guide"' in page and 'id="drawer"' in page and "{{" not in page

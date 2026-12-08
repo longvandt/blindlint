@@ -109,7 +109,7 @@ blindlint never touches the network unless you ask it to.
 | "The local app sends my file somewhere." | `blindlint ui` listens only on `127.0.0.1` and keeps the file in a temporary file for one check, then deletes it. The command line reads your files in place. |
 | "The MCP server sends my paper to the AI." | `blindlint mcp` runs on your computer and returns only the report (findings with short snippets) to the assistant that asked for it. What that assistant does with the report, and whether it reads the paper itself, is up to the assistant and your settings in it. |
 | "It needs the internet." | Without `--online`, every check works offline (after `pip install`, or once the web page has loaded). The only exception is a link you give it on purpose, such as a Git repository or a PDF URL. |
-| "What about the reference checks?" | **Off by default.** With `--online` (or "Check my references online" in step 5 of the web page), only your **reference list** (authors, title, year, venue, DOIs, arXiv IDs) is sent to Crossref, DBLP, Semantic Scholar, OpenAlex and arXiv, with a user agent naming only this tool. Never the abstract, body, figures or your names. Answers are cached on your disk for a month. An e-mail is added only if you set `contact` in `blindlint.toml`. |
+| "What about the reference checks?" | **Off by default in the command line, on by default in the web page.** With `--online` (or "Check my references online", step 2 of the web page), only your **reference list** (authors, title, year, venue, DOIs, arXiv IDs) is sent to Crossref, DBLP, Semantic Scholar, OpenAlex and arXiv, with a user agent naming only this tool. Never the abstract, body, figures or your names. Answers are cached on your disk for a month. An e-mail is added only if you set `contact` in `blindlint.toml`. |
 | "It remembers my name." | Names typed in the web page stay in your browser's local storage so you don't retype them. They are used only on your device and never sent, not even with `--online`. |
 | "I can't verify any of this." | MIT-licensed, about 10,000 lines of plain Python whose only dependency is `pypdf`. Read [`ui.py`](src/blindlint/ui.py) and the [network code](src/blindlint/citations/http.py), or [host the web page yourself](#in-browser-demo) with your own copy of Pyodide (`--pyodide-url`). |
 
@@ -183,7 +183,7 @@ side panel.
   <img src="docs/img/ui.png" alt="The web page: five short steps on the left, and on the right a grid of the nine checks with their status" width="820">
 </p>
 <p align="center">
-  <img src="docs/img/ui-guide.png" alt="After clicking ? next to step 3 'About you': a side panel explains what to type, gives an example, and lists the checks it turns on" width="820">
+  <img src="docs/img/ui-guide.png" alt="After clicking ? next to 'About you': a side panel explains what to type, gives an example, and lists the checks it turns on" width="820">
 </p>
 
 Prefer a video? [Watch the 30-second walkthrough with sound (MP4)](docs/img/demo.mp4).
@@ -366,7 +366,7 @@ citation_sources = ["crossref", "dblp", "semanticscholar", "openalex", "arxiv"]
 quota. "Not found" is a reason to look, not proof: very new preprints, books and workshop papers are sometimes in
 no database.
 
-In the browser demo, tick "Check my references online" (step 5). The page asks Crossref, dblp, Semantic Scholar,
+In the browser demo, "Check my references online" (step 2) is on by default. The page asks Crossref, dblp, Semantic Scholar,
 OpenAlex and doi.org from your browser; arXiv blocks requests from other websites and dead links are not checked
 there, so the command line checks a little more.
 

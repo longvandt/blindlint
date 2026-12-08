@@ -287,6 +287,26 @@ details.nt summary{cursor:pointer;font-weight:600}
 .score .preview summary{cursor:pointer;color:var(--muted);font-size:13px}
 .score pre{max-height:360px;overflow:auto;white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);
 border-radius:8px;padding:10px;font:12px/1.5 ui-monospace,Menlo,monospace}
+#results.stale>*{opacity:.45;filter:grayscale(.6);transition:opacity .2s}
+#results.stale::before{content:"Settings changed. Press Check again to update this report.";display:block;margin:24px 0 -14px;padding:8px 12px;
+border-radius:9px;background:var(--warnbg);color:var(--warn);font-size:14px;font-weight:600}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--brand);border-radius:50%;
+animation:spin .8s linear infinite;vertical-align:-2px;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pchip{position:fixed;z-index:30;bottom:16px;left:50%;transform:translateX(-50%);box-shadow:0 4px 16px rgba(0,0,0,.14);
+display:inline-flex;align-items:center;gap:6px;transition:opacity .2s;font-size:13px;font-weight:600;color:var(--fg);text-decoration:none;
+background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 8px;font-variant-numeric:tabular-nums}
+.pchip:hover{border-color:var(--accent)}
+.pchip.away{opacity:0;pointer-events:none}
+.pending{scroll-margin-top:16px}
+.pending .phead{display:flex;align-items:center;gap:10px;font-size:15px;font-variant-numeric:tabular-nums}
+.pending .spin{width:18px;height:18px}
+.pbar{position:relative;height:8px;border-radius:999px;background:var(--soft);border:1px solid var(--line);overflow:hidden;margin:12px 0 8px}
+.pbar i{display:block;height:100%;width:0;background:var(--brand);border-radius:999px;transition:width .3s}
+.pbar.indet i{position:absolute;width:35%;animation:slide 1.3s ease-in-out infinite}
+@keyframes slide{from{left:-35%}to{left:100%}}
+@media (prefers-reduced-motion:reduce){.spin,.pbar.indet i{animation-duration:3s}}
+.share h3{margin-top:0}
 footer{color:var(--muted);font-size:12px;text-align:center;padding:28px 0 40px}
 .bm{display:inline-block;padding:6px 12px;border-radius:8px;background:var(--tint);border:1px dashed var(--accent);
 text-decoration:none;font-weight:600;cursor:grab}
@@ -324,8 +344,15 @@ text-decoration:none;font-weight:600;cursor:grab}
         </div>
       </section>
 
-      <section class="step" data-step="venue" id="step-venue">
+      <section class="step" data-step="online" id="step-online">
         <div class="num">2</div>
+        <div class="st-head"><div class="ttl"><h2>References</h2><span class="tagline">Recommended</span>{{HELP:online}}</div></div>
+        <div class="ctl"><label class="toggle"><input id="online" type="checkbox">
+          <span>Check my references online <small>· only the reference list is sent</small></span></label></div>
+      </section>
+
+      <section class="step" data-step="venue" id="step-venue">
+        <div class="num">3</div>
         <div class="st-head"><div class="ttl"><h2 id="h-venue">Venue</h2><span class="tagline">Recommended</span>{{HELP:venue}}</div></div>
         <div class="ctl">
           <div class="row2">
@@ -342,7 +369,7 @@ text-decoration:none;font-weight:600;cursor:grab}
       </section>
 
       <section class="step" data-step="you" id="step-you">
-        <div class="num">3</div>
+        <div class="num">4</div>
         <div class="st-head"><div class="ttl"><h2>About you</h2><span class="tagline">Optional</span>{{HELP:you}}</div></div>
         <div class="ctl row3">
           <div><label for="identity">Your names</label>
@@ -353,17 +380,11 @@ text-decoration:none;font-weight:600;cursor:grab}
       </section>
 
       <section class="step" data-step="results" id="step-results">
-        <div class="num">4</div>
+        <div class="num">5</div>
         <div class="st-head"><div class="ttl"><h2 id="h-results">Result files</h2><span class="tagline">Optional</span>{{HELP:results}}</div></div>
         <div class="ctl"><input id="resultFiles" type="file" multiple aria-labelledby="h-results"></div>
       </section>
 
-      <section class="step" data-step="online" id="step-online">
-        <div class="num">5</div>
-        <div class="st-head"><div class="ttl"><h2>References</h2><span class="tagline">Optional</span>{{HELP:online}}</div></div>
-        <div class="ctl"><label class="toggle"><input id="online" type="checkbox">
-          <span>Check my references online <small>· only the reference list is sent</small></span></label></div>
-      </section>
 
       <div class="go">
         <button id="run" type="button" disabled>Check my paper</button>
@@ -472,7 +493,7 @@ function chooseVenue(v) {
   closeList();
   showVenueInfo(v);
   store.set('pf.venue', venueKey);
-  if (changed && file) check();
+  if (changed) markStale();
 }
 function showVenueInfo(v) {
   const box = $('#venueInfo');
@@ -517,7 +538,7 @@ backend.venues().catch(e => { $('#status').textContent = e.message; return []; }
 });
 $('#identity').value = store.get('pf.identity') || '';
 $('#allow').value = store.get('pf.allow') || '';
-$('#online').checked = store.get('pf.online') === '1';
+$('#online').checked = true;  // references are always checked unless you untick them for this visit
 
 function pick(f) {
   if (!f) return;
@@ -527,7 +548,8 @@ function pick(f) {
   drop.classList.add('has-file');
   if (typeof refreshGuide === 'function') refreshGuide();
   $('#run').disabled = false;
-  check();
+  markStale();
+  $('#run').focus({preventScroll: true});
 }
 const drop = $('#drop');
 drop.addEventListener('click', () => $('#file').click());
@@ -541,35 +563,78 @@ $('#run').addEventListener('click', check);
 const split = s => s.split(',').map(x => x.trim()).filter(Boolean);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
+// Nothing runs until "Check my paper" is pressed. Changing the file or a setting afterwards only greys out the old
+// report. With references on, the fast checks are shown first, a loading card at the end of the report shows the
+// reference lookup, and the "Share the report" card takes its place once everything is done.
+let running = false, hasReport = false;
+function markStale() {
+  if (running) return;
+  if (hasReport) { $('#results').classList.add('stale'); $('#status').textContent = 'Settings changed. Press Check again.'; }
+  else if (file) $('#status').textContent = 'Ready. Press Check.';
+}
+function setPending(text, done, total) {
+  const box = $('#pending');
+  if (!box) return;
+  box.querySelector('.ptext').textContent = text;
+  const bar = box.querySelector('.pbar');
+  bar.classList.toggle('indet', !total);
+  bar.querySelector('i').style.width = total ? Math.round(100 * done / total) + '%' : '';
+  const chip = $('#pendingChip');
+  if (chip) chip.lastChild.textContent = total ? ` Checking references: ${done} of ${total} ↓` : ' Checking references… ↓';
+}
 async function check() {
-  if (!file) return;
+  if (!file || running) return;
+  running = true;
   store.set('pf.identity', $('#identity').value); store.set('pf.allow', $('#allow').value);
-  store.set('pf.online', $('#online').checked ? '1' : '0');
   const options = {venue: venueKey, max_pages: $('#maxPages').value || null,
                    identity: split($('#identity').value), allow_urls: split($('#allow').value),
                    results: await readResults(), online: $('#online').checked};
+  const refsLater = options.online && !!backend.citations;
   scrollToResults = true;
   $('#run').disabled = true; $('#run').textContent = 'Checking…';
-  if (options.online) $('#status').textContent = 'Checking references online…';
+  $('#status').textContent = '';
+  $('#results').classList.remove('stale');
+  $('#results').innerHTML = pendingCard(options.online && !refsLater ? 'Checking your paper and its references…' : 'Checking your paper…');
+  let data = null;
   try {
-    const data = await backend.check(file, options);
-    render(data);
-    if (options.online && backend.citations) {
-      const extra = await backend.citations(file, step => {
-        $('#status').textContent = step.step === 'lookup'
-          ? `Checking references: ${step.progress[0]} of ${step.progress[1]}`
-          : step.step === 'retractions' ? 'Checking for retractions…' : 'Looking for related work…';
-      });
-      render(await backend.merge(data, extra));
+    data = await backend.check(file, options);
+    render(data, refsLater ? 'refs' : '');
+    if (refsLater) {
+      setPending('Checking references…');
+      try {
+        const extra = await backend.citations(file, step => {
+          if (step.step === 'lookup') setPending(`Checking references: ${step.progress[0]} of ${step.progress[1]}`, step.progress[0], step.progress[1]);
+          else setPending(step.step === 'retractions' ? 'Checking for retractions…' : 'Looking for related work…');
+        });
+        data = await backend.merge(data, extra);
+        render(data);
+      } catch (e) {
+        render(data, '', `References could not be checked: ${e.message}`);
+      }
     }
-    $('#status').textContent = '';
+    $('#status').textContent = 'Done.';
   } catch (e) {
-    $('#status').textContent = '';
     $('#results').innerHTML = `<div class="card err-box">${esc(e.message)}</div>`;
+    $('#status').textContent = '';
   } finally {
+    running = false; hasReport = !!data;
     $('#run').disabled = false; $('#run').textContent = 'Check again';
-    if (!$('#status').textContent) $('#status').textContent = 'Done. Change anything to check again.';
   }
+}
+// The floating chip stays at the bottom of the screen while you read, and hides when the loading card itself is in view.
+let pendingSeen = null;
+function watchPending() {
+  if (pendingSeen) { pendingSeen.disconnect(); pendingSeen = null; }
+  const box = $('#pending'), chip = $('#pendingChip');
+  if (!box || !chip || !window.IntersectionObserver) return;
+  pendingSeen = new IntersectionObserver(([e]) => chip.classList.toggle('away', e.isIntersecting));
+  pendingSeen.observe(box);
+}
+function pendingCard(text) {
+  return `<div class="card pending" id="pending" role="status" aria-live="polite">
+    <div class="phead"><span class="spin" aria-hidden="true"></span><strong class="ptext">${esc(text)}</strong></div>
+    <div class="pbar indet" aria-hidden="true"><i></i></div>
+    <div class="loc">The report is not final yet. “Share the report” appears here when it is done.</div></div>`;
 }
 
 async function readResults() {
@@ -581,13 +646,16 @@ async function readResults() {
   }
   return out;
 }
-$('#resultFiles').addEventListener('change', () => { if (file) check(); });
+$('#resultFiles').addEventListener('change', markStale);
+for (const id of ['#identity', '#allow', '#maxPages']) $(id).addEventListener('input', markStale);
+$('#online').addEventListener('change', markStale);
 
-function render(data) {
+function render(data, pending = '', problem = '') {
   const n = s => data.findings.filter(f => f.severity === s).length;
   const [e, w] = [n('error'), n('warning')];
-  let html = `<div class="results-head"><h2>Your report</h2><span class="loc">${esc(data.file)}${data.venue ? ' · ' + esc(data.venue) : ''}</span></div>`
-    + renderScore(data) + `<div class="card"><h3 style="margin:0 0 10px;font-size:15px">Everything that was found</h3><div class="summary">`;
+  const chip = pending ? `<a href="#pending" class="pchip" id="pendingChip"><span class="spin" aria-hidden="true"></span> Checking references… ↓</a>` : '';
+  let html = `<div class="results-head"><h2>Your report</h2><span class="loc">${esc(data.file)}${data.venue ? ' · ' + esc(data.venue) : ''}</span>${chip}</div>`
+    + renderScore(data, pending) + `<div class="card"><h3 style="margin:0 0 10px;font-size:15px">Everything that was found</h3><div class="summary">`;
   if (!e && !w) html += `<span class="pill ok">No problems found</span>`;
   if (e) html += `<span class="pill error">${e} error${e > 1 ? 's' : ''}</span>`;
   if (w) html += `<span class="pill warning">${w} warning${w > 1 ? 's' : ''}</span>`;
@@ -607,7 +675,10 @@ function render(data) {
   else if (data.venue_info && data.venue_info.stale) html += `<p class="loc">The ${esc(data.venue_info.name)} rules here may be out of date (${esc(data.venue_info.stale)}). Check them against <a href="${esc(data.venue_info.source)}" target="_blank" rel="noopener">the official call</a>.</p>`;
   html += `</div>`;
   html += renderNotation(data.notation);
+  if (problem) html += `<div class="card err-box">${esc(problem)}</div>`;
+  html += pending ? pendingCard('Checking references…') : renderShare(data);
   $('#results').innerHTML = html;
+  watchPending();
   if (scrollToResults) { scrollToResults = false; $('#results').scrollIntoView({behavior: 'smooth', block: 'start'}); }
   wireReport(data);
   const copy = $('#copyNotation');
@@ -620,7 +691,7 @@ function render(data) {
 // the whole report (findings included) as Markdown, optionally with a request in front for pasting into an AI chat.
 const VERDICT_CLASS = {ready: 'ok', almost: 'info', 'needs-work': 'warning', 'not-ready': 'error'};
 const STATUS = {checked: ['✓', 'ok', 'Checked'], partial: ['!', 'warning', 'Partly checked'], 'not-checked': ['–', 'muted', 'Not checked']};
-function renderScore(data) {
+function renderScore(data, pending) {
   const rd = data.readiness;
   if (!rd) return '';
   const cls = VERDICT_CLASS[rd.verdict];
@@ -628,17 +699,21 @@ function renderScore(data) {
   for (const d of rd.deductions) {
     rows += `<li><span class="minus">−${d.points}</span> ${esc(d.title)} <span class="rule">${esc(d.rule)}</span>${d.count > 1 ? ` <span class="loc">×${d.count}</span>` : ''}</li>`;
   }
-  const uiNote = t => String(t || '').replace(/Run with --online \(or tick the box in the web UI\) to/, 'Turn on step 5 to')
-    .replace(/Add your names \(--identity, or the names field in the web UI\)/, 'Add your names (step 3)');
+  const uiNote = t => String(t || '').replace(/Run with --online \(or tick the box in the web UI\) to/, 'Turn on step 2 to')
+    .replace(/Add your names \(--identity, or the names field in the web UI\)/, 'Add your names (step 4)');
   const cov = (data.coverage || []).map(c => { const [icon, k, word] = STATUS[c.status];
+    if (pending && c.module === 'citations') return `<li><span class="st muted"><span class="spin" aria-hidden="true"></span></span> <strong>${esc(c.label)}</strong> <span class="loc">Checking now…</span></li>`;
     return `<li><span class="st ${k}">${icon}</span> <strong>${esc(c.label)}</strong> <span class="loc">${word}${c.note ? ': ' + esc(uiNote(c.note)) : ''}</span></li>`; }).join('');
   return `<div class="card score"><div class="scorehead">
       <div class="big ${cls}" aria-label="Readiness score ${rd.score} out of 100">${rd.score}<small>/100</small></div>
-      <div><div class="verdict ${cls}">${esc(rd.label)}</div><div>${esc(rd.summary)}</div></div></div>
+      <div><div class="verdict ${cls}">${esc(rd.label)}${pending ? ' <span class="loc">· so far</span>' : ''}</div><div>${esc(rd.summary)}</div></div></div>
     <h3>What lowers the score</h3>
     ${rows ? `<div class="loc">Biggest first. Fixing a row gives its points back.</div><ul class="ded">${rows}</ul>` : '<div class="loc">Nothing. Every check that ran came back clean.</div>'}
-    ${cov ? `<h3>What was checked</h3><div class="loc">The score only covers what was checked.</div><ul class="cov">${cov}</ul>` : ''}
-    <h3>Share the report</h3>
+    ${cov ? `<h3>What was checked</h3><div class="loc">The score only covers what was checked.</div><ul class="cov">${cov}</ul>` : ''}</div>`;
+}
+function renderShare(data) {
+  if (!data.readiness) return '';
+  return `<div class="card score share"><h3>Share the report</h3>
     <div class="loc">“Copy for AI” lets you paste it into ChatGPT, Claude or Gemini and ask for help with the fixes.</div>
     <div class="actions">
       <button id="copyAI" type="button">Copy for AI</button>
@@ -727,10 +802,10 @@ function checkStatus(id, s) {
     case 'anonymity':
       if (s.venue && s.venue.review === 'single-blind') return OFF('Skipped', `${s.venue.name} uses single-blind review, so names are allowed.`);
       if (s.kind === 'bib') return OFF('Needs the paper', 'A .bib file alone has no author block to check.');
-      if (!s.identity) return PART('Add your names', 'Add your names (step 3) to search the whole text, not only the title block, emails and links.');
+      if (!s.identity) return PART('Add your names', 'Add your names (step 4) to search the whole text, not only the title block, emails and links.');
       return ON();
     case 'pages':
-      if (!s.limit) return OFF('Pick a venue', 'Pick a venue or enter a page limit (step 2).');
+      if (!s.limit) return OFF('Pick a venue', 'Pick a venue or enter a page limit (step 3).');
       if (s.kind === 'bib') return OFF('Needs the PDF', 'Counting pages needs the PDF.');
       if (s.kind === 'tex') return s.venue && (s.venue.max_words || s.venue.max_abstract_words)
         ? PART('Words and sections', 'Counting pages needs the PDF. Word limits and required sections are checked.')
@@ -739,16 +814,16 @@ function checkStatus(id, s) {
     case 'numbers':
       if (s.kind === 'bib') return OFF('Needs the paper', 'A .bib file has no numbers to check.');
       if (s.kind === 'pdf') return PART('Basic', 'Upload the LaTeX .zip to also check tables and logs.');
-      if (!s.results) return PART('Basic', 'Add result files (step 4) to compare with your logs.');
+      if (!s.results) return PART('Basic', 'Add result files (step 5) to compare with your logs.');
       return ON();
     case 'notation':
       if (s.kind === 'bib') return OFF('Needs the paper', 'A .bib file has no math to check.');
       if (s.kind === 'pdf') return PART('Basic', 'Upload the LaTeX .zip to run every notation check.');
       return s.kind ? ON() : PART('Best with LaTeX', 'Works best with the LaTeX .zip.');
     case 'refs': case 'retracted': case 'related':
-      return s.online ? ON() : OFF('Turn on step 5', 'Turn on “Check my references online” (step 5).');
+      return s.online ? ON() : OFF('Turn on step 2', 'Turn on “Check my references online” (step 2).');
     case 'selfcite':
-      return s.identity ? ON() : OFF('Add your names', 'Add your names (step 3).');
+      return s.identity ? ON() : OFF('Add your names', 'Add your names (step 4).');
     default:
       return ON();
   }
@@ -762,21 +837,21 @@ const HELP = {
         <li><strong>LaTeX .zip</strong>: also checks math and numbers. In Overleaf: Menu → Download → Source.</li>
         <li><strong>.bib</strong>: checks only your references.</li></ul>`],
       ['Privacy', `<p class="note">${PRIVACY}</p>`]]},
-  venue: {step: 2, title: 'Venue', lead: 'Where you are submitting. We apply its page limit and rules.', turns: ['pages', 'anonymity'],
+  venue: {step: 3, title: 'Venue', lead: 'Where you are submitting. We apply its page limit and rules.', turns: ['pages', 'anonymity'],
     sections: [
       ['How', '<p>Type a name like <code>neurips</code> or <code>acl</code>, or a field like <code>robotics</code>. Not listed? Enter a page limit instead.</p>'],
       ['Good to know', '<p class="note">Venues marked “unverified” use last year’s rules. Double-check the official call.</p>']]},
-  you: {step: 3, title: 'About you', lead: 'Lets us find your name anywhere in the paper, not just under the title.', turns: ['anonymity', 'selfcite'],
+  you: {step: 4, title: 'About you', lead: 'Lets us find your name anywhere in the paper, not just under the title.', turns: ['anonymity', 'selfcite'],
     sections: [
       ['Your names', '<p>All authors, your lab or university, and your GitHub username, separated by commas.</p><div class="ex">Jane Doe, John Roe, Example University, janedoe</div>'],
       ['Links to ignore', '<p>Tools or datasets you link to, like <code>github.com/pytorch/</code>, so we don’t flag them as yours.</p>'],
       ['Privacy', '<p class="note">Saved only in this browser, so you don’t retype it.</p>']]},
-  results: {step: 4, title: 'Result files', lead: 'Checks that the numbers in your paper match your experiment logs.', turns: ['numbers'],
+  results: {step: 5, title: 'Result files', lead: 'Checks that the numbers in your paper match your experiment logs.', turns: ['numbers'],
     sections: [
       ['How', `<p>In LaTeX, write <code>\\pfnum{cifar10/acc}{93.4}</code> instead of <code>93.4</code>. We look up <code>cifar10/acc</code> in your files.</p>`],
       ['Files', '<p>JSON, CSV or TensorBoard logs.</p>'],
       ['Skip it?', '<p class="note">That’s fine. We still catch numbers that disagree inside the paper.</p>']]},
-  online: {step: 5, title: 'References', lead: 'Checks that every reference is real and not retracted.', turns: ['refs', 'retracted', 'related'],
+  online: {step: 2, title: 'References', lead: 'Checks that every reference is real and not retracted.', turns: ['refs', 'retracted', 'related'],
     sections: [
       ['What is sent', '<p>Only your reference list: titles, authors and DOIs. Never the paper.</p><p class="note">{{ONLINE_NOTE}}</p>'],
       ['How long', '<p>About a minute for a typical paper.</p>']]},

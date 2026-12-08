@@ -5,6 +5,15 @@ version (0.2, 0.3) may change rule codes, options or the config file.
 
 ## [Unreleased]
 
+### Changed
+
+- Web page: nothing runs until you press "Check my paper". Changing the file or a setting afterwards greys out the
+  old report and asks you to check again.
+- Web page: "Check my references online" is on by default and is now step 2, marked Recommended.
+- Web page: with references on, the fast checks show first; a loading card at the end of the report and a floating
+  chip show the reference progress, and "Share the report" appears only when everything is done. If the lookup
+  fails, the rest of the report stays.
+
 ## [0.2.0] - 2026-12-07
 
 AI assistants can now run blindlint, and the project can be cited.
