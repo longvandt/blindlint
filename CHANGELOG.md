@@ -5,6 +5,14 @@ version (0.2, 0.3) may change rule codes, options or the config file.
 
 ## [Unreleased]
 
+### Fixed
+
+- Reading references from a PDF: running headers and footers ("Published as a conference paper at ICLR 2021", a
+  journal's short title or author list) are no longer glued onto a reference or read as a reference of their own, so
+  the online checks no longer look them up. Appendix headings such as "A. Object Detection Baselines" and ICLR's small
+  capitals now end the list, alphabetic labels like `[ADG+16]` split entries, and wrapped lines that start with a
+  number ("7. IEEE, 2017.") no longer turn an author-year list into one giant entry.
+
 ## [0.2.0] - 2026-12-08
 
 AI assistants can now run blindlint, and the project can be cited.

@@ -15,6 +15,8 @@ ARXIV_RE = re.compile(
     r"(\d{4}\.\d{4,5}|[a-z\-]+(?:\.[A-Z]{2})?/\d{7})(?:v\d+)?",
     re.IGNORECASE,
 )
+# The label in front of a printed reference: "[12]", "12.", or an alphabetic label such as "[ADG+16]" or "[Kin14a]"
+_LABEL_PREFIX = re.compile(r"^\s*(?:\[\d+\]|\[[A-Z][A-Za-z]*\+?\d{2}[a-z]?\]|\d{1,3}\.)\s*")
 YEAR_RE = re.compile(r"(?<![\d.])(19[5-9]\d|20[0-4]\d)(?![\d])")
 
 # Entry types that are usually not indexed by bibliographic databases; they are only checked when they carry an ID.
@@ -66,7 +68,7 @@ class Reference:
     def query_text(self) -> str:
         """A free-text citation string for bibliographic search engines."""
         if self.kind in ("pdf", "bibitem"):
-            return re.sub(r"^\s*(\[\d+\]|\d{1,3}\.)\s*", "", self.raw)[:300]
+            return _LABEL_PREFIX.sub("", self.raw)[:300]
         parts = [", ".join(self.authors[:3]), self.title or "", str(self.year or ""), self.venue or ""]
         return " ".join(p for p in parts if p)[:300]
 
@@ -289,7 +291,11 @@ _STOP_RE = re.compile(
     r"(?:NeurIPS )?Paper Checklist|Checklist|Technical Appendices)\b"
 )
 # "A Additional experiments", "B.1 Proofs": an appendix section heading right after the last reference
-_APPENDIX_HEADING = re.compile(r"^[A-H](?:\.\d+)?\s+[A-Z][a-z]+(?:\s+[a-zA-Z\-]+){0,6}$")
+# "A Additional experiments", "B.1 Proofs", "A. Object Detection Baselines", and small capitals as extracted from
+# ICLR papers ("A M ODEL ARCHITECTURE", "A D ISCUSSIONS"): an appendix section heading right after the last reference
+_APPENDIX_HEADING = re.compile(
+    r"^[A-H](?:\.\d+)*\.?\s+(?:[A-Z][a-z\-]+(?:\s+[a-zA-Z\-]+){0,6}|[A-Z](?:\s?[A-Z\-]){2,}(?:\s+[A-Z](?:\s?[A-Z\-])+){0,6})\.?$"
+)
 _CONTINUATION = re.compile(
     r"^(In|In:|Proceedings|Proc\.|Advances|arXiv|URL|Journal|Transactions|Association|Conference|International|"
     r"IEEE|ACM|Springer|Elsevier|pp\.|pages|volume|Vol\.|doi|DOI|https?:|Curran|PMLR|OpenReview|Annual|Workshop|"
@@ -300,12 +306,45 @@ _CONTINUATION = re.compile(
 _AUTHOR_START = re.compile(r"^(?:[A-Z][\w'’\-]+|[A-Z]\.|(?:van|von|de|del|der|di|da|le|la)\s)")
 
 
+_EDGE_LINES = 3  # running headers and footers sit within the first or last few text lines of a page
+
+
+def _edge_key(line: str) -> str:
+    """A line with digits and spacing ignored, so "Title of the paper 14" and "Title of the paper 15" match."""
+    return re.sub(r"\d+", "#", re.sub(r"\s+", "", line)).lower()
+
+
+def running_lines(pages: list[str]) -> set[str]:
+    """Keys (see _edge_key) of running headers and footers: lines at the top or bottom of many pages, such as
+    "Published as a conference paper at ICLR 2021", a shortened title, or "Smith, Jones and Lee" in journals that
+    alternate the title and the author list. Text extraction puts them between two references, where they get glued
+    onto a reference or read as one. A line counts when it sits near the edge of at least 3 pages and of at least
+    40% of the pages, so an ordinary line that happens to repeat ("2019.") is not taken for one."""
+    counts: dict[str, int] = {}
+    n_pages = 0
+    for raw in pages:
+        lines = [ln.strip() for ln in raw.split("\n") if ln.strip()]
+        if not lines:
+            continue
+        n_pages += 1
+        for key in {_edge_key(ln) for ln in lines[:_EDGE_LINES] + lines[-_EDGE_LINES:]}:
+            if len(re.findall(r"[^\W\d_]", key)) >= 6:
+                counts[key] = counts.get(key, 0) + 1
+    return {k for k, c in counts.items() if c >= 3 and c >= 0.4 * n_pages}
+
+
 def pdf_references(doc: Document) -> list[Reference]:
     lines: list[tuple[int, str]] = []
     started = False
+    running = running_lines(doc.pages)
     for page_no, raw in enumerate(doc.pages, start=1):
-        for line in raw.split("\n"):
+        page_lines = raw.split("\n")
+        text_at = [i for i, ln in enumerate(page_lines) if ln.strip()]
+        edges = set(text_at[:_EDGE_LINES] + text_at[-_EDGE_LINES:])
+        for i, line in enumerate(page_lines):
             s = line.strip()
+            if running and i in edges and _edge_key(s) in running:
+                continue  # a running header or footer, not part of the reference list
             if not started:
                 if _HEADING_RE.match(s):
                     started = True
@@ -318,11 +357,24 @@ def pdf_references(doc: Document) -> list[Reference]:
     return _split_entries(lines, doc.name) if started else []
 
 
+_BRACKET_LABEL = re.compile(r"^\[(\d{1,3}|[A-Z][A-Za-z]*\+?\d{2}[a-z]?)\]")  # "[12]", or "[ADG+16]" "[BCV13]" "[Kin14a]"
+
+
+def _in_sequence(numbers: list[int]) -> int:
+    """How many of the numbers continue a count 1, 2, 3, ... in order. Numbered reference lists count up; a line that
+    starts with a number for another reason ("7. IEEE, 2017." wrapped from the line above) does not."""
+    expected, hits = 1, 0
+    for n in numbers:
+        if n == expected:
+            hits, expected = hits + 1, expected + 1
+    return hits
+
+
 def _split_entries(lines: list[tuple[int, str]], file: str) -> list[Reference]:
     if not lines:
         return []
-    bracket = sum(1 for _, s in lines if re.match(r"^\[\d{1,3}\]", s))
-    numbered = sum(1 for _, s in lines if re.match(r"^\d{1,3}\.\s+\S", s))
+    bracket = sum(1 for _, s in lines if _BRACKET_LABEL.match(s))
+    numbered = _in_sequence([int(m.group(1)) for _, s in lines if (m := re.match(r"^(\d{1,3})\.\s+\S", s))])
     groups: list[tuple[int, list[str]]] = []
 
     def start(page: int, s: str) -> None:
@@ -334,7 +386,7 @@ def _split_entries(lines: list[tuple[int, str]], file: str) -> list[Reference]:
             continue
         current = " ".join(groups[-1][1])
         if bracket >= 3:
-            new = bool(re.match(r"^\[\d{1,3}\]", s))
+            new = bool(_BRACKET_LABEL.match(s))
         elif numbered >= 3:
             new = bool(re.match(r"^\d{1,3}\.\s+\S", s)) and len(current) > 30
         else:
@@ -356,8 +408,8 @@ def _split_entries(lines: list[tuple[int, str]], file: str) -> list[Reference]:
     refs = []
     for i, (page, parts) in enumerate(groups, start=1):
         text = _join_lines(parts)
-        m = re.match(r"^\[(\d{1,3})\]|^(\d{1,3})\.\s", text)
-        n = (m.group(1) or m.group(2)) if m else str(i)
+        m = _BRACKET_LABEL.match(text) or re.match(r"^(\d{1,3})\.\s", text)
+        n = m.group(1) if m else str(i)
         label = f"[{n}]" if bracket >= 3 or numbered >= 3 else f"reference {i}"
         refs.append(
             _from_text(text, Location(file, page=page, where=f"reference {label if label.startswith('[') else i}"), label)
@@ -381,7 +433,7 @@ _SENT_SPLIT = re.compile(r"(?<=[a-z0-9\)\]\?!”\"])\.\s+(?=[A-Z0-9“\"(])")
 
 
 def _from_text(text: str, location: Location, label: str) -> Reference:
-    body = re.sub(r"^\s*(\[\d{1,3}\]|\d{1,3}\.)\s*", "", text)
+    body = _LABEL_PREFIX.sub("", text)
     title = guess_title(body)
     names, et_al = guess_authors(body, title)
     return Reference(
