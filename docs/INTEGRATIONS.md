@@ -103,7 +103,7 @@ With [pre-commit](https://pre-commit.com), add this to `.pre-commit-config.yaml`
 ```yaml
 repos:
   - repo: https://github.com/longvandt/blindlint
-    rev: v0.2.0          # `pre-commit autoupdate` moves it to the latest release
+    rev: v0.2.1          # `pre-commit autoupdate` moves it to the latest release
     hooks:
       - id: blindlint
         args: [--venue, iclr]                # and a folder, such as `paper/`, if main.tex is not at the top
@@ -132,6 +132,11 @@ It gives the assistant five tools: `check_paper` (a file, folder, `.zip`, Git or
 Every setup below starts the server with [uv](https://docs.astral.sh/uv/)'s `uvx blindlint mcp`, which fetches
 blindlint on first use. If you installed it with `pip install blindlint`, use `blindlint` as the command and `mcp`
 as the only argument instead.
+
+`uvx` keeps the version it fetched first. To move to a new release, run `uvx blindlint@latest --version` once (or
+`uv cache clean blindlint`), then restart the assistant. The Claude Code plugin and the Gemini extension ask for the
+newest release themselves after you update them (`/plugin marketplace update blindlint`,
+`gemini extensions update blindlint`).
 
 ### Claude Code
 
