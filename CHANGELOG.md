@@ -9,6 +9,11 @@ version (0.2, 0.3) may change rule codes, options or the config file.
 
 References read from PDFs are cleaner, so the online reference checks look up fewer non-references.
 
+### Added
+
+- `server.json` and a release step that lists blindlint in the official
+  [MCP Registry](https://registry.modelcontextprotocol.io) as `io.github.longvandt/blindlint`.
+
 ### Fixed
 
 - Reading references from a PDF: running headers and footers ("Published as a conference paper at ICLR 2021", a

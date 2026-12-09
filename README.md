@@ -7,6 +7,8 @@
 
 <h1 align="center">blindlint</h1>
 
+<!-- mcp-name: io.github.longvandt/blindlint -->
+
 <p align="center">
   blindlint checks a paper before double-blind submission: text and metadata that reveal the authors, the venue's
   page and word limits (with a link to the official call), numbers against your result files, and references
