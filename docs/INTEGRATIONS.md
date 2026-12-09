@@ -133,6 +133,11 @@ Every setup below starts the server with [uv](https://docs.astral.sh/uv/)'s `uvx
 blindlint on first use. If you installed it with `pip install blindlint`, use `blindlint` as the command and `mcp`
 as the only argument instead.
 
+`uvx` keeps the version it fetched first. To move to a new release, run `uvx blindlint@latest --version` once (or
+`uv cache clean blindlint`), then restart the assistant. The Claude Code plugin and the Gemini extension ask for the
+newest release themselves after you update them (`/plugin marketplace update blindlint`,
+`gemini extensions update blindlint`).
+
 ### Claude Code
 
 Install the plugin. It adds the MCP server and a `/blindlint:check-paper` skill that asks for the venue and your
