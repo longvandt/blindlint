@@ -103,7 +103,7 @@ With [pre-commit](https://pre-commit.com), add this to `.pre-commit-config.yaml`
 ```yaml
 repos:
   - repo: https://github.com/longvandt/blindlint
-    rev: v0.2.0          # `pre-commit autoupdate` moves it to the latest release
+    rev: v0.2.1          # `pre-commit autoupdate` moves it to the latest release
     hooks:
       - id: blindlint
         args: [--venue, iclr]                # and a folder, such as `paper/`, if main.tex is not at the top

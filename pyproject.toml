@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "blindlint"
-version = "0.2.0"
+version = "0.2.1"
 description = "Check a paper before double-blind submission: author leaks, venue page and word limits, numbers vs result files."
 dynamic = ["readme"]
 license = "MIT"

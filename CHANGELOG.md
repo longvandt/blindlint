@@ -5,6 +5,10 @@ version (0.2, 0.3) may change rule codes, options or the config file.
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-09
+
+References read from PDFs are cleaner, so the online reference checks look up fewer non-references.
+
 ### Fixed
 
 - Reading references from a PDF: running headers and footers ("Published as a conference paper at ICLR 2021", a
@@ -82,6 +86,7 @@ sources rebuilt in review mode, and on public reference-checking sets; see [Accu
 without a measurement are marked experimental in the [checks table](README.md#checks). Not yet measured on real
 anonymous submissions.
 
-[Unreleased]: https://github.com/longvandt/blindlint/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/longvandt/blindlint/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/longvandt/blindlint/releases/tag/v0.2.1
 [0.2.0]: https://github.com/longvandt/blindlint/releases/tag/v0.2.0
 [0.1.0]: https://github.com/longvandt/blindlint/releases/tag/v0.1.0
