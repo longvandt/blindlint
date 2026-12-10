@@ -93,7 +93,7 @@ Measured on 59 papers accepted at ICLR 2025, NeurIPS 2024 and ICML 2024, rebuilt
 - **No setup**: an abstract number the body reports differently (NUM006), and a table value with fewer decimals
   than its column (NUM007; 17/17 correct on the 59 papers).
 
-Also, mostly experimental: [related work and self-citation](#related-work-you-may-have-missed-cite008),
+Also, mostly experimental: [related work and self-citation](#checking-references),
 [math notation and a readiness score](#more-checks).
 
 ## Install
@@ -251,22 +251,19 @@ to `main`.
 
 ## Checking references
 
-Ghost citations (a reference to a paper that was never written, for example one invented by a language model) and
-miscited references are easy to miss. `--online` checks each reference:
+Ghost citations (a paper that was never written, for example one invented by a language model) and miscited
+references are easy to miss. `--online` looks each one up:
 
-1. An identifier that was never filled in (`arXiv:2401.xxxxx`, `10.xxxx/…`, `example.com`) is reported at once.
-2. A DOI must be registered (asked at doi.org, so DataCite DOIs such as arXiv's count too; a version suffix such as
-   `…v1` on an arXiv DOI is dropped) and Crossref's record for it must have the same title.
-3. An arXiv ID must exist on arXiv and be the same paper, in the version cited (titles change between versions).
-4. Otherwise the title is searched in Crossref (with the whole citation), dblp (through its SPARQL endpoint, since
-   its search API answers scripts with a bot wall), Semantic Scholar, OpenAlex and arXiv. A record matches when the
-   title is at least 88% similar.
-5. Every version found (preprint, proceedings, journal, in every database) is then compared with the reference:
-   each cited author must be on one of them (CITE003), a BibTeX entry must not leave authors out without
-   `and others` (CITE010), its title must be one a version has, apart from case, punctuation or a subtitle
-   (CITE011), the year must be within one of a version's (CITE004), and the venue must be one the paper appeared at
-   (CITE012). The check stops early only when the first record agrees on all of these.
-6. A web page, repository or dataset that no database knows is fetched: a 404 or 410 is reported (CITE013).
+- **Identifiers**: a placeholder (`arXiv:2401.xxxxx`, `10.xxxx/…`) is reported at once; a DOI must be registered
+  and an arXiv ID must exist, each for the cited paper (CITE001).
+- **Search**: otherwise the title is searched in Crossref, dblp, Semantic Scholar, OpenAlex and arXiv (a match is
+  at least 88% similar); a reference no database knows is CITE002.
+- **Compare**: every version found must have the cited authors (CITE003, CITE010), title (CITE011), year within one
+  (CITE004) and venue (CITE012). A web page no database knows is fetched: a 404 or 410 is reported (CITE013).
+- **Retractions**: found DOIs are checked against Crossref, which includes Retraction Watch, and OpenAlex
+  (CITE006 retracted, CITE007 expression of concern).
+- **Related work** you may have missed (CITE008, OpenAlex co-citation and coupling: 10.4% of hidden references come
+  back in the top 5) and **self-citation** compared with published papers (CITE009, offline).
 
 ```text
 $ blindlint check refs.bib --online
@@ -277,91 +274,16 @@ refs.bib
                                       exists, but none of its authors (Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun) are in this reference
 ```
 
-### Inputs
-
-- A LaTeX project: only entries you `\cite`, from `\bibliography{}`/`\addbibresource{}` or `thebibliography`
-- A `.bib` file
-- A reference list in a `.txt` file (numbered, or one per paragraph)
-- A PDF's References section (numbered and author–year styles; a heuristic, so LaTeX source is most precise)
-
-Web pages, software and `@misc` entries without a DOI or arXiv ID are skipped.
-
-### Speed, cache and settings
-
-- Several references are looked up at once, while each database gets one request at a time at the pace it asks
-  for (one per second for Crossref, one every three seconds for arXiv), retried politely on HTTP 429.
-- Answers are cached for 30 days in `~/.cache/blindlint/http` (`--no-cache` to skip): a 50-reference paper takes
-  about a minute the first time, seconds after.
-- `SEMANTIC_SCHOLAR_API_KEY` and `OPENALEX_API_KEY` are used when set; without a key both share a small anonymous
-  quota (a free Semantic Scholar key makes its answers reliable).
+- **Inputs**: a LaTeX project (only entries you `\cite`), a `.bib` file, a reference list in a `.txt` file, or a
+  PDF's References section (a heuristic; LaTeX source is most precise).
+- **Speed**: several references at once, each database at the pace it asks for; answers cached for 30 days, so a
+  second run takes seconds. A free `SEMANTIC_SCHOLAR_API_KEY` makes Semantic Scholar's answers reliable.
+- **Web page**: on by default. arXiv blocks requests from other websites and dead links are not checked there, so
+  the command line checks a little more.
 - "Not found" is a reason to look, not proof: very new preprints, books and workshop papers are sometimes in no
   database.
-- **In the web page**, "Check my references online" (step 2) is on by default. It asks Crossref, dblp, Semantic
-  Scholar, OpenAlex and doi.org from your browser; arXiv blocks requests from other websites and dead links are not
-  checked there, so the command line checks a little more. Answers are kept in your browser for a month, so
-  checking the same paper again after an edit only asks about references that changed.
 
-Optional settings in `blindlint.toml`:
-
-```toml
-online = true                    # same as --online
-contact = "you@example.org"      # joins Crossref's faster "polite" pool; only sent if you set it
-ignore_refs = ["smith2020book"]  # keys or title fragments that are genuine but not indexed
-citation_sources = ["crossref", "dblp", "semanticscholar", "openalex", "arxiv"]
-```
-
-### Retracted references (CITE006, CITE007)
-
-- The DOIs of found references are checked against Crossref, whose metadata includes the
-  [Retraction Watch](https://retractionwatch.com/) database since 2023 and publishers' own notices (one request per
-  40 references). OpenAlex's retraction flag covers DOIs Crossref does not hold.
-- Retractions, withdrawals and removals are errors (CITE006); an expression of concern is a warning (CITE007). The
-  message names the year and links the notice.
-- arXiv preprints carry no retraction notices and are not checked.
-
-```text
-  error   CITE006  line 1, @article{wakefield1998}  This reference was retracted: a retraction was issued in 2010
-                   (Retraction Watch); notice: https://doi.org/10.1016/s0140-6736(10)60175-4
-```
-
-### Related work you may have missed (CITE008)
-
-From the found references, OpenAlex gives two signals, and the top five papers you do not cite yet are listed with
-their reason:
-
-- **Co-citation**: papers many of your references cite (the foundations of your topic)
-- **Coupling**: papers that cite many of them (often recent work on the same problem)
-
-```text
-  info    CITE008  references  Related work you may have missed: “Visual Prompt Tuning” (Jia et al., 2022),
-                   cited by 7 of your 54 references and cites 10 of them
-```
-
-- Only your references' identifiers are sent, never the paper. Papers citing nearly all your references (usually
-  your own preprint) and other versions of papers you cite are left out.
-- How good: `eval/related.py` hides each reference of the 59 eval papers in turn and checks whether the others
-  bring it back: 10.4% come back in the top 5 and 15.1% in the top 10 (co-citation alone: 9.2% and 13.4%). For a
-  50-reference paper, about 5 would have been suggested had the authors forgotten them
-  ([eval/related.md](eval/related.md)).
-- Suggestions lean towards well-known papers; that is the point (reviewers know them too), but read them as
-  suggestions.
-
-### Self-citation (CITE009)
-
-With your names in `--identity` (or `identity` in `blindlint.toml`, or the web UI's names field), references listing
-one of you are counted, in the forms reference lists use ("Jane Doe", "J. Doe", "Doe, J.", "Doe J"). Affiliations
-and handles are ignored here. Runs offline. The norm comes from `eval/selfcite.py`, the same matching on published
-papers' reference lists from OpenAlex ([eval/selfcite.md](eval/selfcite.md)):
-
-| sample | median | 90th percentile | 95th percentile |
-|---|---|---|---|
-| 59 ICLR 2025, NeurIPS 2024, ICML 2024 papers | 6.6% | 16.7% | 25.4% |
-| 395 random computer-science papers, 2023-2024 | 3.4% | 18.8% | 26.7% |
-
-- Above the ML papers' 95th percentile (and at least 4 self-citations): a warning. Above the 90th: a note with the
-  hint. Otherwise a note gives your rate next to the median.
-- Common family names matched by initial ("W. Zhang") may be someone else, so the finding lists the references it
-  counted.
+Every step, setting (`contact`, `ignore_refs`, `citation_sources`) and example: [docs/REFERENCES.md](docs/REFERENCES.md).
 
 ### How accurate the reference checks are
 
@@ -397,7 +319,7 @@ own run (a warning or an error counts as flagged):
 - Not measured: non-English references, books, and how often databases being down changes the answer.
 
 Every miss and false alarm, the corrected-label numbers, limits and how these numbers stay honest:
-[docs/ACCURACY.md](docs/ACCURACY.md).
+[docs/ACCURACY.md](docs/ACCURACY.md#reference-checks-on-public-sets).
 
 ## Venues
 
@@ -473,68 +395,24 @@ examples/numbers/main.tex
 
 (Snippets and hints trimmed. The project is in [`examples/numbers/`](examples/numbers/).)
 
-### Result files and keys
 
-| File | Keys |
-|---|---|
-| JSON, e.g. `results.json` or W&B `wandb-summary.json` | nested objects become dotted keys: `{"test": {"acc": 0.93}}` → `results.test.acc`. Lists of objects with a `name`, `id`, `model`, `method` or `run` field are keyed by it: `results.baselines.bert.acc` |
-| JSON Lines (`.jsonl`), one record per step | `loss` is the last value; `loss.max`, `loss.min`, `loss.first`, `loss.last` |
-| CSV/TSV with a `step` or `epoch` column (W&B history export) | same as JSON Lines, per column: `history.val/acc.max` |
-| TensorBoard "Download CSV" (`Wall time,Step,Value`) | the file name is the key: `run1`, `run1.max` |
-| other CSV tables (W&B runs export, your own tables) | `<first column or Name>.<column>`: `runs.ours.acc` |
-| two-column CSV `key,value` | the key as written |
-| TensorBoard event files (`events.out.tfevents.*`), read without TensorFlow | each scalar tag: `seed1.eval/acc`, `seed1.eval/acc.max`; the prefix is the run folder |
+- **Result files**: JSON (also W&B summaries), JSON Lines, CSV/TSV (W&B and TensorBoard exports, your own tables)
+  and TensorBoard event files, read without TensorFlow. `blindlint numbers keys results/` shows the keys it reads.
+- **Without any setup**: NUM006 (abstract vs body) and NUM007 (a table value with fewer decimals than its column)
+  run on every paper.
 
-Every file's keys start with its name (`results.json` → `results.`). The prefix can be left out when the rest is
-unique: `\pfnum{test.acc}{…}` works if only one file has `test.acc`, and so does a unique ending such as
-`bert.acc`. To see what blindlint reads:
-
-```bash
-blindlint numbers keys results/ --grep acc
-```
-
-Result files can also come from the command line (`--results runs/`) or the config file, which is handy in CI:
-
-```toml
-[numbers]
-results = ["results/main.json", { path = "runs/", prefix = "runs" }]
-tolerance = 0.0          # extra absolute tolerance on top of rounding
-require_tables = false   # true: flag untraced table numbers even in a paper without \pfnum
-```
-
-In the web UI, drop the `.tex` file and add result files in the "Result files" field; `\pfresults` paths are
-matched by file name.
-
-### Without any setup
-
-Two checks run on every paper, measured on the 59 papers of the [accuracy test](#accuracy):
-
-- **NUM006** warns when the abstract has, say, 93.5 and the body (PDF or LaTeX) only 93.42. It ignores relative
-  claims ("by 2.3 points", "4.7x faster") and numbers under three digits. It found 15 abstract numbers worth
-  checking, matched all of them in the body and raised no warnings.
-- **NUM007** warns when a LaTeX table column of two-decimal numbers has one with a single decimal, usually a dropped
-  trailing zero or a number copied from another table; header rows and hyperparameter tables are skipped. It raised
-  17 warnings in 10 of the 59 LaTeX sources; read by hand, each is a real mixed-precision value such as 48.8 in a
-  column of 60.61, 54.51, 28.83.
+Key formats, the config file and both setup-free checks: [docs/NUMBERS.md](docs/NUMBERS.md).
 
 ## More checks
 
 These run too, but are further from the main job; most are experimental ([Checks](#checks)). Related work and
-self-citation are under [Checking references](#related-work-you-may-have-missed-cite008).
+self-citation are under [Checking references](#checking-references).
 
 ### Math notation
 
-The notation checks (NOT…) read LaTeX, since a PDF keeps no math structure; for a PDF only NOT003 and NOT004 run,
-from explicit sentences such as "let d denote the dimension".
-
-- **Input**: the main file or project folder. `\input`, `\include`, `\subfile` and `\import` are followed in
-  reading order, and your macros (`\newcommand{\vx}{\bm{x}}`, also from a local `.sty` or ICLR's
-  `math_commands.tex`) are expanded first. A 1 MB, 10-chapter PhD thesis takes under three seconds.
-- **Defined by** sentences such as "let $x$ denote the input", "where $\eta$ is the learning rate", "we denote the
-  loss by $L$", "the learning rate $\eta$", "$x \in \mathbb{R}^d$", `x := …`, a display equation `L = …`, a row of a
-  notation table, or `\nomenclature{$x$}{…}`. A definition right after an equation ("…, where $x$ is …") is on time.
-- **Not counted as uses**: index letters (`x_i`), symbols bound in the same formula (`\sum_i`, `\max_\theta`,
-  `\forall x`, `dx`), `$k$-means`-style names and upright labels (`\mathrm{s}`).
+The notation checks (NOT…) read LaTeX, following `\input` and `\include` and expanding your macros; for a PDF only
+NOT003 and NOT004 run. They also build a notation table: every symbol, its meaning (a phrase cut from your text)
+and where it is defined. In the web UI, drop a `.zip` of your LaTeX project.
 
 ```bash
 blindlint notation thesis/ --format latex -o notation.tex   # a longtable to \input into your thesis
@@ -542,9 +420,7 @@ blindlint notation paper/ --format markdown --all          # also list symbols n
 blindlint notation paper/ --sort appearance --format csv   # in reading order, for a spreadsheet
 ```
 
-The table groups symbols as Latin, Greek, bold, calligraphic and blackboard, with each meaning cut from the
-sentence that introduces it (a phrase from your text, not a summary, so read it before use). In the web UI, drop a
-`.zip` of your LaTeX project to get the checks and the table.
+What counts as a definition or a use: [docs/NOTATION.md](docs/NOTATION.md).
 
 ### Readiness score and report
 
@@ -628,45 +504,12 @@ the rule passes its tests but how often it is wrong on real papers is unknown.
 59 papers accepted at ICLR 2025, NeurIPS 2024 and ICML 2024, each checked twice: the camera-ready PDF from arXiv
 (authors shown) and the same LaTeX source rebuilt in review mode. Every finding on the review-mode builds was
 labelled by hand. The numbers are precision, not leak rates: camera-ready sources often gained acknowledgements and
-code links after acceptance.
+code links after acceptance. The notation checks were measured on the same papers plus three PhD theses.
 
-| Check | Result |
-|---|---|
-| Author block on page 1 (ANON008) | caught on 59 of 59 camera-ready PDFs, 0 false alarms on the 59 anonymous builds |
-| Author in PDF metadata (ANON001) | 0 false alarms on the anonymous builds |
-| Acknowledgements and funding (ANON002) | 113 findings, all correct |
-| Identifying links (ANON003) | 42 findings, 34 correct (81%); the rest are links to other people's code or published projects |
-| Emails (ANON005) | 1 finding, correct |
-| Self-citation (ANON004) | 0 findings, so no false alarms but recall is untested |
-| End of main text (PAGE001) | found on 59 of 59 camera-ready PDFs and 58 of 59 anonymous builds |
-
-In 52 of the 59 review-mode builds at least one such item remained, so switching to review mode does not remove
-them by itself. This does not show that real submissions leaked, since these items are often added at
-camera-ready. [`eval/openreview_scan.py`](eval/openreview_scan.py) runs the checks on real anonymous OpenReview
-submissions; its results will be added here once measured.
-
-The notation checks were measured on the LaTeX sources of the same 60 papers plus three PhD theses (the largest:
-10 files, 1 MB of LaTeX). Every warning was labelled by hand; "unsure" counts as half.
-
-| Notation check | Warnings | Precision |
-|---|---|---|
-| Used before defined (NOT001) | 67 | 63% (30 real, 13 false, 24 unsure) |
-| One symbol, two meanings (NOT003) | 8 | 50% (3 real, 3 false, 2 unsure) |
-| One meaning, two symbols (NOT004) | 2 | 2 of 2 real |
-| Mixed styles (NOT005) | 23 | 91% (19 real, 4 unsure) |
-| Mixed transpose (NOT006) | 5 | 5 of 5 real |
-| `\mathbf` on Greek (NOT008) | 4 | 4 of 4 real |
-
-The style checks are reliable. The two that read meaning from prose find real problems (a symbol used three
-sections before it is introduced, `\lambda_{\max}` meaning an eigenvalue in one chapter and a search bound in
-another), but about a third is noise, mostly assumptions such as "$\|\nabla F\| \le G$" that introduce a constant
-silently. Treat them as a reading list, not a verdict.
-Details: [eval/notation_results.md](eval/notation_results.md).
-
-Method, per-paper results and the labels: [eval/](eval/results.md). To rerun it: `python eval/evaluate.py collect`,
-`build`, then `run` (needs TeX Live; downloads about 2 GB of PDFs and sources from arXiv, which is not committed).
-
-The reference checks are measured separately: [How accurate the reference checks are](#how-accurate-the-reference-checks-are).
+- Per-rule results are in the "Measured" column of [Checks](#checks).
+- Tables, method and how to rerun: [docs/ACCURACY.md](docs/ACCURACY.md).
+- Reference checks: [How accurate the reference checks are](#how-accurate-the-reference-checks-are).
+- Real anonymous OpenReview submissions are not measured yet ([`eval/openreview_scan.py`](eval/openreview_scan.py)).
 
 ## Your paper stays private
 

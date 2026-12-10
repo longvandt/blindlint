@@ -1,9 +1,52 @@
-# Accuracy of the reference checks
+# Accuracy
 
-The full write-up behind the summary in the [README](../README.md#how-accurate-the-reference-checks-are): every
-set, every miss and false alarm that was read by hand, and how blindlint compares with other reference checkers.
+Every measurement behind the numbers in the [README](../README.md): the anonymity, page and notation checks on 59
+accepted papers, and the reference checks on public sets and next to other tools.
 
-## Public sets
+## Anonymity, pages and notation
+
+59 papers accepted at ICLR 2025, NeurIPS 2024 and ICML 2024, each checked twice: the camera-ready PDF from arXiv
+(authors shown) and the same LaTeX source rebuilt in review mode. Every finding on the review-mode builds was
+labelled by hand. The numbers are precision, not leak rates: camera-ready sources often gained acknowledgements and
+code links after acceptance.
+
+| Check | Result |
+|---|---|
+| Author block on page 1 (ANON008) | caught on 59 of 59 camera-ready PDFs, 0 false alarms on the 59 anonymous builds |
+| Author in PDF metadata (ANON001) | 0 false alarms on the anonymous builds |
+| Acknowledgements and funding (ANON002) | 113 findings, all correct |
+| Identifying links (ANON003) | 42 findings, 34 correct (81%); the rest are links to other people's code or published projects |
+| Emails (ANON005) | 1 finding, correct |
+| Self-citation (ANON004) | 0 findings, so no false alarms but recall is untested |
+| End of main text (PAGE001) | found on 59 of 59 camera-ready PDFs and 58 of 59 anonymous builds |
+
+In 52 of the 59 review-mode builds at least one such item remained, so switching to review mode does not remove
+them by itself. This does not show that real submissions leaked, since these items are often added at
+camera-ready. [`eval/openreview_scan.py`](../eval/openreview_scan.py) runs the checks on real anonymous OpenReview
+submissions; its results will be added here once measured.
+
+The notation checks were measured on the LaTeX sources of the same 60 papers plus three PhD theses (the largest:
+10 files, 1 MB of LaTeX). Every warning was labelled by hand; "unsure" counts as half.
+
+| Notation check | Warnings | Precision |
+|---|---|---|
+| Used before defined (NOT001) | 67 | 63% (30 real, 13 false, 24 unsure) |
+| One symbol, two meanings (NOT003) | 8 | 50% (3 real, 3 false, 2 unsure) |
+| One meaning, two symbols (NOT004) | 2 | 2 of 2 real |
+| Mixed styles (NOT005) | 23 | 91% (19 real, 4 unsure) |
+| Mixed transpose (NOT006) | 5 | 5 of 5 real |
+| `\mathbf` on Greek (NOT008) | 4 | 4 of 4 real |
+
+The style checks are reliable. The two that read meaning from prose find real problems (a symbol used three
+sections before it is introduced, `\lambda_{\max}` meaning an eigenvalue in one chapter and a search bound in
+another), but about a third is noise, mostly assumptions such as "$\|\nabla F\| \le G$" that introduce a constant
+silently. Treat them as a reading list, not a verdict.
+Details: [eval/notation_results.md](../eval/notation_results.md).
+
+Method, per-paper results and the labels: [eval/](../eval/results.md). To rerun it: `python eval/evaluate.py collect`,
+`build`, then `run` (needs TeX Live; downloads about 2 GB of PDFs and sources from arXiv, which is not committed).
+
+## Reference checks on public sets
 
 Measured with [`eval/references.py`](../eval/references.py) on the public sets other reference checkers report, code
 frozen before the final runs (one run each, 2026-12-06, cloud machine, no API keys). Development used only
