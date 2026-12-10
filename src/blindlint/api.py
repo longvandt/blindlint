@@ -13,7 +13,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from .citations.pipeline import Progress, pipeline
+from .citations.pipeline import Progress, Session
 from .citations.refs import references_for
 from .citations.sources import Request, Response, settings_from
 from .engine import check_document, skipped_modules
@@ -122,13 +122,15 @@ def check_file_json(path: str, filename: str, options_json: str) -> str:
 
 
 class CitationSession:
-    """Online reference checks for the browser demo, one HTTP request at a time.
+    """Online reference checks for the browser demo; JavaScript does the fetching.
 
-    JavaScript calls `next()` for the next request ({"url", "source", "interval", ...}) or the final findings
-    ({"done": true, "findings": [...]}), fetches the URL itself, and hands the answer back with `feed()`.
+    `take()` returns every request that can be sent now ({"requests": [{"id", "url", "source", "interval", ...}]})
+    or the final findings ({"done": true, "findings": [...]}); `answer(id, status, body)` hands one answer back, in
+    any order. Several references are looked up at once; JavaScript keeps each source's rate limit.
+    `next()`/`feed()` do the same one request at a time.
     """
 
-    def __init__(self, path: str, filename: str, ignore: list[str] | None = None):
+    def __init__(self, path: str, filename: str, ignore: list[str] | None = None, lanes: int = 6):
         suffix = Path(filename).suffix.lower()
         with tempfile.TemporaryDirectory(prefix="blindlint-") as tmp:
             if suffix == ".zip":
@@ -143,43 +145,54 @@ class CitationSession:
         self.settings.retractions = not {"CITE006", "CITE007"} <= ignore
         self.settings.related = "CITE008" not in ignore
         self.progress = Progress()
-        self.gen = pipeline(refs, self.settings, self.progress)
-        self.report = None
-        self.pending: Request | None = None
-        self._advance(None)
+        self.sess = Session(refs, self.settings, self.progress, lanes)
+        self._queue: list[tuple[int, Request]] = []
 
-    def _advance(self, resp: Response | None) -> None:
-        try:
-            self.pending = self.gen.send(resp)
-        except StopIteration as stop:
-            self.report, self.pending = stop.value, None
+    def _done(self) -> str:
+        from .rules.citations import findings_from_report
 
-    def next(self) -> str:
-        if self.pending is None:
-            from .rules.citations import findings_from_report
+        findings = findings_from_report(self.sess.report, self.filename)
+        return json.dumps({"done": True, "findings": _finding_dicts(findings, self.filename)}, ensure_ascii=False)
 
-            findings = findings_from_report(self.report, self.filename)
-            return json.dumps({"done": True, "findings": _finding_dicts(findings, self.filename)}, ensure_ascii=False)
-        req, p = self.pending, self.progress
-        return json.dumps(
-            {
-                "url": req.url,
-                "source": req.source,
-                "interval": req.interval,
-                "headers": req.headers,
-                "step": p.step,
-                "progress": [p.i, p.n],
-                "label": p.label,
-            }
-        )
+    def _status(self) -> dict:
+        p = self.progress
+        return {"step": p.step, "progress": [p.i, p.n], "label": p.label}
 
-    def feed(self, status: int, body: str) -> None:
-        if self.pending is None:
-            return
+    @staticmethod
+    def _req(rid: int, req: Request) -> dict:
+        return {
+            "id": rid,
+            "url": req.url,
+            "source": req.source,
+            "interval": req.interval,
+            "headers": req.headers,
+            "retry": req.retry,
+        }
+
+    def take(self) -> str:
+        if self.sess.done:
+            return self._done()
+        reqs = [self._req(rid, req) for rid, req in self.sess.take()]
+        return json.dumps({"requests": reqs, **self._status()})
+
+    def answer(self, rid: int, status: int, body: str) -> None:
         head = (body or "").lstrip()[:200].lower()
         if status == 200 and (head.startswith("<!doctype html") or head.startswith("<html")):
             status, body = 0, ""
-        self._advance(Response(int(status), body or ""))
+        self.sess.feed(int(rid), Response(int(status), body or ""))
+
+    def next(self) -> str:
+        if not self._queue:
+            self._queue = self.sess.take()
+        if not self._queue:
+            return self._done()
+        rid, req = self._queue[0]
+        return json.dumps({**self._req(rid, req), **self._status()})
+
+    def feed(self, status: int, body: str) -> None:
+        if self._queue:
+            rid, _ = self._queue.pop(0)
+            self.answer(rid, status, body)
 
 
 def citation_session(path: str, filename: str) -> CitationSession:

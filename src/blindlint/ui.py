@@ -994,6 +994,26 @@ document.addEventListener('click', async e => {
   const r = await fetch('leaky-paper.pdf');
   if (r.ok) pick(new File([await r.blob()], 'leaky-paper.pdf', {type: 'application/pdf'}));
 });
+// Database answers stay in this browser for a month (the Cache API; nothing leaves it), so checking the same paper
+// again after an edit only asks about references that changed.
+async function refCache() {
+  let c = null;
+  try { if (self.caches) c = await caches.open('blindlint-refs-v1'); } catch (e) { c = null; }
+  return {
+    async get(url) {
+      if (!c) return null;
+      try {
+        const r = await c.match(url);
+        if (!r) return null;
+        if (Date.now() - Number(r.headers.get('x-saved') || 0) > 30 * 864e5) { c.delete(url); return null; }
+        return {status: Number(r.headers.get('x-status')), body: await r.text()};
+      } catch (e) { return null; }
+    },
+    put(url, status, body) {
+      if (c) c.put(url, new Response(body, {headers: {'x-saved': String(Date.now()), 'x-status': String(status)}})).catch(() => {});
+    },
+  };
+}
 const backend = {
   async venues() {
     const py = await boot();
@@ -1014,7 +1034,8 @@ const backend = {
     try { return JSON.parse(fn(JSON.stringify(data), JSON.stringify(extra))); }
     finally { fn.destroy(); }
   },
-  // Only reference titles leave the browser: Python decides what to ask, JavaScript fetches it.
+  // Only reference titles leave the browser: Python decides what to ask, JavaScript fetches it. Several references
+  // are looked up at once; each database still gets one request at a time, `interval` seconds apart.
   async citations(file, progress) {
     const py = await boot();
     const path = '/tmp/cite-' + Date.now();
@@ -1024,25 +1045,46 @@ const backend = {
     try { sess = make(path, file.name); }
     catch (e) { throw pyError(e); }
     finally { make.destroy(); py.FS.unlink(path); }
-    const last = {};
+    const cache = await refCache();
+    const last = {}, lanes = {};
     const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const one = async q => {
+      const hit = await cache.get(q.url);
+      if (hit) return hit;
+      let status = 0, body = '';
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const wait = (last[q.source] || 0) + q.interval * 1000 - Date.now();
+        if (wait > 0) await sleep(wait);
+        last[q.source] = Date.now();
+        const ctl = new AbortController();
+        let late = false;
+        const timer = setTimeout(() => { late = true; ctl.abort(); }, 15000);
+        try { const r = await fetch(q.url, {headers: q.headers, signal: ctl.signal}); status = r.status; body = await r.text(); }
+        catch (e) { status = 0; body = ''; }  // offline, blocked, too slow, or a 429 sent without CORS headers
+        finally { clearTimeout(timer); }
+        // a busy source is worth a second try, unless it is too slow or asks not to be (keyless Semantic Scholar)
+        if (late || !q.retry || (status !== 429 && status !== 0)) break;
+        await sleep(3000);
+      }
+      if (status === 404 || (status === 200 && /^\\s*[{[]/.test(body))) cache.put(q.url, status, body);
+      return {status, body};
+    };
+    const run = q => {
+      const p = (lanes[q.source] || Promise.resolve()).then(() => one(q));
+      lanes[q.source] = p.catch(() => {});
+      return p;
+    };
+    const inflight = new Map();
     try {
       for (;;) {
-        const step = JSON.parse(sess.next());
+        const step = JSON.parse(sess.take());
         if (step.done) return step.findings;
+        for (const q of step.requests) inflight.set(q.id, run(q).then(r => [q.id, r]));
         progress(step);
-        let status = 0, body = '';
-        for (let attempt = 0; attempt < 2; attempt++) {
-          const wait = (last[step.source] || 0) + step.interval * 1000 - Date.now();
-          if (wait > 0) await sleep(wait);
-          last[step.source] = Date.now();
-          try { const r = await fetch(step.url, {headers: step.headers}); status = r.status; body = await r.text(); }
-          catch (e) { status = 0; body = ''; }  // offline, blocked, or a 429 sent without CORS headers
-          // Semantic Scholar's keyless pool often refuses; the other sources are worth a second try
-          if (status !== 429 && (status !== 0 || step.source === 'Semantic Scholar')) break;
-          await sleep(3000);
-        }
-        sess.feed(status, body);
+        if (!inflight.size) throw new Error('the reference check stopped without an answer');
+        const [id, r] = await Promise.race(inflight.values());
+        inflight.delete(id);
+        sess.answer(id, r.status, r.body);
       }
     } finally { sess.destroy(); }
   },
@@ -1051,7 +1093,10 @@ const backend = {
 
 
 ONLINE_NOTE_SERVER = "Looked up in Crossref, DBLP, Semantic Scholar, OpenAlex and arXiv. Answers are cached for a month."
-ONLINE_NOTE_BROWSER = "Looked up in Crossref, dblp, Semantic Scholar, OpenAlex and doi.org, straight from your browser."
+ONLINE_NOTE_BROWSER = (
+    "Looked up in Crossref, dblp, Semantic Scholar, OpenAlex and doi.org, straight from your browser. "
+    "Answers are kept in your browser for a month."
+)
 
 
 OVERLEAF_CARD = """<div class="card overleaf">

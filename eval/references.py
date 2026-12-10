@@ -204,7 +204,7 @@ def run_real(args: argparse.Namespace) -> None:
             continue
         doc = load(paper)
         refs = references_for(doc)
-        rep = run_pipeline(refs, settings, client.get)
+        rep = run_pipeline(refs, settings, client.get, workers=args.workers)
         total += sum(1 for r in rep.results if r.status != "skipped")
         for f in findings_from_results(rep.results, doc.name):
             if f.severity.value in FLAG and f.location.where != "references":
@@ -233,7 +233,7 @@ def run(args: argparse.Namespace) -> None:
         if p.i % 25 == 0:
             print(f"  {p.i}/{p.n} ({time.time() - t0:.0f}s, {client.requests_sent} requests)", file=sys.stderr)
 
-    rep = run_pipeline(refs, settings, client.get, progress)
+    rep = run_pipeline(refs, settings, client.get, progress, args.workers)
     findings = findings_from_results(rep.results, doc.name)
     by_where: dict[str, list] = {}
     for f in findings:
@@ -299,6 +299,7 @@ def main() -> None:
     r.add_argument("set", choices=["gptzero", "hallmark-dev", "hallmark-test", "badalova", "real"])
     r.add_argument("--sample", type=int, default=None, help="check a stratified sample of this many entries")
     r.add_argument("--seed", type=int, default=0)
+    r.add_argument("--workers", type=int, default=6, help="references looked up at once (1: one at a time)")
     r.set_defaults(func=run)
     sub.add_parser("report").set_defaults(func=report)
     args = ap.parse_args()
