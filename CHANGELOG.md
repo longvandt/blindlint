@@ -5,6 +5,16 @@ version (0.2, 0.3) may change rule codes, options or the config file.
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-09
+
+blindlint is listed in the official MCP Registry.
+
+### Added
+
+- `server.json` and a release step that lists blindlint in the official
+  [MCP Registry](https://registry.modelcontextprotocol.io) as `io.github.longvandt/blindlint`. The registry checks
+  that the PyPI description names the server, so this needs a release whose README carries the `mcp-name` line.
+
 ## [0.2.1] - 2026-12-09
 
 References read from PDFs are cleaner, so the online reference checks look up fewer non-references.
@@ -86,7 +96,8 @@ sources rebuilt in review mode, and on public reference-checking sets; see [Accu
 without a measurement are marked experimental in the [checks table](README.md#checks). Not yet measured on real
 anonymous submissions.
 
-[Unreleased]: https://github.com/longvandt/blindlint/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/longvandt/blindlint/compare/v0.2.2...HEAD
+[0.2.2]: https://github.com/longvandt/blindlint/releases/tag/v0.2.2
 [0.2.1]: https://github.com/longvandt/blindlint/releases/tag/v0.2.1
 [0.2.0]: https://github.com/longvandt/blindlint/releases/tag/v0.2.0
 [0.1.0]: https://github.com/longvandt/blindlint/releases/tag/v0.1.0
