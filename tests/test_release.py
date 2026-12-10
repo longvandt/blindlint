@@ -1,5 +1,6 @@
 """Checks that keep the release files and the README example honest."""
 
+import json
 import re
 import subprocess
 import sys
@@ -33,6 +34,15 @@ def test_readme_example_matches_real_output():
     )
     assert run.returncode == 1
     assert run.stdout.strip() == shown, "README example is out of date: rerun the command and paste its output"
+
+
+def test_mcp_registry_entry_matches():
+    version = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"]
+    server = json.loads((ROOT / "server.json").read_text())
+    assert server["version"] == version and [p["version"] for p in server["packages"]] == [version]
+    assert server["packages"][0]["identifier"] == "blindlint" and len(server["description"]) <= 100
+    # the registry checks that the PyPI description (the README) names the server
+    assert f"<!-- mcp-name: {server['name']} -->" in (ROOT / "README.md").read_text()
 
 
 def test_citation_file_has_current_version():

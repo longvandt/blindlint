@@ -7,6 +7,8 @@
 
 <h1 align="center">blindlint</h1>
 
+<!-- mcp-name: io.github.longvandt/blindlint -->
+
 <p align="center">
   blindlint checks a paper before double-blind submission: text and metadata that reveal the authors, the venue's
   page and word limits (with a link to the official call), numbers against your result files, and references
@@ -446,7 +448,7 @@ results = ["results/"]                                 # result files for \pfnum
 Checks the PDF your build produces on every push, with findings as annotations:
 
 ```yaml
-- uses: longvandt/blindlint@v0.2.1
+- uses: longvandt/blindlint@v0.2.2
   with:
     paths: build/paper.pdf
     venue: neurips
