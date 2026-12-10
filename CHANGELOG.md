@@ -5,6 +5,21 @@ version (0.2, 0.3) may change rule codes, options or the config file.
 
 ## [Unreleased]
 
+Online reference checks are faster: about 96 s → 41 s for a 24-reference paper in the web page.
+
+### Changed
+
+- Several references are looked up at once (command line, MCP server and web page). Each database still gets one
+  request at a time, at the pace it asks for, and the results are the same as one at a time.
+- The web page keeps database answers in your browser for a month (Cache API; nothing is uploaded), so checking the
+  same paper again only asks about references that changed. A request that takes over 15 s is given up.
+
+### Fixed
+
+- Without an API key, a Semantic Scholar 429 ("too many requests") is no longer retried after a pause; its shared
+  anonymous pool refuses most requests, and the web page spent about half of its time waiting to ask again.
+- With a `contact` email, Crossref is asked at most 3 times per second, its current limit for the polite pool (was 4).
+
 ## [0.2.1] - 2026-12-09
 
 References read from PDFs are cleaner, so the online reference checks look up fewer non-references.

@@ -11,7 +11,7 @@ import json
 from dataclasses import dataclass
 from urllib.parse import urlencode
 
-from .sources import Request, Response, Settings
+from .sources import Request, Response, Settings, crossref_interval
 
 BATCH = 40
 RETRACTED = {"retraction", "withdrawal", "removal"}
@@ -37,7 +37,7 @@ class Notice:
 
 
 def requests(dois: list[str], s: Settings) -> list[Request]:
-    interval = 0.25 if s.contact else 1.0
+    interval = crossref_interval(s)
     out = []
     uniq = list(dict.fromkeys(d.lower() for d in dois if d))
     for i in range(0, len(uniq), BATCH):

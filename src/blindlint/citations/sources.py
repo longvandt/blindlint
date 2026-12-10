@@ -21,6 +21,7 @@ class Request:
     url: str
     interval: float  # minimum seconds between two requests to this source
     headers: dict[str, str] = field(default_factory=dict)
+    retry: bool = True  # worth a second try after a 429 or a server error
 
     @property
     def host(self) -> str:
@@ -66,6 +67,10 @@ def _year(v) -> int | None:
 # --------------------------------------------------------------------------- Crossref
 
 
+def crossref_interval(s: Settings) -> float:
+    return 0.34 if s.contact else 1.0
+
+
 class Crossref:
     name = "Crossref"
     key = "crossref"
@@ -74,9 +79,9 @@ class Crossref:
 
     def __init__(self, s: Settings):
         self.s = s
-        # 1 request per second for the public pool (what its x-rate-limit headers said in December 2026); faster
-        # only when the user gives a contact email, which moves requests to the polite pool.
-        self.interval = 0.25 if s.contact else 1.0
+        # 1 request per second for the public pool, 3 per second for the polite pool that a contact email moves
+        # requests to (what its x-rate-limit headers said on 2026-12-10).
+        self.interval = crossref_interval(s)
 
     def _params(self, extra: dict) -> str:
         p = dict(extra)
@@ -233,21 +238,20 @@ class SemanticScholar:
     def _headers(self) -> dict[str, str]:
         return {"x-api-key": self.s.s2_api_key} if self.s.s2_api_key else {}
 
+    def _request(self, url: str) -> Request:
+        # Without a key, a 429 means the shared pool is busy for everyone: waiting and asking again rarely helps.
+        return Request(self.name, url, self.interval, self._headers(), retry=bool(self.s.s2_api_key))
+
     def search(self, ref) -> Request | None:
         if not ref.title:
             return None
         url = "https://api.semanticscholar.org/graph/v1/paper/search/match?" + urlencode(
             {"query": ref.title, "fields": self._fields}
         )
-        return Request(self.name, url, self.interval, self._headers())
+        return self._request(url)
 
     def by_arxiv(self, arxiv_id: str) -> Request:
-        return Request(
-            self.name,
-            f"https://api.semanticscholar.org/graph/v1/paper/arXiv:{arxiv_id}?fields={self._fields}",
-            self.interval,
-            self._headers(),
-        )
+        return self._request(f"https://api.semanticscholar.org/graph/v1/paper/arXiv:{arxiv_id}?fields={self._fields}")
 
     def parse(self, resp: Response) -> list[Record]:
         data = _get_json(resp.body)

@@ -1,5 +1,8 @@
 """HTTP for the command line: a polite user agent, a per-source rate limit, retries on 429, and a disk cache.
 
+Safe to call from several threads: each source gets one request at a time, `interval` seconds apart, while
+different sources are asked at the same time.
+
 The user agent names the tool and its homepage and nothing else. An email is only added if the user sets one
 (`contact` in blindlint.toml or BLINDLINT_CONTACT), which is what Crossref asks for to join its faster pool.
 """
@@ -9,6 +12,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import threading
 import time
 from collections.abc import Callable
 from pathlib import Path
@@ -70,6 +74,8 @@ class HttpClient:
         self.timeout = timeout
         self.max_retries = max_retries
         self._last: dict[str, float] = {}
+        self._locks: dict[str, threading.Lock] = {}
+        self._guard = threading.Lock()
         self.requests_sent = 0
         self.cache_hits = 0
 
@@ -114,21 +120,31 @@ class HttpClient:
                 self.sleep(delay)
         self._last[source] = self.clock()
 
+    def _lock(self, source: str) -> threading.Lock:
+        with self._guard:
+            return self._locks.setdefault(source, threading.Lock())
+
     def get(self, req: Request) -> Response:
         cached = self._cache_get(req.url)
         if cached is not None:
-            self.cache_hits += 1
+            with self._guard:
+                self.cache_hits += 1
             return cached
+        with self._lock(req.source):  # one request at a time per source (Crossref's public pool allows one)
+            return self._get(req)
+
+    def _get(self, req: Request) -> Response:
         headers = {"User-Agent": self.ua, "Accept": "application/json, application/atom+xml;q=0.9, */*;q=0.1", **req.headers}
         attempt = 0
         while True:
             self._wait(req.source, req.interval)
-            self.requests_sent += 1
+            with self._guard:
+                self.requests_sent += 1
             try:
                 status, rh, body = self.fetch_raw(req.url, headers, self.timeout)
             except (OSError, ValueError) as e:  # URLError, timeouts, TLS errors
                 return Response(0, "", str(e))
-            if status in (429, 500, 502, 503, 504) and attempt < self.max_retries:
+            if status in (429, 500, 502, 503, 504) and attempt < self.max_retries and req.retry:
                 attempt += 1
                 self.sleep(min(MAX_RETRY_WAIT, _retry_after(rh) or 2.0 * attempt))
                 continue

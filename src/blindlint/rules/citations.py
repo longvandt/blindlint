@@ -52,11 +52,12 @@ def citation_report(doc: Document, ctx: Context) -> CitationReport:
     from ..citations.sources import Settings
 
     settings = ctx.citations or Settings()
-    fetch = ctx.fetch
-    if fetch is None:
+    fetch, workers = ctx.fetch, 1
+    if fetch is None:  # HttpClient keeps each source's rate limit across threads: look several references up at once
         fetch = HttpClient(contact=settings.contact, cache_dir=None if ctx.no_cache else default_cache_dir()).get
+        workers = 6
     refs = [r for r in references_for(doc) if not _ignored(r, ctx.ignore_refs)]
-    report = run_pipeline(refs, settings, fetch, ctx.progress)
+    report = run_pipeline(refs, settings, fetch, ctx.progress, workers)
     doc.__dict__["_pf_citation_report"] = report
     return report
 

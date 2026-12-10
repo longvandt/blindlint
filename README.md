@@ -370,12 +370,14 @@ citation_sources = ["crossref", "dblp", "semanticscholar", "openalex", "arxiv"]
 ```
 
 `SEMANTIC_SCHOLAR_API_KEY` and `OPENALEX_API_KEY` are used when set; without a key both share a small anonymous
-quota. "Not found" is a reason to look, not proof: very new preprints, books and workshop papers are sometimes in
+quota (a free Semantic Scholar key makes its answers reliable). Several references are looked up at once, while each
+database gets one request at a time at the pace it asks for; answers are cached for a month, so a second run is quick. "Not found" is a reason to look, not proof: very new preprints, books and workshop papers are sometimes in
 no database.
 
 In the browser demo, "Check my references online" (step 2) is on by default. The page asks Crossref, dblp, Semantic Scholar,
 OpenAlex and doi.org from your browser; arXiv blocks requests from other websites and dead links are not checked
-there, so the command line checks a little more.
+there, so the command line checks a little more. Answers are kept in your browser for a month, so checking the same
+paper again after an edit only asks about references that changed.
 
 ### Retracted references (CITE006, CITE007)
 
