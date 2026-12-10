@@ -4,7 +4,7 @@
 # this copy is only kept as a reference. Update version and sha256 together (sha256 of the sdist on PyPI).
 context:
   name: blindlint
-  version: "0.2.0"
+  version: "0.2.2"
 
 package:
   name: ${{ name }}
@@ -12,7 +12,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
-  sha256: 339bb4fbdf7cc06cea2719a78b9bd8b3fc8faedd5f615ef67455f704ea0dfa25
+  sha256: b086323fb71c190dee04005461b056bd2080c010071b86f690532cbbc0d813fd
 
 build:
   number: 0
