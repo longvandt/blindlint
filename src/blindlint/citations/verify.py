@@ -250,7 +250,7 @@ def lookup(ref: Reference, settings: Settings) -> Lookup:
         with_authors = [m for m in titled if m.authors_ok is not False]
         if not with_authors:
             best = max(titled, key=lambda m: m.title)
-            thin = not any(m.record.source in ("Crossref", "DBLP", "arXiv") for m in titled)
+            thin = not any(m.record.source in ("Crossref", "DBLP", "arXiv", "NIST") for m in titled)
             return result(AUTHORS, best, "a paper with this title exists, but with none of these authors", weak=thin)
         best = max(with_authors, key=lambda m: m.title)
         # Every version found (preprint, proceedings, journal; several databases) counts: an author missing from
@@ -260,7 +260,7 @@ def lookup(ref: Reference, settings: Settings) -> Lookup:
         if missing:
             # Semantic Scholar and OpenAlex sometimes drop authors (a technical report with two of its four): a
             # missing author is a warning only when Crossref, dblp or arXiv, which copy the publisher's list, agree.
-            thin = not any(m.record.source in ("Crossref", "DBLP", "arXiv") for m in with_authors)
+            thin = not any(m.record.source in ("Crossref", "DBLP", "arXiv", "NIST") for m in with_authors)
             return result(AUTHORS_PARTIAL, best, "; ".join(missing), weak=thin)
         counts = [len(m.record.authors) for m in with_authors if m.record.authors]
         if counts and short_list(min(counts)):

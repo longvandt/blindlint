@@ -10,7 +10,8 @@ miscited references are easy to miss. `--online` checks each reference:
 2. A DOI must be registered (asked at doi.org, so DataCite DOIs such as arXiv's count too; a version suffix such as
    `…v1` on an arXiv DOI is dropped) and Crossref's record for it must have the same title.
 3. An arXiv ID must exist on arXiv and be the same paper, in the version cited (titles change between versions).
-4. Otherwise the title is searched in Crossref (with the whole citation), dblp (through its SPARQL endpoint, since
+4. Otherwise the title is searched in NIST's publication lists (TREC and TRECVID papers, which NIST publishes
+   without DOIs and no database indexes: the TREC browser, and up to 2023 the TRECVID workshop pages), Crossref (with the whole citation), dblp (through its SPARQL endpoint, since
    its search API answers scripts with a bot wall), Semantic Scholar, OpenAlex and arXiv. A record matches when the
    title is at least 88% similar.
 5. Every version found (preprint, proceedings, journal, in every database) is then compared with the reference:
@@ -18,7 +19,11 @@ miscited references are easy to miss. `--online` checks each reference:
    `and others` (CITE010), its title must be one a version has, apart from case, punctuation or a subtitle
    (CITE011), the year must be within one of a version's (CITE004), and the venue must be one the paper appeared at
    (CITE012). The check stops early only when the first record agrees on all of these.
-6. A web page, repository or dataset that no database knows is fetched: a 404 or 410 is reported (CITE013).
+6. A web page, repository or dataset that no database knows is checked by its link: a Hugging Face model or
+   dataset (`huggingface.co/org/name`, or "model card: org/name") through the Hugging Face API, a GitHub repository
+   through the GitHub API, any other page by fetching it. A page whose title is the cited title (or, for a reference
+   without a quoted title, whose title appears in the reference) counts as verified; a 404 or 410 is reported
+   (CITE013); a page with another title proves nothing either way.
 
 ```text
 $ blindlint check refs.bib --online
@@ -37,7 +42,7 @@ refs.bib
 - A reference list in a `.txt` file (numbered, or one per paragraph)
 - A PDF's References section (numbered and author–year styles; a heuristic, so LaTeX source is most precise)
 
-Web pages, software and `@misc` entries without a DOI or arXiv ID are skipped.
+Web pages, software and `@misc` entries without a DOI, arXiv ID or link are skipped.
 
 ## Speed, cache and settings
 
@@ -50,8 +55,9 @@ Web pages, software and `@misc` entries without a DOI or arXiv ID are skipped.
 - "Not found" is a reason to look, not proof: very new preprints, books and workshop papers are sometimes in no
   database.
 - **In the web page**, "Check my references online" (step 2) is on by default. It asks Crossref, dblp, Semantic
-  Scholar, OpenAlex and doi.org from your browser; arXiv blocks requests from other websites and dead links are not
-  checked there, so the command line checks a little more. Answers are kept in your browser for a month, so
+  Scholar, OpenAlex, doi.org, the TREC browser and Hugging Face from your browser. arXiv, the TRECVID workshop pages
+  (up to 2023) and most other web pages block requests from other websites, so links other than Hugging Face and
+  GitHub are not checked there and the command line checks a little more. Answers are kept in your browser for a month, so
   checking the same paper again after an edit only asks about references that changed.
 
 Optional settings in `blindlint.toml`:
@@ -60,7 +66,7 @@ Optional settings in `blindlint.toml`:
 online = true                    # same as --online
 contact = "you@example.org"      # joins Crossref's faster "polite" pool; only sent if you set it
 ignore_refs = ["smith2020book"]  # keys or title fragments that are genuine but not indexed
-citation_sources = ["crossref", "dblp", "semanticscholar", "openalex", "arxiv"]
+citation_sources = ["nist", "crossref", "dblp", "semanticscholar", "openalex", "arxiv"]
 ```
 
 ## Retracted references (CITE006, CITE007)

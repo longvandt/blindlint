@@ -151,6 +151,30 @@ def web_link(ref: Reference) -> str | None:
     return None
 
 
+_HUB_URL = re.compile(r"huggingface\s?\.\s?co\s?/\s?(?:datasets\s?/\s?)?([\w.\-]+)\s?/\s?([\w.\-]+)", re.IGNORECASE)
+_HUB_CARD = re.compile(
+    r"(?:Hugging\s?Face|HF)\b[^:\n]{0,40}?(?:card|model|dataset|Hub)[^:\n]{0,20}:\s*([\w.\-]+)/([\w.\-]+)", re.I
+)
+_GITHUB = re.compile(r"github\.com/([\w.\-]+)/([\w.\-]+)", re.IGNORECASE)
+
+
+def hub_id(ref: Reference) -> str | None:
+    """ "org/name" of a Hugging Face model or dataset the reference points to, by link or as "model card: org/name"."""
+    text = f"{ref.links} {ref.raw}"
+    m = _HUB_URL.search(text) or _HUB_CARD.search(text)
+    if not m or m.group(1).lower() in ("docs", "blog", "spaces", "papers", "api"):
+        return None
+    return f"{m.group(1)}/{m.group(2).rstrip('.,;:')}"
+
+
+def github_repo(ref: Reference) -> str | None:
+    m = _GITHUB.search(f"{ref.links} {ref.raw}")
+    if not m or m.group(1).lower() in ("orgs", "topics", "features", "about", "sponsors"):
+        return None
+    name = re.sub(r"(?:\.git)?[.,;:]*$", "", m.group(2))
+    return f"{m.group(1)}/{name}"
+
+
 # ------------------------------------------------------------------ BibTeX
 
 
@@ -367,7 +391,8 @@ def pdf_references(doc: Document) -> list[Reference]:
     started = False
     running = running_lines(doc.pages)
     for page_no, raw in enumerate(doc.pages, start=1):
-        page_lines = raw.split("\n")
+        # some extractors (pdftotext) mark the hyphen of a word broken at a line end with \x02 and join the lines
+        page_lines = raw.replace("\x02", "-\n").split("\n")
         text_at = [i for i, ln in enumerate(page_lines) if ln.strip()]
         edges = set(text_at[:_EDGE_LINES] + text_at[-_EDGE_LINES:])
         for i, line in enumerate(page_lines):
@@ -500,12 +525,14 @@ def _split_entries(lines: list[tuple[int, str]], file: str, list_no: int = 0) ->
 def _join_lines(parts: list[str]) -> str:
     text = ""
     for p in parts:
-        if text.endswith("-") and p[:1].islower() and not re.search(r"https?://\S*$|\b10\.\d{4,9}/\S*$", text):
+        if text.endswith("-") and p[:1].islower() and not re.search(r"https?://\S*$|\b10\.\d{4,9}/\S*$|[\w.\-]+/[\w.\-]+$", text):
             text = text[:-1] + p
-        elif text.endswith(("/", "-")) and re.search(r"https?://\S*$|10\.\d+/\S*$", text):
+        elif text.endswith(("/", "-", "_")) and re.search(r"https?://\S*$|10\.\d+/\S*$|[\w.\-]+/[\w.\-]+-$", text):
             text += p  # URLs and DOIs broken across lines
         elif re.search(r"(?:\b10\.|https?:|(?:https?://\S*|\b10\.\d{4,9}/\S*)\.)$", text) and re.match(r"[0-9/]", p):
             text += p  # "DOI: 10." + "1007/s10648-...", "https:" + "//seo.ai/...", "arXiv.2412." + "09262"
+        elif re.search(r"https?://[^\s/]+\.$", text) and re.match(r"(?:com|org|net|io|ai|edu|gov|dev|co|info|me)\b", p):
+            text += p  # a host name broken after its dot: "https://api-docs.deepseek." + "com/news/..."
         else:
             text = f"{text} {p}" if text else p
     return re.sub(r"\s+", " ", text).strip()

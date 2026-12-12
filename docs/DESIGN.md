@@ -128,7 +128,9 @@ Layout, in `blindlint/citations/`:
   split into entries by `[n]`, `n.` or, for author–year styles, by "previous line ends a sentence and contains a
   year, this line starts with a name and not with In/Proceedings/arXiv…". Title, year, DOI and arXiv ID are
   pulled out with regexes; the title is a best guess and matching also searches the raw text for it.
-- `sources.py`: Crossref, dblp, Semantic Scholar, OpenAlex, arXiv and the doi.org handle API. Each source only
+- `sources.py`: NIST (TREC browser BibTeX, TRECVID workshop pages), Crossref, dblp, Semantic Scholar, OpenAlex,
+  arXiv and the doi.org handle API; `page_titles` reads a web page's own titles for the link check in
+  `pipeline.py` (Hugging Face and GitHub APIs, then any page from the command line). Each source only
   builds request URLs and parses bodies; none does I/O. dblp is asked through `sparql.dblp.org` (a prefix range
   on the lower-cased title, which QLever's case-insensitive collation turns into a case-insensitive prefix search),
   because `dblp.org/search` answers scripts with an Anubis bot wall. Records carry the venue where the source has one.
