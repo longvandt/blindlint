@@ -329,3 +329,25 @@ def test_header_missed_at_top_of_page_does_not_end_the_list():
     refs = pdf_references(_doc(pages))
     assert [r.label for r in refs] == ["[1]", "[2]", "[3]", "[4]"]
     assert "SIGNAL" not in refs[1].raw
+
+
+def test_author_names_mended_after_pdf_extraction():
+    from blindlint.citations.refs import _from_text
+    from blindlint.model import Location
+
+    cases = {
+        # a space after a kerned capital, as pypdf extracts "Yao" and "Yooyoung" set in Times
+        "[14] Satya Krishna Gorti, Lewei Y ao, and Guangwei Yu. X-pool: Cross-modal language-video attention for "
+        "text-video retrieval. In CVPR, 2022.": (["Satya Krishna Gorti", "Lewei Yao", "Guangwei Yu"], False),
+        # a space before an accented letter
+        "[20] J. A. Portillo-Quintero and H. Terashima-Mar ín, “A straightforward framework for video retrieval using "
+        "clip,” in MCPR, 2021.": (["J. A. Portillo-Quintero", "H. Terashima-Marín"], False),
+        # IEEE "et al." with the space lost
+        "[22] B. Zhu, B. Lin, J. Zhang, Z. Liet al., “Languagebind: Extending video-language pretraining,” in ICLR, 2024.": (
+            ["B. Zhu", "B. Lin", "J. Zhang", "Z. Li"],
+            True,
+        ),
+    }
+    for text, (names, et_al) in cases.items():
+        r = _from_text(text, Location("x.pdf"), "x")
+        assert (r.author_names, r.et_al) == (names, et_al), text

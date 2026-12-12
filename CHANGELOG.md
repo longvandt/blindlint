@@ -18,6 +18,8 @@ version (0.2, 0.3) may change rule codes, options or the config file.
   kept), "10 . 21437 / Interspeech.2022-218", "https:" + "//...".
 - Titles of IEEE-style entries without quotes ("V. Srivastav et al., Open asr leaderboard: ..., 2025. arXiv: ...")
   are read instead of "Available: https://...".
+- Author names mangled by PDF text extraction are mended before they are compared: "Lewei Y ao", "Terashima-Mar ín",
+  "Z. Liet al." (11 false "not among its authors" warnings on one thesis).
 - A DOI whose Crossref record has a shortened title ("BLEU", "MakeltTalk") is no longer reported as belonging to a
   different work when every cited author is on the record, in the same year.
 

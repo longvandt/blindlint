@@ -534,6 +534,14 @@ def _from_text(text: str, location: Location, label: str) -> Reference:
 _NOT_A_NAME = {"and", "et", "al", "others", "in", "eds", "ed", "editors", "jr", "sr"}
 
 
+def _mend_pdf_names(head: str) -> str:
+    """Undo what PDF text extraction does to author names: a space after a kerned capital ("Y ang" for Yang,
+    "Y ooyoung"), before an accented letter ("Terashima-Mar ín"), and none before "et al." ("Z. Liet al.")."""
+    head = re.sub(r"(?<=[a-z])et\s?al\b", " et al", head)
+    head = re.sub(r"\b([A-Z]) (?!and\b|et\b)(?=[a-z]{2,}\b)", r"\1", head)
+    return re.sub(r"(?<=[A-Za-z]) ([^\W\d_A-Za-z])(?=[a-z])", lambda m: m.group(1) if m.group(1).islower() else m.group(0), head)
+
+
 def guess_authors(body: str, title: str | None) -> tuple[list[str], bool]:
     """The authors of a formatted reference: the text before its title, split at commas, semicolons and "and".
     Initials on their own ("R.", "S.C.R.") are dropped, so "Uher, R., Goodman, R." gives Uher and Goodman."""
@@ -542,7 +550,7 @@ def guess_authors(body: str, title: str | None) -> tuple[list[str], bool]:
     i = body.find(title)
     if i <= 0:
         return [], False
-    head = body[:i]
+    head = _mend_pdf_names(body[:i])
     head = re.sub(r"\(?\b(19|20)\d{2}[a-z]?\b\)?", " ", head)  # "(2020)." between authors and title
     head = head.strip(" .,:;“\"'")
     et_al = bool(re.search(r"\bet\.?\s*al\b|\band\s+others\b", head, re.I))
