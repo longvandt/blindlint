@@ -10,5 +10,5 @@ window.SCENES=[
  {n:'06',title:'Get a readiness score',sub:'Problems that can get you desk-rejected come first, biggest first.',img:'s5-results.png',crop:[300,1500,1500],pan:0,hl:[342,1692,252,128],d:3.4},
  {n:'07',title:'See what gives you away',sub:'Names in the metadata, emails, thanks, links to your GitHub: each with the page, the quote and the fix.',img:'s5-results.png',crop:[300,3000,1500],pan:900,d:4.2},
  {n:'08',title:'Hand it to your AI',sub:'When every check is done, copy the report for ChatGPT, Claude or Gemini, or save it as Markdown.',img:'s5-results.png',crop:[300,5350,1400],pan:0,hl:[330,6115,920,100],d:3.6},
-{n:'09',title:'A thesis? Only its references',sub:'Theses and books are spotted from the title page and get the reference check only. One click switches back.',img:'s6-thesis.png',crop:[30,2610,1580],pan:0,hl:[40,2718,1560,145],d:4.0},
+{n:'09',title:'A thesis? Only its references',sub:'Theses and books are spotted from the title page and get the reference check only. One click switches back.',img:'s6-thesis.png',crop:[30,2668,1580],pan:0,hl:[40,2776,1560,145],d:4.0},
 ];
