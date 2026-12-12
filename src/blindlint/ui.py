@@ -263,6 +263,10 @@ transition:transform .22s ease,visibility 0s .22s}
 .snip{margin:6px 0 0;padding:6px 10px;border-left:3px solid var(--line);color:var(--muted);font-size:13px;word-break:break-word}
 .hint{margin-top:6px;font-size:13px}
 .err-box{color:var(--err)}
+.doctype{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 14px;margin-bottom:12px}
+.doctype .dt-text{flex:1 1 260px}
+.doctype button,.dt-switch button{padding:6px 12px;font-size:13px;background:var(--soft);color:var(--fg);border:1px solid var(--line)}
+.dt-switch{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
 details.nt summary{cursor:pointer;font-weight:600}
 .nt table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
 .nt th,.nt td{text-align:left;padding:5px 8px;border-top:1px solid var(--line);vertical-align:top}
@@ -418,6 +422,7 @@ text-decoration:none;font-weight:600;cursor:grab}
 const $ = s => document.querySelector(s);
 const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let file = null, scrollToResults = false;
+let docType = 'auto';  // paper, thesis or book when the person chose; reset for every new file
 
 // Venue picker: a search box with a list underneath. Type part of a name, alias, full name or field.
 let venues = [], venueKey = '', active = -1, shown = [];
@@ -543,6 +548,7 @@ $('#online').checked = true;  // references are always checked unless you untick
 function pick(f) {
   if (!f) return;
   file = f;
+  docType = 'auto';
   $('#dropTitle').textContent = f.name;
   $('#dropSub').textContent = (f.size / 1024 / 1024).toFixed(2) + ' MB · click to change';
   drop.classList.add('has-file');
@@ -588,7 +594,7 @@ async function check() {
   store.set('pf.identity', $('#identity').value); store.set('pf.allow', $('#allow').value);
   const options = {venue: venueKey, max_pages: $('#maxPages').value || null,
                    identity: split($('#identity').value), allow_urls: split($('#allow').value),
-                   results: await readResults(), online: $('#online').checked};
+                   results: await readResults(), online: $('#online').checked, doc_type: docType};
   const refsLater = options.online && !!backend.citations;
   scrollToResults = true;
   $('#run').disabled = true; $('#run').textContent = 'Checking…';
@@ -654,12 +660,15 @@ function render(data, pending = '', problem = '') {
   const n = s => data.findings.filter(f => f.severity === s).length;
   const [e, w] = [n('error'), n('warning')];
   const chip = pending ? `<a href="#pending" class="pchip" id="pendingChip"><span class="spin" aria-hidden="true"></span> Checking references… ↓</a>` : '';
-  let html = `<div class="results-head"><h2>Your report</h2><span class="loc">${esc(data.file)}${data.venue ? ' · ' + esc(data.venue) : ''}</span>${chip}</div>`
-    + renderScore(data, pending) + `<div class="card"><h3 style="margin:0 0 10px;font-size:15px">Everything that was found</h3><div class="summary">`;
+  const dt = data.doc_type || {};
+  const refsOnly = !!dt.references_only;
+  let html = `<div class="results-head"><h2>Your report</h2><span class="loc">${esc(data.file)}${data.venue && !refsOnly ? ' · ' + esc(data.venue) : ''}</span>${chip}</div>`
+    + renderDocType(dt) + (refsOnly ? '' : renderScore(data, pending))
+    + `<div class="card"><h3 style="margin:0 0 10px;font-size:15px">${refsOnly ? 'Reference check' : 'Everything that was found'}</h3><div class="summary">`;
   if (!e && !w) html += `<span class="pill ok">No problems found</span>`;
   if (e) html += `<span class="pill error">${e} error${e > 1 ? 's' : ''}</span>`;
   if (w) html += `<span class="pill warning">${w} warning${w > 1 ? 's' : ''}</span>`;
-  html += `<span class="loc">${esc(data.file)}${data.venue ? ' · ' + esc(data.venue) : ''}</span></div>`;
+  html += `<span class="loc">${esc(data.file)}${data.venue && !refsOnly ? ' · ' + esc(data.venue) : ''}</span></div>`;
   for (const f of data.findings) {
     html += `<div class="f"><div class="head"><span class="pill ${f.severity}">${f.severity}</span>
       <span class="msg">${esc(f.message)}</span></div>
@@ -669,10 +678,11 @@ function render(data, pending = '', problem = '') {
         : `<div class="snip">${esc(f.snippet)}</div>`) : ''}
       ${f.hint ? `<div class="hint">💡 ${esc(f.hint)}</div>` : ''}</div>`;
   }
-  if (!data.venue) html += `<p class="loc">Pick a venue to also check the page limit.</p>`;
-  if ((data.skipped || []).includes('anonymity')) html += `<p class="loc">${esc(data.venue_info.name)} is single-blind, so anonymity checks were skipped.</p>`;
-  if (data.venue_info && !data.venue_info.verified) html += `<p class="loc">The ${esc(data.venue_info.name)} rules here are unverified. Check them against <a href="${esc(data.venue_info.source)}" target="_blank" rel="noopener">the official call</a>.</p>`;
-  else if (data.venue_info && data.venue_info.stale) html += `<p class="loc">The ${esc(data.venue_info.name)} rules here may be out of date (${esc(data.venue_info.stale)}). Check them against <a href="${esc(data.venue_info.source)}" target="_blank" rel="noopener">the official call</a>.</p>`;
+  if (refsOnly && !$('#online').checked) html += `<p class="loc">Turn on step 2 (References): for a ${esc(dt.kind)}, the references are all that is checked.</p>`;
+  else if (!data.venue && !refsOnly) html += `<p class="loc">Pick a venue to also check the page limit.</p>`;
+  if (!refsOnly && data.venue_info && (data.skipped || []).includes('anonymity')) html += `<p class="loc">${esc(data.venue_info.name)} is single-blind, so anonymity checks were skipped.</p>`;
+  if (!refsOnly && data.venue_info && !data.venue_info.verified) html += `<p class="loc">The ${esc(data.venue_info.name)} rules here are unverified. Check them against <a href="${esc(data.venue_info.source)}" target="_blank" rel="noopener">the official call</a>.</p>`;
+  else if (!refsOnly && data.venue_info && data.venue_info.stale) html += `<p class="loc">The ${esc(data.venue_info.name)} rules here may be out of date (${esc(data.venue_info.stale)}). Check them against <a href="${esc(data.venue_info.source)}" target="_blank" rel="noopener">the official call</a>.</p>`;
   html += `</div>`;
   html += renderNotation(data.notation);
   if (problem) html += `<div class="card err-box">${esc(problem)}</div>`;
@@ -681,10 +691,27 @@ function render(data, pending = '', problem = '') {
   watchPending();
   if (scrollToResults) { scrollToResults = false; $('#results').scrollIntoView({behavior: 'smooth', block: 'start'}); }
   wireReport(data);
+  for (const b of document.querySelectorAll('[data-doctype]')) b.addEventListener('click', () => {
+    docType = b.dataset.doctype;
+    check();
+  });
   const copy = $('#copyNotation');
   if (copy) copy.addEventListener('click', () => {
     navigator.clipboard.writeText(data.notation.latex).then(() => { copy.textContent = 'Copied'; });
   });
+}
+
+// A thesis or a book is not sent to double-blind review and has no page limit, so only its references are checked.
+// The guess is shown with one button that checks the file the other way.
+const DOC_WORD = {thesis: 'a thesis', book: 'a book', paper: 'a paper'};
+function renderDocType(dt) {
+  if (!dt.kind) return '';
+  if (dt.references_only) {
+    const why = dt.auto ? `This looks like ${DOC_WORD[dt.kind]} <span class="loc">(${esc(dt.reason)})</span>.` : `Checked as ${DOC_WORD[dt.kind]}.`;
+    return `<div class="card doctype" role="note"><div class="dt-text"><strong>${why}</strong> Only the references are checked: no anonymity, page-limit or other submission checks.</div>
+      <button type="button" data-doctype="paper">Check it as a paper</button></div>`;
+  }
+  return `<div class="dt-switch loc">Checked as a paper for review. <button type="button" data-doctype="thesis">Thesis or book? Check references only</button></div>`;
 }
 
 // The report on the page: score, verdict, every rule that cost points, what was not checked, and buttons that copy

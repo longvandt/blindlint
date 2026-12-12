@@ -152,7 +152,12 @@ def readiness(findings: Iterable[Finding]) -> Readiness:
 
 
 def coverage(
-    kind: str, venue=None, identity: bool = False, ignore: Iterable[str] = (), skipped: Iterable[str] = ()
+    kind: str,
+    venue=None,
+    identity: bool = False,
+    ignore: Iterable[str] = (),
+    skipped: Iterable[str] = (),
+    doc_type: str = "paper",
 ) -> list[dict]:
     """What was checked and what was not, one entry per rule module.
 
@@ -169,7 +174,9 @@ def coverage(
     for module, rules in by_module.items():
         ran = [r for r in rules if kind in r.kinds and r.id not in ignore and module not in skipped]
         status, note = ("checked" if ran else "not-checked"), ""
-        if module == "citations" and module in skipped:
+        if module in skipped and module != "citations" and doc_type in ("thesis", "book"):
+            note = f"Not needed for a {doc_type}: only its references are checked."
+        elif module == "citations" and module in skipped:
             note = (
                 "References were not looked up. Run with --online (or tick the box in the web UI) to check that each one exists."
             )
@@ -205,6 +212,8 @@ def report_entry(
 ) -> dict:
     """Everything the Markdown report, the web UI and the JSON output need about one checked file."""
     venue = ctx.venue
+    detected = getattr(ctx, "detected", None)
+    doc_type = detected.kind if detected is not None else "paper"
     out = []
     for f in findings:
         d = f.to_dict()
@@ -217,5 +226,6 @@ def report_entry(
         "skipped": sorted(skipped),
         "findings": out,
         "readiness": readiness(findings).to_dict(),
-        "coverage": coverage(kind, venue, bool(ctx.identity), ignore, skipped),
+        "coverage": coverage(kind, venue, bool(ctx.identity), ignore, skipped, doc_type),
+        "doc_type": detected.to_dict() if detected is not None else None,
     }

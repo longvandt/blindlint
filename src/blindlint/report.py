@@ -59,10 +59,14 @@ def readiness_line(rd: dict) -> str:
     return out
 
 
-def format_json(results: dict[str, list[Finding]], readiness: dict[str, dict] | None = None) -> str:
+def format_json(
+    results: dict[str, list[Finding]], readiness: dict[str, dict] | None = None, doc_types: dict[str, dict] | None = None
+) -> str:
     data: dict = {"files": {file: [f.to_dict() for f in fs] for file, fs in results.items()}}
     if readiness is not None:
         data["readiness"] = readiness
+    if doc_types:
+        data["document_types"] = doc_types  # file -> {kind, reason, auto, references_only}
     return json.dumps(
         data,
         indent=2,

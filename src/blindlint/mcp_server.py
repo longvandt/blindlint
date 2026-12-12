@@ -46,6 +46,12 @@ _CHECK_OPTIONS = {
         "description": "Also look every reference up in Crossref, DBLP, Semantic Scholar, OpenAlex and arXiv "
         "(sends reference titles, never the paper). Slower: can take a minute or more.",
     },
+    "document": {
+        "type": "string",
+        "enum": ["auto", "paper", "thesis", "book"],
+        "description": "What the document is. auto (default) guesses from its front matter; a thesis or book gets "
+        "only the reference checks (with online=true), a paper gets every check.",
+    },
     "format": {
         "type": "string",
         "enum": ["markdown", "json"],
@@ -262,6 +268,8 @@ def _namespace(args: dict, paths: list[str]) -> argparse.Namespace:
                 argv += [flag, str(v).strip()]
     if args.get("online"):
         argv.append("--online")
+    if args.get("document"):
+        argv += ["--as", str(args["document"])]
     try:
         ns = build_parser().parse_args(argv)
     except SystemExit as e:  # argparse already wrote the reason to stderr
@@ -273,6 +281,13 @@ def _namespace(args: dict, paths: list[str]) -> argparse.Namespace:
 
 
 def _notes(ctx) -> str:
+    dt = ctx.detected
+    if dt is not None and dt.references_only:
+        how = f"looks like a {dt.kind} ({dt.reason})" if dt.auto else f"was checked as a {dt.kind}"
+        notes = [f"The document {how}, so only its references were checked. Pass document=paper to run every check."]
+        if not ctx.online:
+            notes.append("References were not looked up; pass online=true, since references are all a thesis gets.")
+        return "\nNotes for the assistant:\n" + "".join(f"- {n}\n" for n in notes)
     venue, notes = ctx.venue, []
     if venue is not None and not venue.verified:
         notes.append(f"The {venue.name} rules are unverified; check them against {venue.source}.")

@@ -1,6 +1,7 @@
 """Optional blindlint.toml configuration.
 
 venue = "iclr"                # or max_pages = 9
+document = "auto"             # paper, thesis or book; a thesis or book gets only the reference checks
 identity = ["Jane Doe", "Example University", "janedoe"]   # names also count self-citations (CITE009)
 allow_urls = ["github.com/pytorch/"]
 ignore = ["ANON002"]
@@ -45,9 +46,11 @@ class Config:
     contact: str | None = None
     ignore_refs: list[str] = field(default_factory=list)
     citation_sources: list[str] = field(default_factory=list)
+    document: str = "auto"
 
 
 KEYS = {
+    "document",
     "venue",
     "max_pages",
     "identity",
@@ -100,6 +103,11 @@ def load_config(path: Path | None) -> Config:
     if contact is not None and not isinstance(contact, str):
         raise ConfigError(f"{path}: contact must be a string")
     from .citations.sources import SOURCE_KEYS
+    from .doctype import KINDS
+
+    document = data.get("document", "auto")
+    if document not in KINDS:
+        raise ConfigError(f"{path}: document must be one of {list(KINDS)}")
 
     sources = str_list("citation_sources")
     bad = [s for s in sources if s not in SOURCE_KEYS]
@@ -116,6 +124,7 @@ def load_config(path: Path | None) -> Config:
         contact=contact,
         ignore_refs=str_list("ignore_refs"),
         citation_sources=sources,
+        document=document,
     )
 
 

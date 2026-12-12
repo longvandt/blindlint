@@ -44,6 +44,31 @@ refs.bib
 
 Web pages, software and `@misc` entries without a DOI, arXiv ID or link are skipped.
 
+## Theses and books
+
+A thesis, dissertation or book is not reviewed double-blind and has no venue page limit, so blindlint checks only
+its references. It decides from the front matter (`src/blindlint/doctype.py`):
+
+- **Thesis**: a title-page phrase on pages 1 to 5 ("Master's thesis", "submitted in partial fulfilment",
+  "Doctor of Philosophy", "Luận văn thạc sĩ", "Luận án tiến sĩ", "Khóa luận", "Tesis doctoral", "Thèse de
+  doctorat", "Dissertation zur Erlangung", "Proefschrift", 学位论文 and others) in a document of 40 pages or more,
+  or with a supervisor, declaration, contents page or chapters. Without such a phrase, 60 pages or more with at
+  least three of: a supervisor, a declaration, acknowledgements before the text, a contents page, three chapters
+  (one of them a supervisor or declaration).
+- **Book**: 60 pages or more, three chapters or more, and an ISBN on pages 1 to 8 or a preface on pages 1 to 15.
+- **LaTeX**: a thesis document class (`thesis`, `dissertation`, `luanvan`, ...), or a thesis phrase with chapters,
+  a supervisor or a declaration; a `book` or `memoir` class with three chapters is a book.
+- Everything else is a paper. A long technical report with a contents page is still a paper: the words on its
+  title page decide, not its length.
+
+Tested on 41 PDFs, all classified correctly: 30 conference papers, six long arXiv reports (26 to 100 pages, among
+them GPT-3, GPT-4 and Llama 3), seven theses (two Vietnamese, German, Catalan, Bulgarian, Spanish, Dutch) and one
+471-page book.
+
+The report says what it decided and why. To override: `--as paper|thesis|book`, `document = "paper"` in
+`blindlint.toml`, `document` in the MCP tool, or one click in the web page. JSON output lists the decision under
+`document_types`.
+
 ## Speed, cache and settings
 
 - Several references are looked up at once, while each database gets one request at a time at the pace it asks

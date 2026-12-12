@@ -12,7 +12,8 @@
 <p align="center">
   blindlint checks a paper before double-blind submission: references against bibliographic databases, text and
   metadata that reveal the authors, the venue's page and word limits (with a link to the official call), and
-  numbers against your result files.
+  numbers against your result files. Give it a thesis or a book and it sees that by itself and checks only the
+  references.
 </p>
 
 <p align="center">
@@ -43,6 +44,13 @@
 ## What it does
 
 blindlint checks procedure, not science: it never judges your ideas, figures or experiments.
+
+**Paper, thesis or book, detected for you.** blindlint reads the front matter first. A paper gets every check
+below. A thesis, dissertation or book (title-page words such as "Master's thesis", "Luận văn thạc sĩ" or
+"Dissertation zur Erlangung", a supervisor and declaration page, or an ISBN and preface with chapters) gets only
+the reference checks, since it is not reviewed double-blind and has no page limit. The report says what it decided
+and why; one click in the web page, or `--as paper` / `--as thesis`, overrides it
+([how it decides](docs/REFERENCES.md#theses-and-books)).
 
 ### 1. References that exist and are cited right
 
@@ -123,6 +131,8 @@ blindlint check paper.pdf --venue iclr --format markdown --for-ai   # the full r
 blindlint check paper/ --online            # also look every cited reference up (ghost citations)
 blindlint check refs.bib --online          # or just a .bib file
 blindlint check refs.txt --online          # or a reference list pasted as plain text
+blindlint check thesis.pdf --online        # a thesis or book: detected, only its references are checked
+blindlint check report.pdf --as paper      # override the guess: --as paper, thesis or book
 blindlint mcp                              # an MCP server for Claude, Codex, Gemini CLI, Cursor, VS Code
 blindlint notation paper/                  # the notation table: every symbol, its meaning, where it is defined
 blindlint venues robotics                  # search the built-in venues (name, alias, full name or field)
@@ -183,6 +193,7 @@ venue = "acl-long"
 identity = ["Jane Doe", "Example University", "janedoe"]
 allow_urls = ["github.com/huggingface/transformers"]  # links that are not yours
 ignore = []                                            # rule IDs to skip
+document = "auto"                                      # or paper, thesis, book (auto guesses from the front matter)
 
 [numbers]
 results = ["results/"]                                 # result files for \pfnum, relative to this file
@@ -228,6 +239,9 @@ only to your own computer ([privacy](#your-paper-stays-private)).
 - **Nothing runs until you press Check my paper.** The quick checks show first; while references are looked up, a
   loading card at the end of the report and a small bar at the bottom of the screen show how many are done.
 - **Share the report** appears once everything is finished.
+- **Thesis or book?** The report opens with what blindlint took the file for. A thesis or book shows only the
+  reference check, with a **Check it as a paper** button; a paper has a **Thesis or book? Check references only**
+  link.
 
 <p align="center">
   <img src="docs/img/ui.png" alt="The web page: five short steps on the left, and on the right a grid of the nine checks with their status" width="820">
