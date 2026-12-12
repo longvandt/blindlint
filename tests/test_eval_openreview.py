@@ -100,3 +100,22 @@ def test_report_counts_papers_and_precision_without_naming_papers(labelled):
     assert "1/3 (33%" in md  # overall pools accepted + rejected
     assert ("1.5/2 (75%" in md) == labelled
     assert "secret-lab" not in md and "r1" not in md
+
+
+def test_rate_limit_wait_uses_reset_time():
+    from datetime import datetime, timezone
+
+    now = datetime(2026, 12, 12, 14, 0, tzinfo=timezone.utc)
+    body = json.dumps({"name": "RateLimitError", "status": 429, "details": {"resetTime": "2026-12-12T14:10:00.000Z"}})
+    assert scan.rate_limit_wait(body, now) == pytest.approx(605)
+    assert scan.rate_limit_wait("not json", now) == 60
+    past = json.dumps({"details": {"resetTime": "2026-12-12T13:00:00Z"}})
+    assert scan.rate_limit_wait(past, now) == 5
+
+
+def test_update_status_merges_rows(tmp_path):
+    path = tmp_path / "fetched.csv"
+    scan.update_status(path, {"id": "a", "group": "rejected", "version": "current"})
+    scan.update_status(path, {"id": "b", "group": "accepted", "version": "skipped"})
+    scan.update_status(path, {"id": "b", "group": "accepted", "version": "at-deadline"})
+    assert {r["id"]: r["version"] for r in scan.read_csv(path)} == {"a": "current", "b": "at-deadline"}
