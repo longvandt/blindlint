@@ -1,13 +1,13 @@
 # Demo video and screenshots
 
 Rebuilds `docs/img/demo.gif`, `docs/img/demo.mp4` and the README screenshots (`s1-empty.png` → `ui.png`,
-`s3b-help.png` → `ui-guide.png`, `report.png`, each halved to 1x) from the in-browser demo. Reference lookups in
+`s3b-help.png` → `ui-guide.png`, `report.png`, `thesis.png`, each halved to 1x) from the in-browser demo. Reference lookups in
 the capture are real; `cap.js` sends them through Playwright and slows each by `PF_SLOW` ms (default 1500) so the
 "Checking references" state can be filmed.
 Needs Node with Playwright, ffmpeg, and the Inter / Inter Display fonts.
 
 ```bash
-pip install -e . && python examples/make_demo.py
+pip install -e . && python examples/make_demo.py && python examples/make_demo_thesis.py
 python -m blindlint.web /tmp/site && (cd /tmp/site && python -m http.server 8000) &
 cd tools/demo-video
 cp ../../docs/img/brand/logo.svg ../../docs/img/brand/logo-dark.svg .

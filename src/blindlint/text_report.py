@@ -47,21 +47,30 @@ def file_markdown(entry: dict, level: int = 2) -> str:
         out.append(f"- The {vi['name']} rules used here are unverified; check them against {vi['source']}")
     elif vi and vi.get("stale"):
         out.append(f"- The {vi['name']} rules used here may be out of date ({vi['stale']}); check {vi['source']}")
-    out.append(f"- Readiness: **{rd['score']}/100, {rd['label']}**. {rd['summary']}")
+    dt = entry.get("doc_type") or {}
+    refs_only = bool(dt.get("references_only"))
+    if refs_only:
+        how = f"looks like a {dt['kind']} ({dt['reason']})" if dt.get("auto") else f"checked as a {dt['kind']}"
+        out = out[:2] + [f"- Document: {how}, so only its references are checked (no anonymity or page-limit checks)"]
+    else:
+        out.append(f"- Readiness: **{rd['score']}/100, {rd['label']}**. {rd['summary']}")
     notes = sum(1 for f in entry["findings"] if f["severity"] == "info")
     out.append(f"- Found: {rd['errors']} error(s), {rd['warnings']} warning(s), {notes} note(s)")
     out.append("")
 
-    out += [f"{h}# What lowers the score", ""]
-    if rd["deductions"]:
+    if refs_only:
+        pass
+    elif rd["deductions"]:
+        out += [f"{h}# What lowers the score", ""]
         out += ["| Points | Level | Rule | Problem | Found |", "|---:|---|---|---|---:|"]
         for d in rd["deductions"]:
             out.append(
                 f"| -{d['points']} | {_SEV_WORD[d['severity']]} | {d['rule']} | {_cell(d['title'])} ({_cell(d['module_label'])}) | {d['count']} |"
             )
     else:
-        out.append("Nothing. Every check that ran came back clean.")
-    out.append("")
+        out += [f"{h}# What lowers the score", "", "Nothing. Every check that ran came back clean."]
+    if not refs_only:
+        out.append("")
 
     if entry.get("coverage"):
         out += [f"{h}# What was checked", ""]
@@ -89,8 +98,12 @@ def render_markdown(entries: list[dict], for_ai: bool = False) -> str:
     out = []
     if for_ai:
         out += [AI_PROMPT, "---", ""]
-    out += [f"# Submission readiness report (blindlint {__version__})", ""]
+    papers = [e for e in entries if not (e.get("doc_type") or {}).get("references_only")]
+    title = "Submission readiness report" if papers else "Reference check report"
+    out += [f"# {title} (blindlint {__version__})", ""]
     out += [file_markdown(e) for e in entries]
+    if not papers:
+        return "\n".join(out).rstrip() + "\n"
     out.append(
         f"How the score works: every paper starts at 100. Each rule that finds a problem takes points off: an error "
         f"{e1} (+{e2} per repeat, at most {e3}), a warning {w1} (+{w2} per repeat, at most {w3}), notes nothing. "

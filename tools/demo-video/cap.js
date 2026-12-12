@@ -41,5 +41,13 @@ await p.waitForSelector('.share',{timeout:300000});await p.waitForTimeout(500);a
 await p.screenshot({path:'s5-results.png',fullPage:true});
 boxes.score=await box('.score .scorehead');boxes.share=await box('.share');boxes.findings=await box('.score + .card');boxes.copy=await box('#copyAI');
 await (await p.$('.score')).screenshot({path:'report.png'});
+boxes.dtLink=await box('.dt-switch');
+// a thesis: detected from its title page, so only the references are checked
+await p.setViewportSize({width:820,height:900});await top();await p.setInputFiles('#file',require('path').resolve(__dirname,'../../examples/sample-thesis.pdf'));
+await p.waitForTimeout(800);await p.click('#run');
+await p.waitForSelector('.doctype',{timeout:120000});await p.waitForSelector('.share',{timeout:300000});await p.waitForTimeout(500);await top();
+await p.screenshot({path:'s6-thesis.png',fullPage:true});
+boxes.doctype=await box('.doctype');boxes.thesisFindings=await box('.doctype + .card');
+await (await p.$('#results')).screenshot({path:'thesis.png'});await p.setViewportSize({width:1440,height:900});
 fs.writeFileSync('boxes.json',JSON.stringify(boxes,null,1));console.log(JSON.stringify(boxes));
 await b.close()})();

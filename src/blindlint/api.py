@@ -43,6 +43,7 @@ def run_check(data: bytes, filename: str, options: dict) -> dict:
         venue=venue,
         identity=[s.strip() for s in options.get("identity", []) if s.strip()],
         allow_urls=[s.strip() for s in options.get("allow_urls", []) if s.strip()],
+        doc_type=options.get("doc_type") or "auto",
     )
     # In the browser, Python cannot open sockets; the page runs CitationSession instead.
     if options.get("online") and sys.platform != "emscripten":
@@ -57,7 +58,7 @@ def run_check(data: bytes, filename: str, options: dict) -> dict:
             path.write_bytes(data)
         ctx.numbers = NumbersSettings(results=_write_results(Path(tmp) / "results", options.get("results") or []))
         findings = check_document(path, ctx, set(options.get("ignore", [])))
-        if suffix not in (".pdf", ".bib"):
+        if suffix not in (".pdf", ".bib") and not (ctx.detected and ctx.detected.references_only):
             from .notation.table import notation_rows, render_table
 
             rows = notation_rows(load(path))
@@ -74,8 +75,16 @@ def run_check(data: bytes, filename: str, options: dict) -> dict:
         "skipped": skipped,
         "findings": out,
         "readiness": readiness(findings).to_dict(),
-        "coverage": coverage("pdf" if suffix == ".pdf" else "tex", venue, bool(ctx.identity), options.get("ignore", []), skipped),
+        "coverage": coverage(
+            "pdf" if suffix == ".pdf" else "tex",
+            venue,
+            bool(ctx.identity),
+            options.get("ignore", []),
+            skipped,
+            ctx.detected.kind if ctx.detected else "paper",
+        ),
         "notation": notation,
+        "doc_type": ctx.detected.to_dict() if ctx.detected else None,
     }
     result["report_markdown"] = render_markdown([result])
     result["report_ai"] = render_markdown([result], for_ai=True)

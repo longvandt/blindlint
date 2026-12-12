@@ -13,6 +13,10 @@ version (0.2, 0.3) may change rule codes, options or the config file.
 - References that no database knows are checked by their link: Hugging Face models and datasets and GitHub
   repositories through their APIs (the Hugging Face one also in the web page), any other page from the command
   line by its title. A page with the cited title counts as verified.
+- Theses, dissertations and books are recognised from their front matter (in English, Vietnamese and a dozen other
+  languages) and get only the reference checks: no anonymity, page-limit, numbers or notation checks, and no
+  readiness score. The report says so and why. Override with `--as paper|thesis|book`, `document` in
+  `blindlint.toml` or the MCP tool, or one click in the web page. JSON output has `document_types`.
 
 
 ### Fixed

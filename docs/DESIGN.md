@@ -40,6 +40,13 @@ number links to its official source, and it runs in CI with inline annotations.
 Both become a `Document`, which exposes `chunks()`: text units that remember their file, page or line, so a regex
 match maps straight back to a location.
 
+Before the rules run, `doctype.detect` guesses whether the document is a paper, a thesis or a book from its front
+matter (title-page phrases in many languages, supervisor, declaration, ISBN, preface, chapter count; the LaTeX
+document class). A thesis or book runs only the `citations` module (`engine.REFERENCE_MODULES`); coverage marks the
+rest "not needed", and the CLI, Markdown report and web page drop the readiness score. The guess is shown with its
+reason, and `Context.doc_type` (from `--as`, `document` in the config, or the web page) overrides it. Rules and
+thresholds: [REFERENCES.md](REFERENCES.md#theses-and-books).
+
 ## Rules (v0.1)
 
 | ID | Severity | Input | Check |

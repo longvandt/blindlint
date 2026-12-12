@@ -36,6 +36,13 @@ def build_parser() -> argparse.ArgumentParser:
         help="paper.pdf, main.tex, refs.bib, a LaTeX project folder or .zip, a Git repository URL, or an Overleaf project link "
         "(default: the current folder)",
     )
+    c.add_argument(
+        "--as",
+        dest="doc_type",
+        choices=["auto", "paper", "thesis", "book"],
+        help="what the document is (default: guessed from its front matter). A thesis or book gets only the "
+        "reference checks; a paper gets every check",
+    )
     c.add_argument("--venue", help=f"venue rules to apply, e.g. iclr, acl, cvpr ({len(VENUES)} built in; see `blindlint venues`)")
     c.add_argument("--max-pages", type=int, help="page limit for a venue not in the list")
     c.add_argument(
@@ -320,7 +327,8 @@ def run_check(args: argparse.Namespace) -> int:
         if run_ctx.progress:
             print("\r\033[K", end="", file=sys.stderr, flush=True)
         entries[path] = report_entry(path, findings, run_ctx, kind, run_ignore, skipped_modules(run_ctx))
-    scores = None if args.no_score else {p: e["readiness"] for p, e in entries.items()}
+    # a thesis or book is not being readied for review: no readiness score, only what its references show
+    scores = None if args.no_score else {p: e["readiness"] for p, e in entries.items() if not _refs_only(e)}
 
     # related-work suggestions are notes, but the user asked for them by going online
     shown = {
@@ -332,23 +340,31 @@ def run_check(args: argparse.Namespace) -> int:
 
         print(render_markdown(list(entries.values()), for_ai=args.for_ai), end="")
     elif args.format == "json":
-        print(format_json(shown, scores))
+        print(format_json(shown, scores, {p: e["doc_type"] for p, e in entries.items() if e.get("doc_type")}))
     elif args.format == "github":
         print(format_github(shown, scores))
     else:
         print(format_text(shown, readiness=scores))
-        if venue is not None and args.format == "text":
+        theses = {p: e["doc_type"] for p, e in entries.items() if e.get("doc_type") and e["doc_type"]["references_only"]}
+        for p, dt in theses.items():
+            why = f"looks like a {dt['kind']} ({dt['reason']})" if dt["auto"] else f"is checked as a {dt['kind']}"
+            other = " Use --as paper to run every check." if dt["auto"] else ""
+            print(f"note: {p} {why}: only its references are checked.{other}")
+        if theses and not ctx.online:
+            print("tip: add --online: for a thesis or book only the references are checked, and that needs --online.")
+        paper_tips = not (theses and len(theses) == len(entries))  # page limits and names do not apply to a thesis
+        if venue is not None and args.format == "text" and paper_tips:
             if not venue.verified:
                 print(f"note: the {venue.name} rules here are unverified; check them against {venue.source}")
             elif venue.stale_reason():
                 print(f"note: the {venue.name} rules here may be out of date ({venue.stale_reason()}); check {venue.source}")
             if venue.review == "single-blind":
                 print(f"note: {venue.name} is single-blind, so anonymity checks were skipped.")
-        if venue is None and args.format == "text":
+        if venue is None and args.format == "text" and paper_tips:
             print("tip: pass --venue to check page limits and required sections; `blindlint venues` lists them.")
-        if not ctx.identity and args.format == "text" and not (venue and venue.review == "single-blind"):
+        if not ctx.identity and args.format == "text" and paper_tips and not (venue and venue.review == "single-blind"):
             print("tip: add your names and affiliations with --identity or in blindlint.toml to catch them anywhere.")
-        if not ctx.online and args.format == "text":
+        if not ctx.online and args.format == "text" and not theses:
             print("tip: add --online to check that every reference exists (catches invented citations).")
 
     if args.report and entries:
@@ -364,6 +380,10 @@ def run_check(args: argparse.Namespace) -> int:
     threshold = Severity.ERROR.rank if args.fail_on == "error" else Severity.WARNING.rank
     worst = max((f.severity.rank for fs in results.values() for f in fs), default=-1)
     return 1 if worst >= threshold else 0
+
+
+def _refs_only(entry: dict) -> bool:
+    return bool(entry.get("doc_type") and entry["doc_type"]["references_only"])
 
 
 def _check_context(args: argparse.Namespace, cfg) -> tuple[Context, set[str]]:
@@ -397,6 +417,7 @@ def _check_context(args: argparse.Namespace, cfg) -> tuple[Context, set[str]]:
         ignore_refs=cfg.ignore_refs,
         no_cache=args.no_cache,
         progress=_progress if online and sys.stderr.isatty() else None,
+        doc_type=getattr(args, "doc_type", None) or cfg.document,
     )
     return ctx, ignore
 

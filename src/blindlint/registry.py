@@ -41,6 +41,9 @@ class Context:
     no_cache: bool = False
     fetch: Callable | None = None  # Request -> Response; tests and the web UI swap in their own
     progress: Callable | None = None  # (i, n, reference) -> None
+    # "auto" guesses paper, thesis or book from the document; a thesis or book gets only the reference checks
+    doc_type: str = "auto"
+    detected: Any = None  # doctype.DocType of the last document checked
 
 
 RuleFunc = Callable[[Document, Context], Iterable[Finding]]
