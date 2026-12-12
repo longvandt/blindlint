@@ -2,7 +2,7 @@
 // hl = [x, y, w, h] box to highlight, d = seconds. Boxes come from boxes.json, written by cap.js.
 window.DUR={outro:3.2};
 window.SCENES=[
- {n:'01',title:'Drop in your paper',sub:'A PDF, or the LaTeX source as a .zip for the notation and number checks.',img:'s2-file.png',crop:[300,240,1600],pan:0,hl:[742,316,1044,173],d:3.2},
+ {n:'01',title:'Drop in your paper or thesis',sub:'A PDF, or the LaTeX source as a .zip for the notation and number checks.',img:'s2-file.png',crop:[300,240,1600],pan:0,hl:[742,316,1044,173],d:3.2},
  {n:'02',title:'References are checked too',sub:'On by default. Only the reference list is sent, never the paper.',img:'s2-file.png',crop:[300,240,1600],pan:0,hl:[334,553,1452,159],d:3.2},
  {n:'03',title:'Pick your venue',sub:'187 venues. Page and word limits, with a link to the official call.',img:'s3-venue.png',crop:[300,240,1600],pan:0,hl:[334,697,1452,159],d:3.2},
  {n:'04',title:'Help when you want it',sub:'Click any ? to open a short guide: what to enter and which checks it turns on.',img:'s3b-help.png',crop:[1300,0,1580],pan:0,hl:[2090,20,780,520],d:3.6},

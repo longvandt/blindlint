@@ -34,7 +34,7 @@ def post(base, data, filename, options, origin=None):
 
 def test_page_and_venues(server):
     with urllib.request.urlopen(server + "/") as r:
-        assert b"Drop your paper here" in r.read()
+        assert b"Drop your paper or thesis here" in r.read()
     with urllib.request.urlopen(server + "/api/venues") as r:
         assert any(v["key"] == "iclr" for v in json.loads(r.read()))
 

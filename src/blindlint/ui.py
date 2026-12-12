@@ -336,11 +336,11 @@ text-decoration:none;font-weight:600;cursor:grab}
 
       <section class="step" data-step="paper" id="step-paper">
         <div class="num">1</div>
-        <div class="st-head"><div class="ttl"><h2 id="h-paper">Your paper</h2><span class="tagline req">Required</span>{{HELP:paper}}</div></div>
+        <div class="st-head"><div class="ttl"><h2 id="h-paper">Paper or thesis</h2><span class="tagline req">Required</span>{{HELP:paper}}</div></div>
         <div class="ctl">
           <div id="drop" tabindex="0" role="button" aria-labelledby="h-paper dropTitle">
             <span class="ico" aria-hidden="true">📄</span>
-            <span class="txt"><strong id="dropTitle">Drop your paper here</strong><span id="dropSub">PDF, LaTeX .zip, .tex or .bib</span></span>
+            <span class="txt"><strong id="dropTitle">Drop your paper or thesis here</strong><span id="dropSub">PDF, LaTeX .zip, .tex or .bib</span></span>
             <span class="browse" aria-hidden="true">Choose file</span>
             <input id="file" type="file" accept=".pdf,.tex,.zip,.bib" hidden>
           </div>
@@ -858,7 +858,7 @@ function checkStatus(id, s) {
 
 const PRIVACY = WHERE === 'browser' ? 'Your file stays in this browser tab. It is never uploaded.' : 'Your file stays on this computer. It is never uploaded.';
 const HELP = {
-  paper: {step: 1, title: 'Your paper', lead: 'The file you plan to submit. This is the only thing you must add.', turns: ['anonymity', 'pages', 'numbers', 'notation'],
+  paper: {step: 1, title: 'Paper or thesis', lead: 'The file you plan to submit, or a thesis or book. A thesis or book is spotted by itself and only its references are checked. This is the only thing you must add.', turns: ['anonymity', 'pages', 'numbers', 'notation'],
     sections: [
       ['Which file?', `<ul><li><strong>PDF</strong>: best for anonymity and page limits.</li>
         <li><strong>LaTeX .zip</strong>: also checks math and numbers. In Overleaf: Menu → Download → Source.</li>
@@ -1150,7 +1150,7 @@ SUBTITLE = "Find what reveals the authors, apply your venue's limits, check your
 SAMPLE = '<p class="sample">No paper at hand? <a href="#" id="sample">Try a sample with planted problems</a></p>'
 
 
-HELP_STEPS = {"paper": "Your paper", "venue": "Venue", "you": "About you", "results": "Result files", "online": "References"}
+HELP_STEPS = {"paper": "Paper or thesis", "venue": "Venue", "you": "About you", "results": "Result files", "online": "References"}
 
 
 def render_page(mode: str, pyodide_url: str = "", site_url: str = DEMO_URL) -> str:
