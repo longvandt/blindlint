@@ -9,8 +9,9 @@ from __future__ import annotations
 import datetime
 from collections.abc import Callable, Generator
 from dataclasses import dataclass, field
+from difflib import SequenceMatcher
 
-from .match import TITLE_CLOSE, Match, authors_not_on, compare, name_tokens, same_title
+from .match import TITLE_CLOSE, Match, authors_not_on, compare, name_tokens, norm, same_title
 from .refs import Reference, placeholder
 from .sources import Arxiv, Crossref, DoiRegistry, Request, Response, SemanticScholar, Settings, build_sources
 from .venue_names import MONTH, PREPRINT, venue_key, venue_words
@@ -134,6 +135,20 @@ def lookup(ref: Reference, settings: Settings) -> Lookup:
         listed = len(ref.author_names)
         return structured and not ref.et_al and 1 <= listed < on_paper <= 50
 
+    def short_crossref_title(m: Match) -> bool:
+        """Crossref holds a shortened or misspelt title for some works: "BLEU" for "Bleu: a method for automatic
+        evaluation of machine translation", "MakeltTalk" for "MakeItTalk: Speaker-aware talking-head animation". The
+        DOI is still right when the record's title is the first word or two of the cited one and every cited author
+        (at least two) is on the record, in the same year."""
+        words = norm(m.record.title).split()
+        cited = norm(ref.title or "").split()
+        if not words or len(words) > 3 or len(cited) <= len(words) or len(ref.author_names) < 2:
+            return False
+        head = " ".join(cited[: len(words)])
+        if SequenceMatcher(None, " ".join(words), head).ratio() < 0.8:
+            return False
+        return m.year_ok is True and not authors_not_on(ref, name_tokens(m.record.authors))
+
     filler = placeholder(ref)
     if filler:
         return result(BAD_ID, None, f"“{filler}” is a placeholder, not an identifier or link")
@@ -158,6 +173,8 @@ def lookup(ref: Reference, settings: Settings) -> Lookup:
                 m = compare(ref, rec)
                 if clean(m):
                     return result(VERIFIED, m)
+                if short_crossref_title(m):
+                    return result(VERIFIED, m, f"Crossref lists the title as “{rec.title}”")
                 if m.title < TITLE_CLOSE and (ref.title or len(ref.raw) > 40):
                     return result(WRONG_ID, m, f"DOI {ref.doi} is registered for a different work")
                 matches.append(m)
@@ -202,6 +219,8 @@ def lookup(ref: Reference, settings: Settings) -> Lookup:
                 m = compare(ref, recs[0])
                 if clean(m):
                     return result(VERIFIED, m)
+                if short_crossref_title(m):
+                    return result(VERIFIED, m, f"Crossref lists the title as “{rec.title}”")
                 if m.title < TITLE_CLOSE and (ref.title or len(ref.raw) > 40):
                     return result(WRONG_ID, m, f"arXiv:{ref.arxiv} is a different paper")
                 matches.append(m)

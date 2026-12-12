@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -97,7 +98,13 @@ def clean_doi(doi: str) -> str:
     return doi
 
 
+# "10 . 21437 / Interspeech.2022-218": biblatex lets the line break anywhere in a DOI, and pypdf then puts a space on
+# both sides of every dot and slash
+_SPACED_DOI = re.compile(r"\b10 \. ?\d{4,9} ?/ ?\S+(?: [./_\-] [A-Za-z0-9]\S*)*|\b10\.\d{4,9} / \S+(?: [./_\-] [A-Za-z0-9]\S*)*")
+
+
 def find_doi(text: str) -> str | None:
+    text = _SPACED_DOI.sub(lambda m: m.group(0).replace(" ", ""), text)
     m = DOI_RE.search(text)
     if not m:
         return None
@@ -283,12 +290,21 @@ def bib_references(doc: Document) -> list[Reference]:
 
 # ------------------------------------------------------------------ PDF
 
-_HEADING_RE = re.compile(
-    r"^\s*(?:\d+\.?|[A-Z]\.?)?\s*(References|REFERENCES|Bibliography|BIBLIOGRAPHY|Works Cited|Literature Cited|R\s?EFERENCES)\s*$"
+# The heading of a reference list, in English and in the languages theses are often written in: "TÀI LIỆU THAM KHẢO"
+# (Vietnamese), "Literaturverzeichnis", "Références", "Referencias", "Referências", "Daftar Pustaka", "参考文献"...
+_REF_WORDS = (
+    r"References|Bibliography|Works Cited|Literature Cited|R\s?EFERENCES|Reference List|List of References|"
+    r"(?:Danh mục )?Tài liệu tham khảo|Literatur|Literaturverzeichnis|Quellenverzeichnis|Références|"
+    r"Références bibliographiques|Bibliographie|Referencias|Referencias bibliográficas|Bibliografía|Referências|"
+    r"Referências bibliográficas|Bibliografia|Riferimenti bibliografici|Daftar Pustaka|Kepustakaan|Rujukan|"
+    r"Kaynakça|Kaynaklar|Literatuur|Literatura|Bibliografie|Список литературы|Литература|参考文献|參考文獻|"
+    r"참고문헌|참고 문헌|เอกสารอ้างอิง"
 )
+_HEADING_RE = re.compile(rf"^\s*(?:\d+\.?|[A-Z]\.?|[IVX]+\.)?\s*(?:{_REF_WORDS})\s*:?\s*$", re.IGNORECASE)
 _STOP_RE = re.compile(
     r"^\s*(?:[A-Z]\.?\s+)?(Appendix|Appendices|APPENDIX|Supplementary Materials?|Supplemental Materials?|"
-    r"(?:NeurIPS )?Paper Checklist|Checklist|Technical Appendices)\b"
+    r"(?:NeurIPS )?Paper Checklist|Checklist|Technical Appendices|PHỤ LỤC|Phụ lục|Anhang|Annexes?|Apéndices?|"
+    r"Anexos?|Appendice|Lampiran|Ekler?|Приложение|附录|附錄|부록)(?!\w)"
 )
 # "A Additional experiments", "B.1 Proofs": an appendix section heading right after the last reference
 # "A Additional experiments", "B.1 Proofs", "A. Object Detection Baselines", and small capitals as extracted from
@@ -333,7 +349,20 @@ def running_lines(pages: list[str]) -> set[str]:
     return {k for k, c in counts.items() if c >= 3 and c >= 0.4 * n_pages}
 
 
+def _is_heading(line: str) -> bool:
+    return bool(_HEADING_RE.match(unicodedata.normalize("NFC", line)))
+
+
+def _is_stop(line: str, lines: list[tuple[int, str]]) -> bool:
+    s = unicodedata.normalize("NFC", line)
+    return bool((_STOP_RE.match(s) and len(s) < 80) or (_APPENDIX_HEADING.match(s) and lines and lines[-1][1].endswith(".")))
+
+
 def pdf_references(doc: Document) -> list[Reference]:
+    """Every reference list in the PDF. Most papers have one; a thesis often has its own list and then, in an
+    appendix, the papers it is built on, each with a list of its own. A list ends at an appendix heading, at the next
+    list's heading, or at the end of the document."""
+    sections: list[list[tuple[int, str]]] = []
     lines: list[tuple[int, str]] = []
     started = False
     running = running_lines(doc.pages)
@@ -345,16 +374,27 @@ def pdf_references(doc: Document) -> list[Reference]:
             s = line.strip()
             if running and i in edges and _edge_key(s) in running:
                 continue  # a running header or footer, not part of the reference list
-            if not started:
-                if _HEADING_RE.match(s):
-                    started = True
+            if _is_heading(s):
+                if lines:
+                    sections.append(lines)
+                started, lines = True, []
                 continue
-            if (_STOP_RE.match(s) and len(s) < 80) or (_APPENDIX_HEADING.match(s) and lines and lines[-1][1].endswith(".")):
-                return _split_entries(lines, doc.name)
+            if not started:
+                continue
+            if _is_stop(s, lines):
+                sections.append(lines)
+                started, lines = False, []
+                continue
             if not s or re.fullmatch(r"\d{1,3}", s):  # blank or a page number
                 continue
             lines.append((page_no, s))
-    return _split_entries(lines, doc.name) if started else []
+    if started and lines:
+        sections.append(lines)
+    sections = [sec for sec in sections if sec]
+    refs: list[Reference] = []
+    for n, sec in enumerate(sections, start=1):
+        refs.extend(_split_entries(sec, doc.name, list_no=n if len(sections) > 1 else 0))
+    return refs
 
 
 _BRACKET_LABEL = re.compile(r"^\[(\d{1,3}|[A-Z][A-Za-z]*\+?\d{2}[a-z]?)\]")  # "[12]", or "[ADG+16]" "[BCV13]" "[Kin14a]"
@@ -370,20 +410,61 @@ def _in_sequence(numbers: list[int]) -> int:
     return hits
 
 
-def _split_entries(lines: list[tuple[int, str]], file: str) -> list[Reference]:
+_ENTRY_END = re.compile(r"(?:\.|https?://\S+|10\.\d{4,9}/\S+)$")
+
+
+def _ends_list(prev_page: int, page: int, current: list[str], s: str, labelled) -> bool:
+    """In a labelled list ("[12]", "12."), a new page that starts with something other than a label, right after an
+    entry that looks finished, may be past the end of the list: a letter, a title page or a paper that a thesis appends
+    after its bibliography, which would otherwise be glued onto the last reference."""
+    return page != prev_page and not labelled(s) and not _CONTINUATION.match(s) and bool(_ENTRY_END.search(current[-1]))
+
+
+_LOOKAHEAD = 3  # lines at the top of a page that may be a header the running-line check missed
+
+
+def _label_soon(lines: list[tuple[int, str]], i: int, labelled) -> int | None:
+    """Index of a label within the first few lines of the page that starts at lines[i], if the list goes on there."""
+    page = lines[i][0]
+    for j in range(i + 1, min(i + 1 + _LOOKAHEAD, len(lines))):
+        if lines[j][0] != page:
+            return None
+        if labelled(lines[j][1]):
+            return j
+    return None
+
+
+def _split_entries(lines: list[tuple[int, str]], file: str, list_no: int = 0) -> list[Reference]:
     if not lines:
         return []
     bracket = sum(1 for _, s in lines if _BRACKET_LABEL.match(s))
     numbered = _in_sequence([int(m.group(1)) for _, s in lines if (m := re.match(r"^(\d{1,3})\.\s+\S", s))])
     groups: list[tuple[int, list[str]]] = []
+    if bracket >= 3:
+        labelled = _BRACKET_LABEL.match
+    elif numbered >= 3:
+        labelled = re.compile(r"^\d{1,3}\.\s+\S").match
+    else:
+        labelled = None
+    prev_page = lines[0][0]
 
     def start(page: int, s: str) -> None:
         groups.append((page, [s]))
 
-    for page, s in lines:
+    skip_to = 0
+    for i, (page, s) in enumerate(lines):
+        if i < skip_to:
+            continue  # a header line at the top of a page, before the list goes on
         if not groups:
             start(page, s)
+            prev_page = page
             continue
+        if labelled and _ends_list(prev_page, page, groups[-1][1], s, labelled):
+            j = _label_soon(lines, i, labelled)
+            if j is None:
+                break
+            skip_to, (page, s) = j + 1, lines[j]
+        prev_page = page
         current = " ".join(groups[-1][1])
         if bracket >= 3:
             new = bool(_BRACKET_LABEL.match(s))
@@ -411,19 +492,20 @@ def _split_entries(lines: list[tuple[int, str]], file: str) -> list[Reference]:
         m = _BRACKET_LABEL.match(text) or re.match(r"^(\d{1,3})\.\s", text)
         n = m.group(1) if m else str(i)
         label = f"[{n}]" if bracket >= 3 or numbered >= 3 else f"reference {i}"
-        refs.append(
-            _from_text(text, Location(file, page=page, where=f"reference {label if label.startswith('[') else i}"), label)
-        )
+        where = f"reference {label if label.startswith('[') else i}" + (f", list {list_no}" if list_no else "")
+        refs.append(_from_text(text, Location(file, page=page, where=where), label))
     return refs
 
 
 def _join_lines(parts: list[str]) -> str:
     text = ""
     for p in parts:
-        if text.endswith("-") and p[:1].islower() and not re.search(r"https?://\S*$", text):
+        if text.endswith("-") and p[:1].islower() and not re.search(r"https?://\S*$|\b10\.\d{4,9}/\S*$", text):
             text = text[:-1] + p
         elif text.endswith(("/", "-")) and re.search(r"https?://\S*$|10\.\d+/\S*$", text):
             text += p  # URLs and DOIs broken across lines
+        elif re.search(r"(?:\b10\.|https?:|(?:https?://\S*|\b10\.\d{4,9}/\S*)\.)$", text) and re.match(r"[0-9/]", p):
+            text += p  # "DOI: 10." + "1007/s10648-...", "https:" + "//seo.ai/...", "arXiv.2412." + "09262"
         else:
             text = f"{text} {p}" if text else p
     return re.sub(r"\s+", " ", text).strip()
@@ -475,6 +557,13 @@ def guess_authors(body: str, title: str | None) -> tuple[list[str], bool]:
     return names, et_al
 
 
+_IEEE_NAME = r"(?:[A-Z]\.(?:\s?-?[A-Z]\.)*\s?[A-Z][\w'’\-]+(?:\s[A-Z][\w'’\-]+)?)"
+_IEEE_UNQUOTED = re.compile(
+    rf"^(?:[A-Z][\w\-]+,\s+)?{_IEEE_NAME}(?:,\s+(?:and\s+)?{_IEEE_NAME})*(?:,?\s+and\s+{_IEEE_NAME})?"
+    rf"(?:,?\s+et al\.)?,\s+(?!and\s)((?:(?!\.\s)[^,“”\"]){{8,300}}?),"
+)
+
+
 def guess_title(body: str) -> str | None:
     """Best-effort title from a formatted reference. Matching does not rely on it alone."""
     q = re.search(r"[“\"]([^”\"]{12,300}?)[,.]?[”\"]", body)
@@ -484,6 +573,11 @@ def guess_title(body: str) -> str | None:
     sp = re.match(r"^(?:[^:]{3,400}?\b[A-Z]\.|[^:]{3,400}?\bet al\.?)\s*:\s+(.{8,300}?)\.(?:\s|$)", body)
     if sp and 2 <= len(sp.group(1).split()) <= 40:
         return sp.group(1).strip(" ,.")
+    # IEEE style without quotes, as biblatex-ieee prints @misc and @online entries:
+    # "V. Srivastav et al., Open asr leaderboard: Towards ..., 2025. arXiv: 2510.06961"
+    ie = _IEEE_UNQUOTED.match(body)
+    if ie and len(ie.group(1).split()) >= 2 and YEAR_RE.search(body[ie.end() :]):
+        return ie.group(1).strip(" ,.")
     segs = [s.strip() for s in _SENT_SPLIT.split(body) if s.strip()]
     if len(segs) < 2:
         return None

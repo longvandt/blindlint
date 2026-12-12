@@ -11,7 +11,15 @@ from blindlint import api
 from blindlint.citations.bibtex import latex_to_text, parse_bibtex, split_authors
 from blindlint.citations.http import HttpClient, user_agent
 from blindlint.citations.match import Record, compare
-from blindlint.citations.refs import Reference, find_arxiv, find_doi, guess_title, references_for, should_check
+from blindlint.citations.refs import (
+    Reference,
+    _from_text,
+    find_arxiv,
+    find_doi,
+    guess_title,
+    references_for,
+    should_check,
+)
 from blindlint.citations.sources import Request, Response, Settings
 from blindlint.citations.verify import AUTHORS, BAD_ID, NOT_FOUND, UNCHECKED, VERIFIED, WRONG_ID, YEAR, lookup, run_lookup
 from blindlint.cli import main
@@ -535,3 +543,31 @@ def test_browser_findings_update_the_score_and_coverage(tmp_path):
     assert merged["readiness"]["score"] < data["readiness"]["score"] and merged["readiness"]["errors"] == 1
     assert next(c for c in merged["coverage"] if c["module"] == "citations")["status"] == "checked"
     assert "CITE001" in merged["report_markdown"]
+
+
+def test_shortened_crossref_title_is_not_a_different_work():
+    # Crossref holds "BLEU" for Papineni et al. 2002 and "MakeltTalk" (sic) for Zhou et al. 2020: same DOI, same authors
+    bleu = ("BLEU", ["Kishore Papineni", "Salim Roukos", "Todd Ward", "Wei-Jing Zhu"], 2001, "10.3115/1073083.1073135")
+
+    def web(req: Request) -> Response:
+        if "api.crossref.org/works/10.3115" in req.url:
+            return Response(200, json.dumps({"message": crossref_item(*bleu)}))
+        if "doi.org/api/handles/" in req.url:
+            return Response(200, '{"responseCode":1}')
+        return Response(404, "")
+
+    text = (
+        "[33] K. Papineni, S. Roukos, T. Ward, and W.-J. Zhu, “Bleu: A method for automatic evaluation of machine "
+        "translation,” in Proceedings of the 40th Annual Meeting of the ACL, 2002, pp. 311–318. DOI: 10.3115/1073083.1073135"
+    )
+    ref = _from_text(text, Location("x.pdf"), "[33]")
+    r = run_lookup(lookup(ref, Settings(sources=("crossref",))), web)
+    assert r.status == VERIFIED and "BLEU" in r.detail
+
+    # one shared author and a short title is still a different work
+    ref = _from_text(
+        "[1] K. Papineni and A. Other, “Bleu scores for something else entirely,” 2002. DOI: 10.3115/1073083.1073135",
+        Location("x.pdf"),
+        "[1]",
+    )
+    assert run_lookup(lookup(ref, Settings(sources=("crossref",))), web).status == WRONG_ID
