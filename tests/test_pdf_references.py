@@ -203,3 +203,151 @@ def test_real_pdf_with_running_header(pdf):
         "Ann Lee and Bo Chen. A first paper on widgets. In ICML, 2019.",
         "Cara Diaz and Dan Evans. A second paper on widgets. In ICML, 2019.",
     ]
+
+
+# A Vietnamese master's thesis (pypdf text, shortened): its own list under "TÀI LIỆU THAM KHẢO", an appendix "PHỤ LỤC",
+# then a paper it is built on, with its own "REFERENCES", followed by the conference's acceptance letter.
+THESIS = [
+    ["MỤC LỤC", "TÀI LIỆU THAM KHẢO 86", "PHỤ LỤC 93", "i"],
+    ["Chương 1. Giới thiệu", "Nội dung luận văn trích dẫn [1], [2] và [3].", "1"],
+    [
+        "TÀI LIỆU THAM KHẢO",
+        "[1] R. E. Mayer, “The past, present, and future of the cognitive theory of multimedia",
+        "learning,” Educational Psychology Review, vol. 36, no. 1, p. 8, 2024. DOI: 10.",
+        "1007/s10648-023-09842-1",
+        "[2] V. Srivastav et al., Open asr leaderboard: Towards reproducible and transparent multilingual and",
+        "long-form speech recognition evaluation, 2025. arXiv: 2510.06961 [cs.CL].",
+        "86",
+    ],
+    [
+        "[3] L. T. Nguyen, N. L. Tran, L. Doan, M. Luong, and D. Q. Nguyen, “A high-quality and large-scale dataset",
+        "for english-vietnamese speech translation,” in Proceedings of Interspeech 2022, 2022, pp. 1726–1730. DOI: 10 . 21437 /",
+        "Interspeech.2022-218",
+        "[4] R. Rei, C. Stewart, A. C. Farinha, and A. Lavie, “COMET: A neural framework for MT evaluation,” in EMNLP,",
+        "2020, pp. 2685–2702. DOI: 10.18653/v1/2020.emnlp-",
+        "main.213",
+        "87",
+    ],
+    [
+        "PHỤ LỤC: DANH MỤC CÔNG BỐ KHOA HỌC",
+        "[1] T.-L. Bui, H.-T. Dang, N.-T. Nguyen, and X.-N. Cao, “LoRA-Talk: Parameter-efficient talking face",
+        "generation,” in Proc. ICMV 2026, 2026, Chấp nhận đăng bài.",
+        "93",
+    ],
+    [
+        "LoRA-Talk: Parameter-Efficient Vietnamese Talking Face Generation",
+        "1. INTRODUCTION",
+        "Audio-driven talking face generation has achieved significant progress.",
+        "REFERENCES",
+        "[1] W. Zhong, C. Fang, and G. Li, “Identity-Preserving Talking Face Generation With Landmark and Appearance",
+        "Priors,” in CVPR (2023). https://doi.org/10.48550/arXiv.2305.08293",
+        "[2] E. J. Hu, Y. Shen, and W. Chen, “LoRA: Low-Rank Adaptation of Large Language Models,” in ICLR (2022).",
+        "[3] I. Loshchilov and F. Hutter, “Decoupled Weight Decay Regularization,” in ICLR (2017).",
+        "https://doi.org/10.48550/arXiv.1711.05101",
+        "101",
+    ],
+    [
+        "Budapest, Hungary | October 15-18, 2026",
+        "Acceptance Letter",
+        "Dear authors, your paper identified above has been accepted for presentation.",
+        "Yours sincerely,",
+        "102",
+    ],
+]
+
+
+def test_vietnamese_thesis_with_appended_paper():
+    refs = pdf_references(_doc(THESIS))
+    assert [r.label for r in refs] == ["[1]", "[2]", "[3]", "[4]", "[1]", "[2]", "[3]"]
+    thesis, paper = refs[:4], refs[4:]
+    assert [r.location.where for r in paper] == ["reference [1], list 2", "reference [2], list 2", "reference [3], list 2"]
+    assert thesis[0].location.page == 3 and thesis[2].location.page == 4
+    # the appendix with the author's own publications is not glued onto the last reference, nor the letter after
+    assert "PHỤ LỤC" not in thesis[-1].raw and "Chấp nhận" not in thesis[-1].raw
+    assert paper[-1].raw.endswith("arXiv.1711.05101") and "Budapest" not in paper[-1].raw
+    # identifiers broken by the PDF line breaks
+    assert thesis[0].doi == "10.1007/s10648-023-09842-1"
+    assert thesis[2].doi == "10.21437/interspeech.2022-218"
+    assert thesis[3].doi == "10.18653/v1/2020.emnlp-main.213"
+    # IEEE style without quotes around the title
+    assert thesis[1].title.startswith("Open asr leaderboard: Towards reproducible") and thesis[1].arxiv == "2510.06961"
+
+
+def test_reference_headings_in_other_languages():
+    for heading in [
+        "Tài liệu tham khảo",
+        "TÀI LIỆU THAM KHẢO",
+        "DANH MỤC TÀI LIỆU THAM KHẢO",
+        "Literaturverzeichnis",
+        "Références",
+        "Referências bibliográficas",
+        "Daftar Pustaka",
+        "参考文献",
+        "V. REFERENCES",
+    ]:
+        pages = [
+            BODY,
+            [
+                heading,
+                "[1] A. Lee and B. Chen, “A first paper on widgets,” in ICML, 2019.",
+                "[2] C. Diaz, “A second paper on widgets,” 2018.",
+                "[3] E. Fox, “A third paper,” 2017.",
+            ],
+        ]
+        assert len(pdf_references(_doc(pages))) == 3, heading
+    # decomposed accents, as some PDF fonts give them
+    import unicodedata
+
+    pages = [
+        BODY,
+        [
+            unicodedata.normalize("NFD", "TÀI LIỆU THAM KHẢO"),
+            "[1] A. Lee, “A paper on widgets,” 2019.",
+            "[2] B. Chen, “Another paper on widgets,” 2018.",
+            "[3] C. Diaz, “A third paper,” 2017.",
+        ],
+    ]
+    assert len(pdf_references(_doc(pages))) == 3
+
+
+def test_table_of_contents_entry_is_not_the_heading():
+    pages = [["MỤC LỤC", "TÀI LIỆU THAM KHẢO 86", "Bibliography 12"], BODY]
+    assert pdf_references(_doc(pages)) == []
+
+
+def test_header_missed_at_top_of_page_does_not_end_the_list():
+    # a short paper: a page header that appears on too few pages to be taken for a running header
+    pages = [
+        BODY,
+        ["REFERENCES", "[1] A. Lee, “A first paper on widgets,” in ICML, 2019.", "[2] B. Chen, “A second paper,” 2018."],
+        [
+            "SIGNAL PROCESSING LETTERS, VOL. 1",
+            "[3] C. Diaz, “A third paper on widgets,” 2017.",
+            "[4] D. Fox, “A fourth,” 2016.",
+        ],
+    ]
+    refs = pdf_references(_doc(pages))
+    assert [r.label for r in refs] == ["[1]", "[2]", "[3]", "[4]"]
+    assert "SIGNAL" not in refs[1].raw
+
+
+def test_author_names_mended_after_pdf_extraction():
+    from blindlint.citations.refs import _from_text
+    from blindlint.model import Location
+
+    cases = {
+        # a space after a kerned capital, as pypdf extracts "Yao" and "Yooyoung" set in Times
+        "[14] Satya Krishna Gorti, Lewei Y ao, and Guangwei Yu. X-pool: Cross-modal language-video attention for "
+        "text-video retrieval. In CVPR, 2022.": (["Satya Krishna Gorti", "Lewei Yao", "Guangwei Yu"], False),
+        # a space before an accented letter
+        "[20] J. A. Portillo-Quintero and H. Terashima-Mar ín, “A straightforward framework for video retrieval using "
+        "clip,” in MCPR, 2021.": (["J. A. Portillo-Quintero", "H. Terashima-Marín"], False),
+        # IEEE "et al." with the space lost
+        "[22] B. Zhu, B. Lin, J. Zhang, Z. Liet al., “Languagebind: Extending video-language pretraining,” in ICLR, 2024.": (
+            ["B. Zhu", "B. Lin", "J. Zhang", "Z. Li"],
+            True,
+        ),
+    }
+    for text, (names, et_al) in cases.items():
+        r = _from_text(text, Location("x.pdf"), "x")
+        assert (r.author_names, r.et_al) == (names, et_al), text
