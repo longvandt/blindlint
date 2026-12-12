@@ -5,6 +5,8 @@ version (0.2, 0.3) may change rule codes, options or the config file.
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-12
+
 ### Added
 
 - TREC and TRECVID papers are looked up in NIST's own publication lists (a new `nist` source): the TREC browser
@@ -17,7 +19,6 @@ version (0.2, 0.3) may change rule codes, options or the config file.
   languages) and get only the reference checks: no anonymity, page-limit, numbers or notation checks, and no
   readiness score. The report says so and why. Override with `--as paper|thesis|book`, `document` in
   `blindlint.toml` or the MCP tool, or one click in the web page. JSON output has `document_types`.
-
 
 ### Fixed
 
@@ -144,7 +145,8 @@ sources rebuilt in review mode, and on public reference-checking sets; see [Accu
 without a measurement are marked experimental in the [checks table](README.md#checks). Not yet measured on real
 anonymous submissions.
 
-[Unreleased]: https://github.com/longvandt/blindlint/compare/v0.2.2...HEAD
+[Unreleased]: https://github.com/longvandt/blindlint/compare/v0.2.3...HEAD
+[0.2.3]: https://github.com/longvandt/blindlint/releases/tag/v0.2.3
 [0.2.2]: https://github.com/longvandt/blindlint/releases/tag/v0.2.2
 [0.2.1]: https://github.com/longvandt/blindlint/releases/tag/v0.2.1
 [0.2.0]: https://github.com/longvandt/blindlint/releases/tag/v0.2.0
