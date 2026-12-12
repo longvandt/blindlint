@@ -114,23 +114,32 @@ class Client:
         if self.token:
             h["Authorization"] = f"Bearer {self.token}"
         req = urllib.request.Request(url, data=body, headers=h)
-        for attempt in range(4):
+        attempt = 0
+        while attempt < 4:
+            attempt += 1
             try:
                 with urllib.request.urlopen(req, timeout=120) as r:
                     self._last = time.monotonic()
                     return r.read()
             except urllib.error.HTTPError as e:
                 self._last = time.monotonic()
-                text = e.read()[:400].decode("utf-8", "replace")
-                if e.code == 429 or e.code >= 500:
-                    time.sleep(5 * (attempt + 1))
+                text = e.read()[:2000].decode("utf-8", "replace")
+                if e.code == 429:
+                    # OpenReview counts refused requests too, so wait for the window to reset instead of retrying.
+                    wait = rate_limit_wait(text)
+                    print(f"  rate limited; waiting {wait / 60:.0f} min", flush=True)
+                    time.sleep(wait)
+                    attempt -= 1
+                    continue
+                if e.code >= 500:
+                    time.sleep(5 * attempt)
                     continue
                 if "Challenge" in text:
                     raise SystemExit(
                         "OpenReview asks for a browser challenge. Set OPENREVIEW_USERNAME and OPENREVIEW_PASSWORD "
                         "and run this step again (this does not work from cloud servers at all)."
                     ) from None
-                raise RuntimeError(f"HTTP {e.code} for {url}: {text}") from None
+                raise RuntimeError(f"HTTP {e.code} for {url}: {text[:400]}") from None
         raise RuntimeError(f"giving up on {url}")
 
     def json(self, path: str, **params) -> dict:
@@ -138,6 +147,16 @@ class Client:
 
     def bytes(self, path: str, **params) -> bytes:
         return self._request(f"{API}{path}?{urllib.parse.urlencode(params)}")
+
+
+def rate_limit_wait(text: str, now: datetime | None = None) -> float:
+    """Seconds until OpenReview's rate-limit window resets, from the resetTime in a 429 reply (60 s if missing)."""
+    try:
+        reset = json.loads(text)["details"]["resetTime"]
+    except (ValueError, KeyError, TypeError):
+        return 60.0
+    now = now or datetime.now(timezone.utc)
+    return max(5.0, (datetime.fromisoformat(reset.replace("Z", "+00:00")) - now).total_seconds() + 5)
 
 
 # ----------------------------------------------------------------------------------------------- steps
@@ -211,14 +230,19 @@ def cmd_fetch(args: argparse.Namespace) -> None:
     status = {r["id"]: r for r in read_csv(WORK / "fetched.csv")} if (WORK / "fetched.csv").exists() else {}
     for row in read_csv(WORK / "sample.csv"):
         pid, group = row["id"], row["group"]
+        if getattr(args, "groups", None) and group not in args.groups:
+            continue
         if pid in status and (status[pid]["version"] == "skipped" or (pdfs / f"{pid}.pdf").exists()):
             continue
         version, data = "skipped", None
-        try:
-            edits = client.json("/notes/edits", **{"note.id": pid}).get("edits", [])
-        except RuntimeError as e:
-            print(f"  {pid}: no edit history ({e})")
-            edits = []
+        edits = []
+        # The edit history is rate limited much harder than PDFs (18 vs 100 requests an hour), so --current-only
+        # skips it for groups whose current PDF is still anonymous.
+        if not (getattr(args, "current_only", False) and group != "accepted"):
+            try:
+                edits = client.json("/notes/edits", **{"note.id": pid}).get("edits", [])
+            except RuntimeError as e:
+                print(f"  {pid}: no edit history ({e})")
         edit = pick_version(edits, deadline_ms)
         if edit:
             data = fetch_edit_pdf(client, edit["id"])
@@ -233,8 +257,8 @@ def cmd_fetch(args: argparse.Namespace) -> None:
         if version != "skipped" and data:
             (pdfs / f"{pid}.pdf").write_bytes(data)
         status[pid] = {"id": pid, "group": group, "version": version}
-        print(f"{group:13} {pid}  {version}")
-        write_csv(WORK / "fetched.csv", list(status.values()), ["id", "group", "version"])
+        print(f"{group:13} {pid}  {version}", flush=True)
+        update_status(WORK / "fetched.csv", status[pid])
 
 
 def cmd_run(args: argparse.Namespace) -> None:
@@ -422,6 +446,17 @@ def blindlint_version() -> str:
         return "unknown"
 
 
+def update_status(path: Path, row: dict) -> None:
+    """Add or replace one paper's row in fetched.csv, re-reading it first so parallel fetches do not clobber it."""
+    import fcntl
+
+    with (path.parent / ".fetched.lock").open("w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        rows = {r["id"]: r for r in read_csv(path)} if path.exists() else {}
+        rows[row["id"]] = row
+        write_csv(path, list(rows.values()), ["id", "group", "version"])
+
+
 def read_csv(path: Path) -> list[dict]:
     with path.open(newline="", encoding="utf-8") as fh:
         return list(csv.DictReader(fh))
@@ -447,6 +482,12 @@ def main() -> None:
     p.set_defaults(func=cmd_sample)
     p = sub.add_parser("fetch", help="download the submitted PDF of each sampled paper")
     p.add_argument("--delay", type=float, default=1.0)
+    p.add_argument("--groups", nargs="+", choices=list(GROUPS), help="only fetch these groups (default all)")
+    p.add_argument(
+        "--current-only",
+        action="store_true",
+        help="for groups other than accepted, take the current anonymous PDF without reading the edit history",
+    )
     p.set_defaults(func=cmd_fetch)
     p = sub.add_parser("run", help="run blindlint on every downloaded PDF")
     p.add_argument("--venue-rules", default="iclr")
