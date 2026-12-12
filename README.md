@@ -38,7 +38,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/img/demo.gif" alt="Demo: drop a paper, references are checked by default, pick a venue, press Check and read while references load, see what reveals the authors, and copy the report" width="820">
+  <img src="docs/img/demo.gif" alt="Demo: drop a paper, references are checked by default, pick a venue, press Check and read while references load, see what reveals the authors, copy the report, and a thesis gets only its references checked" width="820">
 </p>
 
 ## What it does
@@ -247,10 +247,13 @@ only to your own computer ([privacy](#your-paper-stays-private)).
   <img src="docs/img/ui.png" alt="The web page: five short steps on the left, and on the right a grid of the nine checks with their status" width="820">
 </p>
 <p align="center">
+  <img src="docs/img/thesis.png" alt="A made-up master's thesis: the report opens with 'This looks like a thesis (found A thesis submitted on page 1)', a Check it as a paper button, and only the reference check, which flags one invented reference" width="560">
+</p>
+<p align="center">
   <img src="docs/img/ui-guide.png" alt="After clicking ? next to 'About you': a side panel explains what to type, gives an example, and lists the checks it turns on" width="820">
 </p>
 
-Prefer a video? [Watch the 35-second walkthrough with sound (MP4)](docs/img/demo.mp4).
+Prefer a video? [Watch the 39-second walkthrough with sound (MP4)](docs/img/demo.mp4).
 
 ### Host the web page yourself
 
