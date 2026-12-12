@@ -12,11 +12,13 @@ from dataclasses import dataclass, field
 
 from . import related as rel
 from . import retractions
-from .refs import Reference, should_check, web_link
+from .match import TITLE_MATCH, Match, Record, norm, title_similarity
+from .refs import Reference, github_repo, hub_id, should_check, web_link
 from .related import RelatedReport
 from .retractions import Notice
-from .sources import Request, Response, Settings
+from .sources import Request, Response, Settings, page_titles
 from .verify import (
+    AUTHORS,
     AUTHORS_PARTIAL,
     AUTHORS_SHORT,
     BAD_ID,
@@ -69,18 +71,17 @@ def _lookups(todo: list[Reference], s: Settings, p: Progress, rep: CitationRepor
 
 def _after_lookups(refs: list[Reference], s: Settings, p: Progress, rep: CitationReport) -> Generator[Request, Response, None]:
     """What needs every lookup's answer: dead links, retraction notices, related work."""
-    # A reference to a web page that no database knows: does the page exist? (not from a browser: CORS)
-    if not s.browser:
-        for k, r in enumerate(rep.results):
-            if r.status not in (NOT_FOUND, SKIPPED):
-                continue
-            url = web_link(r.ref)
-            if not url:
-                continue
-            p.step, p.label = "links", r.ref.label
-            resp = yield Request("web", url, 1.0)
-            if resp.status in (404, 410):
-                rep.results[k] = Result(r.ref, DEAD_LINK, None, f"{url} answers {resp.status}", r.reached, r.failed)
+    # A reference that no database knows, with a link: a Hugging Face model or dataset, a GitHub repository, or any
+    # other web page (not from a browser: other sites send no CORS headers). Found with the cited title: verified.
+    for k, r in enumerate(rep.results):
+        # also a title that another work shares ("AI video translator" on Zenodo for HeyGen's page, "Whisper large-v3"
+        # for OpenAI's model card): when the reference's own link has the cited title, that is what it cites
+        if r.status not in (NOT_FOUND, SKIPPED, AUTHORS):
+            continue
+        p.step, p.label = "links", r.ref.label
+        checked = yield from _check_link(r, s)
+        if checked:
+            rep.results[k] = checked
 
     found = [(r.ref, *_found_ids(r)) for r in rep.results]
     found = [(ref, doi, oa) for ref, doi, oa in found if doi or oa]
@@ -114,6 +115,72 @@ def _after_lookups(refs: list[Reference], s: Settings, p: Progress, rep: Citatio
                 if (w.doi and doi and w.doi == doi.lower()) or oa == w.id:
                     rep.notices.append((ref, Notice(w.doi or w.id, "retraction", None, None, "OpenAlex", w.title)))
                     break
+
+
+def page_matches(title: str, ref: Reference) -> bool:
+    """Is this page title the work the reference cites? The cited title (or, for a reference without one, such as
+    "Google, Gemini 3.8 Flash, https://..."), the page title of two words or more found in the reference."""
+    title = title.replace("&", " and ")
+    if title_similarity(title, ref) >= TITLE_MATCH:
+        return True
+    words = norm(title).split()
+    return not ref.title and len(words) >= 2 and f" {' '.join(words)} " in f" {norm(ref.raw)} "
+
+
+def _check_link(r: Result, s: Settings) -> Generator[Request, Response, Result | None]:
+    ref = r.ref
+    hub = hub_id(ref)
+    if hub:
+        for kind in ("models", "datasets"):
+            resp = yield Request("Hugging Face", f"https://huggingface.co/api/{kind}/{hub}", 0.5, retry=False)
+            if resp.status == 200:
+                page = f"https://huggingface.co/{'' if kind == 'models' else 'datasets/'}{hub}"
+                return Result(
+                    ref,
+                    VERIFIED,
+                    Match(Record("Hugging Face", hub, [], None, None, page), 1.0, None, None),
+                    f"{page} exists",
+                    r.reached,
+                    r.failed,
+                )
+        return None  # the id may have lost a hyphen at a line break: no warning
+    repo = github_repo(ref)
+    if repo:
+        resp = yield Request(
+            "GitHub", f"https://api.github.com/repos/{repo}", 1.0, {"Accept": "application/vnd.github+json"}, retry=False
+        )
+        if resp.status == 200:
+            page = f"https://github.com/{repo}"
+            return Result(
+                ref,
+                VERIFIED,
+                Match(Record("GitHub", repo, [], None, None, page), 1.0, None, None),
+                f"{page} exists",
+                r.reached,
+                r.failed,
+            )
+        if resp.status == 404 and r.status == NOT_FOUND:
+            return Result(ref, DEAD_LINK, None, f"https://github.com/{repo} does not exist", r.reached, r.failed)
+        if s.browser:
+            return None  # rate limited (60 an hour without a token): no answer either way
+    url = web_link(ref)
+    if not url or s.browser:
+        return None
+    resp = yield Request("web", url, 1.0, html=True)
+    if resp.status in (404, 410) and r.status != AUTHORS:
+        return Result(ref, DEAD_LINK, None, f"{url} answers {resp.status}", r.reached, r.failed)
+    if resp.status == 200:
+        for title in page_titles(resp.body):
+            if page_matches(title, ref):
+                return Result(
+                    ref,
+                    VERIFIED,
+                    Match(Record("web page", title, [], None, None, url), 1.0, None, None),
+                    f"the page at {url} is titled “{title}”",
+                    r.reached,
+                    r.failed,
+                )
+    return None
 
 
 def _start(refs: list[Reference], p: Progress) -> tuple[CitationReport, list[Reference]]:

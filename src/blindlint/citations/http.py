@@ -148,7 +148,7 @@ class HttpClient:
                 attempt += 1
                 self.sleep(min(MAX_RETRY_WAIT, _retry_after(rh) or 2.0 * attempt))
                 continue
-            if status == 200 and _looks_like_html(body):  # bot walls answer 200/202 with an HTML page
+            if status == 200 and not req.html and _looks_like_html(body):  # bot walls answer 200/202 with an HTML page
                 return Response(0, "", "the source answered with a web page instead of data")
             resp = Response(status, body)
             if status in (200, 404):

@@ -8,7 +8,7 @@ ignore = ["ANON002"]
 online = true                 # look references up (CITE rules); same as --online
 contact = "you@example.org"   # optional: sent to Crossref/OpenAlex for their faster "polite" pool
 ignore_refs = ["smith2020book"]   # BibTeX keys or title fragments not to look up
-citation_sources = ["crossref", "dblp", "semanticscholar", "openalex", "arxiv"]
+citation_sources = ["nist", "crossref", "dblp", "semanticscholar", "openalex", "arxiv"]
 
 [numbers]                     # numbers with provenance (NUM rules)
 results = ["results/main.json", { path = "runs/", prefix = "runs" }]

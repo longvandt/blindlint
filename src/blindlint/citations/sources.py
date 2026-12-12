@@ -6,6 +6,7 @@ the same for the command line (urllib) and the browser demo (JavaScript fetch).
 
 from __future__ import annotations
 
+import html
 import json
 import re
 import xml.etree.ElementTree as ET
@@ -22,6 +23,7 @@ class Request:
     interval: float  # minimum seconds between two requests to this source
     headers: dict[str, str] = field(default_factory=dict)
     retry: bool = True  # worth a second try after a 429 or a server error
+    html: bool = False  # an HTML page is the answer (a web page, a publication list), not a bot wall
 
     @property
     def host(self) -> str:
@@ -42,7 +44,7 @@ class Settings:
     contact: str | None = None  # an email for Crossref's and OpenAlex's "polite" pools, only if the user gives one
     s2_api_key: str | None = None
     openalex_api_key: str | None = None
-    sources: tuple[str, ...] = ("crossref", "dblp", "semanticscholar", "openalex", "arxiv")
+    sources: tuple[str, ...] = ("nist", "crossref", "dblp", "semanticscholar", "openalex", "arxiv")
     browser: bool = False  # only use sources that allow cross-origin requests
     retractions: bool = True  # check found references for retraction notices (CITE006, CITE007)
     related: bool = True  # suggest related work from the citation graph (CITE008)
@@ -358,6 +360,116 @@ class Arxiv:
         return out
 
 
+# --------------------------------------------------------------------------- NIST (TREC, TRECVID)
+
+_TREC = re.compile(r"\bTREC(VID)?\b(?:[\s\-]*(19\d\d|20\d\d))?", re.IGNORECASE)
+
+
+@dataclass
+class Nist:
+    """TREC and TRECVID papers: NIST publishes them itself, without DOIs, and no database indexes most of them.
+
+    TREC (and TRECVID since 2024, when it became a TREC track) from the TREC browser, whose proceedings page lists
+    every paper of a year with its BibTeX; it allows cross-origin requests. TRECVID up to 2023 from the workshop's
+    publication page, which does not, so only the command line asks it."""
+
+    name = "NIST"
+    key = "nist"
+    cors = True
+    interval = 1.0
+
+    def __init__(self, s: Settings):
+        self.s = s
+        self.year: int | None = None
+
+    def search(self, ref) -> Request | None:
+        m = _TREC.search(ref.raw)
+        if not m:
+            return None
+        year = int(m.group(2)) if m.group(2) else ref.year
+        if not year or year < 1992:
+            return None
+        self.year = year
+        if m.group(1) and year <= 2023:
+            if self.s.browser:
+                return None
+            url = f"https://www-nlpir.nist.gov/projects/tvpubs/tv.pubs.{year % 100:02d}.org.html"
+        else:
+            url = f"https://pages.nist.gov/trec-browser/trec{year - 1991}/proceedings/"
+        return Request(self.name, url, self.interval, html=True)
+
+    def parse(self, resp: Response) -> list[Record]:
+        body = resp.body
+        out = []
+        if "@inproceedings" in body:  # TREC browser: a BibTeX block per paper
+            for block in re.findall(r"@inproceedings\{.*?\n\}", body, re.S):
+                title = re.search(r"\btitle\s*=\s*\{(.*)\},?\s*\n", block)
+                if not title:
+                    continue
+                authors = re.search(r"\bauthor\s*=\s*\{(.*)\},?\s*\n", block)
+                year = re.search(r"\byear\s*=\s*\{?(\d{4})", block)
+                url = re.search(r"\burl\s*=\s*\{(.*)\},?\s*\n", block)
+                names = [a.strip() for a in re.split(r"\s+and\s+", _unbrace(authors.group(1)))] if authors else []
+                out.append(
+                    Record(
+                        self.name,
+                        _unbrace(title.group(1)),
+                        [n for n in names if n],
+                        int(year.group(1)) if year else self.year,
+                        None,
+                        url.group(1) if url else "",
+                        "TREC",
+                    )
+                )
+            return out
+        # TRECVID publication page: "<b>Paper: </b>Title<a href=...>(.pdf)</a><br>" then "A. Name, B. Name -- Affiliation<br>"
+        for m in re.finditer(
+            r"<b>Paper:\s*</b>(.*?)<a href=\"([^\"]*)\"[^>]*>\(\.pdf\)</a>\s*<br>(.*?)<br>\s*<br>", body, re.S | re.I
+        ):
+            title = _text(m.group(1))
+            names = []
+            for line in re.split(r"<br>", m.group(3), flags=re.I):
+                who = _text(line).split(" -- ")[0]
+                names += [n.strip() for n in who.split(",") if n.strip()]
+            link = m.group(2).replace("./", "https://www-nlpir.nist.gov/projects/tvpubs/", 1)
+            out.append(Record(self.name, title, names, self.year, None, link, "TRECVID"))
+        return out
+
+
+def _unbrace(s: str) -> str:
+    return re.sub(r"\s+", " ", html.unescape(s).replace("{", "").replace("}", "")).strip()
+
+
+def _text(fragment: str) -> str:
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", fragment))).strip()
+
+
+# --------------------------------------------------------------------------- web pages
+
+_META_TITLE = re.compile(
+    r"<meta[^>]+(?:property|name)=[\"'](?:og:title|citation_title|twitter:title|dc\.title)[\"'][^>]*content=[\"']([^\"']+)",
+    re.IGNORECASE,
+)
+_TITLE_SEPARATORS = re.compile(r"\s+(?:\||-|–|—|·|::|»)\s+")
+
+
+def page_titles(body: str) -> list[str]:
+    """The titles a web page gives itself (meta tags, <title>, the first <h1>), and their parts around " | " or " - ",
+    since a site name is usually added to the title of the page."""
+    found = [m.group(1) for m in _META_TITLE.finditer(body[:200_000])]
+    for tag in ("title", "h1"):
+        m = re.search(rf"<{tag}[^>]*>(.*?)</{tag}>", body[:500_000], re.S | re.I)
+        if m:
+            found.append(m.group(1))
+    out: list[str] = []
+    for t in found:
+        t = _text(t)
+        for part in [t, *_TITLE_SEPARATORS.split(t)]:
+            if part and part not in out and len(part) >= 4:
+                out.append(part)
+    return out
+
+
 def settings_from(
     contact: str | None = None, sources: list[str] | tuple[str, ...] | None = None, browser: bool = False
 ) -> Settings:
@@ -377,6 +489,7 @@ def settings_from(
 
 def build_sources(s: Settings) -> dict:
     all_sources = {
+        "nist": Nist(s),
         "crossref": Crossref(s),
         "dblp": Dblp(s),
         "semanticscholar": SemanticScholar(s),
@@ -386,4 +499,4 @@ def build_sources(s: Settings) -> dict:
     return {k: v for k, v in all_sources.items() if k in s.sources and (v.cors or not s.browser)}
 
 
-SOURCE_KEYS = ("crossref", "dblp", "semanticscholar", "openalex", "arxiv")
+SOURCE_KEYS = ("nist", "crossref", "dblp", "semanticscholar", "openalex", "arxiv")

@@ -5,8 +5,20 @@ version (0.2, 0.3) may change rule codes, options or the config file.
 
 ## [Unreleased]
 
+### Added
+
+- TREC and TRECVID papers are looked up in NIST's own publication lists (a new `nist` source): the TREC browser
+  (also in the web page) and, from the command line, the TRECVID workshop pages up to 2023. Their author lists are
+  checked too.
+- References that no database knows are checked by their link: Hugging Face models and datasets and GitHub
+  repositories through their APIs (the Hugging Face one also in the web page), any other page from the command
+  line by its title. A page with the cited title counts as verified.
+
+
 ### Fixed
 
+- Line-break hyphens marked `\x02` by some extractors, model ids (`openai/whisper-` + `large-v3`) and URLs broken
+  after `_` or a host name's dot are read whole.
 - PDF reference lists under a heading in another language are found: "TÀI LIỆU THAM KHẢO" (Vietnamese),
   "Literaturverzeichnis", "Références", "Referências", "Daftar Pustaka", "参考文献" and others. A Vietnamese master's
   thesis with 61 references had 9 checked, those of a paper in its appendix.

@@ -365,7 +365,8 @@ def test_rules_on_a_bib_file(tmp_path):
     assert [f.location.where for f in by["CITE002"]] == ["@inproceedings{fake2024}"]
     assert [f.location.where for f in by["CITE003"]] == ["@article{wrongauthors}"]
     assert by["CITE001"][0].location.line > 1
-    assert "2 verified" in by["CITE005"][0].message and "1 skipped" in by["CITE005"][0].message
+    # the @misc web page is found by its link, with the cited title: verified too
+    assert "3 verified" in by["CITE005"][0].message and "skipped" not in by["CITE005"][0].message
 
 
 def test_ignore_refs_and_rule_ignore(tmp_path):

@@ -147,6 +147,7 @@ class CitationSession:
         self.progress = Progress()
         self.sess = Session(refs, self.settings, self.progress, lanes)
         self._queue: list[tuple[int, Request]] = []
+        self._html_ok: set[int] = set()  # requests whose answer is an HTML page (publication lists)
 
     def _done(self) -> str:
         from .rules.citations import findings_from_report
@@ -158,8 +159,9 @@ class CitationSession:
         p = self.progress
         return {"step": p.step, "progress": [p.i, p.n], "label": p.label}
 
-    @staticmethod
-    def _req(rid: int, req: Request) -> dict:
+    def _req(self, rid: int, req: Request) -> dict:
+        if req.html:
+            self._html_ok.add(int(rid))
         return {
             "id": rid,
             "url": req.url,
@@ -177,7 +179,8 @@ class CitationSession:
 
     def answer(self, rid: int, status: int, body: str) -> None:
         head = (body or "").lstrip()[:200].lower()
-        if status == 200 and (head.startswith("<!doctype html") or head.startswith("<html")):
+        html_ok = int(rid) in self._html_ok
+        if status == 200 and not html_ok and (head.startswith("<!doctype html") or head.startswith("<html")):
             status, body = 0, ""
         self.sess.feed(int(rid), Response(int(status), body or ""))
 
