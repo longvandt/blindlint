@@ -1,3 +1,3 @@
 """blindlint: lint a paper before you submit it."""
 
-__version__ = "0.2.2"
+__version__ = "0.2.3"

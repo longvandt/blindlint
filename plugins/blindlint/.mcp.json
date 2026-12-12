@@ -4,7 +4,7 @@
       "command": "uvx",
       "args": [
         "--from",
-        "blindlint>=0.2.1",
+        "blindlint>=0.2.3",
         "blindlint",
         "mcp"
       ]

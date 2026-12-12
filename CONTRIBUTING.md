@@ -140,7 +140,7 @@ importing it will register its rules. `docs/DESIGN.md` explains the architecture
 
 ## Releasing (maintainers)
 
-1. Set `version` in `pyproject.toml`, move the `Unreleased` notes in `CHANGELOG.md` under the new version and date,
+1. Set `version` in `pyproject.toml` and `__version__` in `src/blindlint/__init__.py`, move the `Unreleased` notes in `CHANGELOG.md` under the new version and date,
    and update the `@vX.Y.Z` / `rev: vX.Y.Z` pins in README.md and docs/INTEGRATIONS.md, both `version` fields in
    `server.json`, `version` in `CITATION.cff` and `gemini-extension.json`, and the `blindlint>=X.Y.Z` floor in
    `plugins/blindlint/.mcp.json` and `gemini-extension.json` (`uvx` keeps the version it fetched first).
