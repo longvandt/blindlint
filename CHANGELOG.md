@@ -5,6 +5,8 @@ version (0.2, 0.3) may change rule codes, options or the config file.
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-12-25
+
 ### Added
 
 - CITE014: a PDF, or LaTeX that cites something, from which no reference could be read gets a warning, and the report
@@ -163,7 +165,8 @@ sources rebuilt in review mode, and on public reference-checking sets; see [Accu
 without a measurement are marked experimental in the [checks table](README.md#checks). Not yet measured on real
 anonymous submissions.
 
-[Unreleased]: https://github.com/longvandt/blindlint/compare/v0.2.3...HEAD
+[Unreleased]: https://github.com/longvandt/blindlint/compare/v0.2.4...HEAD
+[0.2.4]: https://github.com/longvandt/blindlint/releases/tag/v0.2.4
 [0.2.3]: https://github.com/longvandt/blindlint/releases/tag/v0.2.3
 [0.2.2]: https://github.com/longvandt/blindlint/releases/tag/v0.2.2
 [0.2.1]: https://github.com/longvandt/blindlint/releases/tag/v0.2.1
