@@ -36,7 +36,7 @@ await p.waitForFunction(()=>/of/.test((document.querySelector('#pendingChip')||{
 await p.evaluate(()=>document.querySelector('#results').scrollIntoView());await p.waitForTimeout(400);
 await p.screenshot({path:'s4-running.png'});
 const y=await p.evaluate(()=>scrollY);
-boxes.chip=await box('#pendingChip');boxes.scoreRunning=await box('.score');boxes.runningScroll=Math.round(y*2);
+boxes.chip=await box('#pendingChip');boxes.pending=await box('#pending');boxes.runningScroll=Math.round(y*2);
 await p.waitForSelector('.share',{timeout:300000});await p.waitForTimeout(500);await top();
 await p.screenshot({path:'s5-results.png',fullPage:true});
 boxes.score=await box('.score .scorehead');boxes.share=await box('.share');boxes.findings=await box('.score + .card');boxes.copy=await box('#copyAI');

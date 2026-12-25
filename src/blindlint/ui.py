@@ -302,7 +302,7 @@ display:inline-flex;align-items:center;gap:6px;transition:opacity .2s;font-size:
 background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 8px;font-variant-numeric:tabular-nums}
 .pchip:hover{border-color:var(--accent)}
 .pchip.away{opacity:0;pointer-events:none}
-.pending{scroll-margin-top:16px}
+.pending,#reportTop{scroll-margin-top:16px}
 .pending .phead{display:flex;align-items:center;gap:10px;font-size:15px;font-variant-numeric:tabular-nums}
 .pending .spin{width:18px;height:18px}
 .pbar{position:relative;height:8px;border-radius:999px;background:var(--soft);border:1px solid var(--line);overflow:hidden;margin:12px 0 8px}
@@ -570,8 +570,8 @@ const split = s => s.split(',').map(x => x.trim()).filter(Boolean);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 // Nothing runs until "Check my paper" is pressed. Changing the file or a setting afterwards only greys out the old
-// report. With references on, the fast checks are shown first, a loading card at the end of the report shows the
-// reference lookup, and the "Share the report" card takes its place once everything is done.
+// report. With references on, the findings of the fast checks are shown first, but no score: a loading card stands
+// where the score goes until the references are checked too, so nobody takes a half-done score for the final one.
 let running = false, hasReport = false;
 function markStale() {
   if (running) return;
@@ -586,7 +586,7 @@ function setPending(text, done, total) {
   bar.classList.toggle('indet', !total);
   bar.querySelector('i').style.width = total ? Math.round(100 * done / total) + '%' : '';
   const chip = $('#pendingChip');
-  if (chip) chip.lastChild.textContent = total ? ` Checking references: ${done} of ${total} ↓` : ' Checking references… ↓';
+  if (chip) chip.lastChild.textContent = total ? ` Checking references: ${done} of ${total} ↑` : ' Checking references… ↑';
 }
 async function check() {
   if (!file || running) return;
@@ -604,7 +604,7 @@ async function check() {
   let data = null;
   try {
     data = await backend.check(file, options);
-    render(data, refsLater ? 'refs' : '');
+    render(data, {pending: refsLater});
     if (refsLater) {
       setPending('Checking references…');
       try {
@@ -613,9 +613,9 @@ async function check() {
           else setPending(step.step === 'retractions' ? 'Checking for retractions…' : 'Looking for related work…');
         });
         data = await backend.merge(data, extra);
-        render(data);
+        render(data, {late: true});
       } catch (e) {
-        render(data, '', `References could not be checked: ${e.message}`);
+        render(data, {late: true, problem: `References could not be checked, so they are not part of this report: ${e.message}`});
       }
     }
     $('#status').textContent = 'Done.';
@@ -627,20 +627,21 @@ async function check() {
     $('#run').disabled = false; $('#run').textContent = 'Check again';
   }
 }
-// The floating chip stays at the bottom of the screen while you read, and hides when the loading card itself is in view.
+// The floating chip stays at the bottom of the screen while you read, and hides when the card it points up to (the
+// loading card, then the finished score) is in view.
 let pendingSeen = null;
 function watchPending() {
   if (pendingSeen) { pendingSeen.disconnect(); pendingSeen = null; }
-  const box = $('#pending'), chip = $('#pendingChip');
-  if (!box || !chip || !window.IntersectionObserver) return;
+  const chip = $('#pendingChip'), box = chip && $(chip.getAttribute('href'));
+  if (!box || !window.IntersectionObserver) return;
   pendingSeen = new IntersectionObserver(([e]) => chip.classList.toggle('away', e.isIntersecting));
   pendingSeen.observe(box);
 }
-function pendingCard(text) {
+function pendingCard(text, note = '') {
   return `<div class="card pending" id="pending" role="status" aria-live="polite">
     <div class="phead"><span class="spin" aria-hidden="true"></span><strong class="ptext">${esc(text)}</strong></div>
     <div class="pbar indet" aria-hidden="true"><i></i></div>
-    <div class="loc">The report is not final yet. “Share the report” appears here when it is done.</div></div>`;
+    ${note ? `<div class="loc">${esc(note)}</div>` : ''}</div>`;
 }
 
 async function readResults() {
@@ -656,16 +657,21 @@ $('#resultFiles').addEventListener('change', markStale);
 for (const id of ['#identity', '#allow', '#maxPages']) $(id).addEventListener('input', markStale);
 $('#online').addEventListener('change', markStale);
 
-function render(data, pending = '', problem = '') {
+// pending: the references are still being checked. late: this report replaces a pending one the reader may have
+// scrolled down in, so the chip says that it is ready.
+function render(data, {pending = false, late = false, problem = ''} = {}) {
   const n = s => data.findings.filter(f => f.severity === s).length;
   const [e, w] = [n('error'), n('warning')];
-  const chip = pending ? `<a href="#pending" class="pchip" id="pendingChip"><span class="spin" aria-hidden="true"></span> Checking references… ↓</a>` : '';
+  const chip = pending || late ? `<a href="#${pending ? 'pending' : 'reportTop'}" class="pchip away" id="pendingChip">${
+    pending ? '<span class="spin" aria-hidden="true"></span> Checking references… ↑' : 'Your report is ready ↑'}</a>` : '';
   const dt = data.doc_type || {};
   const refsOnly = !!dt.references_only;
   let html = `<div class="results-head"><h2>Your report</h2><span class="loc">${esc(data.file)}${data.venue && !refsOnly ? ' · ' + esc(data.venue) : ''}</span>${chip}</div>`
-    + renderDocType(dt) + (refsOnly ? '' : renderScore(data, pending))
-    + `<div class="card"><h3 style="margin:0 0 10px;font-size:15px">${refsOnly ? 'Reference check' : 'Everything that was found'}</h3><div class="summary">`;
-  if (!e && !w) html += `<span class="pill ok">No problems found</span>`;
+    + renderDocType(dt)
+    + (pending ? pendingCard('Checking references…', refsOnly ? '' : 'Your score appears here when this is done.')
+      : `<div id="reportTop">${problem ? `<div class="card err-box">${esc(problem)}</div>` : ''}${refsOnly ? '' : renderScore(data)}</div>`)
+    + `<div class="card" id="found"><h3 style="margin:0 0 10px;font-size:15px">${pending ? 'Found so far' : refsOnly ? 'Reference check' : 'Everything that was found'}</h3><div class="summary">`;
+  if (!e && !w) html += pending ? `<span class="loc">Nothing yet. References are still being checked.</span>` : `<span class="pill ok">No problems found</span>`;
   if (e) html += `<span class="pill error">${e} error${e > 1 ? 's' : ''}</span>`;
   if (w) html += `<span class="pill warning">${w} warning${w > 1 ? 's' : ''}</span>`;
   html += `<span class="loc">${esc(data.file)}${data.venue && !refsOnly ? ' · ' + esc(data.venue) : ''}</span></div>`;
@@ -685,9 +691,12 @@ function render(data, pending = '', problem = '') {
   else if (!refsOnly && data.venue_info && data.venue_info.stale) html += `<p class="loc">The ${esc(data.venue_info.name)} rules here may be out of date (${esc(data.venue_info.stale)}). Check them against <a href="${esc(data.venue_info.source)}" target="_blank" rel="noopener">the official call</a>.</p>`;
   html += `</div>`;
   html += renderNotation(data.notation);
-  if (problem) html += `<div class="card err-box">${esc(problem)}</div>`;
-  html += pending ? pendingCard('Checking references…') : renderShare(data);
+  if (!pending) html += renderShare(data);
+  // The score card is taller than the loading card it replaces: keep the findings where the reader left them.
+  const past = late && $('#pending') && $('#pending').getBoundingClientRect().bottom < 0;
+  const before = past ? $('#found').getBoundingClientRect().top : 0;
   $('#results').innerHTML = html;
+  if (past) window.scrollBy({top: $('#found').getBoundingClientRect().top - before, behavior: 'instant'});
   watchPending();
   if (scrollToResults) { scrollToResults = false; $('#results').scrollIntoView({behavior: 'smooth', block: 'start'}); }
   wireReport(data);
@@ -718,7 +727,7 @@ function renderDocType(dt) {
 // the whole report (findings included) as Markdown, optionally with a request in front for pasting into an AI chat.
 const VERDICT_CLASS = {ready: 'ok', almost: 'info', 'needs-work': 'warning', 'not-ready': 'error'};
 const STATUS = {checked: ['✓', 'ok', 'Checked'], partial: ['!', 'warning', 'Partly checked'], 'not-checked': ['–', 'muted', 'Not checked']};
-function renderScore(data, pending) {
+function renderScore(data) {
   const rd = data.readiness;
   if (!rd) return '';
   const cls = VERDICT_CLASS[rd.verdict];
@@ -729,11 +738,10 @@ function renderScore(data, pending) {
   const uiNote = t => String(t || '').replace(/Run with --online \(or tick the box in the web UI\) to/, 'Turn on step 2 to')
     .replace(/Add your names \(--identity, or the names field in the web UI\)/, 'Add your names (step 4)');
   const cov = (data.coverage || []).map(c => { const [icon, k, word] = STATUS[c.status];
-    if (pending && c.module === 'citations') return `<li><span class="st muted"><span class="spin" aria-hidden="true"></span></span> <strong>${esc(c.label)}</strong> <span class="loc">Checking now…</span></li>`;
     return `<li><span class="st ${k}">${icon}</span> <strong>${esc(c.label)}</strong> <span class="loc">${word}${c.note ? ': ' + esc(uiNote(c.note)) : ''}</span></li>`; }).join('');
   return `<div class="card score"><div class="scorehead">
       <div class="big ${cls}" aria-label="Readiness score ${rd.score} out of 100">${rd.score}<small>/100</small></div>
-      <div><div class="verdict ${cls}">${esc(rd.label)}${pending ? ' <span class="loc">· so far</span>' : ''}</div><div>${esc(rd.summary)}</div></div></div>
+      <div><div class="verdict ${cls}">${esc(rd.label)}</div><div>${esc(rd.summary)}</div></div></div>
     <h3>What lowers the score</h3>
     ${rows ? `<div class="loc">Biggest first. Fixing a row gives its points back.</div><ul class="ded">${rows}</ul>` : '<div class="loc">Nothing. Every check that ran came back clean.</div>'}
     ${cov ? `<h3>What was checked</h3><div class="loc">The score only covers what was checked.</div><ul class="cov">${cov}</ul>` : ''}</div>`;

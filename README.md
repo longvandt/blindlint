@@ -237,9 +237,10 @@ only to your own computer ([privacy](#your-paper-stays-private)).
 - **One screen**: five short steps on the left (only the paper is required; reference checking is on by default),
   and the nine checks on the right, each showing whether it will run with what you filled in.
 - **Help on click**: **?** next to a step or a check opens a plain-words side panel.
-- **Nothing runs until you press Check my paper.** The quick checks show first; while references are looked up, a
-  loading card at the end of the report and a small bar at the bottom of the screen show how many are done.
-- **Share the report** appears once everything is finished.
+- **Nothing runs until you press Check my paper.** The findings of the quick checks show first; while references
+  are looked up, a loading card at the top of the report and a small bar at the bottom of the screen show how many
+  are done.
+- **The score** and **Share the report** appear once everything is finished.
 - **Thesis or book?** The report opens with what blindlint took the file for. A thesis or book shows only the
   reference check, with a **Check it as a paper** button; a paper has a **Thesis or book? Check references only**
   link.
