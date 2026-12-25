@@ -51,6 +51,7 @@ class CitationReport:
     retractions_checked: int = 0  # references whose DOI was checked for notices
     retractions_unchecked: int = 0  # DOIs whose batch Crossref did not answer
     related: RelatedReport | None = None
+    no_references: bool = False  # no reference could be read from the document, so nothing was checked
 
 
 def _found_ids(r: Result) -> tuple[str | None, str | None]:

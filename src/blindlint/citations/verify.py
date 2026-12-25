@@ -11,7 +11,7 @@ from collections.abc import Callable, Generator
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher
 
-from .match import TITLE_CLOSE, Match, authors_not_on, compare, name_tokens, norm, same_title
+from .match import TITLE_CLOSE, Match, authors_not_on, compare, given_names_differ, name_tokens, norm, same_title
 from .refs import Reference, placeholder
 from .sources import Arxiv, Crossref, DoiRegistry, Request, Response, SemanticScholar, Settings, build_sources
 from .venue_names import MONTH, PREPRINT, venue_key, venue_words
@@ -83,6 +83,8 @@ def lookup(ref: Reference, settings: Settings) -> Lookup:
         if not m.good:
             return False
         if m.record.authors and authors_not_on(ref, name_tokens(m.record.authors)):
+            return False
+        if not structured and not same_title(ref, m.record) and given_names_differ(ref, m.record.authors):
             return False
         if structured and not same_title(ref, m.record):
             return False
@@ -257,6 +259,9 @@ def lookup(ref: Reference, settings: Settings) -> Lookup:
         # one database's record but listed by another is not reported.
         tokens = name_tokens([a for m in with_authors for a in m.record.authors])
         missing = authors_not_on(ref, tokens) if tokens else []
+        if not structured and not any(same_title(ref, m.record) for m in with_authors):
+            # the title is not quite right either: a shared family name alone does not make this the same author
+            missing += given_names_differ(ref, [a for m in with_authors for a in m.record.authors])
         if missing:
             # Semantic Scholar and OpenAlex sometimes drop authors (a technical report with two of its four): a
             # missing author is a warning only when Crossref, dblp or arXiv, which copy the publisher's list, agree.

@@ -1,11 +1,13 @@
 """CITE rules: references that do not exist or exist with other authors (CITE001-005), retracted references
 (CITE006-007), related work that may be missing (CITE008), and self-citation (CITE009).
 
-CITE001-008 are the only rules that use the network. They do nothing unless the run is online (`--online`,
+CITE001-008 and CITE010-014 are the only rules that use the network. They do nothing unless the run is online (`--online`,
 `online = true` in blindlint.toml, or the checkbox in the web UI). CITE009 runs offline.
 """
 
 from __future__ import annotations
+
+import re
 
 from ..citations.pipeline import CitationReport
 from ..citations.refs import Reference, references_for
@@ -56,10 +58,19 @@ def citation_report(doc: Document, ctx: Context) -> CitationReport:
     if fetch is None:  # HttpClient keeps each source's rate limit across threads: look several references up at once
         fetch = HttpClient(contact=settings.contact, cache_dir=None if ctx.no_cache else default_cache_dir()).get
         workers = 6
-    refs = [r for r in references_for(doc) if not _ignored(r, ctx.ignore_refs)]
+    all_refs = references_for(doc)
+    refs = [r for r in all_refs if not _ignored(r, ctx.ignore_refs)]
     report = run_pipeline(refs, settings, fetch, ctx.progress, workers)
+    report.no_references = references_missing(doc, all_refs)
     doc.__dict__["_pf_citation_report"] = report
     return report
+
+
+def references_missing(doc: Document, refs: list[Reference]) -> bool:
+    """No reference was read from a document that should have some: any PDF, or LaTeX that cites something."""
+    if refs:
+        return False
+    return doc.kind == "pdf" or (doc.kind == "tex" and any(re.search(r"\\(?:no)?cite", s) for s in doc.tex_files.values()))
 
 
 def citation_results(doc: Document, ctx: Context) -> list[Result]:
@@ -179,6 +190,11 @@ HINT_RETRACTED = (
     "remove it or cite the work that replaced it."
 )
 HINT_CONCERN = "The publisher has flagged this paper. Read the notice and decide whether your claim still rests on it."
+HINT_NO_REFERENCES = (
+    "This is not a clean result. The heading or the text of the reference list may be unreadable in this PDF, or the "
+    ".bib file may be missing. Check the .bib file or the LaTeX project instead. If the document has no references, "
+    "ignore this."
+)
 HINT_RELATED = (
     "A suggestion, not an error: reviewers in this area are likely to know this paper. Cite it if it is relevant, "
     "or ignore this note."
@@ -187,6 +203,9 @@ HINT_RELATED = (
 
 def findings_from_report(rep: CitationReport, file: str) -> list[Finding]:
     out = findings_from_results(rep.results, file)
+    if rep.no_references:
+        msg = "No references could be read from this file, so none were checked"
+        out.append(Finding("CITE014", Severity.WARNING, msg, Location(file, where="references"), None, HINT_NO_REFERENCES))
     if rep.retractions_unchecked:
         msg = f"{rep.retractions_unchecked} references could not be checked for retractions: Crossref did not answer"
         hint = "Run the check again later; Crossref limits how fast anonymous clients may ask."
@@ -302,6 +321,18 @@ def wrong_venue(doc: Document, ctx: Context):
 )
 def dead_link(doc: Document, ctx: Context):
     return _rule_findings("CITE013", doc, ctx)
+
+
+@rule(
+    "CITE014",
+    "No references read",
+    MODULE,
+    "warning",
+    "No reference could be read from the PDF or LaTeX project, so none were checked (online)",
+    KINDS,
+)
+def no_references(doc: Document, ctx: Context):
+    return _rule_findings("CITE014", doc, ctx)
 
 
 @rule("CITE005", "Citation check summary", MODULE, "info", "How many references were checked and verified (online)", KINDS)

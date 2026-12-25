@@ -385,9 +385,10 @@ def _is_stop(line: str, lines: list[tuple[int, str]]) -> bool:
 def pdf_references(doc: Document) -> list[Reference]:
     """Every reference list in the PDF. Most papers have one; a thesis often has its own list and then, in an
     appendix, the papers it is built on, each with a list of its own. A list ends at an appendix heading, at the next
-    list's heading, or at the end of the document."""
+    list's heading, or at the end of the document. A list whose heading could not be read is found by its labels."""
     sections: list[list[tuple[int, str]]] = []
     lines: list[tuple[int, str]] = []
+    outside: list[tuple[int, str]] = []  # the text that belongs to no list; an empty string where a list was cut out
     started = False
     running = running_lines(doc.pages)
     for page_no, raw in enumerate(doc.pages, start=1):
@@ -403,8 +404,11 @@ def pdf_references(doc: Document) -> list[Reference]:
                 if lines:
                     sections.append(lines)
                 started, lines = True, []
+                outside.append((page_no, ""))
                 continue
             if not started:
+                if s and not re.fullmatch(r"\d{1,3}", s):
+                    outside.append((page_no, s))
                 continue
             if _is_stop(s, lines):
                 sections.append(lines)
@@ -415,11 +419,37 @@ def pdf_references(doc: Document) -> list[Reference]:
             lines.append((page_no, s))
     if started and lines:
         sections.append(lines)
-    sections = [sec for sec in sections if sec]
+    sections = [sec for sec in sections if sec] + _lists_without_heading(outside, doc)
+    sections.sort(key=lambda sec: sec[0][0])
     refs: list[Reference] = []
     for n, sec in enumerate(sections, start=1):
         refs.extend(_split_entries(sec, doc.name, list_no=n if len(sections) > 1 else 0))
     return refs
+
+
+def _lists_without_heading(lines: list[tuple[int, str]], doc: Document) -> list[list[tuple[int, str]]]:
+    """Reference lists found by their labels [1], [2], [3] at the start of lines, for a heading that is not known or
+    not readable: PDFs made with Vietnamese LaTeX fonts can extract "TÀI LIỆU THAM KHẢO" as "TÀI LI)U THAM KH+O".
+    Most entries must look like references (a year, DOI, arXiv ID or link), so a numbered list in the text is not one."""
+    labels = [(i, int(m.group(1))) for i, (_, s) in enumerate(lines) if (m := re.match(r"^\[(\d{1,3})\]\s*\S", s))]
+    starts = [i for k, (i, _) in enumerate(labels) if [n for _, n in labels[k : k + 3]] == [1, 2, 3]]
+    found = []
+    for start, limit in zip(starts, [*starts[1:], len(lines)], strict=False):
+        sec: list[tuple[int, str]] = []
+        for page, s in lines[start:limit]:
+            if not s or _is_stop(s, sec):
+                break
+            sec.append((page, s))
+        # a running header with the same unreadable heading: common on the list's own pages, rare in the document
+        last = max((page for page, s in sec if _BRACKET_LABEL.match(s)), default=0)
+        running = running_lines(doc.pages[sec[0][0] - 1 : last])
+        sec = [(page, s) for page, s in sec if _edge_key(s) not in running]
+        entries = _split_entries(sec, doc.name)
+        like = [e for e in entries if e.year or e.doi or e.arxiv or _URL.search(e.raw)]
+        named = [e for e in entries if re.match(r"^\[\d+\]\s*[^\W\d_a-z]|^\[\d+\]\s*[“\"]", e.raw)]
+        if len(entries) >= 3 and len(like) > len(entries) / 2 and len(named) > len(entries) / 2:
+            found.append(sec)
+    return found
 
 
 _BRACKET_LABEL = re.compile(r"^\[(\d{1,3}|[A-Z][A-Za-z]*\+?\d{2}[a-z]?)\]")  # "[12]", or "[ADG+16]" "[BCV13]" "[Kin14a]"
@@ -531,6 +561,8 @@ def _join_lines(parts: list[str]) -> str:
             text += p  # URLs and DOIs broken across lines
         elif re.search(r"(?:\b10\.|https?:|(?:https?://\S*|\b10\.\d{4,9}/\S*)\.)$", text) and re.match(r"[0-9/]", p):
             text += p  # "DOI: 10." + "1007/s10648-...", "https:" + "//seo.ai/...", "arXiv.2412." + "09262"
+        elif re.search(r"(?:https?://\S*|\b10\.\d{4,9}/\S*)\.$", text) and re.match(r"[a-z]+(?:-[a-z]+)*\.\d", p):
+            text += p  # ACL Anthology: "10.18653/v1/2023." + "findings-emnlp.900"
         elif re.search(r"https?://[^\s/]+\.$", text) and re.match(r"(?:com|org|net|io|ai|edu|gov|dev|co|info|me)\b", p):
             text += p  # a host name broken after its dot: "https://api-docs.deepseek." + "com/news/..."
         else:
@@ -558,6 +590,9 @@ def _from_text(text: str, location: Location, label: str) -> Reference:
     )
 
 
+# "and others" in Vietnamese: "và cộng sự", "và các cộng sự", "và ctv.". The accented letters are left open because
+# some fonts extract them as another character ("và các c2ng s5").
+_VI_ET_AL = re.compile(r"\bvà\s+(?:các\s+)?(?:c\S{1,3}ng\s+s\S{1,3}|ctv|cs)(?!\w)\.?", re.IGNORECASE)
 _NOT_A_NAME = {"and", "et", "al", "others", "in", "eds", "ed", "editors", "jr", "sr"}
 
 
@@ -577,13 +612,14 @@ def guess_authors(body: str, title: str | None) -> tuple[list[str], bool]:
     i = body.find(title)
     if i <= 0:
         return [], False
-    head = _mend_pdf_names(body[:i])
+    head = _VI_ET_AL.sub(" et al ", unicodedata.normalize("NFC", body[:i]))
+    head = _mend_pdf_names(head)
     head = re.sub(r"\(?\b(19|20)\d{2}[a-z]?\b\)?", " ", head)  # "(2020)." between authors and title
     head = head.strip(" .,:;“\"'")
     et_al = bool(re.search(r"\bet\.?\s*al\b|\band\s+others\b", head, re.I))
     head = re.sub(r"\bet\.?\s*al\b\.?|\band\s+others\b", " ", head, flags=re.I)
     names = []
-    for part in re.split(r"\s*(?:,|;|&|\band\b)\s*", head):
+    for part in re.split(r"\s*(?:,|;|&|\band\b|\bvà\b)\s*", head):
         part = part.strip(" .:")
         words = [w for w in re.findall(r"[^\W\d_][\w'’\-]*", part) if len(w.strip(".")) > 1]
         words = [w for w in words if w.lower() not in _NOT_A_NAME]

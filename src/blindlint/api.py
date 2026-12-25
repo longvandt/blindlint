@@ -21,7 +21,8 @@ from .loaders import load
 from .loaders import unpack_zip as _unpack_zip
 from .numbers.results import NumbersSettings, ResultSpec
 from .registry import Context
-from .score import coverage, readiness
+from .rules.citations import references_missing
+from .score import NO_REFERENCES_NOTE, coverage, readiness
 from .text_report import render_markdown
 from .venues import VENUES, custom_venue, get_venue
 
@@ -82,6 +83,7 @@ def run_check(data: bytes, filename: str, options: dict) -> dict:
             options.get("ignore", []),
             skipped,
             ctx.detected.kind if ctx.detected else "paper",
+            any(f.rule_id == "CITE014" for f in findings),
         ),
         "notation": notation,
         "doc_type": ctx.detected.to_dict() if ctx.detected else None,
@@ -147,7 +149,8 @@ class CitationSession:
             else:
                 p = Path(tmp) / f"upload{suffix}"
                 p.write_bytes(Path(path).read_bytes())
-            refs = references_for(load(p))
+            doc = load(p)
+            refs = references_for(doc)
         self.filename = filename
         self.settings = settings_from(browser=True)
         ignore = set(ignore or [])
@@ -155,6 +158,7 @@ class CitationSession:
         self.settings.related = "CITE008" not in ignore
         self.progress = Progress()
         self.sess = Session(refs, self.settings, self.progress, lanes)
+        self.sess.rep.no_references = "CITE014" not in ignore and references_missing(doc, refs)
         self._queue: list[tuple[int, Request]] = []
         self._html_ok: set[int] = set()  # requests whose answer is an HTML page (publication lists)
 
@@ -231,7 +235,9 @@ def add_citation_findings(data: dict, extra: list[dict]) -> dict:
     ]
     data["readiness"] = readiness(objs).to_dict()
     data["skipped"] = [m for m in data.get("skipped", []) if m != "citations"]
-    data["coverage"] = [dict(c, status="checked", note="") if c["module"] == "citations" else c for c in data.get("coverage", [])]
+    unread = any(d["rule"] == "CITE014" for d in extra)
+    looked_up = {"status": "not-checked", "note": NO_REFERENCES_NOTE} if unread else {"status": "checked", "note": ""}
+    data["coverage"] = [dict(c, **looked_up) if c["module"] == "citations" else c for c in data.get("coverage", [])]
     data["report_markdown"] = render_markdown([data])
     data["report_ai"] = render_markdown([data], for_ai=True)
     return data

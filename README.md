@@ -62,6 +62,7 @@ Scholar, OpenAlex and arXiv; only the reference list is sent. It reports:
 - invented or missing authors (CITE003, CITE010)
 - a wrong year, title or venue (CITE004, CITE011, CITE012)
 - dead links (CITE013) and retracted papers (CITE006, CITE007)
+- a file whose references could not be read, instead of passing it (CITE014)
 
 Measured ([details](#how-accurate-the-reference-checks-are)):
 
@@ -515,6 +516,7 @@ the rule passes its tests but how often it is wrong on real papers is unknown.
 | CITE011 | warning | A BibTeX title that no version of the paper has, while the authors match (`--online`) | measured |
 | CITE012 | warning | A venue the paper did not appear at, or a venue for a paper only found as a preprint (`--online`) | measured |
 | CITE013 | warning | A web page, repository or dataset no database knows, whose link answers 404 (`--online`, command line only) | measured |
+| CITE014 | warning | No reference could be read from the PDF or LaTeX project, so none were checked (`--online`) | experimental |
 
 ## Accuracy
 

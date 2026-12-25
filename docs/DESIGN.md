@@ -159,7 +159,8 @@ reports), `authors` (CITE003: the title exists, none of the authors are on it), 
 cited authors are on no version), `authors_short` (CITE010), `title` (CITE011), `year` (CITE004; `future` is the
 error form), `venue` and `preprint_only` (CITE012), `dead_link` (CITE013, from `pipeline.py`), and `unchecked`
 when no source answered (counted in the CITE005 summary, which becomes a warning). A failed source never produces
-a "not found" on its own: at least one source must have answered.
+a "not found" on its own: at least one source must have answered. A document with no readable reference is reported
+(CITE014) rather than passed.
 
 Lookups stop at the first record that agrees on everything (title, all cited authors, year, venue). Otherwise every
 source is asked, and the decision uses every version found: an author is "not on the paper" only if no version
