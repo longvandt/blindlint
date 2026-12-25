@@ -152,6 +152,23 @@ def authors_not_on(ref: Reference, record_tokens: set[str]) -> list[str]:
     return missing
 
 
+def given_names_differ(ref: Reference, record_authors: list[str]) -> list[str]:
+    """The reference's authors who share a family name with someone on the record, but no given name with any of them:
+    "Quang Minh Le" against "Duc Anh Le". Initials and shortened names ("Q. Le", "Dan" for "Daniel") agree. Nicknames
+    look the same as an invented author here, so this is only used together with a title that differs too."""
+    record = [_name_tokens(a) for a in record_authors]
+    out = []
+    for name in ref.author_names:
+        family = _family(name)
+        given = [t for t in _name_tokens(name) if t not in family and t not in _SUFFIX]
+        others = [[t for t in r if t not in family] for r in record if family and family[0] in r]
+        if not given or not others or not all(others):
+            continue
+        if not any(g.startswith(o) or o.startswith(g) for r in others for o in r for g in given):
+            out.append(name)
+    return out
+
+
 def same_title(ref: Reference, record: Record) -> bool:
     """The titles are the same apart from case, punctuation, spacing, or a subtitle one of them leaves out."""
     if not ref.title:
@@ -167,6 +184,15 @@ def same_title(ref: Reference, record: Record) -> bool:
         return False
     parts = [norm(x) for x in re.split(r"\s*[:?!.]\s+|\s+[-–—]+\s+", long_raw) if norm(x)]
     return short.replace(" ", "") in {p.replace(" ", "") for p in parts}
+
+
+def title_printed(ref: Reference, record: Record) -> bool:
+    """The record's title is in the reference as printed, word for word, perhaps without its subtitle. Unlike
+    `same_title`, this does not depend on where the title was cut out of a formatted reference."""
+    raw = norm(ref.raw).replace(" ", "")
+    parts = [norm(x) for x in re.split(r"\s*[:?!.]\s+|\s+[-–—]+\s+", record.title)]
+    wanted = [norm(record.title)] + [p for p in parts if len(p.split()) >= 4]
+    return same_title(ref, record) or any(w and w.replace(" ", "") in raw for w in wanted)
 
 
 def compare(ref: Reference, record: Record) -> Match:

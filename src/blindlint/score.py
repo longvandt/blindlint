@@ -151,6 +151,9 @@ def readiness(findings: Iterable[Finding]) -> Readiness:
     return Readiness(score, verdict, label, summary, errors, warnings, deductions)
 
 
+NO_REFERENCES_NOTE = "No references could be read from this file."
+
+
 def coverage(
     kind: str,
     venue=None,
@@ -158,6 +161,7 @@ def coverage(
     ignore: Iterable[str] = (),
     skipped: Iterable[str] = (),
     doc_type: str = "paper",
+    no_references: bool = False,
 ) -> list[dict]:
     """What was checked and what was not, one entry per rule module.
 
@@ -180,6 +184,8 @@ def coverage(
             note = (
                 "References were not looked up. Run with --online (or tick the box in the web UI) to check that each one exists."
             )
+        elif module == "citations" and no_references:
+            status, note = "not-checked", NO_REFERENCES_NOTE
         elif module in skipped:
             note = f"{venue.name} uses single-blind review, so author names are allowed." if venue else "Skipped for this venue."
         elif not any(kind in r.kinds for r in rules):
@@ -226,6 +232,8 @@ def report_entry(
         "skipped": sorted(skipped),
         "findings": out,
         "readiness": readiness(findings).to_dict(),
-        "coverage": coverage(kind, venue, bool(ctx.identity), ignore, skipped, doc_type),
+        "coverage": coverage(
+            kind, venue, bool(ctx.identity), ignore, skipped, doc_type, any(f.rule_id == "CITE014" for f in findings)
+        ),
         "doc_type": detected.to_dict() if detected is not None else None,
     }

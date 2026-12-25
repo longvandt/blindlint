@@ -159,7 +159,15 @@ reports), `authors` (CITE003: the title exists, none of the authors are on it), 
 cited authors are on no version), `authors_short` (CITE010), `title` (CITE011), `year` (CITE004; `future` is the
 error form), `venue` and `preprint_only` (CITE012), `dead_link` (CITE013, from `pipeline.py`), and `unchecked`
 when no source answered (counted in the CITE005 summary, which becomes a warning). A failed source never produces
-a "not found" on its own: at least one source must have answered.
+a "not found" on its own: at least one source must have answered. A document with no readable reference is reported
+(CITE014) rather than passed. `similar` is a `not_found` with a suggestion: a title at least 0.70 alike, every cited
+author on the record and the year within one. It is still CITE002, since invented references borrow real authors.
+
+In PDF and `\bibitem` lists an author who shares a family name with the paper's authors but no given name is reported
+only when the title is not printed word for word either (`title_printed`). On 770 references with an arXiv ID or DOI
+from 60 arXiv papers, given names alone would have reported 5, among them an author who changed name; with the title
+condition, none, but only 17 of the 770 had a title that differed. With a made-up given name and one title word
+changed, 411 of the 481 entries whose title still matched were caught.
 
 Lookups stop at the first record that agrees on everything (title, all cited authors, year, venue). Otherwise every
 source is asked, and the decision uses every version found: an author is "not on the paper" only if no version

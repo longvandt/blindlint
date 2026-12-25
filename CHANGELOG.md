@@ -5,6 +5,24 @@ version (0.2, 0.3) may change rule codes, options or the config file.
 
 ## [Unreleased]
 
+### Added
+
+- CITE014: a PDF, or LaTeX that cites something, from which no reference could be read gets a warning, and the report
+  lists the references as not checked. It used to say "no problems found".
+- A reference no database knows (CITE002) names the paper that was probably meant when one by the same authors, in the
+  same year, has a similar title: "LIAR: A Benchmark Dataset ..." for "“Liar, Liar Pants on Fire”: A New Benchmark
+  Dataset ...". It stays a warning.
+
+### Fixed
+
+- A numbered reference list whose heading cannot be read is found by its labels [1], [2], [3]. PDFs made with some
+  Vietnamese LaTeX fonts extract "TÀI LIỆU THAM KHẢO" as "TÀI LI)U THAM KH+O", and the whole list was skipped.
+- DOIs and URLs broken by a line break before a word ("10.18653/v1/2023." + "findings-emnlp.900") are read whole
+  instead of being reported as unregistered.
+- Vietnamese author lists: "và" separates the last author, and "và các cộng sự" is read as "et al.".
+- In a PDF or `\bibitem` list, an author who shares only a family name with the paper's authors is reported when the
+  title differs too (CITE003).
+
 ## [0.2.3] - 2026-12-12
 
 ### Added
