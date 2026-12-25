@@ -21,6 +21,7 @@ from ..citations.verify import (
     FUTURE,
     NOT_FOUND,
     PREPRINT_ONLY,
+    SIMILAR,
     SKIPPED,
     TITLE,
     UNCHECKED,
@@ -86,7 +87,7 @@ def _found(m) -> str:
     rec = m.record
     who = rec.authors[0].split()[-1] + (" et al." if len(rec.authors) > 1 else "") if rec.authors else ""
     bits = ", ".join(b for b in (who, str(rec.year) if rec.year else "", rec.source) if b)
-    return f"“{rec.title}” ({bits})"
+    return f"“{' '.join(rec.title.split())}” ({bits})"
 
 
 HINT_ID = "Copy the DOI or arXiv ID from the publisher's page or arxiv.org. An identifier that leads nowhere, or to another paper, is a typo or an invented reference."
@@ -94,6 +95,10 @@ HINT_MISSING = (
     "Look this one up by hand. Invented references look real: a plausible title, real authors, a real venue. "
     "Books, reports, web pages and very new preprints are sometimes not indexed; if it is genuine, add its key or "
     "title to ignore_refs in blindlint.toml."
+)
+HINT_SIMILAR = (
+    "If that is the paper, copy its title and details{link}. If not, look this one up by hand: an invented reference "
+    "can carry the names of real authors."
 )
 HINT_AUTHORS = "Check the author list against the paper itself. A real title with the wrong authors is a common sign of a reference written from memory or by a language model."
 
@@ -127,6 +132,11 @@ def _add_findings(r: Result, out: list[Finding]) -> None:
             msg += f" ({', '.join(r.failed)} could not be reached)"
         sev = Severity.INFO if ref.weak else Severity.WARNING
         out.append(Finding("CITE002", sev, msg, ref.location, _snippet(ref), HINT_MISSING))
+    elif r.status == SIMILAR and r.match:
+        msg = f"No paper has this exact title. You may mean {_found(r.match)}, by the same authors"
+        link = f" from https://doi.org/{r.match.record.doi}" if r.match.record.doi else ""
+        sev = Severity.INFO if ref.weak else Severity.WARNING
+        out.append(Finding("CITE002", sev, msg, ref.location, _snippet(ref), HINT_SIMILAR.format(link=link)))
     elif r.status == AUTHORS and r.match:
         names = ", ".join(r.match.record.authors[:4]) + (" …" if len(r.match.record.authors) > 4 else "")
         msg = f"{_found(r.match)} exists, but none of its authors ({names}) are in this reference"

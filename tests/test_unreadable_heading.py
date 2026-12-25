@@ -10,13 +10,14 @@ from test_citations import FakeWeb
 from test_pdf_references import BODY, _doc
 
 from blindlint import api
-from blindlint.citations.match import Record, compare, given_names_differ
+from blindlint.citations.match import Record, compare, given_names_differ, title_printed
 from blindlint.citations.refs import _from_text, _join_lines, find_doi, guess_authors, pdf_references
 from blindlint.citations.sources import Response, Settings
-from blindlint.citations.verify import AUTHORS_PARTIAL, VERIFIED, lookup, run_lookup
+from blindlint.citations.verify import AUTHORS_PARTIAL, NOT_FOUND, SIMILAR, VERIFIED, lookup, run_lookup
 from blindlint.engine import check_document
 from blindlint.model import Location
 from blindlint.registry import Context
+from blindlint.rules.citations import findings_from_results
 
 LIST = [
     [
@@ -134,3 +135,42 @@ def test_shared_family_name_with_a_changed_title():
     assert _check(_ref("Quang Minh Le", RECORD.title)).status == VERIFIED  # the exact title: could be a nickname
     assert _check(_ref("D.-A. Le", "Sample: A Multimodal Data Challenge for Reliable Things")).status == VERIFIED
     assert given_names_differ(_ref("Duc Anh Le", changed), RECORD.authors) == []
+
+
+def test_title_printed_without_its_first_part():
+    # the title was cut out of the reference with its venue, but it is printed word for word
+    ref = _from_text(
+        "[1] Quang Minh Le. A Multimodal Data Challenge for Responsible Things. arXiv, 2020.", Location("t.pdf"), "[1]"
+    )
+    assert title_printed(ref, RECORD)
+    assert not title_printed(_ref("Quang Minh Le", "Sample: A Multimodal Data Set for Reliable Things"), RECORD)
+
+
+FIRE = {
+    "title": ["“Fire, Fire Everywhere”: A New Benchmark\n  Dataset for Smoke Detection"],
+    "author": [{"given": "Jane Ann", "family": "Doe"}],
+    "issued": {"date-parts": [[2017]]},
+    "DOI": "10.9999/fire",
+}
+
+
+@pytest.mark.parametrize(
+    "text, status",
+    [
+        ("Jane Ann Doe. “FIRE: A Benchmark Dataset for Smoke Detection”. 2017.", SIMILAR),
+        ("John Roe. “FIRE: A Benchmark Dataset for Smoke Detection”. 2017.", NOT_FOUND),
+        ("Mary Doe. “FIRE: A Benchmark Dataset for Smoke Detection”. 2017.", NOT_FOUND),
+        ("Jane Ann Doe. “FIRE: A Benchmark Dataset for Smoke Detection”. 2012.", NOT_FOUND),
+        ("Jane Ann Doe. “A Survey of Water Pumps in Industry”. 2017.", NOT_FOUND),
+    ],
+)
+def test_similar_title_by_the_same_authors_is_suggested(text, status):
+    def fetch(req):
+        items = [FIRE] if req.source == "Crossref" else []
+        return Response(200, json.dumps({"message": {"items": items}})) if req.source == "Crossref" else Response(404, "")
+
+    r = run_lookup(lookup(_from_text(f"[1] {text}", Location("t.pdf"), "[1]"), Settings()), fetch)
+    assert r.status == status
+    first = findings_from_results([r], "t.pdf")[0]
+    assert (first.rule_id, first.severity.value) == ("CITE002", "warning")  # still reported either way
+    assert ("You may mean ““Fire, Fire Everywhere”: A New Benchmark Dataset" in first.message) == (status == SIMILAR)

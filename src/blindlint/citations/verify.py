@@ -11,13 +11,14 @@ from collections.abc import Callable, Generator
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher
 
-from .match import TITLE_CLOSE, Match, authors_not_on, compare, given_names_differ, name_tokens, norm, same_title
+from .match import TITLE_CLOSE, Match, authors_not_on, compare, given_names_differ, name_tokens, norm, same_title, title_printed
 from .refs import Reference, placeholder
 from .sources import Arxiv, Crossref, DoiRegistry, Request, Response, SemanticScholar, Settings, build_sources
 from .venue_names import MONTH, PREPRINT, venue_key, venue_words
 
 VERIFIED = "verified"
 NOT_FOUND = "not_found"  # no database has a paper with this title
+SIMILAR = "similar"  # no paper has this title, but one by the same authors, in the same year, has a similar one
 BAD_ID = "bad_id"  # the DOI or arXiv ID does not exist
 WRONG_ID = "wrong_id"  # the DOI or arXiv ID exists but belongs to a different paper
 AUTHORS = "authors"  # the title exists, but with none of these authors
@@ -69,7 +70,7 @@ def lookup(ref: Reference, settings: Settings) -> Lookup:
         failed_only = [f for f in failed if f not in reached]
         weak = weak or (old_or_book and status != VERIFIED)
         # workshop papers are often only on OpenReview or a workshop page, which no database indexes
-        weak = weak or (status == NOT_FOUND and venue_key(ref.venue) == "workshop")
+        weak = weak or (status in (NOT_FOUND, SIMILAR) and venue_key(ref.venue) == "workshop")
         return Result(ref, status, match, detail, reached, failed_only, weak)
 
     structured = ref.kind not in ("pdf", "bibitem")  # title and venue fields, not guessed from formatted text
@@ -84,7 +85,7 @@ def lookup(ref: Reference, settings: Settings) -> Lookup:
             return False
         if m.record.authors and authors_not_on(ref, name_tokens(m.record.authors)):
             return False
-        if not structured and not same_title(ref, m.record) and given_names_differ(ref, m.record.authors):
+        if not structured and not title_printed(ref, m.record) and given_names_differ(ref, m.record.authors):
             return False
         if structured and not same_title(ref, m.record):
             return False
@@ -150,6 +151,12 @@ def lookup(ref: Reference, settings: Settings) -> Lookup:
         if SequenceMatcher(None, " ".join(words), head).ratio() < 0.8:
             return False
         return m.year_ok is True and not authors_not_on(ref, name_tokens(m.record.authors))
+
+    def same_people(m: Match) -> bool:
+        """Every cited author is on the record, and the year agrees."""
+        if not ref.author_names or not m.record.authors or m.authors_ok is False or m.year_ok is not True:
+            return False
+        return not authors_not_on(ref, name_tokens(m.record.authors)) and not given_names_differ(ref, m.record.authors)
 
     filler = placeholder(ref)
     if filler:
@@ -259,7 +266,7 @@ def lookup(ref: Reference, settings: Settings) -> Lookup:
         # one database's record but listed by another is not reported.
         tokens = name_tokens([a for m in with_authors for a in m.record.authors])
         missing = authors_not_on(ref, tokens) if tokens else []
-        if not structured and not any(same_title(ref, m.record) for m in with_authors):
+        if not structured and not any(title_printed(ref, m.record) for m in with_authors):
             # the title is not quite right either: a shared family name alone does not make this the same author
             missing += given_names_differ(ref, [a for m in with_authors for a in m.record.authors])
         if missing:
@@ -281,6 +288,11 @@ def lookup(ref: Reference, settings: Settings) -> Lookup:
         return result(VERIFIED, best)
     if not reached:
         return result(UNCHECKED, None, "no database could be reached")
+    # "LIAR: A Benchmark Dataset for ..." for "“Liar, Liar Pants on Fire”: A New Benchmark Dataset for ...": still
+    # reported, because an invented reference can borrow real authors, but with the paper that was probably meant.
+    similar = [m for m in matches if m.title >= TITLE_CLOSE and same_people(m)]
+    if similar:
+        return result(SIMILAR, max(similar, key=lambda m: m.title))
     return result(NOT_FOUND, max(matches, key=lambda m: m.title) if matches else None)
 
 

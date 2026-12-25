@@ -186,6 +186,15 @@ def same_title(ref: Reference, record: Record) -> bool:
     return short.replace(" ", "") in {p.replace(" ", "") for p in parts}
 
 
+def title_printed(ref: Reference, record: Record) -> bool:
+    """The record's title is in the reference as printed, word for word, perhaps without its subtitle. Unlike
+    `same_title`, this does not depend on where the title was cut out of a formatted reference."""
+    raw = norm(ref.raw).replace(" ", "")
+    parts = [norm(x) for x in re.split(r"\s*[:?!.]\s+|\s+[-–—]+\s+", record.title)]
+    wanted = [norm(record.title)] + [p for p in parts if len(p.split()) >= 4]
+    return same_title(ref, record) or any(w and w.replace(" ", "") in raw for w in wanted)
+
+
 def compare(ref: Reference, record: Record) -> Match:
     year_ok = None
     if ref.year and record.year:

@@ -9,6 +9,9 @@ version (0.2, 0.3) may change rule codes, options or the config file.
 
 - CITE014: a PDF, or LaTeX that cites something, from which no reference could be read gets a warning, and the report
   lists the references as not checked. It used to say "no problems found".
+- A reference no database knows (CITE002) names the paper that was probably meant when one by the same authors, in the
+  same year, has a similar title: "LIAR: A Benchmark Dataset ..." for "“Liar, Liar Pants on Fire”: A New Benchmark
+  Dataset ...". It stays a warning.
 
 ### Fixed
 

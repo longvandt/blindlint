@@ -25,6 +25,7 @@ from .verify import (
     DEAD_LINK,
     NOT_FOUND,
     PREPRINT_ONLY,
+    SIMILAR,
     SKIPPED,
     TITLE,
     VENUE,
@@ -77,7 +78,7 @@ def _after_lookups(refs: list[Reference], s: Settings, p: Progress, rep: Citatio
     for k, r in enumerate(rep.results):
         # also a title that another work shares ("AI video translator" on Zenodo for HeyGen's page, "Whisper large-v3"
         # for OpenAI's model card): when the reference's own link has the cited title, that is what it cites
-        if r.status not in (NOT_FOUND, SKIPPED, AUTHORS):
+        if r.status not in (NOT_FOUND, SIMILAR, SKIPPED, AUTHORS):
             continue
         p.step, p.label = "links", r.ref.label
         checked = yield from _check_link(r, s)
@@ -160,7 +161,7 @@ def _check_link(r: Result, s: Settings) -> Generator[Request, Response, Result |
                 r.reached,
                 r.failed,
             )
-        if resp.status == 404 and r.status == NOT_FOUND:
+        if resp.status == 404 and r.status in (NOT_FOUND, SIMILAR):
             return Result(ref, DEAD_LINK, None, f"https://github.com/{repo} does not exist", r.reached, r.failed)
         if s.browser:
             return None  # rate limited (60 an hour without a token): no answer either way
