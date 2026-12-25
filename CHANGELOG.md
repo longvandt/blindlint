@@ -5,6 +5,12 @@ version (0.2, 0.3) may change rule codes, options or the config file.
 
 ## [Unreleased]
 
+### Changed
+
+- Web page: no score is shown while references are still being checked. A loading card stands in its place, so a high
+  score from the quick checks alone cannot be taken for the final one. "No problems found" waits for the references
+  too, and a failed reference check is reported above the score instead of below the findings.
+
 ## [0.2.4] - 2026-12-25
 
 ### Added
